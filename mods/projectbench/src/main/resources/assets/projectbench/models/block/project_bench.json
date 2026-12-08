@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "projectbench:blocks/project_bench_top",
+    "bottom": "projectbench:blocks/project_bench_bottom",
+    "side": "projectbench:blocks/project_bench_side"
+  }
+}

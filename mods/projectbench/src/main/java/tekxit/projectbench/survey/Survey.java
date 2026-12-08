@@ -1,0 +1,182 @@
+package tekxit.projectbench.survey;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Blocks;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+import net.minecraftforge.common.util.Constants;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Every block in a box, Schematica style: a palette of block states (registry name + meta, so it
+ * survives block id changes between worlds), one palette index per position, and the tile entity
+ * data of machines, tanks and pipes with positions relative to the box's low corner.
+ */
+public class Survey {
+
+    public static final int FORMAT_VERSION = 1;
+
+    public String name;
+    public String author = "";
+    public long created;
+    public int sizeX;
+    public int sizeY;
+    public int sizeZ;
+    /** Where it was surveyed (low corner) and in which dimension; for information only. */
+    public BlockPos origin = BlockPos.ORIGIN;
+    public int dimension;
+
+    public final List<IBlockState> palette = new ArrayList<>();
+    public int[] blocks = new int[0];
+    public NBTTagList tiles = new NBTTagList();
+    /** Registry names that did not exist when this survey was loaded (mod removed or renamed). */
+    public final Set<String> missingBlocks = new LinkedHashSet<>();
+
+    public static Survey capture(World world, BlockPos a, BlockPos b, String name, String author) {
+        BlockPos min = new BlockPos(Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()), Math.min(a.getZ(), b.getZ()));
+        BlockPos max = new BlockPos(Math.max(a.getX(), b.getX()), Math.max(a.getY(), b.getY()), Math.max(a.getZ(), b.getZ()));
+        Survey s = new Survey();
+        s.name = name;
+        s.author = author;
+        s.created = System.currentTimeMillis();
+        s.sizeX = max.getX() - min.getX() + 1;
+        s.sizeY = max.getY() - min.getY() + 1;
+        s.sizeZ = max.getZ() - min.getZ() + 1;
+        s.origin = min;
+        s.dimension = world.provider.getDimension();
+        s.blocks = new int[s.sizeX * s.sizeY * s.sizeZ];
+
+        Map<IBlockState, Integer> index = new HashMap<>();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int y = 0; y < s.sizeY; y++) {
+            for (int z = 0; z < s.sizeZ; z++) {
+                for (int x = 0; x < s.sizeX; x++) {
+                    p.setPos(min.getX() + x, min.getY() + y, min.getZ() + z);
+                    IBlockState state = world.getBlockState(p);
+                    Integer id = index.get(state);
+                    if (id == null) {
+                        id = s.palette.size();
+                        s.palette.add(state);
+                        index.put(state, id);
+                    }
+                    s.blocks[s.index(x, y, z)] = id;
+                    if (state.getBlock().hasTileEntity(state)) {
+                        TileEntity te = world.getTileEntity(p);
+                        if (te != null) {
+                            try {
+                                NBTTagCompound tag = te.writeToNBT(new NBTTagCompound());
+                                tag.setInteger("x", x);
+                                tag.setInteger("y", y);
+                                tag.setInteger("z", z);
+                                s.tiles.appendTag(tag);
+                            } catch (RuntimeException e) {
+                                // A machine that can't save itself is still recorded as a block.
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return s;
+    }
+
+    public int index(int x, int y, int z) {
+        return (y * sizeZ + z) * sizeX + x;
+    }
+
+    public IBlockState getState(int x, int y, int z) {
+        return palette.get(blocks[index(x, y, z)]);
+    }
+
+    public int volume() {
+        return sizeX * sizeY * sizeZ;
+    }
+
+    public int countNonAir() {
+        boolean[] air = new boolean[palette.size()];
+        for (int i = 0; i < air.length; i++) {
+            air[i] = palette.get(i).getBlock() == Blocks.AIR;
+        }
+        int n = 0;
+        for (int id : blocks) {
+            if (!air[id]) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    public NBTTagCompound writeToNBT() {
+        NBTTagCompound tag = new NBTTagCompound();
+        tag.setInteger("Version", FORMAT_VERSION);
+        tag.setString("Name", name);
+        tag.setString("Author", author);
+        tag.setLong("Created", created);
+        tag.setInteger("SizeX", sizeX);
+        tag.setInteger("SizeY", sizeY);
+        tag.setInteger("SizeZ", sizeZ);
+        tag.setLong("Origin", origin.toLong());
+        tag.setInteger("Dimension", dimension);
+        NBTTagList pal = new NBTTagList();
+        for (IBlockState state : palette) {
+            NBTTagCompound e = new NBTTagCompound();
+            ResourceLocation rl = state.getBlock().getRegistryName();
+            e.setString("Name", rl == null ? "minecraft:air" : rl.toString());
+            e.setInteger("Meta", state.getBlock().getMetaFromState(state));
+            pal.appendTag(e);
+        }
+        tag.setTag("Palette", pal);
+        tag.setIntArray("Blocks", blocks);
+        tag.setTag("Tiles", tiles);
+        return tag;
+    }
+
+    @SuppressWarnings("deprecation")
+    public static Survey readFromNBT(NBTTagCompound tag) {
+        Survey s = new Survey();
+        s.name = tag.getString("Name");
+        s.author = tag.getString("Author");
+        s.created = tag.getLong("Created");
+        s.sizeX = tag.getInteger("SizeX");
+        s.sizeY = tag.getInteger("SizeY");
+        s.sizeZ = tag.getInteger("SizeZ");
+        s.origin = BlockPos.fromLong(tag.getLong("Origin"));
+        s.dimension = tag.getInteger("Dimension");
+        NBTTagList pal = tag.getTagList("Palette", Constants.NBT.TAG_COMPOUND);
+        for (int i = 0; i < pal.tagCount(); i++) {
+            NBTTagCompound e = pal.getCompoundTagAt(i);
+            String blockName = e.getString("Name");
+            Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(blockName));
+            if (block == null || (block == Blocks.AIR && !"minecraft:air".equals(blockName))) {
+                s.missingBlocks.add(blockName);
+                s.palette.add(Blocks.AIR.getDefaultState());
+            } else {
+                s.palette.add(block.getStateFromMeta(e.getInteger("Meta")));
+            }
+        }
+        s.blocks = tag.getIntArray("Blocks");
+        int expected = s.sizeX * s.sizeY * s.sizeZ;
+        if (s.blocks.length != expected) {
+            throw new IllegalArgumentException("Survey " + s.name + " is damaged: " + s.blocks.length + " blocks, expected " + expected);
+        }
+        for (int id : s.blocks) {
+            if (id < 0 || id >= s.palette.size()) {
+                throw new IllegalArgumentException("Survey " + s.name + " is damaged: block index " + id + " outside its palette");
+            }
+        }
+        s.tiles = tag.getTagList("Tiles", Constants.NBT.TAG_COMPOUND);
+        return s;
+    }
+}
