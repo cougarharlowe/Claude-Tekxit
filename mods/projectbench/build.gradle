@@ -58,8 +58,8 @@ tasks.decompressDecompiledSources.enabled !propertyBool('change_minecraft_source
 java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(propertyBool('use_modern_java_syntax') ? 16 : 8))
-        // Azul covers the most platforms for Java 8 toolchains, crucially including MacOS arm64
-        vendor.set(JvmVendorSpec.AZUL)
+        // Builds run only on the host PC, which uses its local Temurin 8 JDK (auto-download is off)
+        vendor.set(JvmVendorSpec.ADOPTIUM)
     }
     if (propertyBool('generate_sources_jar')) {
         withSourcesJar()

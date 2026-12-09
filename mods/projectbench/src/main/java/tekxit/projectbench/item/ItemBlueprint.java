@@ -36,7 +36,7 @@ public class ItemBlueprint extends Item {
         tooltip.add(TextFormatting.GRAY + (name == null ? "Empty: print one at a Project Bench" : "Plan: " + name));
         NBTTagCompound tag = stack.getTagCompound();
         if (tag != null && tag.hasKey("SizeX")) {
-            tooltip.add(TextFormatting.GRAY + tag.getInteger("SizeX") + " x " + tag.getInteger("SizeY") + " x " + tag.getInteger("SizeZ")
+            tooltip.add(TextFormatting.GRAY.toString() + tag.getInteger("SizeX") + " x " + tag.getInteger("SizeY") + " x " + tag.getInteger("SizeZ")
                     + ", " + tag.getInteger("Blocks") + " blocks");
         }
     }
