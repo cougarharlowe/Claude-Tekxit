@@ -2,6 +2,7 @@
 
 itemGroup.projectbench=Project Bench
 tile.projectbench.project_bench.name=Project Bench
+tile.projectbench.projection_bench.name=Projection Bench
 item.projectbench.surveyor.name=Surveyor's Tool
 item.projectbench.blank_blueprint.name=Blank Blueprint
 item.projectbench.blueprint.name=Blueprint
@@ -52,6 +53,23 @@ projectbench.gui.materialdump=Save to file
 projectbench.gui.sortby=%s
 projectbench.gui.sort.name=Name
 projectbench.gui.sort.amount=Amount
+
+# gui - projection bench
+projectbench.gui.projector=Projector: %s
+projectbench.gui.colours=Colours: %s
+projectbench.gui.colours.blocks=Blocks
+projectbench.gui.colours.blue=Hologram blue
+projectbench.gui.size=Size: %s blocks
+projectbench.gui.turn=Turn: %s°
+projectbench.gui.spin=Spin: %s
+projectbench.gui.spin.0=Off
+projectbench.gui.spin.1=Slow
+projectbench.gui.spin.2=Fast
+projectbench.gui.layer=Layers: %s
+projectbench.gui.layerof=1-%s of %s
+projectbench.gui.height=Height: +%s
+projectbench.gui.loading=Loading survey...
+projectbench.gui.nosurveys=No surveys yet. Mark a build with the Surveyor's Tool and save it.
 
 # keys
 projectbench.key.category=Project Bench

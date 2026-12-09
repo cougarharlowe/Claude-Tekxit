@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " L ",
+    "CXC",
+    "SBS"
+  ],
+  "key": {
+    "L": {
+      "type": "forge:ore_dict",
+      "ore": "blockGlassHardened"
+    },
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "circuitAdvanced"
+    },
+    "X": {
+      "type": "forge:ore_dict",
+      "ore": "gearDiamond"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "ingotSteel"
+    },
+    "B": {
+      "type": "forge:ore_dict",
+      "ore": "glowstone"
+    }
+  },
+  "result": {
+    "item": "projectbench:projection_bench"
+  }
+}

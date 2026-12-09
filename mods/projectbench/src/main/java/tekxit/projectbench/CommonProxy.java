@@ -1,6 +1,7 @@
 package tekxit.projectbench;
 
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.BlockPos;
 import tekxit.projectbench.block.ContainerProjectBench;
 import tekxit.projectbench.network.PacketSurveyPart;
 import tekxit.projectbench.survey.SurveySummary;
@@ -21,6 +22,9 @@ public class CommonProxy {
 
     public Object createBenchScreen(ContainerProjectBench container) {
         return null;
+    }
+
+    public void openProjectorScreen(BlockPos pos) {
     }
 
     public void handleSurveyList(List<SurveySummary> surveys) {

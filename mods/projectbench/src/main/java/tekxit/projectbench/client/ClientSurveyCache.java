@@ -64,6 +64,7 @@ public final class ClientSurveyCache {
             Survey s = Survey.readFromNBT(tag);
             SURVEYS.put(part.name, s);
             GhostRenderer.markAllDirty();
+            HologramRenderer.clearAll();
         } catch (Exception e) {
             ProjectBench.LOGGER.error("Could not read survey {} from the server", part.name, e);
         }
@@ -74,5 +75,6 @@ public final class ClientSurveyCache {
         SURVEYS.clear();
         REQUESTED.clear();
         PARTS.clear();
+        HologramRenderer.clearAll();
     }
 }

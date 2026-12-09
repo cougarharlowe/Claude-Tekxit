@@ -406,4 +406,5 @@ apply from: 'gradle/scripts/extra.gradle'
 // Ported Schematica code (MIT) ships with its licence notice inside the jar.
 tasks.named('jar', Jar).configure {
     from('LICENSE-SCHEMATICA-MIT')
+    from('LICENSE-OPENCOMPUTERS')
 }

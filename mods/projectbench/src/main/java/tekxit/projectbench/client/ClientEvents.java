@@ -19,6 +19,7 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void registerModels(ModelRegistryEvent event) {
         model(Item.getItemFromBlock(ModContent.PROJECT_BENCH));
+        model(Item.getItemFromBlock(ModContent.PROJECTION_BENCH));
         model(ModContent.SURVEYOR);
         model(ModContent.BLANK_BLUEPRINT);
         model(ModContent.BLUEPRINT);

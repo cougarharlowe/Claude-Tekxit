@@ -11,6 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import tekxit.projectbench.network.PacketBenchPrint;
 import tekxit.projectbench.network.PacketBlueprintAction;
+import tekxit.projectbench.network.PacketProjectorSettings;
 import tekxit.projectbench.network.PacketRequestSurvey;
 import tekxit.projectbench.network.PacketSaveSurvey;
 import tekxit.projectbench.network.PacketSurveyList;
@@ -46,6 +47,7 @@ public class ProjectBench {
         NETWORK.registerMessage(PacketSurveyorCorners.Handler.class, PacketSurveyorCorners.class, id++, Side.SERVER);
         NETWORK.registerMessage(PacketSurveyList.Handler.class, PacketSurveyList.class, id++, Side.CLIENT);
         NETWORK.registerMessage(PacketSurveyPart.Handler.class, PacketSurveyPart.class, id++, Side.CLIENT);
+        NETWORK.registerMessage(PacketProjectorSettings.Handler.class, PacketProjectorSettings.class, id++, Side.SERVER);
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
         proxy.preInit();
         LOGGER.info("{} {} loaded", Tags.MOD_NAME, Tags.VERSION);
