@@ -2,12 +2,14 @@ package tekxit.projectbench.client;
 
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.inventory.Slot;
+import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 import org.lwjgl.input.Mouse;
 import tekxit.projectbench.ModContent;
 import tekxit.projectbench.PBConfig;
 import tekxit.projectbench.ProjectBench;
+import tekxit.projectbench.Tags;
 import tekxit.projectbench.block.ContainerProjectBench;
 import tekxit.projectbench.block.TileProjectBench;
 import tekxit.projectbench.network.PacketBenchPrint;
@@ -23,6 +25,9 @@ import java.util.List;
  * blank blueprint + basic circuits in, blueprint out.
  */
 public class GuiProjectBench extends GuiContainer {
+
+    /** Own art in vanilla container style: assets/projectbench/textures/gui/project_bench.png (248 x 222 used). */
+    private static final ResourceLocation TEXTURE = new ResourceLocation(Tags.MOD_ID, "textures/gui/project_bench.png");
 
     private static final int LIST_X = 8;
     private static final int LIST_Y = 20;
@@ -70,8 +75,9 @@ public class GuiProjectBench extends GuiContainer {
         ItemStack blank = container.getSlot(TileProjectBench.SLOT_BLANK).getStack();
         ItemStack circuits = container.getSlot(TileProjectBench.SLOT_CIRCUITS).getStack();
         ItemStack out = container.getSlot(TileProjectBench.SLOT_OUTPUT).getStack();
-        printButton.enabled = s != null && blank.getItem() == ModContent.BLANK_BLUEPRINT && !blank.isEmpty()
-                && circuits.getCount() >= s.circuitCost(PBConfig.blocksPerCircuit) && out.isEmpty();
+        boolean free = mc.player != null && mc.player.capabilities.isCreativeMode;
+        printButton.enabled = s != null && out.isEmpty() && (free || (blank.getItem() == ModContent.BLANK_BLUEPRINT && !blank.isEmpty()
+                && circuits.getCount() >= s.circuitCost(PBConfig.blocksPerCircuit)));
     }
 
     @Override
@@ -113,27 +119,9 @@ public class GuiProjectBench extends GuiContainer {
 
     @Override
     protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
-        int l = guiLeft;
-        int t = guiTop;
-        // Panel with a light bevel, like vanilla screens.
-        drawRect(l, t, l + xSize, t + ySize, 0xFF101418);
-        drawRect(l + 1, t + 1, l + xSize - 1, t + ySize - 1, 0xFFC6C6C6);
-        drawRect(l + 1, t + 1, l + xSize - 2, t + 2, 0xFFFFFFFF);
-        drawRect(l + 1, t + 1, l + 2, t + ySize - 2, 0xFFFFFFFF);
-        // Survey list and details, drawn like the bench's glass top.
-        drawRect(l + LIST_X - 1, t + LIST_Y - 1, l + LIST_X + LIST_W + 1, t + LIST_Y + ROWS * ROW_H + 1, 0xFF1C7896);
-        drawRect(l + LIST_X, t + LIST_Y, l + LIST_X + LIST_W, t + LIST_Y + ROWS * ROW_H, 0xFF142834);
-        drawRect(l + 123, t + LIST_Y - 1, l + 241, t + 88, 0xFF1C7896);
-        drawRect(l + 124, t + LIST_Y, l + 240, t + 87, 0xFF142834);
-        for (Slot slot : container.inventorySlots) {
-            drawSlot(l + slot.xPos, t + slot.yPos);
-        }
-    }
-
-    private void drawSlot(int x, int y) {
-        drawRect(x - 1, y - 1, x + 17, y + 17, 0xFF373737);
-        drawRect(x, y, x + 17, y + 17, 0xFFFFFFFF);
-        drawRect(x, y, x + 16, y + 16, 0xFF8B8B8B);
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+        mc.getTextureManager().bindTexture(TEXTURE);
+        drawTexturedModalRect(guiLeft, guiTop, 0, 0, xSize, ySize);
     }
 
     @Override
@@ -179,7 +167,10 @@ public class GuiProjectBench extends GuiContainer {
                 fontRenderer.drawString(new SimpleDateFormat("yyyy-MM-dd HH:mm").format(new Date(s.created)), x, y + 50, 0x6FB8CF);
             }
             int cost = s.circuitCost(PBConfig.blocksPerCircuit);
-            fontRenderer.drawString("Costs 1 blank + " + cost + " basic circuit" + (cost == 1 ? "" : "s"), 124, ContainerProjectBench.MACHINE_Y + 20, 0x404040);
+            String costText = mc.player != null && mc.player.capabilities.isCreativeMode
+                    ? "Creative: free"
+                    : "1 blank + " + cost + " circuit" + (cost == 1 ? "" : "s");
+            fontRenderer.drawString(costText, 124, ContainerProjectBench.MACHINE_Y + 23, 0x404040);
         }
         fontRenderer.drawString("Blank", ContainerProjectBench.BLANK_X - 2, ContainerProjectBench.MACHINE_Y - 9, 0x404040);
         fontRenderer.drawString("Circ.", ContainerProjectBench.CIRCUITS_X, ContainerProjectBench.MACHINE_Y - 9, 0x404040);

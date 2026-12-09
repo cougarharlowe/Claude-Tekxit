@@ -24,7 +24,8 @@ import java.util.List;
 /**
  * A printed blueprint. Right-click a block to place its ghost there (the box's low corner goes on
  * the face you click); right-click again to move it. Sneak + right-click: turn a quarter clockwise.
- * Right-click the air: blueprint screen with the material list and the other controls.
+ * Right-click the air (or Numpad -): Schematica-style control screen (move, layers, hide, flip,
+ * rotate, materials).
  * The ghost shows while the blueprint is anywhere in your inventory.
  */
 public class ItemBlueprint extends Item {
@@ -36,6 +37,12 @@ public class ItemBlueprint extends Item {
     private static final String ROT = "Rot";
     private static final String MIRROR = "Mirror";
     private static final String LAYER = "Layer";
+    private static final String LAYER_MODE = "LayerMode";
+    private static final String HIDDEN = "Hidden";
+
+    public static final int LAYERS_ALL = 0;
+    public static final int LAYERS_SINGLE = 1;
+    public static final int LAYERS_BELOW = 2;
 
     public ItemBlueprint() {
         setMaxStackSize(1);
@@ -57,10 +64,32 @@ public class ItemBlueprint extends Item {
         return tag == null ? 0 : tag.getInteger(DIM);
     }
 
-    /** Layer shown, counted from the bottom of the blueprint, or -1 for all layers. */
+    /** Layer shown, counted from the bottom of the blueprint. */
     public static int getLayer(ItemStack stack) {
         NBTTagCompound tag = stack.getTagCompound();
-        return tag == null || !tag.hasKey(LAYER) ? -1 : tag.getInteger(LAYER);
+        return tag == null ? 0 : Math.max(0, tag.getInteger(LAYER));
+    }
+
+    /** Schematica's layer modes: all, one layer, or everything up to the layer. */
+    public static int getLayerMode(ItemStack stack) {
+        NBTTagCompound tag = stack.getTagCompound();
+        return tag == null ? LAYERS_ALL : tag.getInteger(LAYER_MODE);
+    }
+
+    public static boolean shouldShowLayer(ItemStack stack, int y) {
+        switch (getLayerMode(stack)) {
+            case LAYERS_SINGLE:
+                return y == getLayer(stack);
+            case LAYERS_BELOW:
+                return y <= getLayer(stack);
+            default:
+                return true;
+        }
+    }
+
+    public static boolean isHidden(ItemStack stack) {
+        NBTTagCompound tag = stack.getTagCompound();
+        return tag != null && tag.getBoolean(HIDDEN);
     }
 
     @Nullable
@@ -118,24 +147,66 @@ public class ItemBlueprint extends Item {
     }
 
     public static void rotate(ItemStack stack, EntityPlayer player) {
+        rotate(stack, player, 1);
+    }
+
+    /** Quarter turn around the vertical axis: 1 clockwise seen from above, -1 the other way. */
+    public static void rotate(ItemStack stack, EntityPlayer player, int dir) {
         if (!isPlaced(stack)) {
             player.sendStatusMessage(new TextComponentString("Place the blueprint first: right-click a block"), true);
             return;
         }
         NBTTagCompound tag = stack.getTagCompound();
-        int rot = (tag.getInteger(ROT) + 1) & 3;
+        int rot = (tag.getInteger(ROT) + (dir < 0 ? 3 : 1)) & 3;
         tag.setInteger(ROT, rot);
         player.sendStatusMessage(new TextComponentString("Blueprint turned to " + rot * 90 + " degrees"), true);
     }
 
-    public static void toggleMirror(ItemStack stack, EntityPlayer player) {
+    /** Flip east-west (zAxis false) or north-south (zAxis true). North-south is a mirror plus a half turn. */
+    public static void flip(ItemStack stack, EntityPlayer player, boolean zAxis) {
         if (!isPlaced(stack)) {
             return;
         }
         NBTTagCompound tag = stack.getTagCompound();
-        boolean m = !tag.getBoolean(MIRROR);
-        tag.setBoolean(MIRROR, m);
-        player.sendStatusMessage(new TextComponentString(m ? "Blueprint mirrored" : "Blueprint not mirrored"), true);
+        tag.setBoolean(MIRROR, !tag.getBoolean(MIRROR));
+        if (zAxis) {
+            tag.setInteger(ROT, (tag.getInteger(ROT) + 2) & 3);
+        }
+        player.sendStatusMessage(new TextComponentString(zAxis ? "Blueprint flipped north-south" : "Blueprint flipped east-west"), true);
+    }
+
+    public static void toggleMirror(ItemStack stack, EntityPlayer player) {
+        flip(stack, player, false);
+    }
+
+    public static void setAnchor(ItemStack stack, EntityPlayer player, BlockPos anchor) {
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag == null || anchor.getY() < -64 || anchor.getY() > 320) {
+            return;
+        }
+        tag.setBoolean(PLACED, true);
+        tag.setLong(ANCHOR, anchor.toLong());
+        tag.setInteger(DIM, player.world.provider.getDimension());
+    }
+
+    public static void toggleHidden(ItemStack stack, EntityPlayer player) {
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag == null) {
+            return;
+        }
+        boolean hidden = !tag.getBoolean(HIDDEN);
+        tag.setBoolean(HIDDEN, hidden);
+        player.sendStatusMessage(new TextComponentString(hidden ? "Blueprint hidden" : "Blueprint shown"), true);
+    }
+
+    public static void setLayerMode(ItemStack stack, int mode, EntityPlayer player) {
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag == null) {
+            return;
+        }
+        tag.setInteger(LAYER_MODE, mode);
+        String[] names = {"Showing all layers", "Showing one layer", "Showing all layers below"};
+        player.sendStatusMessage(new TextComponentString(names[Math.max(0, Math.min(2, mode))]), true);
     }
 
     public static void nudge(ItemStack stack, EnumFacing dir) {
@@ -155,14 +226,10 @@ public class ItemBlueprint extends Item {
         if (tag == null) {
             return;
         }
-        int sizeY = Math.max(1, tag.getInteger("SizeY"));
-        int layer = getLayer(stack);
-        if (layer < 0) {
-            layer = delta > 0 ? 0 : sizeY - 1;
-        } else {
-            layer = Math.max(0, Math.min(sizeY - 1, layer + delta));
+        if (getLayerMode(stack) == LAYERS_ALL) {
+            tag.setInteger(LAYER_MODE, LAYERS_SINGLE);
         }
-        setLayer(stack, layer, player);
+        setLayer(stack, getLayer(stack) + delta, player);
     }
 
     public static void setLayer(ItemStack stack, int layer, EntityPlayer player) {
@@ -170,9 +237,10 @@ public class ItemBlueprint extends Item {
         if (tag == null) {
             return;
         }
+        int sizeY = Math.max(1, tag.getInteger("SizeY"));
+        layer = Math.max(0, Math.min(sizeY - 1, layer));
         tag.setInteger(LAYER, layer);
-        player.sendStatusMessage(new TextComponentString(layer < 0 ? "Showing all layers"
-                : "Showing layer " + (layer + 1) + " of " + tag.getInteger("SizeY")), true);
+        player.sendStatusMessage(new TextComponentString("Layer " + layer + " of " + (sizeY - 1)), true);
     }
 
     public static void remove(ItemStack stack, EntityPlayer player) {
@@ -200,8 +268,8 @@ public class ItemBlueprint extends Item {
                     + ", turned " + p.rotation * 90 + (p.mirror ? ", mirrored" : ""));
         }
         if (name != null) {
-            tooltip.add(TextFormatting.DARK_GRAY + "Right-click a block: place. Sneak: turn. Air: list.");
-            tooltip.add(TextFormatting.DARK_GRAY + "Arrow keys and Page Up/Down move it.");
+            tooltip.add(TextFormatting.DARK_GRAY + "Right-click a block: place. Sneak: rotate.");
+            tooltip.add(TextFormatting.DARK_GRAY + "Right-click the air (or Numpad -): control screen.");
         }
     }
 }

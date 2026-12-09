@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.Mod;
@@ -14,44 +15,56 @@ import org.lwjgl.input.Keyboard;
 import tekxit.projectbench.ProjectBench;
 import tekxit.projectbench.Tags;
 import tekxit.projectbench.item.ItemBlueprint;
+import tekxit.projectbench.item.ItemSurveyor;
 import tekxit.projectbench.network.PacketBlueprintAction;
 import tekxit.projectbench.network.PacketBlueprintAction.Action;
 
 /**
- * Moving a placed blueprint while holding it: arrow keys move it away from / towards / left /
- * right of you, Page Up and Page Down raise and lower it, [ and ] step through its layers.
- * All can be changed under Options, Controls, "Project Bench".
+ * Schematica's keys with Schematica's defaults: Numpad * save screen (with the Surveyor's Tool in
+ * hand), Numpad - control screen (with a Blueprint in hand); next/previous layer, layer mode,
+ * show/hide and move here are unbound until you set them. Extra: move the blueprint one block
+ * at a time (also unbound). All under Options, Controls, "Project Bench".
  */
 @Mod.EventBusSubscriber(modid = Tags.MOD_ID, value = Side.CLIENT)
 public final class KeyHandler {
 
-    private static final String CATEGORY = "key.categories.projectbench";
+    private static final String CATEGORY = "projectbench.key.category";
 
+    private static KeyBinding save;
+    private static KeyBinding control;
+    private static KeyBinding layerInc;
+    private static KeyBinding layerDec;
+    private static KeyBinding layerToggle;
+    private static KeyBinding renderToggle;
+    private static KeyBinding moveHere;
     private static KeyBinding forward;
     private static KeyBinding back;
     private static KeyBinding left;
     private static KeyBinding right;
     private static KeyBinding up;
     private static KeyBinding down;
-    private static KeyBinding layerUp;
-    private static KeyBinding layerDown;
 
     private KeyHandler() {
     }
 
     static void register() {
-        forward = key("forward", Keyboard.KEY_UP);
-        back = key("back", Keyboard.KEY_DOWN);
-        left = key("left", Keyboard.KEY_LEFT);
-        right = key("right", Keyboard.KEY_RIGHT);
-        up = key("up", Keyboard.KEY_PRIOR);
-        down = key("down", Keyboard.KEY_NEXT);
-        layerUp = key("layer_up", Keyboard.KEY_RBRACKET);
-        layerDown = key("layer_down", Keyboard.KEY_LBRACKET);
+        save = key("save", Keyboard.KEY_MULTIPLY);
+        control = key("control", Keyboard.KEY_SUBTRACT);
+        layerInc = key("layerInc", Keyboard.KEY_NONE);
+        layerDec = key("layerDec", Keyboard.KEY_NONE);
+        layerToggle = key("layerToggle", Keyboard.KEY_NONE);
+        renderToggle = key("renderToggle", Keyboard.KEY_NONE);
+        moveHere = key("moveHere", Keyboard.KEY_NONE);
+        forward = key("forward", Keyboard.KEY_NONE);
+        back = key("back", Keyboard.KEY_NONE);
+        left = key("left", Keyboard.KEY_NONE);
+        right = key("right", Keyboard.KEY_NONE);
+        up = key("up", Keyboard.KEY_NONE);
+        down = key("down", Keyboard.KEY_NONE);
     }
 
     private static KeyBinding key(String name, int code) {
-        KeyBinding k = new KeyBinding("key.projectbench." + name, KeyConflictContext.IN_GAME, code, CATEGORY);
+        KeyBinding k = new KeyBinding("projectbench.key." + name, KeyConflictContext.IN_GAME, code, CATEGORY);
         ClientRegistry.registerKeyBinding(k);
         return k;
     }
@@ -59,40 +72,69 @@ public final class KeyHandler {
     @SubscribeEvent
     public static void onKey(InputEvent.KeyInputEvent event) {
         Minecraft mc = Minecraft.getMinecraft();
-        if (forward == null || mc.player == null || mc.currentScreen != null) {
+        if (save == null || mc.player == null || mc.currentScreen != null) {
             return;
         }
         ItemStack held = mc.player.getHeldItemMainhand();
-        // Presses are always taken off the queue, so keys pressed without a blueprint don't fire later.
-        boolean active = held.getItem() instanceof ItemBlueprint && ItemBlueprint.isPlaced(held);
-        EnumFacing facing = mc.player.getHorizontalFacing();
-        while (forward.isPressed()) {
-            nudge(active, facing);
+        boolean blueprint = held.getItem() instanceof ItemBlueprint && ItemBlueprint.getSurveyName(held) != null;
+        boolean placed = blueprint && ItemBlueprint.isPlaced(held);
+        // Presses are always taken off the queue, so keys pressed without the item don't fire later.
+        while (save.isPressed()) {
+            if (held.getItem() instanceof ItemSurveyor) {
+                mc.displayGuiScreen(new GuiSurveySave(null));
+                return;
+            }
         }
-        while (back.isPressed()) {
-            nudge(active, facing.getOpposite());
+        while (control.isPressed()) {
+            if (blueprint) {
+                mc.displayGuiScreen(new GuiBlueprintControl(null));
+                return;
+            }
         }
-        while (left.isPressed()) {
-            nudge(active, facing.rotateYCCW());
-        }
-        while (right.isPressed()) {
-            nudge(active, facing.rotateY());
-        }
-        while (up.isPressed()) {
-            nudge(active, EnumFacing.UP);
-        }
-        while (down.isPressed()) {
-            nudge(active, EnumFacing.DOWN);
-        }
-        while (layerUp.isPressed()) {
-            if (active) {
+        while (layerInc.isPressed()) {
+            if (blueprint) {
                 send(Action.LAYER_UP, 0);
             }
         }
-        while (layerDown.isPressed()) {
-            if (active) {
+        while (layerDec.isPressed()) {
+            if (blueprint) {
                 send(Action.LAYER_DOWN, 0);
             }
+        }
+        while (layerToggle.isPressed()) {
+            if (blueprint) {
+                send(Action.LAYER_MODE, 0);
+            }
+        }
+        while (renderToggle.isPressed()) {
+            if (placed) {
+                send(Action.TOGGLE_HIDE, 0);
+            }
+        }
+        while (moveHere.isPressed()) {
+            if (blueprint) {
+                BlockPos p = GuiBlueprintControl.moveHere(held);
+                send(Action.SET_ANCHOR, p.getX(), p.getY(), p.getZ());
+            }
+        }
+        EnumFacing facing = mc.player.getHorizontalFacing();
+        while (forward.isPressed()) {
+            nudge(placed, facing);
+        }
+        while (back.isPressed()) {
+            nudge(placed, facing.getOpposite());
+        }
+        while (left.isPressed()) {
+            nudge(placed, facing.rotateYCCW());
+        }
+        while (right.isPressed()) {
+            nudge(placed, facing.rotateY());
+        }
+        while (up.isPressed()) {
+            nudge(placed, EnumFacing.UP);
+        }
+        while (down.isPressed()) {
+            nudge(placed, EnumFacing.DOWN);
         }
     }
 
@@ -104,5 +146,9 @@ public final class KeyHandler {
 
     static void send(Action action, int arg) {
         ProjectBench.NETWORK.sendToServer(new PacketBlueprintAction(action, arg));
+    }
+
+    static void send(Action action, int a, int b, int c) {
+        ProjectBench.NETWORK.sendToServer(new PacketBlueprintAction(action, a, b, c));
     }
 }

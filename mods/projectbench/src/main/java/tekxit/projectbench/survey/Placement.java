@@ -66,6 +66,39 @@ public final class Placement {
         return new BlockPos(wx, y, wz);
     }
 
+    /** The survey position at a world position inside the placed box (inverse of toLocal), or null. */
+    public int[] fromWorld(BlockPos pos) {
+        if (!contains(pos)) {
+            return null;
+        }
+        int wx = pos.getX() - anchor.getX();
+        int y = pos.getY() - anchor.getY();
+        int wz = pos.getZ() - anchor.getZ();
+        int x;
+        int z;
+        switch (rotation) {
+            case 1:
+                x = wz;
+                z = sizeZ - 1 - wx;
+                break;
+            case 2:
+                x = sizeX - 1 - wx;
+                z = sizeZ - 1 - wz;
+                break;
+            case 3:
+                z = wx;
+                x = sizeX - 1 - wz;
+                break;
+            default:
+                x = wx;
+                z = wz;
+        }
+        if (mirror) {
+            x = sizeX - 1 - x;
+        }
+        return new int[]{x, y, z};
+    }
+
     public BlockPos toWorld(int x, int y, int z) {
         return anchor.add(toLocal(x, y, z));
     }

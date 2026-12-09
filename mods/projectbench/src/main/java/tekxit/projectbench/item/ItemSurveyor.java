@@ -22,8 +22,8 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * Right-click a block: corner 1. Sneak + right-click a block: corner 2.
- * Right-click the air with both corners set: name and save the survey.
+ * Right-click a block: red point (corner 1). Sneak + right-click a block: blue point (corner 2).
+ * Right-click the air: Schematica-style save screen (edit both points, name, save).
  * Sneak + right-click the air: clear both corners.
  */
 public class ItemSurveyor extends Item {
@@ -46,6 +46,18 @@ public class ItemSurveyor extends Item {
     public static int getDimension(ItemStack stack) {
         NBTTagCompound tag = stack.getTagCompound();
         return tag != null ? tag.getInteger(DIM) : 0;
+    }
+
+    /** Set both corners at once (the save screen's number fields and "Red point" / "Blue point" buttons). */
+    public static void setCorners(ItemStack stack, int dim, BlockPos a, BlockPos b) {
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag == null) {
+            tag = new NBTTagCompound();
+            stack.setTagCompound(tag);
+        }
+        tag.setInteger(DIM, dim);
+        tag.setLong(C1, a.toLong());
+        tag.setLong(C2, b.toLong());
     }
 
     /** Size of the marked box, or null when a corner is missing. */
@@ -92,7 +104,7 @@ public class ItemSurveyor extends Item {
             tag.setInteger(DIM, dim);
             int which = player.isSneaking() ? 2 : 1;
             tag.setLong(which == 1 ? C1 : C2, pos.toLong());
-            String msg = "Corner " + which + " set at " + pos.getX() + ", " + pos.getY() + ", " + pos.getZ();
+            String msg = (which == 1 ? "Red point" : "Blue point") + " set at " + pos.getX() + ", " + pos.getY() + ", " + pos.getZ();
             int[] size = getSize(stack);
             if (size != null) {
                 msg += "  (box " + size[0] + " x " + size[1] + " x " + size[2] + ")";
@@ -117,14 +129,6 @@ public class ItemSurveyor extends Item {
             }
             return new ActionResult<>(EnumActionResult.SUCCESS, stack);
         }
-        int[] size = getSize(stack);
-        if (size == null) {
-            if (!world.isRemote) {
-                player.sendStatusMessage(new TextComponentString(
-                        "Right-click a block for corner 1, sneak + right-click for corner 2"), true);
-            }
-            return new ActionResult<>(EnumActionResult.SUCCESS, stack);
-        }
         if (world.isRemote && hand == EnumHand.MAIN_HAND) {
             ProjectBench.proxy.openSaveSurveyScreen(stack);
         }
@@ -136,13 +140,13 @@ public class ItemSurveyor extends Item {
     public void addInformation(ItemStack stack, @Nullable World world, List<String> tooltip, ITooltipFlag flag) {
         BlockPos a = getCorner(stack, 1);
         BlockPos b = getCorner(stack, 2);
-        tooltip.add(TextFormatting.GRAY + "Corner 1: " + (a == null ? "not set" : a.getX() + ", " + a.getY() + ", " + a.getZ()));
-        tooltip.add(TextFormatting.GRAY + "Corner 2: " + (b == null ? "not set" : b.getX() + ", " + b.getY() + ", " + b.getZ()));
+        tooltip.add(TextFormatting.RED + "Red point: " + (a == null ? "not set" : a.getX() + ", " + a.getY() + ", " + a.getZ()));
+        tooltip.add(TextFormatting.BLUE + "Blue point: " + (b == null ? "not set" : b.getX() + ", " + b.getY() + ", " + b.getZ()));
         int[] size = getSize(stack);
         if (size != null) {
             tooltip.add(TextFormatting.GRAY + "Box: " + size[0] + " x " + size[1] + " x " + size[2]);
         }
-        tooltip.add(TextFormatting.DARK_GRAY + "Right-click: corner 1. Sneak + right-click: corner 2.");
-        tooltip.add(TextFormatting.DARK_GRAY + "Right-click the air to save, sneak to clear.");
+        tooltip.add(TextFormatting.DARK_GRAY + "Right-click: red point. Sneak + right-click: blue point.");
+        tooltip.add(TextFormatting.DARK_GRAY + "Right-click the air (or Numpad *): save screen. Sneak: clear.");
     }
 }

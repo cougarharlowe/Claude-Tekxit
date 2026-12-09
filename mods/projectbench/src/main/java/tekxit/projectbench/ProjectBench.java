@@ -15,6 +15,7 @@ import tekxit.projectbench.network.PacketRequestSurvey;
 import tekxit.projectbench.network.PacketSaveSurvey;
 import tekxit.projectbench.network.PacketSurveyList;
 import tekxit.projectbench.network.PacketSurveyPart;
+import tekxit.projectbench.network.PacketSurveyorCorners;
 import tekxit.projectbench.survey.SurveyStore;
 
 /**
@@ -42,6 +43,7 @@ public class ProjectBench {
         NETWORK.registerMessage(PacketBenchPrint.Handler.class, PacketBenchPrint.class, id++, Side.SERVER);
         NETWORK.registerMessage(PacketRequestSurvey.Handler.class, PacketRequestSurvey.class, id++, Side.SERVER);
         NETWORK.registerMessage(PacketBlueprintAction.Handler.class, PacketBlueprintAction.class, id++, Side.SERVER);
+        NETWORK.registerMessage(PacketSurveyorCorners.Handler.class, PacketSurveyorCorners.class, id++, Side.SERVER);
         NETWORK.registerMessage(PacketSurveyList.Handler.class, PacketSurveyList.class, id++, Side.CLIENT);
         NETWORK.registerMessage(PacketSurveyPart.Handler.class, PacketSurveyPart.class, id++, Side.CLIENT);
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());

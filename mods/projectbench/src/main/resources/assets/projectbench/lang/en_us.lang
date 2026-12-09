@@ -1,14 +1,70 @@
+# Project Bench. Screen and key wording follows Schematica (MIT, Lunatrius) so it feels the same.
+
 itemGroup.projectbench=Project Bench
 tile.projectbench.project_bench.name=Project Bench
 item.projectbench.surveyor.name=Surveyor's Tool
 item.projectbench.blank_blueprint.name=Blank Blueprint
 item.projectbench.blueprint.name=Blueprint
-key.categories.projectbench=Project Bench
-key.projectbench.forward=Move blueprint away from you
-key.projectbench.back=Move blueprint towards you
-key.projectbench.left=Move blueprint left
-key.projectbench.right=Move blueprint right
-key.projectbench.up=Raise blueprint
-key.projectbench.down=Lower blueprint
-key.projectbench.layer_up=Blueprint: next layer up
-key.projectbench.layer_down=Blueprint: next layer down
+
+# gui - general
+projectbench.gui.x=X:
+projectbench.gui.y=Y:
+projectbench.gui.z=Z:
+projectbench.gui.on=ON
+projectbench.gui.off=OFF
+projectbench.gui.done=Done
+projectbench.gui.down=Down
+projectbench.gui.up=Up
+projectbench.gui.north=North
+projectbench.gui.south=South
+projectbench.gui.west=West
+projectbench.gui.east=East
+
+# gui - save (Surveyor's Tool)
+projectbench.gui.point.red=Red point
+projectbench.gui.point.blue=Blue point
+projectbench.gui.save=Save
+projectbench.gui.saveselection=Save the selection as a survey
+projectbench.gui.format=Format: %s
+projectbench.gui.format.survey=Project Bench survey
+
+# gui - control (Blueprint)
+projectbench.gui.moveschematic=Move blueprint
+projectbench.gui.materials=Materials
+projectbench.gui.printer=Printer
+projectbench.gui.operations=Operations
+projectbench.gui.unload=Unload
+projectbench.gui.all=ALL
+projectbench.gui.layers=Layers
+projectbench.gui.below=All below
+projectbench.gui.hide=Hide
+projectbench.gui.show=Show
+projectbench.gui.movehere=Move here
+projectbench.gui.flip=Flip
+projectbench.gui.rotate=Rotate
+
+# gui - materials
+projectbench.gui.materialname=Material
+projectbench.gui.materialamount=Amount
+projectbench.gui.materialavailable=Available
+projectbench.gui.materialmissing=Missing
+projectbench.gui.materialdump=Save to file
+projectbench.gui.sortby=%s
+projectbench.gui.sort.name=Name
+projectbench.gui.sort.amount=Amount
+
+# keys
+projectbench.key.category=Project Bench
+projectbench.key.save=Save survey
+projectbench.key.control=Manipulate blueprint
+projectbench.key.layerInc=Next Layer
+projectbench.key.layerDec=Previous Layer
+projectbench.key.layerToggle=Toggle All/Layer Mode
+projectbench.key.renderToggle=Toggle Rendering
+projectbench.key.moveHere=Move here
+projectbench.key.forward=Move blueprint away from you
+projectbench.key.back=Move blueprint towards you
+projectbench.key.left=Move blueprint left
+projectbench.key.right=Move blueprint right
+projectbench.key.up=Raise blueprint
+projectbench.key.down=Lower blueprint

@@ -68,11 +68,13 @@ public class PacketBenchPrint implements IMessage {
             int cost = summary.circuitCost(PBConfig.blocksPerCircuit);
             ItemStack blank = inv.getStackInSlot(TileProjectBench.SLOT_BLANK);
             ItemStack circuits = inv.getStackInSlot(TileProjectBench.SLOT_CIRCUITS);
-            if (blank.getItem() != ModContent.BLANK_BLUEPRINT || blank.isEmpty()) {
+            // Creative players print for free (no blank, no circuits), so builds can be tried anywhere.
+            boolean free = player.capabilities.isCreativeMode;
+            if (!free && (blank.getItem() != ModContent.BLANK_BLUEPRINT || blank.isEmpty())) {
                 tell(player, TextFormatting.RED + "Put a Blank Blueprint in the first slot.");
                 return;
             }
-            if (!TileProjectBench.isBasicCircuit(circuits) || circuits.getCount() < cost) {
+            if (!free && (!TileProjectBench.isBasicCircuit(circuits) || circuits.getCount() < cost)) {
                 tell(player, TextFormatting.RED + "This blueprint needs " + cost + " basic circuit" + (cost == 1 ? "" : "s") + " in the second slot.");
                 return;
             }
@@ -80,10 +82,12 @@ public class PacketBenchPrint implements IMessage {
                 tell(player, TextFormatting.RED + "Take the last blueprint out first.");
                 return;
             }
-            blank.shrink(1);
-            circuits.shrink(cost);
-            inv.setStackInSlot(TileProjectBench.SLOT_BLANK, blank);
-            inv.setStackInSlot(TileProjectBench.SLOT_CIRCUITS, circuits);
+            if (!free) {
+                blank.shrink(1);
+                circuits.shrink(cost);
+                inv.setStackInSlot(TileProjectBench.SLOT_BLANK, blank);
+                inv.setStackInSlot(TileProjectBench.SLOT_CIRCUITS, circuits);
+            }
 
             ItemStack out = new ItemStack(ModContent.BLUEPRINT);
             NBTTagCompound tag = new NBTTagCompound();

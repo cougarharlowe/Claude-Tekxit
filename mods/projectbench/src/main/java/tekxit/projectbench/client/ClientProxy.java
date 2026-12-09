@@ -5,7 +5,6 @@ import net.minecraft.item.ItemStack;
 import tekxit.projectbench.CommonProxy;
 import tekxit.projectbench.block.ContainerProjectBench;
 import tekxit.projectbench.item.ItemBlueprint;
-import tekxit.projectbench.item.ItemSurveyor;
 import tekxit.projectbench.network.PacketSurveyPart;
 import tekxit.projectbench.survey.SurveySummary;
 
@@ -24,17 +23,14 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void openSaveSurveyScreen(ItemStack surveyor) {
-        int[] size = ItemSurveyor.getSize(surveyor);
-        if (size != null) {
-            Minecraft.getMinecraft().displayGuiScreen(new GuiSaveSurvey(size));
-        }
+        Minecraft.getMinecraft().displayGuiScreen(new GuiSurveySave(null));
     }
 
     @Override
     public void openBlueprintScreen() {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.player != null && mc.player.getHeldItemMainhand().getItem() instanceof ItemBlueprint) {
-            mc.displayGuiScreen(new GuiBlueprint());
+            mc.displayGuiScreen(new GuiBlueprintControl(null));
         }
     }
 
