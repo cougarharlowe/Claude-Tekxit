@@ -18,7 +18,7 @@ Plan: https://claude.ai/artifact/QGqMohwqTNWLTMzAUPDEqY
 | Blueprint | printed at the bench | Right-click a block: place its ghost there (right-click again to move). Sneak + right-click: turn. Right-click the air (or Numpad -): control screen. |
 | Planning Document | paper x3, blue dye (shapeless) | A plan of machines and pipes, like the refinery map page. Right-click: open the map screen and edit it. |
 | Planning Bench | paper x2, blue dye, planks x4, basic circuit | Drafting table. Right-click with a Planning Document: lay it on the bench. Right-click: open it on the map screen. Sneak + right-click with an empty hand: take it back. Edits save into the document when the screen closes. |
-| Simulation Station | hardened glass, advanced circuit x2, gold gear, steel x2, redstone | Put a Planning Document in and the plan floats above it in 3D: machines as glowing boxes, pipes in the colour of what they carry with the flow running along them, bottlenecks pulsing red, the headline on top. Right-click: the map screen with the numbers (read-only). |
+| Simulation Station | hardened glass, advanced circuit x2, gold gear, steel x2, redstone | Put a Planning Document in and the plan floats above it in 3D: machines as glowing boxes, pipes in the colour of what they carry with the flow running along them, bottlenecks pulsing red, the headline on top. Look at a machine for its name and numbers. Right-click: the map screen with the numbers (read-only); its View menu turns or spins the 3D view. |
 
 ### Screens (Schematica layouts)
 
@@ -32,18 +32,39 @@ Plan: https://claude.ai/artifact/QGqMohwqTNWLTMzAUPDEqY
 
 ### The map screen (Planning Document, Planning Bench, Simulation Station)
 
-The refinery map page in game. Top: plan name, tabs **Top-down map** / **Flow chart, in order**,
-**Totals** (mB/t and per hour, made, used, net for each fluid, item and power), and the headline
-("Distiller B sets the pace"). Toolbar: **Move**, **Draw pipe** (drag through the blocks, or click
-a start and an end; joining a pipe makes a junction), pipe tier (BuildCraft cobblestone to
-diamond, wooden, void, or another mod's pipe with no limit), **Erase**, **Turn** (R), **Undo**
-(Ctrl+Z), the machine list, units, zoom and **Fit**. Drag machines in from the list on the left
-(every BuildCraft machine and engine, plus fluid, item and power sources, other mods' tanks
-such as Railcraft's, chests and trash). Click a machine
-or pipe for its card: mode, settings, size, on/off, name, faster pipe, "add a second one beside
-it" for a bottleneck. The bottleneck list on the right jumps to each one. **Load** puts in a
-ready-made plan (the refinery from the map page, 41 machines and 57 pipes on their real blocks).
-Plans hold up to 200 machines and 400 pipes.
+The refinery map page in game, folded into menus so the plan gets the room:
+
+- **Top bar:** plan name, **Map** / **Flow chart** tabs, **Totals ▾** (a drop-down with mB/t and
+  per hour, made, used and net for each fluid, item and power), **Done**.
+- **Headline:** "Distiller B sets the pace", and a red **N bottlenecks ▾** drop-down that jumps to
+  each one.
+- **Toolbar:** **Add ▾** (opens the machine list on the left, folded by group; hover a name for
+  what it is), **Move**, **Pipe** (drag through the blocks, or click a start and an end; joining a
+  pipe makes a junction) with its tier drop-down while it is on (BuildCraft cobblestone to diamond,
+  wooden, void, or another mod's pipe with no limit), **Erase**, **Turn** (R), **Undo** (Ctrl+Z),
+  **Plan ▾** (counts, Load a ready-made plan, Clear). On a narrow screen the last ones fold into
+  **More ▾**. Right side: **Turn map ↻** (V; the N dial in the corner always points north),
+  **View ▾** and **Fit**.
+- **View ▾:** machine names, flow numbers, "What the shapes mean" (a legend), turn, zoom, fit, and
+  **Text and button size** (same as the game, smaller, smallest). On GUI scale 3 or more the screen
+  draws one step smaller than the game so the map and chart have room. At a Simulation Station it
+  also turns or slowly spins the 3D projection over the station.
+- **Which is which:** every machine has its name beside it (or inside when it fits; names never
+  cover another machine or name, zoom in to see the crowded ones), heat exchangers are orange with
+  arrows in the flow direction, distillers have a thick border, engines are grey, tanks take the
+  colour of what they hold, bottlenecks get a red marker off their corner. Pipe numbers sit where
+  they don't cover anything.
+- Click a machine or pipe for its details panel on the right (mode, settings, on/off, name, faster
+  pipe, "add a second one beside it" for a bottleneck; × closes it).
+- **Flow chart:** left to right in the order things flow, boxes large enough to read, the chart
+  fits the screen's height and scrolls sideways with the mouse wheel (Ctrl+wheel zooms, drag to
+  look around). Pipe joints sit in the gaps between columns; numbers never sit on a box.
+
+**Load** puts in a ready-made plan (the refinery from the map page, on its real blocks). Plans hold
+up to 200 machines and 400 pipes.
+
+In the Simulation Station's 3D projection, look at a machine (first person) and it lights up white
+with a tag: its name, how hard it runs and what is wrong with it, if anything.
 
 The numbers use BuildCraft 8's own rules (from its MPL-2.0 source): distiller 6 MJ/t, heat
 exchanger 5/10/20 mB/t by length, fluid pipes 10/20/40/80 mB/t, engines and fuels as in the mod.

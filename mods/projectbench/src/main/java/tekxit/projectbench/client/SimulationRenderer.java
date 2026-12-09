@@ -8,6 +8,9 @@ import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
+import net.minecraft.entity.Entity;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
 import org.lwjgl.opengl.GL11;
 import tekxit.projectbench.block.TileSimulationStation;
 import tekxit.projectbench.sim.Catalog;
@@ -27,7 +30,11 @@ import java.util.WeakHashMap;
  * whatever holds the flow back pulsing red, with the headline floating over the top.
  *
  * Same hologram look as the Projection Bench (additive light, a little flicker, a light cone from
- * the station). The plan's top-down map keeps its compass: up on the map is north here.
+ * the station). The plan's top-down map keeps its compass: up on the map is north here, until the
+ * player turns or spins the projection from the plan screen (View menu).
+ *
+ * Look at a machine in the projection (first person) and it lights up white with a tag giving its
+ * name, how hard it runs and what is wrong with it, so you can tell which box is which.
  */
 public class SimulationRenderer extends TileEntitySpecialRenderer<TileSimulationStation> {
 
@@ -56,6 +63,60 @@ public class SimulationRenderer extends TileEntitySpecialRenderer<TileSimulation
     }
 
     private final Map<TileSimulationStation, Cached> cache = new WeakHashMap<>();
+
+    /** How each station's projection is turned, on this client only (set from the plan screen). */
+    private static final class View {
+        int turns;
+        boolean spin;
+        float spinDeg;
+        long last;
+    }
+
+    private static final Map<BlockPos, View> VIEWS = new HashMap<>();
+    /** Degrees a second while spinning: one slow turn every 40 seconds. */
+    private static final float SPIN_SPEED = 9.0F;
+    /** How far away (blocks) a player can be and still get the look-at tag. */
+    private static final double LOOK_RANGE = 16.0D;
+
+    private static View view(BlockPos pos) {
+        if (VIEWS.size() > 64 && !VIEWS.containsKey(pos)) {
+            VIEWS.clear();
+        }
+        return VIEWS.computeIfAbsent(pos.toImmutable(), k -> new View());
+    }
+
+    /** Turn the 3D projection of the station at pos a quarter turn clockwise (seen from above). */
+    public static void turn(BlockPos pos) {
+        View v = view(pos);
+        v.turns = (v.turns + 1) & 3;
+    }
+
+    /** Start or stop a slow spin of the projection; it stops where it is. */
+    public static void toggleSpin(BlockPos pos) {
+        View v = view(pos);
+        v.spin = !v.spin;
+        v.last = System.nanoTime();
+    }
+
+    public static boolean spinning(BlockPos pos) {
+        View v = VIEWS.get(pos);
+        return v != null && v.spin;
+    }
+
+    /** Current turn of the projection in degrees, clockwise seen from above. */
+    private static float yawOf(BlockPos pos) {
+        View v = VIEWS.get(pos);
+        if (v == null) {
+            return 0.0F;
+        }
+        if (v.spin) {
+            long now = System.nanoTime();
+            float dt = Math.min(0.1F, Math.max(0.0F, (now - v.last) / 1.0e9F));
+            v.last = now;
+            v.spinDeg = (v.spinDeg + dt * SPIN_SPEED) % 360.0F;
+        }
+        return v.turns * 90.0F + v.spinDeg;
+    }
 
     @Override
     public boolean isGlobalRenderer(TileSimulationStation te) {
@@ -115,6 +176,11 @@ public class SimulationRenderer extends TileEntitySpecialRenderer<TileSimulation
         float cell = Math.min(MAX_CELL, SPAN / Math.max(1, Math.max(w, d)));
         float t = ((te.getWorld().getTotalWorldTime() % 72000L) + partialTicks) / 20.0F;
         float pulse = 0.55F + 0.45F * (float) Math.sin(t * 6.0F);
+        float yaw = yawOf(te.getPos());
+        double yawRad = Math.toRadians(yaw);
+        float cos = (float) Math.cos(yawRad);
+        float sin = (float) Math.sin(yawRad);
+        Solver.NodeResult looked = lookedAt(c, x, y, z, partialTicks, cell, w, d, cos, sin);
 
         GlStateManager.pushMatrix();
         GlStateManager.translate(x + 0.5D, y, z + 0.5D);
@@ -147,6 +213,8 @@ public class SimulationRenderer extends TileEntitySpecialRenderer<TileSimulation
         if (RANDOM.nextFloat() < 0.03F) {
             GlStateManager.translate(RANDOM.nextGaussian() * 0.01D, RANDOM.nextGaussian() * 0.01D, RANDOM.nextGaussian() * 0.01D);
         }
+        // Clockwise seen from above, the same way the plan screen turns its map.
+        GlStateManager.rotate(-yaw, 0.0F, 1.0F, 0.0F);
         GlStateManager.scale(cell, cell, cell);
         GlStateManager.translate(-c.x0 - w / 2.0D, 0.0D, -c.y0 - d / 2.0D);
 
@@ -217,8 +285,13 @@ public class SimulationRenderer extends TileEntitySpecialRenderer<TileSimulation
             } else if (!n.problem.isEmpty() || n.blocked) {
                 col = ORANGE;
             }
+            if (n == looked) {
+                col = 0xFFFFFF;
+                a = 0.3F;
+            }
             box(buf, r[0] + in, 0.02F, r[1] + in, r[2] - in, top, r[3] - in, col, a);
-            edges.add(new float[]{r[0] + in, 0.02F, r[1] + in, r[2] - in, top, r[3] - in, col, n.bottleneck ? 0.6F + 0.4F * pulse : 0.7F});
+            edges.add(new float[]{r[0] + in, 0.02F, r[1] + in, r[2] - in, top, r[3] - in, col,
+                    n == looked ? 1.0F : n.bottleneck ? 0.6F + 0.4F * pulse : 0.7F});
         }
         tess.draw();
         GlStateManager.glLineWidth(1.5F);
@@ -227,6 +300,15 @@ public class SimulationRenderer extends TileEntitySpecialRenderer<TileSimulation
             frame(buf, e[0], e[1], e[2], e[3], e[4], e[5], (int) e[6], e[7]);
         }
         tess.draw();
+        if (looked != null) {
+            // A second, wider outline so the machine you look at stands out from its neighbours.
+            int[] r = Plan.rect(looked.node);
+            GlStateManager.glLineWidth(3.0F);
+            buf.begin(GL11.GL_LINES, DefaultVertexFormats.POSITION_COLOR);
+            frame(buf, r[0] + 0.02F, 0.0F, r[1] + 0.02F, r[2] - 0.02F, heightOf(looked) + 0.06F, r[3] - 0.02F, 0xFFFFFF, 0.9F);
+            tess.draw();
+            GlStateManager.glLineWidth(1.0F);
+        }
 
         // Flow: dots running along each pipe that carries something.
         buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
@@ -282,19 +364,137 @@ public class SimulationRenderer extends TileEntitySpecialRenderer<TileSimulation
         }
         int tags = 0;
         for (Solver.NodeResult n : c.solved.nodes.values()) {
-            if (!n.bottleneck || tags >= 4) {
+            if (!n.bottleneck || tags >= 4 || n == looked) {
                 continue;
             }
-            int[] r = Plan.rect(n.node);
-            float px = ((r[0] + r[2]) / 2.0F - c.x0 - w / 2.0F) * cell;
-            float pz = ((r[1] + r[3]) / 2.0F - c.y0 - d / 2.0F) * cell;
+            float[] at = above(n, c, cell, w, d, cos, sin);
             float py = (float) (y + LIFT + heightOf(n) * cell + 0.35F);
             EntityRenderer.drawNameplate(getFontRenderer(), "§c" + clip(Solver.label(n), 30) + ": flat out",
-                    (float) x + 0.5F + px, py, (float) z + 0.5F + pz, 0, viewYaw, viewPitch, front, false);
+                    (float) x + 0.5F + at[0], py, (float) z + 0.5F + at[1], 0, viewYaw, viewPitch, front, false);
             tags++;
+        }
+        if (looked != null) {
+            // The look-at tag: name on top, then how hard it runs, then what's wrong (if anything).
+            float[] at = above(looked, c, cell, w, d, cos, sin);
+            float px = (float) x + 0.5F + at[0];
+            float pz = (float) z + 0.5F + at[1];
+            float py = (float) (y + LIFT + heightOf(looked) * cell + 0.45F);
+            String rate = c.solved.throughput(looked);
+            String status = status(looked);
+            int line = 0;
+            if (!status.isEmpty()) {
+                EntityRenderer.drawNameplate(getFontRenderer(), status, px, py, pz, line, viewYaw, viewPitch, front, false);
+                line -= 10;
+            }
+            if (rate != null && !rate.isEmpty()) {
+                EntityRenderer.drawNameplate(getFontRenderer(), "§b" + clip(rate, 40), px, py, pz, line, viewYaw, viewPitch, front, false);
+                line -= 10;
+            }
+            EntityRenderer.drawNameplate(getFontRenderer(), "§f" + clip(Solver.label(looked), 40), px, py, pz, line, viewYaw, viewPitch, front, false);
         }
         GlStateManager.enableLighting();
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+    }
+
+    /** Where above the station (x, z offset in blocks) a machine's tag goes, after the turn. */
+    private static float[] above(Solver.NodeResult n, Cached c, float cell, int w, int d, float cos, float sin) {
+        int[] r = Plan.rect(n.node);
+        float px = ((r[0] + r[2]) / 2.0F - c.x0 - w / 2.0F) * cell;
+        float pz = ((r[1] + r[3]) / 2.0F - c.y0 - d / 2.0F) * cell;
+        // The inverse of the turn in lookedAt: plan space back to the world.
+        return new float[]{px * cos - pz * sin, px * sin + pz * cos};
+    }
+
+    private static String status(Solver.NodeResult n) {
+        if (n.machine != null && n.machine.isJunction()) {
+            return "";
+        }
+        if (!n.node.on) {
+            return "§7switched off";
+        }
+        if (n.bottleneck) {
+            return "§cflat out: holds the flow back";
+        }
+        if (!n.problem.isEmpty()) {
+            return "§6" + clip(n.problem, 44);
+        }
+        if (n.blocked) {
+            return "§6an output has nowhere to go";
+        }
+        return "";
+    }
+
+    /**
+     * The machine the player is looking at in the projection, or null. A ray from the eye (first
+     * person only) taken into the plan's own space, tested against each machine's box.
+     */
+    private static Solver.NodeResult lookedAt(Cached c, double x, double y, double z, float partialTicks,
+                                              float cell, int w, int d, float cos, float sin) {
+        Minecraft mc = Minecraft.getMinecraft();
+        Entity e = mc.getRenderViewEntity();
+        if (e == null || mc.gameSettings.thirdPersonView != 0 || mc.currentScreen != null) {
+            return null;
+        }
+        double ex = -x - 0.5D;
+        double ey = e.getEyeHeight() - y - LIFT;
+        double ez = -z - 0.5D;
+        if (ex * ex + ey * ey + ez * ez > LOOK_RANGE * LOOK_RANGE) {
+            return null;
+        }
+        Vec3d look = e.getLook(partialTicks);
+        // Undo the turn (rotate by +yaw), then the scale, then the centring.
+        double ox = (ex * cos + ez * sin) / cell + c.x0 + w / 2.0D;
+        double oz = (-ex * sin + ez * cos) / cell + c.y0 + d / 2.0D;
+        double oy = ey / cell;
+        double dx = look.x * cos + look.z * sin;
+        double dz = -look.x * sin + look.z * cos;
+        double dy = look.y;
+        Solver.NodeResult best = null;
+        double bestT = Double.MAX_VALUE;
+        for (Solver.NodeResult n : c.solved.nodes.values()) {
+            if (n.machine != null && n.machine.isJunction()) {
+                continue;
+            }
+            int[] r = Plan.rect(n.node);
+            double hit = ray(ox, oy, oz, dx, dy, dz, r[0], 0.0D, r[1], r[2], heightOf(n), r[3]);
+            if (hit >= 0 && hit < bestT) {
+                bestT = hit;
+                best = n;
+            }
+        }
+        return best;
+    }
+
+    /** Distance along the ray to the box, or -1 when it misses (slab test). */
+    private static double ray(double ox, double oy, double oz, double dx, double dy, double dz,
+                              double x0, double y0, double z0, double x1, double y1, double z1) {
+        double tmin = 0.0D;
+        double tmax = Double.MAX_VALUE;
+        double[] o = {ox, oy, oz};
+        double[] dv = {dx, dy, dz};
+        double[] lo = {x0, y0, z0};
+        double[] hi = {x1, y1, z1};
+        for (int i = 0; i < 3; i++) {
+            if (Math.abs(dv[i]) < 1e-9) {
+                if (o[i] < lo[i] || o[i] > hi[i]) {
+                    return -1;
+                }
+                continue;
+            }
+            double t1 = (lo[i] - o[i]) / dv[i];
+            double t2 = (hi[i] - o[i]) / dv[i];
+            if (t1 > t2) {
+                double s = t1;
+                t1 = t2;
+                t2 = s;
+            }
+            tmin = Math.max(tmin, t1);
+            tmax = Math.min(tmax, t2);
+            if (tmin > tmax) {
+                return -1;
+            }
+        }
+        return tmin;
     }
 
     private static String clip(String s, int max) {

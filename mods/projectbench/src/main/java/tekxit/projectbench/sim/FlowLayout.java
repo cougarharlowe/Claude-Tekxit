@@ -15,11 +15,11 @@ import java.util.Set;
  */
 public final class FlowLayout {
 
-    public static final float NW = 104;
-    public static final float NH = 38;
-    public static final float JW = 8;
-    public static final float GAP = 56;
-    public static final float VGAP = 16;
+    public static final float NW = 112;
+    public static final float NH = 40;
+    public static final float JW = 7;
+    public static final float GAP = 92;
+    public static final float VGAP = 26;
 
     public static final class Box {
         public final Plan.Node node;
@@ -101,7 +101,8 @@ public final class FlowLayout {
                 if (!succ.containsKey(l.from) || !succ.containsKey(l.to) || !material(cat, l.resource) || back.contains(key(l.from, l.to))) {
                     continue;
                 }
-                int want = layer.get(l.from) + 1;
+                // A pipe joint sits in the gap after what feeds it, not in a column of its own.
+                int want = layer.get(l.from) + (f.boxes.get(l.to).junction ? 0 : 1);
                 if (layer.get(l.to) < want) {
                     layer.put(l.to, want);
                     changed = true;
@@ -133,34 +134,62 @@ public final class FlowLayout {
             cols.add(new ArrayList<>());
         }
         for (Box b : f.boxes.values()) {
-            cols.get(b.layer).add(b);
+            if (!b.junction) {
+                cols.get(b.layer).add(b);
+            }
         }
-        // Two sweeps: order each column by where its suppliers sit.
+        // Machines that feed each machine, looking through pipe joints.
+        Map<Integer, List<Integer>> anyPred = new HashMap<>();
+        Map<Integer, List<Integer>> anyNext = new HashMap<>();
+        for (Plan.Node n : plan.nodes) {
+            anyPred.put(n.id, new ArrayList<>());
+            anyNext.put(n.id, new ArrayList<>());
+        }
+        for (Plan.Link l : plan.links) {
+            if (anyPred.containsKey(l.to) && anyPred.containsKey(l.from)) {
+                anyPred.get(l.to).add(l.from);
+                anyNext.get(l.from).add(l.to);
+            }
+        }
+        Map<Integer, List<Integer>> feeders = new HashMap<>();
+        for (Box b : f.boxes.values()) {
+            List<Integer> out = new ArrayList<>();
+            Set<Integer> seen = new HashSet<>();
+            List<Integer> todo = new ArrayList<>(anyPred.get(b.node.id));
+            while (!todo.isEmpty()) {
+                int p = todo.remove(todo.size() - 1);
+                if (!seen.add(p)) {
+                    continue;
+                }
+                Box pb = f.boxes.get(p);
+                if (pb == null) {
+                    continue;
+                }
+                if (pb.junction) {
+                    todo.addAll(anyPred.get(p));
+                } else {
+                    out.add(p);
+                }
+            }
+            feeders.put(b.node.id, out);
+        }
+        // Order each column by where its suppliers sit (a few sweeps).
         Map<Integer, Float> pos = new HashMap<>();
         for (List<Box> col : cols) {
             for (int i = 0; i < col.size(); i++) {
                 pos.put(col.get(i).node.id, (float) i);
             }
         }
-        Map<Integer, List<Integer>> anyPred = new HashMap<>();
-        for (Plan.Node n : plan.nodes) {
-            anyPred.put(n.id, new ArrayList<>());
-        }
-        for (Plan.Link l : plan.links) {
-            if (anyPred.containsKey(l.to) && anyPred.containsKey(l.from)) {
-                anyPred.get(l.to).add(l.from);
-            }
-        }
-        for (int sweep = 0; sweep < 3; sweep++) {
+        for (int sweep = 0; sweep < 4; sweep++) {
             for (int c = 1; c < cols.size(); c++) {
                 List<Box> col = cols.get(c);
                 Map<Integer, Float> bary = new HashMap<>();
                 for (Box b : col) {
                     float sum = 0;
                     int count = 0;
-                    for (int p : anyPred.get(b.node.id)) {
+                    for (int p : feeders.get(b.node.id)) {
                         Box pb = f.boxes.get(p);
-                        if (pb != null && pb.layer < c) {
+                        if (pb != null && pb.layer < c && pos.containsKey(p)) {
                             sum += pos.get(p);
                             count++;
                         }
@@ -173,21 +202,70 @@ public final class FlowLayout {
                 }
             }
         }
-        float maxH = 0;
+        // Columns are centred on the tallest one, so lines between them stay short.
+        int tallest = 0;
+        for (List<Box> col : cols) {
+            tallest = Math.max(tallest, col.size());
+        }
+        float fullH = tallest * (NH + VGAP) - VGAP;
         for (int c = 0; c < cols.size(); c++) {
-            float y = 0;
-            for (Box b : cols.get(c)) {
+            List<Box> col = cols.get(c);
+            float colH = col.size() * (NH + VGAP) - VGAP;
+            float y = (fullH - colH) / 2;
+            for (Box b : col) {
                 b.row = Math.round(pos.get(b.node.id));
-                b.x = c * (NW + GAP) + (b.junction ? (NW - JW) / 2 : 0);
-                b.y = y + (b.junction ? (NH - JW) / 2 : 0);
+                b.x = c * (NW + GAP);
+                b.y = y;
                 y += NH + VGAP;
             }
-            maxH = Math.max(maxH, y);
+        }
+        // Pipe joints: in the gap after their column, level with what they join.
+        Map<Integer, Integer> depth = new HashMap<>();
+        for (Box b : f.boxes.values()) {
+            if (b.junction) {
+                int d = 0;
+                for (int p : anyPred.get(b.node.id)) {
+                    Box pb = f.boxes.get(p);
+                    if (pb != null && pb.junction && pb.layer == b.layer) {
+                        d = 1;
+                    }
+                }
+                depth.put(b.node.id, d);
+                b.x = b.layer * (NW + GAP) + NW + GAP * (d == 0 ? 0.3F : 0.55F) - JW / 2;
+                b.y = fullH / 2;
+            }
+        }
+        for (int pass = 0; pass < 6; pass++) {
+            for (Box b : f.boxes.values()) {
+                if (!b.junction) {
+                    continue;
+                }
+                float sum = 0;
+                int count = 0;
+                for (int o : anyPred.get(b.node.id)) {
+                    Box ob = f.boxes.get(o);
+                    if (ob != null) {
+                        sum += ob.cy();
+                        count++;
+                    }
+                }
+                for (int o : anyNext.get(b.node.id)) {
+                    Box ob = f.boxes.get(o);
+                    if (ob != null) {
+                        sum += ob.cy();
+                        count++;
+                    }
+                }
+                if (count > 0) {
+                    b.y = sum / count - JW / 2;
+                }
+            }
         }
         f.width = Math.max(NW, cols.size() * (NW + GAP) - GAP);
-        f.height = Math.max(NH, maxH - VGAP);
+        f.height = Math.max(NH, fullH);
         // Routes: out of the right side, into the left side; lines going back run under the chart.
         Map<Integer, Integer> intoCount = new HashMap<>();
+        Map<Integer, Integer> gapCount = new HashMap<>();
         int backRow = 0;
         for (Plan.Link l : plan.links) {
             Box a = f.boxes.get(l.from);
@@ -196,23 +274,30 @@ public final class FlowLayout {
                 continue;
             }
             int k = intoCount.merge(l.to, 1, Integer::sum) - 1;
-            float ax = a.x + a.w;
+            float ax = a.junction ? a.x + a.w / 2 : a.x + a.w;
             float ay = a.cy();
-            float bx = b.x;
-            float by = b.cy() + (b.junction ? 0 : Math.min(10, (k % 5 - 2) * 4));
-            if (bx > ax + 8) {
-                float mx = bx - GAP / 2 + (k % 5 - 2) * 3;
-                if (b.junction || mx <= ax) {
-                    mx = (ax + bx) / 2;
+            float bx = b.junction ? b.x + b.w / 2 : b.x;
+            float by = b.cy() + (b.junction ? 0 : Math.max(-12, Math.min(12, (k % 5 - 2) * 5)));
+            if (bx > ax + 2) {
+                if (Math.abs(ay - by) < 0.5F) {
+                    f.routes.put(l.id, new float[]{ax, ay, bx, by});
+                } else if (b.junction) {
+                    f.routes.put(l.id, new float[]{ax, ay, bx, ay, bx, by});
+                } else if (a.junction) {
+                    f.routes.put(l.id, new float[]{ax, ay, ax, by, bx, by});
+                } else {
+                    // Spread the vertical runs that share a gap so they don't sit on each other.
+                    int g = gapCount.merge(a.layer, 1, Integer::sum) - 1;
+                    float mx = ax + GAP * 0.78F - (g % 6) * 5;
+                    f.routes.put(l.id, new float[]{ax, ay, mx, ay, mx, by, bx, by});
                 }
-                f.routes.put(l.id, new float[]{ax, ay, mx, ay, mx, by, bx, by});
             } else {
-                float under = f.height + 12 + (backRow++ % 8) * 5;
+                float under = f.height + 14 + (backRow++ % 8) * 6;
                 f.routes.put(l.id, new float[]{ax, ay, ax + 8, ay, ax + 8, under, bx - 8, under, bx - 8, by, bx, by});
             }
         }
         if (backRow > 0) {
-            f.height += 12 + Math.min(8, backRow) * 5;
+            f.height += 14 + Math.min(8, backRow) * 6;
         }
         return f;
     }
