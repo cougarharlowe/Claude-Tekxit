@@ -437,7 +437,8 @@ public final class GhostRenderer {
             mc.getTextureManager().bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
             GlStateManager.enableTexture2D();
             GL14.glBlendColor(1.0F, 1.0F, 1.0F, GHOST_ALPHA);
-            GlStateManager.blendFunc(GL14.GL_CONSTANT_ALPHA, GL14.GL_ONE_MINUS_CONSTANT_ALPHA);
+            // GL_CONSTANT_ALPHA / GL_ONE_MINUS_CONSTANT_ALPHA: LWJGL 2's GL14 class has no fields for these
+            GlStateManager.blendFunc(0x8003, 0x8004);
             GlStateManager.callList(g.lists);
 
             GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
