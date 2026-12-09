@@ -1,0 +1,3038 @@
+{
+ "version": 1,
+ "source": "BuildCraft 8.0.x-1.12.2 (see tools/buildcraft_catalog.py)",
+ "resources": {
+  "mj": {
+   "name": "MJ (power)",
+   "kind": "power",
+   "colour": "#ecebe6",
+   "unit": "MJ/t"
+  },
+  "rf": {
+   "name": "RF (power)",
+   "kind": "rf",
+   "colour": "#d62828",
+   "unit": "RF/t"
+  },
+  "laser": {
+   "name": "Laser energy",
+   "kind": "laser",
+   "colour": "#ff5fa2",
+   "unit": "MJ/t"
+  },
+  "items": {
+   "name": "Items",
+   "kind": "item",
+   "colour": "#a9a69e",
+   "unit": "items/s"
+  },
+  "coal": {
+   "name": "Coal",
+   "kind": "item",
+   "colour": "#5a5d63",
+   "unit": "items/s"
+  },
+  "water": {
+   "name": "Water",
+   "kind": "fluid",
+   "colour": "#24b0c4",
+   "unit": "mB/t"
+  },
+  "lava": {
+   "name": "Lava",
+   "kind": "fluid",
+   "colour": "#f2661b",
+   "unit": "mB/t"
+  },
+  "crude_oil@0": {
+   "name": "Crude Oil",
+   "kind": "fluid",
+   "colour": "#a89282",
+   "unit": "mB/t"
+  },
+  "crude_oil@1": {
+   "name": "Hot Crude Oil",
+   "kind": "fluid",
+   "colour": "#a89282",
+   "unit": "mB/t"
+  },
+  "crude_oil@2": {
+   "name": "Searing Crude Oil",
+   "kind": "fluid",
+   "colour": "#a89282",
+   "unit": "mB/t"
+  },
+  "oil_distilled@0": {
+   "name": "Distilled Oil",
+   "kind": "fluid",
+   "colour": "#c08a3e",
+   "unit": "mB/t"
+  },
+  "oil_distilled@1": {
+   "name": "Hot Distilled Oil",
+   "kind": "fluid",
+   "colour": "#c08a3e",
+   "unit": "mB/t"
+  },
+  "oil_distilled@2": {
+   "name": "Searing Distilled Oil",
+   "kind": "fluid",
+   "colour": "#c08a3e",
+   "unit": "mB/t"
+  },
+  "oil_heavy@0": {
+   "name": "Heavy Oil",
+   "kind": "fluid",
+   "colour": "#8f6b4e",
+   "unit": "mB/t"
+  },
+  "oil_heavy@1": {
+   "name": "Hot Heavy Oil",
+   "kind": "fluid",
+   "colour": "#8f6b4e",
+   "unit": "mB/t"
+  },
+  "oil_heavy@2": {
+   "name": "Searing Heavy Oil",
+   "kind": "fluid",
+   "colour": "#8f6b4e",
+   "unit": "mB/t"
+  },
+  "oil_dense@0": {
+   "name": "Dense Oil",
+   "kind": "fluid",
+   "colour": "#7d6a2c",
+   "unit": "mB/t"
+  },
+  "oil_dense@1": {
+   "name": "Hot Dense Oil",
+   "kind": "fluid",
+   "colour": "#7d6a2c",
+   "unit": "mB/t"
+  },
+  "oil_dense@2": {
+   "name": "Searing Dense Oil",
+   "kind": "fluid",
+   "colour": "#7d6a2c",
+   "unit": "mB/t"
+  },
+  "oil_residue@0": {
+   "name": "Residue",
+   "kind": "fluid",
+   "colour": "#b08670",
+   "unit": "mB/t"
+  },
+  "oil_residue@1": {
+   "name": "Hot Residue",
+   "kind": "fluid",
+   "colour": "#b08670",
+   "unit": "mB/t"
+  },
+  "oil_residue@2": {
+   "name": "Searing Residue",
+   "kind": "fluid",
+   "colour": "#b08670",
+   "unit": "mB/t"
+  },
+  "fuel_gaseous@0": {
+   "name": "Gaseous Fuel",
+   "kind": "fluid",
+   "colour": "#2d63d1",
+   "unit": "mB/t"
+  },
+  "fuel_gaseous@1": {
+   "name": "Hot Gaseous Fuel",
+   "kind": "fluid",
+   "colour": "#2d63d1",
+   "unit": "mB/t"
+  },
+  "fuel_gaseous@2": {
+   "name": "Searing Gaseous Fuel",
+   "kind": "fluid",
+   "colour": "#2d63d1",
+   "unit": "mB/t"
+  },
+  "fuel_light@0": {
+   "name": "Light Fuel",
+   "kind": "fluid",
+   "colour": "#e2b800",
+   "unit": "mB/t"
+  },
+  "fuel_light@1": {
+   "name": "Hot Light Fuel",
+   "kind": "fluid",
+   "colour": "#e2b800",
+   "unit": "mB/t"
+  },
+  "fuel_light@2": {
+   "name": "Searing Light Fuel",
+   "kind": "fluid",
+   "colour": "#e2b800",
+   "unit": "mB/t"
+  },
+  "fuel_dense@0": {
+   "name": "Dense Fuel",
+   "kind": "fluid",
+   "colour": "#b6a23a",
+   "unit": "mB/t"
+  },
+  "fuel_dense@1": {
+   "name": "Hot Dense Fuel",
+   "kind": "fluid",
+   "colour": "#b6a23a",
+   "unit": "mB/t"
+  },
+  "fuel_dense@2": {
+   "name": "Searing Dense Fuel",
+   "kind": "fluid",
+   "colour": "#b6a23a",
+   "unit": "mB/t"
+  },
+  "fuel_mixed_light@0": {
+   "name": "Mixed Light Fuel",
+   "kind": "fluid",
+   "colour": "#5f8ad1",
+   "unit": "mB/t"
+  },
+  "fuel_mixed_light@1": {
+   "name": "Hot Mixed Light Fuel",
+   "kind": "fluid",
+   "colour": "#5f8ad1",
+   "unit": "mB/t"
+  },
+  "fuel_mixed_light@2": {
+   "name": "Searing Mixed Light Fuel",
+   "kind": "fluid",
+   "colour": "#5f8ad1",
+   "unit": "mB/t"
+  },
+  "fuel_mixed_heavy@0": {
+   "name": "Mixed Heavy Fuel",
+   "kind": "fluid",
+   "colour": "#9b4fb0",
+   "unit": "mB/t"
+  },
+  "fuel_mixed_heavy@1": {
+   "name": "Hot Mixed Heavy Fuel",
+   "kind": "fluid",
+   "colour": "#9b4fb0",
+   "unit": "mB/t"
+  },
+  "fuel_mixed_heavy@2": {
+   "name": "Searing Mixed Heavy Fuel",
+   "kind": "fluid",
+   "colour": "#9b4fb0",
+   "unit": "mB/t"
+  }
+ },
+ "pipes": {
+  "fluid": [
+   {
+    "id": "direct",
+    "name": "Touching (no pipe)",
+    "cap": 0
+   },
+   {
+    "id": "wood",
+    "name": "Wooden (pulls)",
+    "cap": 10
+   },
+   {
+    "id": "cobblestone",
+    "name": "Cobblestone",
+    "cap": 10
+   },
+   {
+    "id": "stone",
+    "name": "Stone",
+    "cap": 20
+   },
+   {
+    "id": "sandstone",
+    "name": "Sandstone",
+    "cap": 20
+   },
+   {
+    "id": "clay",
+    "name": "Clay",
+    "cap": 40
+   },
+   {
+    "id": "iron",
+    "name": "Iron (one way)",
+    "cap": 40
+   },
+   {
+    "id": "quartz",
+    "name": "Quartz",
+    "cap": 40
+   },
+   {
+    "id": "gold",
+    "name": "Golden",
+    "cap": 80
+   },
+   {
+    "id": "diamond",
+    "name": "Diamond (sorts)",
+    "cap": 80
+   },
+   {
+    "id": "diamond_wood",
+    "name": "Wooden Diamond (pulls)",
+    "cap": 80
+   },
+   {
+    "id": "void",
+    "name": "Void (deletes)",
+    "cap": 80,
+    "void": true
+   },
+   {
+    "id": "other",
+    "name": "Other mod's pipe or duct (no limit set)",
+    "cap": 0
+   }
+  ],
+  "power": [
+   {
+    "id": "direct",
+    "name": "Touching (no pipe)",
+    "cap": 0
+   },
+   {
+    "id": "cobblestone",
+    "name": "Cobblestone Kinesis",
+    "cap": 4
+   },
+   {
+    "id": "stone",
+    "name": "Stone Kinesis",
+    "cap": 8
+   },
+   {
+    "id": "wood",
+    "name": "Wooden Kinesis (from engines)",
+    "cap": 16
+   },
+   {
+    "id": "sandstone",
+    "name": "Sandstone Kinesis",
+    "cap": 16
+   },
+   {
+    "id": "quartz",
+    "name": "Quartz Kinesis",
+    "cap": 32
+   },
+   {
+    "id": "iron",
+    "name": "Iron Kinesis",
+    "cap": 32
+   },
+   {
+    "id": "gold",
+    "name": "Golden Kinesis",
+    "cap": 128
+   },
+   {
+    "id": "diamond",
+    "name": "Diamond Kinesis",
+    "cap": 256
+   },
+   {
+    "id": "diamond_wood",
+    "name": "Wooden Diamond Kinesis",
+    "cap": 256
+   }
+  ],
+  "rf": [
+   {
+    "id": "direct",
+    "name": "Touching (no pipe)",
+    "cap": 0
+   },
+   {
+    "id": "cobblestone",
+    "name": "Cobblestone RF",
+    "cap": 40
+   },
+   {
+    "id": "stone",
+    "name": "Stone RF",
+    "cap": 80
+   },
+   {
+    "id": "wood",
+    "name": "Wooden RF",
+    "cap": 160
+   },
+   {
+    "id": "sandstone",
+    "name": "Sandstone RF",
+    "cap": 160
+   },
+   {
+    "id": "quartz",
+    "name": "Quartz RF",
+    "cap": 320
+   },
+   {
+    "id": "iron",
+    "name": "Iron RF",
+    "cap": 320
+   },
+   {
+    "id": "gold",
+    "name": "Golden RF",
+    "cap": 1280
+   },
+   {
+    "id": "diamond",
+    "name": "Diamond RF",
+    "cap": 2560
+   },
+   {
+    "id": "diamond_wood",
+    "name": "Wooden Diamond RF",
+    "cap": 2560
+   },
+   {
+    "id": "other",
+    "name": "Other mod's cable (no limit set)",
+    "cap": 0
+   }
+  ],
+  "item": [
+   {
+    "id": "direct",
+    "name": "Touching (no pipe)",
+    "cap": 0
+   },
+   {
+    "id": "wood",
+    "name": "Wooden (pulls)",
+    "cap": 0
+   },
+   {
+    "id": "cobblestone",
+    "name": "Cobblestone",
+    "cap": 0
+   },
+   {
+    "id": "stone",
+    "name": "Stone",
+    "cap": 0
+   },
+   {
+    "id": "sandstone",
+    "name": "Sandstone",
+    "cap": 0
+   },
+   {
+    "id": "quartz",
+    "name": "Quartz",
+    "cap": 0
+   },
+   {
+    "id": "iron",
+    "name": "Iron (one way)",
+    "cap": 0
+   },
+   {
+    "id": "gold",
+    "name": "Golden (faster)",
+    "cap": 0
+   },
+   {
+    "id": "diamond",
+    "name": "Diamond (sorts)",
+    "cap": 0
+   },
+   {
+    "id": "diamond_wood",
+    "name": "Wooden Diamond (pulls, filters)",
+    "cap": 0
+   },
+   {
+    "id": "clay",
+    "name": "Clay (prefers inventories)",
+    "cap": 0
+   },
+   {
+    "id": "obsidian",
+    "name": "Obsidian (picks up items)",
+    "cap": 0
+   },
+   {
+    "id": "lapis",
+    "name": "Lazuli (colours)",
+    "cap": 0
+   },
+   {
+    "id": "daizuli",
+    "name": "Daizuli (sorts colours)",
+    "cap": 0
+   },
+   {
+    "id": "emzuli",
+    "name": "Emzuli (pulls colours)",
+    "cap": 0
+   },
+   {
+    "id": "stripes",
+    "name": "Stripes (places, breaks)",
+    "cap": 0
+   },
+   {
+    "id": "void",
+    "name": "Void (deletes)",
+    "cap": 0,
+    "void": true
+   }
+  ],
+  "laser": [
+   {
+    "id": "beam",
+    "name": "Laser beam",
+    "cap": 0
+   }
+  ]
+ },
+ "machines": [
+  {
+   "id": "engine_redstone",
+   "name": "Redstone Engine",
+   "group": "Engines",
+   "short": "Eng R",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "run",
+     "name": "Redstone on: 0.05 MJ/t",
+     "in": {},
+     "out": {
+      "mj": 0.05
+     },
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "id": "engine_stirling",
+   "name": "Stirling Engine",
+   "group": "Engines",
+   "short": "Eng S",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "coal",
+     "name": "Coal: 1 MJ/t",
+     "in": {
+      "coal": 0.000625
+     },
+     "out": {
+      "mj": 1
+     },
+     "rate": 1.0
+    }
+   ]
+  },
+  {
+   "id": "engine_combustion",
+   "name": "Combustion Engine (iron)",
+   "group": "Engines",
+   "short": "Eng",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "fuel_gaseous",
+     "name": "Gaseous Fuel: 8 MJ/t",
+     "in": {
+      "fuel_gaseous@0": 0.5333333333333333,
+      "water": 8
+     },
+     "out": {
+      "mj": 8
+     },
+     "rate": 1.0
+    },
+    {
+     "id": "fuel_light",
+     "name": "Light Fuel: 6 MJ/t",
+     "in": {
+      "fuel_light@0": 0.06666666666666667,
+      "water": 6
+     },
+     "out": {
+      "mj": 6
+     },
+     "rate": 1.0
+    },
+    {
+     "id": "fuel_dense",
+     "name": "Dense Fuel: 4 MJ/t",
+     "in": {
+      "fuel_dense@0": 0.011111111111111112,
+      "water": 4
+     },
+     "out": {
+      "mj": 4
+     },
+     "rate": 1.0
+    },
+    {
+     "id": "fuel_mixed_light",
+     "name": "Mixed Light Fuel: 3 MJ/t",
+     "in": {
+      "fuel_mixed_light@0": 0.1,
+      "water": 3
+     },
+     "out": {
+      "mj": 3
+     },
+     "rate": 1.0
+    },
+    {
+     "id": "fuel_mixed_heavy",
+     "name": "Mixed Heavy Fuel: 5 MJ/t",
+     "in": {
+      "fuel_mixed_heavy@0": 0.052083333333333336,
+      "water": 5
+     },
+     "out": {
+      "mj": 5
+     },
+     "rate": 1.0
+    },
+    {
+     "id": "oil_distilled",
+     "name": "Distilled Oil: 1 MJ/t",
+     "in": {
+      "oil_distilled@0": 0.02666666666666667,
+      "water": 1
+     },
+     "out": {
+      "mj": 1
+     },
+     "rate": 1.0
+    },
+    {
+     "id": "oil_heavy",
+     "name": "Heavy Oil: 2 MJ/t",
+     "in": {
+      "oil_heavy@0": 0.025,
+      "water": 2
+     },
+     "out": {
+      "mj": 2,
+      "oil_residue@0": 0.008333333333333333
+     },
+     "rate": 1.0
+    },
+    {
+     "id": "crude_oil",
+     "name": "Crude Oil: 3 MJ/t",
+     "in": {
+      "crude_oil@0": 0.1,
+      "water": 3
+     },
+     "out": {
+      "mj": 3,
+      "oil_residue@0": 0.0125
+     },
+     "rate": 1.0
+    }
+   ],
+   "note": "Burns only cool fuel. Needs about 1 mB of water per MJ to stay cool."
+  },
+  {
+   "id": "engine_creative",
+   "name": "Creative Engine",
+   "group": "Engines",
+   "short": "Eng C",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "run",
+     "name": "Set output",
+     "in": {},
+     "out": {
+      "mj": 1
+     },
+     "rate": 64,
+     "param": {
+      "label": "MJ/t",
+      "default": 64,
+      "min": 1,
+      "max": 1024,
+      "target": "rate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pump",
+   "name": "Pump",
+   "group": "Factory",
+   "short": "Pump",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "water",
+     "name": "Pumps Water",
+     "in": {
+      "mj": 0.01
+     },
+     "out": {
+      "water": 1
+     },
+     "rate": 1000
+    },
+    {
+     "id": "lava",
+     "name": "Pumps Lava",
+     "in": {
+      "mj": 0.01
+     },
+     "out": {
+      "lava": 1
+     },
+     "rate": 1000
+    },
+    {
+     "id": "crude_oil",
+     "name": "Pumps Crude Oil",
+     "in": {
+      "mj": 0.01
+     },
+     "out": {
+      "crude_oil@0": 1
+     },
+     "rate": 1000
+    }
+   ],
+   "note": "10 MJ per bucket."
+  },
+  {
+   "id": "mining_well",
+   "name": "Mining Well",
+   "group": "Factory",
+   "short": "Well",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "dig",
+     "name": "Digs down",
+     "in": {
+      "mj": 80
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1,
+     "param": {
+      "label": "MJ per block",
+      "default": 80,
+      "min": 16,
+      "max": 1000,
+      "target": "in:mj"
+     }
+    }
+   ],
+   "note": "MJ per block = 32 x (hardness + 1): dirt 48, stone 80, ores 128."
+  },
+  {
+   "id": "distiller",
+   "name": "Distiller",
+   "group": "Factory",
+   "short": "Dist",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "crude_oil@0",
+     "name": "Crude Oil > Gaseous Fuel + Heavy Oil",
+     "in": {
+      "crude_oil@0": 8,
+      "mj": 32
+     },
+     "out": {
+      "fuel_gaseous@0": 16,
+      "oil_heavy@0": 3
+     },
+     "rate": 0.1875
+    },
+    {
+     "id": "crude_oil@1",
+     "name": "Hot Crude Oil > Hot Mixed Light Fuel + Hot Dense Oil",
+     "in": {
+      "crude_oil@1": 4,
+      "mj": 8
+     },
+     "out": {
+      "fuel_mixed_light@1": 5,
+      "oil_dense@1": 1
+     },
+     "rate": 0.75
+    },
+    {
+     "id": "crude_oil@2",
+     "name": "Searing Crude Oil > Searing Distilled Oil + Searing Residue",
+     "in": {
+      "crude_oil@2": 8,
+      "mj": 12
+     },
+     "out": {
+      "oil_distilled@2": 8,
+      "oil_residue@2": 1
+     },
+     "rate": 0.5
+    },
+    {
+     "id": "oil_distilled@0",
+     "name": "Distilled Oil > Gaseous Fuel + Mixed Heavy Fuel",
+     "in": {
+      "oil_distilled@0": 8,
+      "mj": 24
+     },
+     "out": {
+      "fuel_gaseous@0": 16,
+      "fuel_mixed_heavy@0": 5
+     },
+     "rate": 0.25
+    },
+    {
+     "id": "oil_distilled@1",
+     "name": "Hot Distilled Oil > Hot Mixed Light Fuel + Hot Dense Fuel",
+     "in": {
+      "oil_distilled@1": 4,
+      "mj": 8
+     },
+     "out": {
+      "fuel_mixed_light@1": 5,
+      "fuel_dense@1": 1
+     },
+     "rate": 0.75
+    },
+    {
+     "id": "fuel_mixed_light@0",
+     "name": "Mixed Light Fuel > Gaseous Fuel + Light Fuel",
+     "in": {
+      "fuel_mixed_light@0": 5,
+      "mj": 12
+     },
+     "out": {
+      "fuel_gaseous@0": 8,
+      "fuel_light@0": 2
+     },
+     "rate": 0.5
+    },
+    {
+     "id": "oil_heavy@1",
+     "name": "Hot Heavy Oil > Hot Light Fuel + Hot Dense Oil",
+     "in": {
+      "oil_heavy@1": 3,
+      "mj": 16
+     },
+     "out": {
+      "fuel_light@1": 4,
+      "oil_dense@1": 2
+     },
+     "rate": 0.375
+    },
+    {
+     "id": "oil_heavy@2",
+     "name": "Searing Heavy Oil > Searing Mixed Heavy Fuel + Searing Residue",
+     "in": {
+      "oil_heavy@2": 3,
+      "mj": 12
+     },
+     "out": {
+      "fuel_mixed_heavy@2": 5,
+      "oil_residue@2": 1
+     },
+     "rate": 0.5
+    },
+    {
+     "id": "fuel_mixed_heavy@1",
+     "name": "Hot Mixed Heavy Fuel > Hot Light Fuel + Hot Dense Fuel",
+     "in": {
+      "fuel_mixed_heavy@1": 5,
+      "mj": 16
+     },
+     "out": {
+      "fuel_light@1": 4,
+      "fuel_dense@1": 2
+     },
+     "rate": 0.375
+    },
+    {
+     "id": "oil_dense@2",
+     "name": "Searing Dense Oil > Searing Dense Fuel + Searing Residue",
+     "in": {
+      "oil_dense@2": 2,
+      "mj": 12
+     },
+     "out": {
+      "fuel_dense@2": 2,
+      "oil_residue@2": 1
+     },
+     "rate": 0.5
+    }
+   ],
+   "note": "Up to 6 MJ/t. Gas comes out of the top, liquid out of the bottom; outputs are not pushed, use wooden pipes."
+  },
+  {
+   "id": "heat_exchanger",
+   "name": "Heat Exchanger",
+   "group": "Factory",
+   "short": "HX",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "heat:crude_oil@0",
+     "name": "Heat Crude Oil 0 > 1",
+     "in": {
+      "crude_oil@0": 1,
+      "lava": 1
+     },
+     "out": {
+      "crude_oil@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:crude_oil@1",
+     "name": "Heat Crude Oil 1 > 2",
+     "in": {
+      "crude_oil@1": 1,
+      "lava": 1
+     },
+     "out": {
+      "crude_oil@2": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:oil_distilled@0",
+     "name": "Heat Distilled Oil 0 > 1",
+     "in": {
+      "oil_distilled@0": 1,
+      "lava": 1
+     },
+     "out": {
+      "oil_distilled@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:oil_distilled@1",
+     "name": "Heat Distilled Oil 1 > 2",
+     "in": {
+      "oil_distilled@1": 1,
+      "lava": 1
+     },
+     "out": {
+      "oil_distilled@2": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:oil_heavy@0",
+     "name": "Heat Heavy Oil 0 > 1",
+     "in": {
+      "oil_heavy@0": 1,
+      "lava": 1
+     },
+     "out": {
+      "oil_heavy@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:oil_heavy@1",
+     "name": "Heat Heavy Oil 1 > 2",
+     "in": {
+      "oil_heavy@1": 1,
+      "lava": 1
+     },
+     "out": {
+      "oil_heavy@2": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:oil_dense@0",
+     "name": "Heat Dense Oil 0 > 1",
+     "in": {
+      "oil_dense@0": 1,
+      "lava": 1
+     },
+     "out": {
+      "oil_dense@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:oil_dense@1",
+     "name": "Heat Dense Oil 1 > 2",
+     "in": {
+      "oil_dense@1": 1,
+      "lava": 1
+     },
+     "out": {
+      "oil_dense@2": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:oil_residue@0",
+     "name": "Heat Residue 0 > 1",
+     "in": {
+      "oil_residue@0": 1,
+      "lava": 1
+     },
+     "out": {
+      "oil_residue@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:oil_residue@1",
+     "name": "Heat Residue 1 > 2",
+     "in": {
+      "oil_residue@1": 1,
+      "lava": 1
+     },
+     "out": {
+      "oil_residue@2": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:fuel_gaseous@0",
+     "name": "Heat Gaseous Fuel 0 > 1",
+     "in": {
+      "fuel_gaseous@0": 1,
+      "lava": 1
+     },
+     "out": {
+      "fuel_gaseous@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:fuel_gaseous@1",
+     "name": "Heat Gaseous Fuel 1 > 2",
+     "in": {
+      "fuel_gaseous@1": 1,
+      "lava": 1
+     },
+     "out": {
+      "fuel_gaseous@2": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:fuel_light@0",
+     "name": "Heat Light Fuel 0 > 1",
+     "in": {
+      "fuel_light@0": 1,
+      "lava": 1
+     },
+     "out": {
+      "fuel_light@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:fuel_light@1",
+     "name": "Heat Light Fuel 1 > 2",
+     "in": {
+      "fuel_light@1": 1,
+      "lava": 1
+     },
+     "out": {
+      "fuel_light@2": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:fuel_dense@0",
+     "name": "Heat Dense Fuel 0 > 1",
+     "in": {
+      "fuel_dense@0": 1,
+      "lava": 1
+     },
+     "out": {
+      "fuel_dense@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:fuel_dense@1",
+     "name": "Heat Dense Fuel 1 > 2",
+     "in": {
+      "fuel_dense@1": 1,
+      "lava": 1
+     },
+     "out": {
+      "fuel_dense@2": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:fuel_mixed_light@0",
+     "name": "Heat Mixed Light Fuel 0 > 1",
+     "in": {
+      "fuel_mixed_light@0": 1,
+      "lava": 1
+     },
+     "out": {
+      "fuel_mixed_light@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:fuel_mixed_light@1",
+     "name": "Heat Mixed Light Fuel 1 > 2",
+     "in": {
+      "fuel_mixed_light@1": 1,
+      "lava": 1
+     },
+     "out": {
+      "fuel_mixed_light@2": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:fuel_mixed_heavy@0",
+     "name": "Heat Mixed Heavy Fuel 0 > 1",
+     "in": {
+      "fuel_mixed_heavy@0": 1,
+      "lava": 1
+     },
+     "out": {
+      "fuel_mixed_heavy@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "heat:fuel_mixed_heavy@1",
+     "name": "Heat Mixed Heavy Fuel 1 > 2",
+     "in": {
+      "fuel_mixed_heavy@1": 1,
+      "lava": 1
+     },
+     "out": {
+      "fuel_mixed_heavy@2": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:crude_oil@2",
+     "name": "Cool Crude Oil 2 > 1",
+     "in": {
+      "crude_oil@2": 1,
+      "water": 1
+     },
+     "out": {
+      "crude_oil@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:crude_oil@1",
+     "name": "Cool Crude Oil 1 > 0",
+     "in": {
+      "crude_oil@1": 1,
+      "water": 1
+     },
+     "out": {
+      "crude_oil@0": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:oil_distilled@2",
+     "name": "Cool Distilled Oil 2 > 1",
+     "in": {
+      "oil_distilled@2": 1,
+      "water": 1
+     },
+     "out": {
+      "oil_distilled@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:oil_distilled@1",
+     "name": "Cool Distilled Oil 1 > 0",
+     "in": {
+      "oil_distilled@1": 1,
+      "water": 1
+     },
+     "out": {
+      "oil_distilled@0": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:oil_heavy@2",
+     "name": "Cool Heavy Oil 2 > 1",
+     "in": {
+      "oil_heavy@2": 1,
+      "water": 1
+     },
+     "out": {
+      "oil_heavy@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:oil_heavy@1",
+     "name": "Cool Heavy Oil 1 > 0",
+     "in": {
+      "oil_heavy@1": 1,
+      "water": 1
+     },
+     "out": {
+      "oil_heavy@0": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:oil_dense@2",
+     "name": "Cool Dense Oil 2 > 1",
+     "in": {
+      "oil_dense@2": 1,
+      "water": 1
+     },
+     "out": {
+      "oil_dense@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:oil_dense@1",
+     "name": "Cool Dense Oil 1 > 0",
+     "in": {
+      "oil_dense@1": 1,
+      "water": 1
+     },
+     "out": {
+      "oil_dense@0": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:oil_residue@2",
+     "name": "Cool Residue 2 > 1",
+     "in": {
+      "oil_residue@2": 1,
+      "water": 1
+     },
+     "out": {
+      "oil_residue@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:oil_residue@1",
+     "name": "Cool Residue 1 > 0",
+     "in": {
+      "oil_residue@1": 1,
+      "water": 1
+     },
+     "out": {
+      "oil_residue@0": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:fuel_gaseous@2",
+     "name": "Cool Gaseous Fuel 2 > 1",
+     "in": {
+      "fuel_gaseous@2": 1,
+      "water": 1
+     },
+     "out": {
+      "fuel_gaseous@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:fuel_gaseous@1",
+     "name": "Cool Gaseous Fuel 1 > 0",
+     "in": {
+      "fuel_gaseous@1": 1,
+      "water": 1
+     },
+     "out": {
+      "fuel_gaseous@0": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:fuel_light@2",
+     "name": "Cool Light Fuel 2 > 1",
+     "in": {
+      "fuel_light@2": 1,
+      "water": 1
+     },
+     "out": {
+      "fuel_light@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:fuel_light@1",
+     "name": "Cool Light Fuel 1 > 0",
+     "in": {
+      "fuel_light@1": 1,
+      "water": 1
+     },
+     "out": {
+      "fuel_light@0": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:fuel_dense@2",
+     "name": "Cool Dense Fuel 2 > 1",
+     "in": {
+      "fuel_dense@2": 1,
+      "water": 1
+     },
+     "out": {
+      "fuel_dense@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:fuel_dense@1",
+     "name": "Cool Dense Fuel 1 > 0",
+     "in": {
+      "fuel_dense@1": 1,
+      "water": 1
+     },
+     "out": {
+      "fuel_dense@0": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:fuel_mixed_light@2",
+     "name": "Cool Mixed Light Fuel 2 > 1",
+     "in": {
+      "fuel_mixed_light@2": 1,
+      "water": 1
+     },
+     "out": {
+      "fuel_mixed_light@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:fuel_mixed_light@1",
+     "name": "Cool Mixed Light Fuel 1 > 0",
+     "in": {
+      "fuel_mixed_light@1": 1,
+      "water": 1
+     },
+     "out": {
+      "fuel_mixed_light@0": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:fuel_mixed_heavy@2",
+     "name": "Cool Mixed Heavy Fuel 2 > 1",
+     "in": {
+      "fuel_mixed_heavy@2": 1,
+      "water": 1
+     },
+     "out": {
+      "fuel_mixed_heavy@1": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    },
+    {
+     "id": "cool:fuel_mixed_heavy@1",
+     "name": "Cool Mixed Heavy Fuel 1 > 0",
+     "in": {
+      "fuel_mixed_heavy@1": 1,
+      "water": 1
+     },
+     "out": {
+      "fuel_mixed_heavy@0": 1
+     },
+     "rate": 5,
+     "param": {
+      "label": "Length",
+      "default": 3,
+      "choices": [
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        20
+       ]
+      ],
+      "target": "rate"
+     }
+    }
+   ],
+   "length_from_param": true,
+   "note": "Start + middle + end: 3 long 5 mB/t, 4 long 10, 5 long 20. Lava heats, water cools."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "group": "Factory",
+   "short": "Tank",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "pass",
+     "name": "Passes fluid on",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "passthrough": true
+    },
+    {
+     "id": "fill",
+     "name": "Fills up (stores)",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "sink": true
+    }
+   ],
+   "note": "16 buckets per block, stacks."
+  },
+  {
+   "id": "flood_gate",
+   "name": "Flood Gate",
+   "group": "Factory",
+   "short": "Flood",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "fill",
+     "name": "Floods the area",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "sink": true
+    }
+   ]
+  },
+  {
+   "id": "chute",
+   "name": "Chute",
+   "group": "Factory",
+   "short": "Chute",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "pass",
+     "name": "Passes items down",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "passthrough": true
+    }
+   ]
+  },
+  {
+   "id": "auto_workbench",
+   "name": "Auto Workbench",
+   "group": "Factory",
+   "short": "AWB",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "craft",
+     "name": "Crafts 9 items > 1",
+     "in": {
+      "items": 9,
+      "mj": 40
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1,
+     "free": {
+      "mj": 0.2
+     }
+    }
+   ],
+   "note": "40 MJ per craft; makes 0.2 MJ/t by itself (one craft every 10 s)."
+  },
+  {
+   "id": "quarry",
+   "name": "Quarry",
+   "group": "Builders",
+   "short": "Quarry",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "dig",
+     "name": "Digs the area",
+     "in": {
+      "mj": 80
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 6.4,
+     "param": {
+      "label": "MJ per block",
+      "default": 80,
+      "min": 16,
+      "max": 1000,
+      "target": "in:mj"
+     }
+    }
+   ],
+   "note": "Up to 512 MJ/t. MJ per block = 32 x (hardness + 1)."
+  },
+  {
+   "id": "filler",
+   "name": "Filler",
+   "group": "Builders",
+   "short": "Fill",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "place",
+     "name": "Places blocks",
+     "in": {
+      "items": 1,
+      "mj": 20
+     },
+     "out": {},
+     "rate": 1000,
+     "sink": true,
+     "param": {
+      "label": "MJ per block (estimate)",
+      "default": 20,
+      "min": 1,
+      "max": 1000,
+      "target": "in:mj"
+     }
+    }
+   ]
+  },
+  {
+   "id": "builder",
+   "name": "Builder",
+   "group": "Builders",
+   "short": "Build",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "place",
+     "name": "Places blocks",
+     "in": {
+      "items": 1,
+      "mj": 20
+     },
+     "out": {},
+     "rate": 1000,
+     "sink": true,
+     "param": {
+      "label": "MJ per block (estimate)",
+      "default": 20,
+      "min": 1,
+      "max": 1000,
+      "target": "in:mj"
+     }
+    }
+   ]
+  },
+  {
+   "id": "architect_table",
+   "name": "Architect Table",
+   "group": "Builders",
+   "short": "Arch",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "none",
+     "name": "No flow",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "layout": true
+    }
+   ]
+  },
+  {
+   "id": "electronic_library",
+   "name": "Electronic Library",
+   "group": "Builders",
+   "short": "Lib",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "none",
+     "name": "No flow",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "layout": true
+    }
+   ]
+  },
+  {
+   "id": "replacer",
+   "name": "Replacer",
+   "group": "Builders",
+   "short": "Repl",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "none",
+     "name": "No flow",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "layout": true
+    }
+   ]
+  },
+  {
+   "id": "frame",
+   "name": "Quarry Frame",
+   "group": "Builders",
+   "short": "Frame",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "none",
+     "name": "No flow",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "layout": true
+    }
+   ]
+  },
+  {
+   "id": "laser",
+   "name": "Laser",
+   "group": "Silicon",
+   "short": "Laser",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "beam",
+     "name": "Up to 4 MJ/t",
+     "in": {
+      "mj": 1
+     },
+     "out": {
+      "laser": 1
+     },
+     "rate": 4
+    }
+   ]
+  },
+  {
+   "id": "assembly_table",
+   "name": "Assembly Table",
+   "group": "Silicon",
+   "short": "Asm",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "redstone_chipset",
+     "name": "Redstone Chipset: 10,000 MJ",
+     "in": {
+      "laser": 10000,
+      "items": 1
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000
+    },
+    {
+     "id": "iron_chipset",
+     "name": "Iron Chipset: 20,000 MJ",
+     "in": {
+      "laser": 20000,
+      "items": 1
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000
+    },
+    {
+     "id": "gold_chipset",
+     "name": "Gold Chipset: 40,000 MJ",
+     "in": {
+      "laser": 40000,
+      "items": 1
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000
+    },
+    {
+     "id": "quartz_chipset",
+     "name": "Quartz Chipset: 60,000 MJ",
+     "in": {
+      "laser": 60000,
+      "items": 1
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000
+    },
+    {
+     "id": "diamond_chipset",
+     "name": "Diamond Chipset: 80,000 MJ",
+     "in": {
+      "laser": 80000,
+      "items": 1
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000
+    },
+    {
+     "id": "gate",
+     "name": "Gates, lenses, timers: 500 MJ",
+     "in": {
+      "laser": 500,
+      "items": 1
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000
+    },
+    {
+     "id": "pulsar",
+     "name": "Pipe Pulsar: 1,000 MJ",
+     "in": {
+      "laser": 1000,
+      "items": 1
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000
+    }
+   ]
+  },
+  {
+   "id": "advanced_crafting_table",
+   "name": "Advanced Crafting Table",
+   "group": "Silicon",
+   "short": "ACT",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "craft",
+     "name": "Crafts with laser energy",
+     "in": {
+      "laser": 500,
+      "items": 9
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000,
+     "param": {
+      "label": "MJ per item (estimate)",
+      "default": 500,
+      "min": 1,
+      "max": 100000,
+      "target": "in:laser"
+     }
+    }
+   ]
+  },
+  {
+   "id": "integration_table",
+   "name": "Integration Table",
+   "group": "Silicon",
+   "short": "Int",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "craft",
+     "name": "Crafts with laser energy",
+     "in": {
+      "laser": 500,
+      "items": 2
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000,
+     "param": {
+      "label": "MJ per item (estimate)",
+      "default": 500,
+      "min": 1,
+      "max": 100000,
+      "target": "in:laser"
+     }
+    }
+   ]
+  },
+  {
+   "id": "charging_table",
+   "name": "Charging Table",
+   "group": "Silicon",
+   "short": "Chg",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "craft",
+     "name": "Crafts with laser energy",
+     "in": {
+      "laser": 500,
+      "items": 1
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000,
+     "param": {
+      "label": "MJ per item (estimate)",
+      "default": 500,
+      "min": 1,
+      "max": 100000,
+      "target": "in:laser"
+     }
+    }
+   ]
+  },
+  {
+   "id": "programming_table",
+   "name": "Programming Table",
+   "group": "Silicon",
+   "short": "Prog",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "craft",
+     "name": "Crafts with laser energy",
+     "in": {
+      "laser": 500,
+      "items": 1
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000,
+     "param": {
+      "label": "MJ per item (estimate)",
+      "default": 500,
+      "min": 1,
+      "max": 100000,
+      "target": "in:laser"
+     }
+    }
+   ]
+  },
+  {
+   "id": "stamping_table",
+   "name": "Stamping Table",
+   "group": "Silicon",
+   "short": "Stamp",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "craft",
+     "name": "Crafts with laser energy",
+     "in": {
+      "laser": 500,
+      "items": 1
+     },
+     "out": {
+      "items": 1
+     },
+     "rate": 1000,
+     "param": {
+      "label": "MJ per item (estimate)",
+      "default": 500,
+      "min": 1,
+      "max": 100000,
+      "target": "in:laser"
+     }
+    }
+   ]
+  },
+  {
+   "id": "filtered_buffer",
+   "name": "Filtered Buffer",
+   "group": "Transport",
+   "short": "Buf",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "pass",
+     "name": "Passes items on",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "passthrough": true
+    }
+   ]
+  },
+  {
+   "id": "pipe_junction",
+   "name": "Pipe junction",
+   "group": "Transport",
+   "short": "",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "pass",
+     "name": "Joins pipes: splits or merges what flows",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "passthrough": true
+    }
+   ],
+   "note": "Where one pipe joins another. Made for you when you draw a pipe onto a pipe."
+  },
+  {
+   "id": "zone_planner",
+   "name": "Zone Planner",
+   "group": "Robotics and markers",
+   "short": "Zone",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "none",
+     "name": "No flow",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "layout": true
+    }
+   ]
+  },
+  {
+   "id": "requester",
+   "name": "Requester",
+   "group": "Robotics and markers",
+   "short": "Req",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "none",
+     "name": "No flow",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "layout": true
+    }
+   ]
+  },
+  {
+   "id": "landmark",
+   "name": "Land Mark",
+   "group": "Robotics and markers",
+   "short": "Mark",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "none",
+     "name": "No flow",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "layout": true
+    }
+   ]
+  },
+  {
+   "id": "source_fluid",
+   "name": "Fluid source",
+   "group": "Sources and storage",
+   "short": "In",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "water",
+     "name": "Water",
+     "in": {},
+     "out": {
+      "water": 1
+     },
+     "rate": 10,
+     "param": {
+      "label": "mB/t",
+      "default": 10,
+      "min": 0.1,
+      "max": 10000,
+      "target": "rate"
+     }
+    },
+    {
+     "id": "lava",
+     "name": "Lava",
+     "in": {},
+     "out": {
+      "lava": 1
+     },
+     "rate": 10,
+     "param": {
+      "label": "mB/t",
+      "default": 10,
+      "min": 0.1,
+      "max": 10000,
+      "target": "rate"
+     }
+    },
+    {
+     "id": "crude_oil@0",
+     "name": "Crude Oil",
+     "in": {},
+     "out": {
+      "crude_oil@0": 1
+     },
+     "rate": 10,
+     "param": {
+      "label": "mB/t",
+      "default": 10,
+      "min": 0.1,
+      "max": 10000,
+      "target": "rate"
+     }
+    }
+   ],
+   "resizable": true,
+   "note": "Oil well, aqueous accumulator, ender tank, ... Set its rate."
+  },
+  {
+   "id": "source_items",
+   "name": "Item source",
+   "group": "Sources and storage",
+   "short": "In",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "items",
+     "name": "Items",
+     "in": {},
+     "out": {
+      "items": 1
+     },
+     "rate": 0.05,
+     "param": {
+      "label": "items/s",
+      "default": 1,
+      "min": 0.05,
+      "max": 1000,
+      "target": "rate",
+      "scale": 0.05
+     }
+    },
+    {
+     "id": "coal",
+     "name": "Coal",
+     "in": {},
+     "out": {
+      "coal": 1
+     },
+     "rate": 0.05,
+     "param": {
+      "label": "items/s",
+      "default": 1,
+      "min": 0.05,
+      "max": 1000,
+      "target": "rate",
+      "scale": 0.05
+     }
+    }
+   ],
+   "resizable": true
+  },
+  {
+   "id": "source_power",
+   "name": "Power source",
+   "group": "Sources and storage",
+   "short": "Pwr",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "mj",
+     "name": "MJ",
+     "in": {},
+     "out": {
+      "mj": 1
+     },
+     "rate": 8,
+     "param": {
+      "label": "MJ/t",
+      "default": 8,
+      "min": 0.05,
+      "max": 10000,
+      "target": "rate"
+     }
+    },
+    {
+     "id": "rf",
+     "name": "RF",
+     "in": {},
+     "out": {
+      "rf": 1
+     },
+     "rate": 80,
+     "param": {
+      "label": "RF/t",
+      "default": 80,
+      "min": 1,
+      "max": 100000,
+      "target": "rate"
+     }
+    }
+   ],
+   "resizable": true
+  },
+  {
+   "id": "storage_tank",
+   "name": "Tank (other mod)",
+   "group": "Sources and storage",
+   "short": "Tank",
+   "size": [
+    3,
+    3
+   ],
+   "modes": [
+    {
+     "id": "pass",
+     "name": "Passes fluid on",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "passthrough": true
+    },
+    {
+     "id": "fill",
+     "name": "Fills up (stores)",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "sink": true
+    }
+   ],
+   "resizable": true,
+   "note": "Railcraft tanks, ender tanks, drums..."
+  },
+  {
+   "id": "chest",
+   "name": "Chest",
+   "group": "Sources and storage",
+   "short": "Chest",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "fill",
+     "name": "Stores items",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "sink": true
+    },
+    {
+     "id": "pass",
+     "name": "Passes items on",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "passthrough": true
+    }
+   ],
+   "resizable": true
+  },
+  {
+   "id": "void",
+   "name": "Trash / void",
+   "group": "Sources and storage",
+   "short": "Void",
+   "size": [
+    1,
+    1
+   ],
+   "modes": [
+    {
+     "id": "void",
+     "name": "Deletes everything",
+     "in": {},
+     "out": {},
+     "rate": 1.0,
+     "sink": true
+    }
+   ],
+   "resizable": true
+  }
+ ]
+}

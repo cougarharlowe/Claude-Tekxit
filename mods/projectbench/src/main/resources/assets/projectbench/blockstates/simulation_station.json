@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "document=false": {
+      "model": "projectbench:simulation_station"
+    },
+    "document=true": {
+      "model": "projectbench:simulation_station"
+    }
+  }
+}

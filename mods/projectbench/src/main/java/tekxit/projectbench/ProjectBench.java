@@ -11,6 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import tekxit.projectbench.network.PacketBenchPrint;
 import tekxit.projectbench.network.PacketBlueprintAction;
+import tekxit.projectbench.network.PacketPlanUpdate;
 import tekxit.projectbench.network.PacketProjectorSettings;
 import tekxit.projectbench.network.PacketRequestSurvey;
 import tekxit.projectbench.network.PacketSaveSurvey;
@@ -21,8 +22,9 @@ import tekxit.projectbench.survey.SurveyStore;
 
 /**
  * Project Bench: survey a build with the Surveyor's Tool, print it to a Blueprint at the Project
- * Bench, and rebuild it anywhere from the Blueprint's ghost blocks. Later stages add the hologram
- * above the bench and the flow simulation.
+ * Bench, and rebuild it anywhere from the Blueprint's ghost blocks. The Projection Bench shows a
+ * survey as a hologram; the Planning Bench and Planning Document lay out machines and pipes like the
+ * refinery map page, and the Simulation Station projects that plan in 3D with the flow running.
  */
 @Mod(modid = Tags.MOD_ID, name = Tags.MOD_NAME, version = Tags.VERSION, acceptedMinecraftVersions = "[1.12.2]")
 public class ProjectBench {
@@ -48,6 +50,7 @@ public class ProjectBench {
         NETWORK.registerMessage(PacketSurveyList.Handler.class, PacketSurveyList.class, id++, Side.CLIENT);
         NETWORK.registerMessage(PacketSurveyPart.Handler.class, PacketSurveyPart.class, id++, Side.CLIENT);
         NETWORK.registerMessage(PacketProjectorSettings.Handler.class, PacketProjectorSettings.class, id++, Side.SERVER);
+        NETWORK.registerMessage(PacketPlanUpdate.Handler.class, PacketPlanUpdate.class, id++, Side.SERVER);
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
         proxy.preInit();
         LOGGER.info("{} {} loaded", Tags.MOD_NAME, Tags.VERSION);

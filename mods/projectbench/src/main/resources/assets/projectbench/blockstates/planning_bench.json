@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "document=false,facing=east": {
+      "model": "projectbench:planning_bench",
+      "y": 90
+    },
+    "document=false,facing=north": {
+      "model": "projectbench:planning_bench"
+    },
+    "document=false,facing=south": {
+      "model": "projectbench:planning_bench",
+      "y": 180
+    },
+    "document=false,facing=west": {
+      "model": "projectbench:planning_bench",
+      "y": 270
+    },
+    "document=true,facing=east": {
+      "model": "projectbench:planning_bench_paper",
+      "y": 90
+    },
+    "document=true,facing=north": {
+      "model": "projectbench:planning_bench_paper"
+    },
+    "document=true,facing=south": {
+      "model": "projectbench:planning_bench_paper",
+      "y": 180
+    },
+    "document=true,facing=west": {
+      "model": "projectbench:planning_bench_paper",
+      "y": 270
+    }
+  }
+}

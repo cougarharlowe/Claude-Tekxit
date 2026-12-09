@@ -1,6 +1,7 @@
 package tekxit.projectbench;
 
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import tekxit.projectbench.block.ContainerProjectBench;
 import tekxit.projectbench.network.PacketSurveyPart;
@@ -25,6 +26,18 @@ public class CommonProxy {
     }
 
     public void openProjectorScreen(BlockPos pos) {
+    }
+
+    /** Planning Document in hand: the full map screen, editable. */
+    public void openPlanEditor(EnumHand hand) {
+    }
+
+    /** Planning Bench: the map screen for the document on the bench, editable. */
+    public void openPlanBench(BlockPos pos) {
+    }
+
+    /** Simulation Station: the map screen for its document, read-only. */
+    public void openSimulation(BlockPos pos) {
     }
 
     public void handleSurveyList(List<SurveySummary> surveys) {

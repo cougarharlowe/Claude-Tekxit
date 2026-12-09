@@ -2,9 +2,12 @@ package tekxit.projectbench.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import tekxit.projectbench.block.TileProjectionBench;
+import tekxit.projectbench.block.TileSimulationStation;
+import tekxit.projectbench.item.ItemPlanningDocument;
 import tekxit.projectbench.CommonProxy;
 import tekxit.projectbench.block.ContainerProjectBench;
 import tekxit.projectbench.item.ItemBlueprint;
@@ -23,11 +26,31 @@ public class ClientProxy extends CommonProxy {
     public void preInit() {
         KeyHandler.register();
         ClientRegistry.bindTileEntitySpecialRenderer(TileProjectionBench.class, new HologramRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(TileSimulationStation.class, new SimulationRenderer());
     }
 
     @Override
     public void openProjectorScreen(BlockPos pos) {
         Minecraft.getMinecraft().displayGuiScreen(new GuiProjectionBench(pos));
+    }
+
+    @Override
+    public void openPlanEditor(EnumHand hand) {
+        Minecraft mc = Minecraft.getMinecraft();
+        ItemStack stack = mc.player == null ? ItemStack.EMPTY : mc.player.getHeldItem(hand);
+        if (stack.getItem() instanceof ItemPlanningDocument) {
+            mc.displayGuiScreen(GuiPlanMap.forDocument(hand, stack));
+        }
+    }
+
+    @Override
+    public void openPlanBench(BlockPos pos) {
+        Minecraft.getMinecraft().displayGuiScreen(GuiPlanMap.forHolder(pos, true));
+    }
+
+    @Override
+    public void openSimulation(BlockPos pos) {
+        Minecraft.getMinecraft().displayGuiScreen(GuiPlanMap.forHolder(pos, false));
     }
 
     @Override

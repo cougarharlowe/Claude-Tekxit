@@ -3,9 +3,12 @@
 itemGroup.projectbench=Project Bench
 tile.projectbench.project_bench.name=Project Bench
 tile.projectbench.projection_bench.name=Projection Bench
+tile.projectbench.planning_bench.name=Planning Bench
+tile.projectbench.simulation_station.name=Simulation Station
 item.projectbench.surveyor.name=Surveyor's Tool
 item.projectbench.blank_blueprint.name=Blank Blueprint
 item.projectbench.blueprint.name=Blueprint
+item.projectbench.planning_document.name=Planning Document
 
 # gui - general
 projectbench.gui.x=X:

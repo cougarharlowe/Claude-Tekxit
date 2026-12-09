@@ -20,9 +20,12 @@ public final class ClientEvents {
     public static void registerModels(ModelRegistryEvent event) {
         model(Item.getItemFromBlock(ModContent.PROJECT_BENCH));
         model(Item.getItemFromBlock(ModContent.PROJECTION_BENCH));
+        model(Item.getItemFromBlock(ModContent.PLANNING_BENCH));
+        model(Item.getItemFromBlock(ModContent.SIMULATION_STATION));
         model(ModContent.SURVEYOR);
         model(ModContent.BLANK_BLUEPRINT);
         model(ModContent.BLUEPRINT);
+        model(ModContent.PLANNING_DOCUMENT);
     }
 
     private static void model(Item item) {
