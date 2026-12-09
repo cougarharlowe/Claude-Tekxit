@@ -9,17 +9,18 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.TextComponentString;
-import net.minecraft.util.text.TextFormatting;
+import net.minecraft.inventory.InventoryHelper;
+import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import tekxit.projectbench.survey.SurveyStore;
+import net.minecraftforge.items.IItemHandler;
+import tekxit.projectbench.GuiHandler;
+import tekxit.projectbench.ProjectBench;
 
 import javax.annotation.Nullable;
-import java.util.List;
 
 /**
- * The Project Bench. Stage 1: right-click lists the surveys saved in this world.
- * Stage 2 adds its screen (pick a survey, print blueprints), stage 3 the hologram above it.
+ * The Project Bench: pick a survey and print it to a Blueprint (costs a blank blueprint and basic
+ * circuits). Stage 3 adds the hologram above it, stage 4 the flow simulation.
  */
 public class BlockProjectBench extends Block {
 
@@ -45,16 +46,24 @@ public class BlockProjectBench extends Block {
     @Override
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand,
                                     EnumFacing facing, float hitX, float hitY, float hitZ) {
-        if (!world.isRemote && hand == EnumHand.MAIN_HAND) {
-            List<String> names = SurveyStore.list();
-            if (names.isEmpty()) {
-                player.sendMessage(new TextComponentString(TextFormatting.AQUA + "Project Bench: no surveys yet. "
-                        + TextFormatting.GRAY + "Mark a build with the Surveyor's Tool and save it."));
-            } else {
-                player.sendMessage(new TextComponentString(TextFormatting.AQUA + "Project Bench: " + names.size()
-                        + " saved survey" + (names.size() == 1 ? "" : "s") + ": " + TextFormatting.WHITE + String.join(", ", names)));
-            }
+        if (!world.isRemote) {
+            player.openGui(ProjectBench.instance, GuiHandler.BENCH, world, pos.getX(), pos.getY(), pos.getZ());
         }
         return true;
+    }
+
+    @Override
+    public void breakBlock(World world, BlockPos pos, IBlockState state) {
+        TileEntity te = world.getTileEntity(pos);
+        if (te instanceof TileProjectBench) {
+            IItemHandler inv = ((TileProjectBench) te).getInventory();
+            for (int i = 0; i < inv.getSlots(); i++) {
+                ItemStack stack = inv.getStackInSlot(i);
+                if (!stack.isEmpty()) {
+                    InventoryHelper.spawnItemStack(world, pos.getX(), pos.getY(), pos.getZ(), stack.copy());
+                }
+            }
+        }
+        super.breakBlock(world, pos, state);
     }
 }

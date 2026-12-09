@@ -12,9 +12,12 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Surveys live on the server, in the world's own folder: world/projectbench/surveys/NAME.pbs
@@ -24,7 +27,92 @@ public final class SurveyStore {
 
     public static final String EXTENSION = ".pbs";
 
+    /** Summaries and client copies, keyed by name, dropped when the file changes. */
+    private static final Map<String, Cached> CACHE = new HashMap<>();
+
+    private static final class Cached {
+        final long modified;
+        final SurveySummary summary;
+        byte[] clientBytes;
+
+        Cached(long modified, SurveySummary summary) {
+            this.modified = modified;
+            this.summary = summary;
+        }
+    }
+
     private SurveyStore() {
+    }
+
+    @Nullable
+    private static Cached cached(String name) {
+        File f = new File(folder(), name + EXTENSION);
+        if (!f.isFile()) {
+            CACHE.remove(name);
+            return null;
+        }
+        Cached c = CACHE.get(name);
+        if (c != null && c.modified == f.lastModified()) {
+            return c;
+        }
+        Survey s = load(name);
+        if (s == null) {
+            return null;
+        }
+        c = new Cached(f.lastModified(), SurveySummary.of(s));
+        CACHE.put(name, c);
+        return c;
+    }
+
+    @Nullable
+    public static SurveySummary summary(String name) {
+        Cached c = cached(name);
+        return c == null ? null : c.summary;
+    }
+
+    public static List<SurveySummary> summaries() {
+        List<SurveySummary> out = new ArrayList<>();
+        for (String n : list()) {
+            SurveySummary s = summary(n);
+            if (s != null) {
+                out.add(s);
+            }
+        }
+        return out;
+    }
+
+    /**
+     * The survey as players' games get it: compressed NBT without tile entity data, so chest
+     * contents inside a surveyed area never leave the server.
+     */
+    @Nullable
+    public static byte[] clientBytes(String name) {
+        Cached c = cached(name);
+        if (c == null) {
+            return null;
+        }
+        if (c.clientBytes == null) {
+            Survey s = load(name);
+            if (s == null) {
+                return null;
+            }
+            NBTTagCompound tag = s.writeToNBT();
+            tag.removeTag("Tiles");
+            try {
+                ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                CompressedStreamTools.writeCompressed(tag, bos);
+                c.clientBytes = bos.toByteArray();
+            } catch (IOException e) {
+                ProjectBench.LOGGER.error("Could not pack survey {}", name, e);
+                return null;
+            }
+        }
+        return c.clientBytes;
+    }
+
+    /** Forget everything cached; the next look reads the files again. */
+    public static void clearCache() {
+        CACHE.clear();
     }
 
     public static File folder() {

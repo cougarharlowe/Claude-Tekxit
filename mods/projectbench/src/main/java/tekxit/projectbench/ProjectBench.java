@@ -3,19 +3,24 @@ package tekxit.projectbench;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import tekxit.projectbench.network.PacketBenchPrint;
+import tekxit.projectbench.network.PacketBlueprintAction;
+import tekxit.projectbench.network.PacketRequestSurvey;
 import tekxit.projectbench.network.PacketSaveSurvey;
+import tekxit.projectbench.network.PacketSurveyList;
+import tekxit.projectbench.network.PacketSurveyPart;
+import tekxit.projectbench.survey.SurveyStore;
 
 /**
- * Project Bench: survey a build with the Surveyor's Tool, look at it and simulate its fluid flow
- * on the Project Bench hologram, and rebuild it elsewhere from a Blueprint shown as ghost blocks.
- *
- * Stage 1: the Surveyor's Tool (mark two corners, save every block in the box), the bench block
- * (lists saved surveys), blank blueprints and the recipes.
+ * Project Bench: survey a build with the Surveyor's Tool, print it to a Blueprint at the Project
+ * Bench, and rebuild it anywhere from the Blueprint's ghost blocks. Later stages add the hologram
+ * above the bench and the flow simulation.
  */
 @Mod(modid = Tags.MOD_ID, name = Tags.MOD_NAME, version = Tags.VERSION, acceptedMinecraftVersions = "[1.12.2]")
 public class ProjectBench {
@@ -24,12 +29,28 @@ public class ProjectBench {
 
     public static final SimpleNetworkWrapper NETWORK = NetworkRegistry.INSTANCE.newSimpleChannel(Tags.MOD_ID);
 
+    @Mod.Instance(Tags.MOD_ID)
+    public static ProjectBench instance;
+
     @SidedProxy(clientSide = "tekxit.projectbench.client.ClientProxy", serverSide = "tekxit.projectbench.CommonProxy")
     public static CommonProxy proxy;
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        NETWORK.registerMessage(PacketSaveSurvey.Handler.class, PacketSaveSurvey.class, 0, Side.SERVER);
+        int id = 0;
+        NETWORK.registerMessage(PacketSaveSurvey.Handler.class, PacketSaveSurvey.class, id++, Side.SERVER);
+        NETWORK.registerMessage(PacketBenchPrint.Handler.class, PacketBenchPrint.class, id++, Side.SERVER);
+        NETWORK.registerMessage(PacketRequestSurvey.Handler.class, PacketRequestSurvey.class, id++, Side.SERVER);
+        NETWORK.registerMessage(PacketBlueprintAction.Handler.class, PacketBlueprintAction.class, id++, Side.SERVER);
+        NETWORK.registerMessage(PacketSurveyList.Handler.class, PacketSurveyList.class, id++, Side.CLIENT);
+        NETWORK.registerMessage(PacketSurveyPart.Handler.class, PacketSurveyPart.class, id++, Side.CLIENT);
+        NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
+        proxy.preInit();
         LOGGER.info("{} {} loaded", Tags.MOD_NAME, Tags.VERSION);
+    }
+
+    @Mod.EventHandler
+    public void serverStopped(FMLServerStoppedEvent event) {
+        SurveyStore.clearCache();
     }
 }
