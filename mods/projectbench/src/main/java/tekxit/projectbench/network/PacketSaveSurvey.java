@@ -95,7 +95,7 @@ public class PacketSaveSurvey implements IMessage {
                 tell(player, TextFormatting.GREEN + "Saved survey \"" + name + "\": " + survey.sizeX + " x " + survey.sizeY + " x " + survey.sizeZ
                         + ", " + survey.countNonAir() + " blocks, " + survey.tiles.tagCount() + " machines and pipes, "
                         + survey.palette.size() + " kinds of block.");
-                ProjectBench.LOGGER.info("{} saved survey {} ({} blocks) in {} ms", player.getName(), name, survey.volume(), ms);
+                ProjectBench.LOGGER.info("{} saved survey {} ({} positions, {} blocks) in {} ms", player.getName(), name, survey.volume(), survey.countNonAir(), ms);
             } catch (Exception e) {
                 ProjectBench.LOGGER.error("Saving survey {} failed", name, e);
                 tell(player, TextFormatting.RED + "Saving failed: " + e.getMessage());
