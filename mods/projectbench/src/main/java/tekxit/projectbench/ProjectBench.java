@@ -58,6 +58,9 @@ public class ProjectBench {
         NETWORK.registerMessage(PacketProjectorSettings.Handler.class, PacketProjectorSettings.class, id++, Side.SERVER);
         NETWORK.registerMessage(PacketPlanUpdate.Handler.class, PacketPlanUpdate.class, id++, Side.SERVER);
         NETWORK.registerMessage(PacketPlacedPlans.Handler.class, PacketPlacedPlans.class, id++, Side.CLIENT);
+        NETWORK.registerMessage(tekxit.projectbench.network.PacketCapabilities.Handler.class, tekxit.projectbench.network.PacketCapabilities.class, id++, Side.CLIENT);
+        NETWORK.registerMessage(tekxit.projectbench.network.PacketUpload.Handler.class, tekxit.projectbench.network.PacketUpload.class, id++, Side.SERVER);
+        NETWORK.registerMessage(tekxit.projectbench.network.PacketDownload.Handler.class, tekxit.projectbench.network.PacketDownload.class, id++, Side.CLIENT);
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
         proxy.preInit();
         LOGGER.info("{} {} loaded", Tags.MOD_NAME, Tags.VERSION);

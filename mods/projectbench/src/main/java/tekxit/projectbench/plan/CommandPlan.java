@@ -19,7 +19,10 @@ import java.util.List;
  */
 public class CommandPlan extends CommandBase {
 
-    private static final List<String> SUB = Arrays.asList("list", "shown", "show", "hide", "layer", "progress", "next");
+    private static final List<String> SUB = Arrays.asList("list", "shown", "show", "hide", "layer", "progress", "next", "materials",
+            "save", "delete", "replace", "rotate", "flip", "download");
+    /** Anyone may use these; the rest need operator rights (level 2). */
+    private static final List<String> OPEN = Arrays.asList("list", "shown", "progress", "next", "materials", "download");
 
     @Override
     public String getName() {
@@ -28,12 +31,19 @@ public class CommandPlan extends CommandBase {
 
     @Override
     public String getUsage(ICommandSender sender) {
-        return "/pbplan list | shown | show <plan> [x y z] | hide <plan|all> | layer <plan> all|single|below [n] | progress <plan> | next <plan> [n]";
+        return "/pbplan list | shown | show <plan> [x y z] | hide <plan|all> | layer <plan> all|single|below [n] | progress <plan> | next <plan> [n]"
+                + " | materials <plan> | save <name> x1 y1 z1 x2 y2 z2 | delete <plan> | replace <plan> <from> <to> | rotate <plan> <up|down|north|south|east|west>"
+                + " | flip <plan> <up|north|west> | download <plan>";
     }
 
     @Override
     public int getRequiredPermissionLevel() {
-        return 2;
+        return 0;
+    }
+
+    @Override
+    public boolean checkPermission(MinecraftServer server, ICommandSender sender) {
+        return true;
     }
 
     private static void say(ICommandSender sender, String text) {
@@ -44,6 +54,9 @@ public class CommandPlan extends CommandBase {
     public void execute(MinecraftServer server, ICommandSender sender, String[] args) throws CommandException {
         if (args.length == 0) {
             throw new WrongUsageException(getUsage(sender));
+        }
+        if (!OPEN.contains(args[0]) && !sender.canUseCommand(2, getName())) {
+            throw new CommandException("commands.generic.permission");
         }
         try {
             switch (args[0]) {
@@ -111,6 +124,60 @@ public class CommandPlan extends CommandBase {
                     }
                     break;
                 }
+                case "materials": {
+                    need(args, 2, sender);
+                    java.util.Map<String, Integer> m = PlanControl.materials(args[1]);
+                    if (m.isEmpty()) {
+                        say(sender, args[1] + ": nothing left to place");
+                    }
+                    for (java.util.Map.Entry<String, Integer> e : m.entrySet()) {
+                        say(sender, e.getValue() + " x " + e.getKey());
+                    }
+                    break;
+                }
+                case "save": {
+                    need(args, 8, sender);
+                    if (!tekxit.projectbench.PBConfig.saveEnabled && !sender.canUseCommand(2, getName())) {
+                        throw new CommandException("Saving is turned off on this server");
+                    }
+                    BlockPos a = parseBlockPos(sender, args, 2, false);
+                    BlockPos b = parseBlockPos(sender, args, 5, false);
+                    tekxit.projectbench.survey.Survey s = PlanControl.save(args[1], sender.getEntityWorld(), a, b, sender.getName());
+                    say(sender, "Saved " + s.name + " (" + s.sizeX + " x " + s.sizeY + " x " + s.sizeZ + ", " + s.countNonAir() + " blocks)");
+                    break;
+                }
+                case "delete":
+                    need(args, 2, sender);
+                    PlanControl.delete(args[1]);
+                    say(sender, "Moved " + args[1] + " to surveys/removed/ (move it back to restore it)");
+                    break;
+                case "replace": {
+                    need(args, 4, sender);
+                    int n = PlanControl.replace(args[1], args[2], args[3]);
+                    say(sender, "Replaced " + n + " blocks in " + args[1]);
+                    break;
+                }
+                case "rotate":
+                case "flip": {
+                    need(args, 3, sender);
+                    net.minecraft.util.EnumFacing axis = net.minecraft.util.EnumFacing.byName(args[2].toLowerCase());
+                    if (axis == null) {
+                        throw new WrongUsageException("Axis is up, down, north, south, east or west");
+                    }
+                    String n = PlanControl.transform(args[1], args[0].equals("rotate"), axis);
+                    say(sender, "Saved the " + (args[0].equals("rotate") ? "turned" : "flipped") + " copy as " + n);
+                    break;
+                }
+                case "download": {
+                    need(args, 2, sender);
+                    if (!(sender instanceof net.minecraft.entity.player.EntityPlayerMP)) {
+                        throw new CommandException("Only a player can download");
+                    }
+                    String n = PlanControl.existing(args[1]);
+                    tekxit.projectbench.network.PacketDownload.send((net.minecraft.entity.player.EntityPlayerMP) sender, n, PlanControl.export(n));
+                    say(sender, "Sending " + n + ".schematic");
+                    break;
+                }
                 default:
                     throw new WrongUsageException(getUsage(sender));
             }
@@ -130,11 +197,17 @@ public class CommandPlan extends CommandBase {
         if (args.length == 1) {
             return getListOfStringsMatchingLastWord(args, SUB);
         }
-        if (args.length == 2 && !"list".equals(args[0]) && !"shown".equals(args[0])) {
+        if (args.length == 2 && !"list".equals(args[0]) && !"shown".equals(args[0]) && !"save".equals(args[0])) {
             return getListOfStringsMatchingLastWord(args, PlanControl.available());
         }
         if (args.length == 3 && "layer".equals(args[0])) {
             return getListOfStringsMatchingLastWord(args, "all", "single", "below");
+        }
+        if (args.length == 3 && ("rotate".equals(args[0]) || "flip".equals(args[0]))) {
+            return getListOfStringsMatchingLastWord(args, "up", "down", "north", "south", "east", "west");
+        }
+        if ("save".equals(args[0]) && args.length >= 3 && args.length <= 8) {
+            return getTabCompletionCoordinate(args, args.length <= 5 ? 2 : 5, target);
         }
         return Collections.emptyList();
     }

@@ -42,9 +42,33 @@ same way. What is shown is saved with the world (`data/projectbench_plans.dat`).
 | `progress(name)` | `{total, done, missing, wrong, wrongFacing, shouldBeEmpty, unloaded}` |
 | `next(name [, n])` | up to n cells still to do, bottom first: `{x, y, z, kind, block, meta}`, kind = place, replace, turn or dig |
 | `project(name)` | the bench's own small hologram |
+| `materials(name)` | `{["mod:block:meta"] = count}` still to place, e.g. to order from AE2 |
+| `save(name, x1, y1, z1, x2, y2, z2)` | survey a box into a new plan |
+| `rotate(name, axis)`, `flip(name, axis)` | a turned or flipped copy; returns its name |
+| `replace(name, from, to)` | swap a block everywhere in the plan |
 
 Errors come back as `nil, "message"`. `lua/plans.lua` is a ready-made program (`plans show brain`).
 Operators can do the same with `/pbplan list | shown | show | hide | layer | progress | next`.
+
+### Everything else from Schematica (0.8.0)
+
+- **Printer** (control screen button or the Toggle Printer key): places the blocks of every ghost in
+  reach from your inventory, facing the right way (Schematica's placement rules), copies sign text
+  and command block commands, swaps items into the allowed hotbar slots, and in creative can break
+  blocks in the way. Settings as in Schematica: placeDelay, timeout, placeDistance, placeInstantly,
+  destroyBlocks, destroyInstantly, placeAdjacent, swapSlots.
+- **Load** (Numpad /): pick a `.schematic` (Schematica, MCEdit, WorldEdit), a structure block `.nbt`
+  or a `.pbs` from `.minecraft/schematics`; it goes to the server and shows where you stand (or at its
+  own corner). Server limits: loadEnabled, playerQuotaKilobytes. Files dropped into the server's
+  `world/projectbench/surveys/` are imported too (originals go to `surveys/imported/`).
+- **Download**: `/pbplan download NAME` saves the plan as `NAME.schematic` in your schematics folder.
+- **Rotate around any axis and flip across any axis** (control screen, or `/pbplan rotate|flip`):
+  the turns that change blocks make a copy, `NAME_t1`, as Schematica changes its loaded copy.
+- **Commands** (Schematica's save, list, remove, replace, download): `/pbplan save NAME x1 y1 z1 x2 y2 z2`,
+  `list`, `delete` (moves to `surveys/removed/`), `replace NAME from to`, `download`, plus `materials`.
+- **Pick Block key** on a ghost block, **entities** (item frames, paintings, armour stands) kept in
+  surveys and schematic files, **renderDistance**, **extraAirBlocks**, the material list's sort
+  remembered, and the server's printerEnabled / saveEnabled / loadEnabled switches.
 
 ### Screens (Schematica layouts)
 
@@ -128,7 +152,9 @@ registry name + meta, one index per block, tile entity data with relative positi
 5. Editor: the refinery map page on the Planning Bench, drag and drop machines, draw pipes,
    undo, ready-made refinery plan. (0.5.0)
 5b. Plans in place: generated plans shown at their own coordinates for everyone, switched on and off
-   from ComputerCraft or /pbplan, with build progress and a next-blocks list for turtles. **(0.7.0, this)**
+   from ComputerCraft or /pbplan, with build progress and a next-blocks list for turtles. (0.7.0)
+5c. The rest of Schematica: printer, loading and downloading schematic files, every rotation and
+   flip, its commands, pick block, entities, its settings. **(0.8.0, this)**
 6. Import and export plans to the web refinery editor.
 7. Go live (only after the owner types OK in the project thread).
 

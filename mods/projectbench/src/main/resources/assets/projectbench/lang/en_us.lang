@@ -89,3 +89,15 @@ projectbench.key.left=Move blueprint left
 projectbench.key.right=Move blueprint right
 projectbench.key.up=Raise blueprint
 projectbench.key.down=Lower blueprint
+
+projectbench.key.printerToggle=Toggle Printer
+projectbench.key.pickBlock=Pick Block (from the ghost)
+projectbench.key.load=Load schematic
+projectbench.message.printer.on=Printer: ON
+projectbench.message.printer.off=Printer: OFF
+projectbench.message.printer.disabled=The printer is turned off on this server
+projectbench.message.save.disabled=Saving surveys is turned off on this server
+projectbench.gui.openFolder=Open folder
+projectbench.gui.load=Load
+projectbench.gui.load.title=Load a schematic (.schematic, .nbt, .pbs)
+projectbench.gui.load.folder=Folder: %s

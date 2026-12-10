@@ -97,7 +97,18 @@ public final class SurveyStore {
                 return null;
             }
             NBTTagCompound tag = s.writeToNBT();
-            tag.removeTag("Tiles");
+            // Only text the printer copies (signs, command blocks) goes to players; chest contents stay here.
+            net.minecraft.nbt.NBTTagList keep = new net.minecraft.nbt.NBTTagList();
+            net.minecraft.nbt.NBTTagList all = tag.getTagList("Tiles", net.minecraftforge.common.util.Constants.NBT.TAG_COMPOUND);
+            for (int i = 0; i < all.tagCount(); i++) {
+                NBTTagCompound t = all.getCompoundTagAt(i);
+                String id = t.getString("id");
+                if (id.equals("minecraft:sign") || id.endsWith("command_block")) {
+                    keep.appendTag(t);
+                }
+            }
+            tag.setTag("Tiles", keep);
+            tag.removeTag("Entities");
             try {
                 ByteArrayOutputStream bos = new ByteArrayOutputStream();
                 CompressedStreamTools.writeCompressed(tag, bos);
@@ -182,7 +193,41 @@ public final class SurveyStore {
         }
     }
 
+    /**
+     * Schematica, MCEdit, WorldEdit or structure block files dropped into the surveys folder become
+     * plans; the originals move to surveys/imported/.
+     */
+    private static void importDropped() {
+        File[] dropped = folder().listFiles((dir, n) -> n.toLowerCase().endsWith(".schematic") || n.toLowerCase().endsWith(".nbt"));
+        if (dropped == null) {
+            return;
+        }
+        for (File f : dropped) {
+            String name = cleanName(f.getName().replaceFirst("(?i)\\.(schematic|nbt)$", ""));
+            if (name == null) {
+                continue;
+            }
+            try {
+                byte[] bytes = java.nio.file.Files.readAllBytes(f.toPath());
+                Survey s = SchematicFormats.readFile(bytes, name);
+                if (exists(name)) {
+                    continue;
+                }
+                save(s);
+                File dir = new File(folder(), "imported");
+                dir.mkdirs();
+                if (!f.renameTo(new File(dir, f.getName()))) {
+                    ProjectBench.LOGGER.warn("Imported {} but could not move it to {}", f, dir);
+                }
+                ProjectBench.LOGGER.info("Imported {} as plan {} ({} x {} x {})", f.getName(), name, s.sizeX, s.sizeY, s.sizeZ);
+            } catch (IOException | RuntimeException e) {
+                ProjectBench.LOGGER.error("Could not import {}", f, e);
+            }
+        }
+    }
+
     public static List<String> list() {
+        importDropped();
         List<String> names = new ArrayList<>();
         File[] files = folder().listFiles((dir, n) -> n.endsWith(EXTENSION));
         if (files != null) {

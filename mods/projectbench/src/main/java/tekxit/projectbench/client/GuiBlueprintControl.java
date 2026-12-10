@@ -22,8 +22,11 @@ import tekxit.projectbench.survey.Placement;
 public class GuiBlueprintControl extends GuiScreenBase {
 
     private static final String[] LAYER_MODES = {"projectbench.gui.all", "projectbench.gui.layers", "projectbench.gui.below"};
-    private static final String[] FLIP_AXES = {"projectbench.gui.west", "projectbench.gui.north"};
-    private static final String[] ROTATE_AXES = {"projectbench.gui.up", "projectbench.gui.down"};
+    private static final String[] FLIP_AXES = {"projectbench.gui.west", "projectbench.gui.north", "projectbench.gui.up"};
+    private static final String[] ROTATE_AXES = {"projectbench.gui.up", "projectbench.gui.down", "projectbench.gui.north",
+            "projectbench.gui.south", "projectbench.gui.west", "projectbench.gui.east"};
+    private static final net.minecraft.util.EnumFacing[] ROTATE_FACING = {null, null, net.minecraft.util.EnumFacing.NORTH,
+            net.minecraft.util.EnumFacing.SOUTH, net.minecraft.util.EnumFacing.WEST, net.minecraft.util.EnumFacing.EAST};
 
     private static int flipAxis;
     private static int rotateAxis;
@@ -85,8 +88,9 @@ public class GuiBlueprintControl extends GuiScreenBase {
         btnRotateDirection = add(new GuiButton(id++, width - 180, height - 30, 80, 20, I18n.format(ROTATE_AXES[rotateAxis])));
         btnRotate = add(new GuiUnicodeGlyphButton(id++, width - 90, height - 30, 80, 20, " " + I18n.format("projectbench.gui.rotate"), "↻", 2.0f));
         btnMaterials = add(new GuiButton(id++, 10, height - 70, 80, 20, strMaterials));
-        btnPrint = add(new GuiButton(id++, 10, height - 30, 80, 20, I18n.format("projectbench.gui.off")));
-        btnPrint.enabled = false; // The printer is planned for later.
+        btnPrint = add(new GuiButton(id++, 10, height - 30, 80, 20, I18n.format(
+                tekxit.projectbench.client.printer.Printer.isPrinting() ? "projectbench.gui.on" : "projectbench.gui.off")));
+        btnPrint.enabled = tekxit.projectbench.client.printer.Printer.allowedByServer;
 
         for (GuiNumericField f : new GuiNumericField[]{numericX, numericY, numericZ}) {
             f.setMinimum(-30000000);
@@ -157,6 +161,9 @@ public class GuiBlueprintControl extends GuiScreenBase {
         }
         if (guiButton.id == numericX.id || guiButton.id == numericY.id || guiButton.id == numericZ.id) {
             sendAnchor();
+        } else if (guiButton.id == btnPrint.id) {
+            boolean on = tekxit.projectbench.client.printer.Printer.toggle();
+            btnPrint.displayString = I18n.format(on ? "projectbench.gui.on" : "projectbench.gui.off");
         } else if (guiButton.id == btnUnload.id) {
             KeyHandler.send(Action.REMOVE, 0);
             mc.displayGuiScreen(parentScreen);
@@ -176,14 +183,23 @@ public class GuiBlueprintControl extends GuiScreenBase {
             flipAxis = (flipAxis + 1) % FLIP_AXES.length;
             guiButton.displayString = I18n.format(FLIP_AXES[flipAxis]);
         } else if (guiButton.id == btnFlip.id) {
-            KeyHandler.send(Action.FLIP, flipAxis);
+            if (flipAxis == 2) {
+                KeyHandler.send(Action.TRANSFORM, 1, net.minecraft.util.EnumFacing.UP.getIndex(), 0);
+            } else {
+                KeyHandler.send(Action.FLIP, flipAxis);
+            }
         } else if (guiButton.id == btnRotateDirection.id) {
             rotateAxis = (rotateAxis + 1) % ROTATE_AXES.length;
             guiButton.displayString = I18n.format(ROTATE_AXES[rotateAxis]);
         } else if (guiButton.id == btnRotate.id) {
             // Holding Shift turns the other way, as in Schematica.
             boolean reverse = isShiftKeyDown() ^ rotateAxis == 1;
-            KeyHandler.send(Action.ROTATE, reverse ? -1 : 1);
+            if (ROTATE_FACING[rotateAxis] != null) {
+                net.minecraft.util.EnumFacing f = ROTATE_FACING[rotateAxis];
+                KeyHandler.send(Action.TRANSFORM, 0, (isShiftKeyDown() ? f.getOpposite() : f).getIndex(), 0);
+            } else {
+                KeyHandler.send(Action.ROTATE, reverse ? -1 : 1);
+            }
         } else if (guiButton.id == btnMaterials.id) {
             mc.displayGuiScreen(new GuiBlueprintMaterials(this));
         }

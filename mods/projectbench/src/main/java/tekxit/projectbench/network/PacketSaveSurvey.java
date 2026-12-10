@@ -50,6 +50,10 @@ public class PacketSaveSurvey implements IMessage {
         }
 
         private static void save(EntityPlayerMP player, String rawName) {
+            if (!tekxit.projectbench.PBConfig.saveEnabled && !player.canUseCommand(2, "")) {
+                player.sendMessage(new net.minecraft.util.text.TextComponentTranslation("projectbench.message.save.disabled"));
+                return;
+            }
             ItemStack stack = player.getHeldItemMainhand();
             if (!(stack.getItem() instanceof ItemSurveyor)) {
                 tell(player, TextFormatting.RED + "Hold the Surveyor's Tool in your main hand.");

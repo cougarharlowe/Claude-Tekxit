@@ -137,7 +137,7 @@ public final class MaterialList {
     }
 
     @SuppressWarnings("deprecation")
-    private static ItemStack itemFor(IBlockState state) {
+    public static ItemStack itemFor(IBlockState state) {
         Block b = state.getBlock();
         if (b == Blocks.AIR) {
             return ItemStack.EMPTY;

@@ -82,6 +82,27 @@ public class ClientProxy extends CommonProxy {
         Minecraft.getMinecraft().addScheduledTask(() -> ClientSurveyCache.receive(part));
     }
 
+    /** What the server allows: save, load (upload). The printer keeps its own flag. */
+    public static boolean canSave = true;
+    public static boolean canLoad = true;
+
+    @Override
+    public void handleCapabilities(tekxit.projectbench.network.PacketCapabilities caps) {
+        Minecraft.getMinecraft().addScheduledTask(() -> {
+            tekxit.projectbench.client.printer.Printer.allowedByServer = caps.printer;
+            if (!caps.printer) {
+                tekxit.projectbench.client.printer.Printer.setPrinting(false);
+            }
+            canSave = caps.save;
+            canLoad = caps.load;
+        });
+    }
+
+    @Override
+    public void handleDownload(String name, byte[] data) {
+        Minecraft.getMinecraft().addScheduledTask(() -> SchematicFiles.saveDownload(name, data));
+    }
+
     @Override
     public void handlePlacedPlans(List<PlacedPlan> plans) {
         Minecraft.getMinecraft().addScheduledTask(() -> {

@@ -33,11 +33,16 @@ import java.util.Map;
  * pb.next("brain", 16)           -- up to 16 cells still to do: {x, y, z, kind, block, meta}
  * pb.hide("brain")   pb.hideAll()
  * pb.project("brain")            -- the bench's own small hologram
+ * pb.materials("brain")          -- {["mod:block:meta"] = count} still to place, for an AE2 order
+ * pb.save("room", x1,y1,z1, x2,y2,z2) -- survey a box in the world into a plan
+ * pb.rotate("brain", "north")    -- turned copy (any axis); pb.flip("brain", "up") flipped copy; both return the new name
+ * pb.replace("brain", "minecraft:glass", "chisel:glass:8") -- swap a block everywhere in the plan
  * </pre>
  */
 public class ProjectionPeripheral implements IPeripheral {
 
-    private static final String[] METHODS = {"list", "info", "show", "hide", "hideAll", "shown", "layer", "progress", "next", "project"};
+    private static final String[] METHODS = {"list", "info", "show", "hide", "hideAll", "shown", "layer", "progress", "next", "project",
+            "materials", "save", "rotate", "flip", "replace"};
 
     private final TileProjectionBench bench;
 
@@ -193,6 +198,42 @@ public class ProjectionPeripheral implements IPeripheral {
                     bench.apply(TileProjectionBench.Setting.ON, 1, "");
                     return true;
                 }));
+            }
+            case 10: {
+                String name = str(a, 0);
+                return context.executeMainThreadTask(() -> run(() -> {
+                    Map<Object, Object> t = new HashMap<>();
+                    t.putAll(PlanControl.materials(name));
+                    return t;
+                }));
+            }
+            case 11: {
+                String name = str(a, 0);
+                BlockPos p1 = new BlockPos(num(a, 1), num(a, 2), num(a, 3));
+                BlockPos p2 = new BlockPos(num(a, 4), num(a, 5), num(a, 6));
+                return context.executeMainThreadTask(() -> run(() -> {
+                    if (bench.getWorld() == null) {
+                        throw new PlanControl.PlanException("The bench is not in a world");
+                    }
+                    Survey s = PlanControl.save(name, bench.getWorld(), p1, p2, "computer");
+                    return s.countNonAir();
+                }));
+            }
+            case 12:
+            case 13: {
+                String name = str(a, 0);
+                net.minecraft.util.EnumFacing axis = net.minecraft.util.EnumFacing.byName(str(a, 1).toLowerCase());
+                if (axis == null) {
+                    throw new LuaException("bad argument #2 (expected up, down, north, south, east or west)");
+                }
+                boolean rotate = method == 12;
+                return context.executeMainThreadTask(() -> run(() -> PlanControl.transform(name, rotate, axis)));
+            }
+            case 14: {
+                String name = str(a, 0);
+                String from = str(a, 1);
+                String to = str(a, 2);
+                return context.executeMainThreadTask(() -> run(() -> PlanControl.replace(name, from, to)));
             }
             default:
                 return null;

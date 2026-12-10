@@ -175,6 +175,53 @@ public class ItemBlueprint extends Item {
         player.sendStatusMessage(new TextComponentString(zAxis ? "Blueprint flipped north-south" : "Blueprint flipped east-west"), true);
     }
 
+    /**
+     * Schematica's rotate around a horizontal axis and flip up-down: these change the blocks, not
+     * just where they go, so the blueprint gets a turned copy of its survey (NAME_t1, NAME_t2...).
+     */
+    public static void transformSurvey(ItemStack stack, EntityPlayer player, boolean rotate, EnumFacing axis) {
+        String name = getSurveyName(stack);
+        if (name == null || !isPlaced(stack)) {
+            return;
+        }
+        tekxit.projectbench.survey.Survey s = tekxit.projectbench.survey.SurveyStore.load(name);
+        if (s == null) {
+            player.sendStatusMessage(new TextComponentString("Survey " + name + " could not be read"), true);
+            return;
+        }
+        tekxit.projectbench.survey.Survey t = rotate ? tekxit.projectbench.survey.SurveyTransform.rotate(s, axis)
+                : tekxit.projectbench.survey.SurveyTransform.flip(s, axis);
+        String base = name.replaceFirst("_t[0-9]+$", "");
+        if (base.length() > 42) {
+            base = base.substring(0, 42);
+        }
+        String newName = null;
+        for (int i = 1; i < 1000; i++) {
+            String n = base + "_t" + i;
+            if (!tekxit.projectbench.survey.SurveyStore.exists(n)) {
+                newName = n;
+                break;
+            }
+        }
+        if (newName == null) {
+            return;
+        }
+        t.name = newName;
+        t.author = player.getName();
+        try {
+            tekxit.projectbench.survey.SurveyStore.save(t);
+        } catch (java.io.IOException e) {
+            player.sendStatusMessage(new TextComponentString("Could not save the turned copy: " + e.getMessage()), true);
+            return;
+        }
+        NBTTagCompound tag = stack.getTagCompound();
+        tag.setString(SURVEY, newName);
+        if (tag.getInteger(LAYER) >= t.sizeY) {
+            tag.setInteger(LAYER, t.sizeY - 1);
+        }
+        player.sendStatusMessage(new TextComponentString((rotate ? "Turned around " : "Flipped across ") + axis.getName() + ": now " + newName), true);
+    }
+
     public static void toggleMirror(ItemStack stack, EntityPlayer player) {
         flip(stack, player, false);
     }

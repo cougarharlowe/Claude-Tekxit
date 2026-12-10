@@ -55,7 +55,16 @@ public class GuiBlueprintMaterials extends GuiScreenBase {
         }
     }
 
-    private static Sort sortType = Sort.NAME_ASC;
+    private static Sort sortType = savedSort();
+
+    private static Sort savedSort() {
+        for (Sort s : Sort.values()) {
+            if (s.name().equalsIgnoreCase(tekxit.projectbench.PBConfig.sortType)) {
+                return s;
+            }
+        }
+        return Sort.NAME_ASC;
+    }
 
     private Slot slot;
     private GuiUnicodeGlyphButton btnSort;
@@ -117,6 +126,8 @@ public class GuiBlueprintMaterials extends GuiScreenBase {
         if (guiButton.id == btnSort.id) {
             Sort[] all = Sort.values();
             sortType = all[(sortType.ordinal() + 1) % all.length];
+            tekxit.projectbench.PBConfig.sortType = sortType.name();
+            tekxit.projectbench.PBConfig.save();
             sort();
             btnSort.displayString = " " + I18n.format("projectbench.gui.sortby", I18n.format("projectbench.gui.sort." + sortType.label));
             btnSort.glyph = sortType.glyph;

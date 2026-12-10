@@ -43,6 +43,9 @@ public final class KeyHandler {
     private static KeyBinding right;
     private static KeyBinding up;
     private static KeyBinding down;
+    private static KeyBinding printerToggle;
+    private static KeyBinding pickBlock;
+    private static KeyBinding load;
 
     private KeyHandler() {
     }
@@ -61,6 +64,9 @@ public final class KeyHandler {
         right = key("right", Keyboard.KEY_NONE);
         up = key("up", Keyboard.KEY_NONE);
         down = key("down", Keyboard.KEY_NONE);
+        printerToggle = key("printerToggle", Keyboard.KEY_NONE);
+        pickBlock = key("pickBlock", Keyboard.KEY_NONE);
+        load = key("load", Keyboard.KEY_DIVIDE);
     }
 
     private static KeyBinding key(String name, int code) {
@@ -135,6 +141,15 @@ public final class KeyHandler {
         }
         while (down.isPressed()) {
             nudge(placed, EnumFacing.DOWN);
+        }
+        while (printerToggle.isPressed()) {
+            tekxit.projectbench.client.printer.Printer.toggle();
+        }
+        while (pickBlock.isPressed()) {
+            PickBlock.pick(mc);
+        }
+        while (load.isPressed()) {
+            mc.displayGuiScreen(new GuiSchematicLoad(null));
         }
     }
 

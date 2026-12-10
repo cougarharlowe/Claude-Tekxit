@@ -227,7 +227,7 @@ public final class PlanControl {
     @Nullable
     private static String classify(World w, BlockPos at, IBlockState want, @Nullable Progress r) {
         boolean wantAir = want.getBlock() == Blocks.AIR;
-        boolean isAir = w.isAirBlock(at);
+        boolean isAir = w.isAirBlock(at) || tekxit.projectbench.PBConfig.isExtraAirBlock(w.getBlockState(at).getBlock());
         String kind = null;
         if (isAir) {
             if (!wantAir) {
@@ -297,6 +297,161 @@ public final class PlanControl {
         return out;
     }
 
+    /** Blocks still to place (empty cells and wrong blocks) in the whole shown plan, by "mod:block:meta", from loaded chunks. */
+    public static Map<String, Integer> materials(String raw) throws PlanException {
+        String name = existing(raw);
+        PlacedPlan p = data().get(name);
+        if (p == null) {
+            throw new PlanException("Plan '" + name + "' is not shown");
+        }
+        Survey s = survey(name);
+        World w = world(p.dimension);
+        Map<String, Integer> out = new java.util.TreeMap<>();
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int y = 0; y < s.sizeY; y++) {
+            for (int z = 0; z < s.sizeZ; z++) {
+                for (int x = 0; x < s.sizeX; x++) {
+                    IBlockState want = s.getState(x, y, z);
+                    if (Survey.isIgnored(want) || want.getBlock() == Blocks.AIR) {
+                        continue;
+                    }
+                    at.setPos(p.anchor.getX() + x, p.anchor.getY() + y, p.anchor.getZ() + z);
+                    if (!w.isBlockLoaded(at)) {
+                        continue;
+                    }
+                    String kind = classify(w, at, want, null);
+                    if ("place".equals(kind) || "replace".equals(kind)) {
+                        out.merge(nameOf(want) + ":" + want.getBlock().getMetaFromState(want), 1, Integer::sum);
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Survey a box in the world into a plan (Schematica's /schematicaSave). */
+    public static Survey save(String raw, World world, BlockPos a, BlockPos b, String author) throws PlanException {
+        String name = SurveyStore.cleanName(raw);
+        if (name == null) {
+            throw new PlanException("That name can't be used");
+        }
+        int sx = Math.abs(a.getX() - b.getX()) + 1;
+        int sy = Math.abs(a.getY() - b.getY()) + 1;
+        int sz = Math.abs(a.getZ() - b.getZ()) + 1;
+        if (Math.max(sx, Math.max(sy, sz)) > tekxit.projectbench.PBConfig.maxSurveySide || (long) sx * sy * sz > tekxit.projectbench.PBConfig.maxSurveyVolume) {
+            throw new PlanException("Too big: " + sx + " x " + sy + " x " + sz + " (limits in the Project Bench config)");
+        }
+        Survey s = Survey.capture(world, a, b, name, author);
+        try {
+            SurveyStore.save(s);
+        } catch (java.io.IOException e) {
+            throw new PlanException("Could not save: " + e.getMessage());
+        }
+        return s;
+    }
+
+    /** Move a plan's file into surveys/removed/ (nothing is deleted; move it back to restore). */
+    public static void delete(String raw) throws PlanException {
+        String name = existing(raw);
+        hide(name);
+        java.io.File from = new java.io.File(SurveyStore.folder(), name + SurveyStore.EXTENSION);
+        java.io.File dir = new java.io.File(SurveyStore.folder(), "removed");
+        dir.mkdirs();
+        java.io.File to = new java.io.File(dir, name + "-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss").format(new java.util.Date()) + SurveyStore.EXTENSION);
+        if (!from.renameTo(to)) {
+            throw new PlanException("Could not move " + from + " to " + to);
+        }
+        SurveyStore.clearCache();
+    }
+
+    /** Swap every "from" block for "to" in a plan (Schematica's /schematicaReplace). Blocks as mod:block or mod:block:meta. */
+    @SuppressWarnings("deprecation")
+    public static int replace(String raw, String from, String to) throws PlanException {
+        String name = existing(raw);
+        Survey s = survey(name);
+        IBlockState toState = parseState(to);
+        String[] f = from.split(":");
+        net.minecraft.block.Block fromBlock = net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS.getValue(new ResourceLocation(f[0] + ":" + (f.length > 1 ? f[1] : "")));
+        if (fromBlock == null) {
+            throw new PlanException("Unknown block " + from);
+        }
+        int fromMeta = f.length > 2 ? Integer.parseInt(f[2]) : -1;
+        boolean[] hit = new boolean[s.palette.size()];
+        for (int i = 0; i < hit.length; i++) {
+            IBlockState st = s.palette.get(i);
+            hit[i] = st.getBlock() == fromBlock && (fromMeta < 0 || st.getBlock().getMetaFromState(st) == fromMeta);
+        }
+        int idx = s.palette.indexOf(toState);
+        if (idx < 0) {
+            idx = s.palette.size();
+            s.palette.add(toState);
+        }
+        int n = 0;
+        for (int i = 0; i < s.blocks.length; i++) {
+            if (s.blocks[i] < hit.length && hit[s.blocks[i]]) {
+                s.blocks[i] = idx;
+                n++;
+            }
+        }
+        if (n > 0) {
+            try {
+                SurveyStore.save(s);
+            } catch (java.io.IOException e) {
+                throw new PlanException("Could not save: " + e.getMessage());
+            }
+            SURVEYS.remove(name);
+        }
+        return n;
+    }
+
+    @SuppressWarnings("deprecation")
+    public static IBlockState parseState(String text) throws PlanException {
+        String[] p = text.split(":");
+        String id = p.length == 1 ? "minecraft:" + p[0] : p[0] + ":" + p[1];
+        net.minecraft.block.Block b = net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS.getValue(new ResourceLocation(id));
+        if (b == null || (b == Blocks.AIR && !id.equals("minecraft:air"))) {
+            throw new PlanException("Unknown block " + text);
+        }
+        try {
+            return p.length > 2 ? b.getStateFromMeta(Integer.parseInt(p[2])) : b.getDefaultState();
+        } catch (NumberFormatException e) {
+            throw new PlanException("Bad meta in " + text);
+        }
+    }
+
+    /** A turned or flipped copy of a plan, saved as NAME_tN; returns the new name. */
+    public static String transform(String raw, boolean rotate, net.minecraft.util.EnumFacing axis) throws PlanException {
+        String name = existing(raw);
+        Survey t = rotate ? tekxit.projectbench.survey.SurveyTransform.rotate(survey(name), axis)
+                : tekxit.projectbench.survey.SurveyTransform.flip(survey(name), axis);
+        String base = name.replaceFirst("_t[0-9]+$", "");
+        if (base.length() > 42) {
+            base = base.substring(0, 42);
+        }
+        for (int i = 1; i < 1000; i++) {
+            String n = base + "_t" + i;
+            if (!SurveyStore.exists(n)) {
+                t.name = n;
+                try {
+                    SurveyStore.save(t);
+                } catch (java.io.IOException e) {
+                    throw new PlanException("Could not save: " + e.getMessage());
+                }
+                return n;
+            }
+        }
+        throw new PlanException("Too many turned copies of " + name);
+    }
+
+    /** The plan as a Schematica ".schematic" file. */
+    public static byte[] export(String raw) throws PlanException {
+        try {
+            return tekxit.projectbench.survey.SchematicFormats.writeAlpha(survey(existing(raw)));
+        } catch (java.io.IOException e) {
+            throw new PlanException("Could not write: " + e.getMessage());
+        }
+    }
+
     // ------------------------------------------------------------------ keeping players' games up to date
 
     public static void syncAll() {
@@ -314,6 +469,7 @@ public final class PlanControl {
             MinecraftServer s = FMLCommonHandler.instance().getMinecraftServerInstance();
             if (s != null) {
                 ProjectBench.NETWORK.sendTo(new PacketPlacedPlans(PlacedPlans.get(s.getWorld(0)).snapshot()), (EntityPlayerMP) event.player);
+                ProjectBench.NETWORK.sendTo(new tekxit.projectbench.network.PacketCapabilities(), (EntityPlayerMP) event.player);
             }
         }
     }

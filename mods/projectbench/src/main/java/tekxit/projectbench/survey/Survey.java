@@ -41,6 +41,8 @@ public class Survey {
     public final List<IBlockState> palette = new ArrayList<>();
     public int[] blocks = new int[0];
     public NBTTagList tiles = new NBTTagList();
+    /** Entities (item frames, paintings, armour stands...) with Pos relative to the low corner, as Schematica keeps them. */
+    public NBTTagList entities = new NBTTagList();
     /** Registry names that did not exist when this survey was loaded (mod removed or renamed). */
     public final Set<String> missingBlocks = new LinkedHashSet<>();
 
@@ -89,7 +91,51 @@ public class Survey {
                 }
             }
         }
+        // Entities that belong to a build (not players), positions relative to the box.
+        net.minecraft.util.math.AxisAlignedBB box = new net.minecraft.util.math.AxisAlignedBB(min, max.add(1, 1, 1));
+        for (net.minecraft.entity.Entity e : world.getEntitiesWithinAABBExcludingEntity(null, box)) {
+            if (e instanceof net.minecraft.entity.player.EntityPlayer) {
+                continue;
+            }
+            try {
+                NBTTagCompound tag = new NBTTagCompound();
+                if (e.writeToNBTOptional(tag)) {
+                    NBTTagList pos = new NBTTagList();
+                    pos.appendTag(new net.minecraft.nbt.NBTTagDouble(e.posX - min.getX()));
+                    pos.appendTag(new net.minecraft.nbt.NBTTagDouble(e.posY - min.getY()));
+                    pos.appendTag(new net.minecraft.nbt.NBTTagDouble(e.posZ - min.getZ()));
+                    tag.setTag("Pos", pos);
+                    if (e instanceof net.minecraft.entity.EntityHanging) {
+                        BlockPos hp = ((net.minecraft.entity.EntityHanging) e).getHangingPosition();
+                        tag.setInteger("TileX", hp.getX() - min.getX());
+                        tag.setInteger("TileY", hp.getY() - min.getY());
+                        tag.setInteger("TileZ", hp.getZ() - min.getZ());
+                    }
+                    tag.removeTag("UUIDMost");
+                    tag.removeTag("UUIDLeast");
+                    s.entities.appendTag(tag);
+                }
+            } catch (RuntimeException ex) {
+                // skip an entity that can't save itself
+            }
+        }
         return s;
+    }
+
+    private transient Map<Integer, NBTTagCompound> tileIndex;
+
+    /** The tile entity data saved for the block at (x, y, z), or null. */
+    @javax.annotation.Nullable
+    public NBTTagCompound tileAt(int x, int y, int z) {
+        if (tileIndex == null) {
+            Map<Integer, NBTTagCompound> m = new HashMap<>();
+            for (int i = 0; i < tiles.tagCount(); i++) {
+                NBTTagCompound t = tiles.getCompoundTagAt(i);
+                m.put(index(t.getInteger("x"), t.getInteger("y"), t.getInteger("z")), t);
+            }
+            tileIndex = m;
+        }
+        return tileIndex.get(index(x, y, z));
     }
 
     public int index(int x, int y, int z) {
@@ -149,6 +195,7 @@ public class Survey {
         tag.setTag("Palette", pal);
         tag.setIntArray("Blocks", blocks);
         tag.setTag("Tiles", tiles);
+        tag.setTag("Entities", entities);
         return tag;
     }
 
@@ -186,6 +233,7 @@ public class Survey {
             }
         }
         s.tiles = tag.getTagList("Tiles", Constants.NBT.TAG_COMPOUND);
+        s.entities = tag.getTagList("Entities", Constants.NBT.TAG_COMPOUND);
         return s;
     }
 }

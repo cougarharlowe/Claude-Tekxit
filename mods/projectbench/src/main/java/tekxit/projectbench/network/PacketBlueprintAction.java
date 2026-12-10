@@ -13,7 +13,7 @@ import tekxit.projectbench.item.ItemBlueprint;
 /** Client to server: adjust the blueprint in the main hand (the control screen and keys send these). */
 public class PacketBlueprintAction implements IMessage {
 
-    public enum Action { ROTATE, MIRROR, NUDGE, LAYER_UP, LAYER_DOWN, LAYER_ALL, REMOVE, SET_ANCHOR, SET_LAYER, LAYER_MODE, TOGGLE_HIDE, FLIP }
+    public enum Action { ROTATE, MIRROR, NUDGE, LAYER_UP, LAYER_DOWN, LAYER_ALL, REMOVE, SET_ANCHOR, SET_LAYER, LAYER_MODE, TOGGLE_HIDE, FLIP, TRANSFORM }
 
     private Action action = Action.ROTATE;
     private int a;
@@ -96,6 +96,11 @@ public class PacketBlueprintAction implements IMessage {
                         break;
                     case TOGGLE_HIDE:
                         ItemBlueprint.toggleHidden(stack, player);
+                        break;
+                    case TRANSFORM:
+                        if (msg.b >= 0 && msg.b < 6) {
+                            ItemBlueprint.transformSurvey(stack, player, msg.a == 0, EnumFacing.byIndex(msg.b));
+                        }
                         break;
                     case REMOVE:
                         ItemBlueprint.remove(stack, player);

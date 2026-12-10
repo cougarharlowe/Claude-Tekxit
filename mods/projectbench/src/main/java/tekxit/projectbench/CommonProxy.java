@@ -49,4 +49,10 @@ public class CommonProxy {
 
     public void handlePlacedPlans(List<PlacedPlan> plans) {
     }
+
+    public void handleCapabilities(tekxit.projectbench.network.PacketCapabilities caps) {
+    }
+
+    public void handleDownload(String name, byte[] data) {
+    }
 }

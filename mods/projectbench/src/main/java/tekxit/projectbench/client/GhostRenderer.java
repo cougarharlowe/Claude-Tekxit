@@ -89,7 +89,7 @@ public final class GhostRenderer {
             this.layer = layer;
         }
 
-        boolean showLayer(int y) {
+        public boolean showLayer(int y) {
             switch (layerMode) {
                 case ItemBlueprint.LAYERS_SINGLE:
                     return y == layer;
@@ -295,7 +295,7 @@ public final class GhostRenderer {
                         continue;
                     }
                     IBlockState have = world.getBlockState(wp);
-                    boolean mcAir = world.isAirBlock(wp);
+                    boolean mcAir = world.isAirBlock(wp) || PBConfig.isExtraAirBlock(have.getBlock());
                     int type = 0;
                     if (!mcAir && air[idx]) {
                         extra++;
@@ -519,9 +519,11 @@ public final class GhostRenderer {
                 continue;
             }
             BlockPos a = g.placement.anchor;
-            double cx = a.getX() + g.placement.worldSizeX() / 2.0D - px;
-            double cz = a.getZ() + g.placement.worldSizeZ() / 2.0D - pz;
-            if (cx * cx + cz * cz > MAX_DISTANCE * MAX_DISTANCE) {
+            // Distance from the player to the nearest edge of the box, so big plans show while you're inside them.
+            double cx = Math.max(0.0D, Math.max(a.getX() - px, px - (a.getX() + g.placement.worldSizeX())));
+            double cz = Math.max(0.0D, Math.max(a.getZ() - pz, pz - (a.getZ() + g.placement.worldSizeZ())));
+            double maxDistance = Math.min(MAX_DISTANCE, PBConfig.renderDistance * 16.0D);
+            if (cx * cx + cz * cz > maxDistance * maxDistance) {
                 continue;
             }
             GlStateManager.pushMatrix();

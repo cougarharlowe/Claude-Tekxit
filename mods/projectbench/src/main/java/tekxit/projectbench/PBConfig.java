@@ -42,6 +42,79 @@ public class PBConfig {
     @Config.Comment("Blueprint lines on the F3 screen (Schematica's 'showDebugInfo').")
     public static boolean showDebugInfo = true;
 
+    @Config.Comment("How far away ghost blocks are drawn, in chunks (Schematica's 'renderDistance').")
+    @Config.RangeInt(min = 2, max = 32)
+    public static int renderDistance = 16;
+
+    @Config.Comment("Blocks counted as air when comparing a build with its plan, e.g. 'minecraft:tallgrass' (Schematica's 'extraAirBlocks').")
+    public static String[] extraAirBlocks = {};
+
+    @Config.Comment("Material list sort: NAME_ASC, NAME_DESC, SIZE_ASC or SIZE_DESC; remembered between sessions.")
+    public static String sortType = "";
+
+    @Config.Comment("Printer: ticks between placements (Schematica's 'placeDelay').")
+    @Config.RangeInt(min = 0, max = 20)
+    public static int placeDelay = 1;
+
+    @Config.Comment("Printer: ticks before the same block is tried again (Schematica's 'timeout').")
+    @Config.RangeInt(min = 0, max = 100)
+    public static int timeout = 10;
+
+    @Config.Comment("Printer: how far around you it works, in blocks (Schematica's 'placeDistance').")
+    @Config.RangeInt(min = 1, max = 5)
+    public static int placeDistance = 5;
+
+    @Config.Comment("Printer: place every block in reach in one tick (Schematica's 'placeInstantly').")
+    public static boolean placeInstantly = false;
+
+    @Config.Comment("Printer, creative only: break blocks that are in the way (Schematica's 'destroyBlocks').")
+    public static boolean destroyBlocks = false;
+
+    @Config.Comment("Printer, creative only: break every block in reach in one tick (Schematica's 'destroyInstantly').")
+    public static boolean destroyInstantly = false;
+
+    @Config.Comment("Printer: only place against an existing solid block (Schematica's 'placeAdjacent').")
+    public static boolean placeAdjacent = true;
+
+    @Config.Comment("Printer: hotbar slots it may swap items into, 1-9 (Schematica's 'swapSlots').")
+    public static boolean[] swapSlots = {false, false, false, false, false, true, true, true, true};
+
+    @Config.Comment("Server: players may use the printer (Schematica's 'printerEnabled').")
+    public static boolean printerEnabled = true;
+
+    @Config.Comment("Server: players may save surveys (Schematica's 'saveEnabled').")
+    public static boolean saveEnabled = true;
+
+    @Config.Comment("Server: players may load schematics from their own computer into the server (Schematica's 'loadEnabled').")
+    public static boolean loadEnabled = true;
+
+    @Config.Comment("Server: most kilobytes of uploaded plans each player may keep (Schematica's 'playerQuotaKilobytes').")
+    @Config.RangeInt(min = 0)
+    public static int playerQuotaKilobytes = 8192;
+
+    /** extraAirBlocks as blocks, rebuilt when the list changes. */
+    private static java.util.Set<net.minecraft.block.Block> extraAir;
+    private static String[] extraAirFrom;
+
+    public static boolean isExtraAirBlock(net.minecraft.block.Block block) {
+        if (extraAir == null || extraAirFrom != extraAirBlocks) {
+            java.util.Set<net.minecraft.block.Block> set = new java.util.HashSet<>();
+            for (String n : extraAirBlocks) {
+                net.minecraft.block.Block b = net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS.getValue(new net.minecraft.util.ResourceLocation(n.trim()));
+                if (b != null && b != net.minecraft.init.Blocks.AIR) {
+                    set.add(b);
+                }
+            }
+            extraAir = set;
+            extraAirFrom = extraAirBlocks;
+        }
+        return extraAir.contains(block);
+    }
+
+    public static void save() {
+        ConfigManager.sync(Tags.MOD_ID, Config.Type.INSTANCE);
+    }
+
     @SubscribeEvent
     public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
         if (Tags.MOD_ID.equals(event.getModID())) {
