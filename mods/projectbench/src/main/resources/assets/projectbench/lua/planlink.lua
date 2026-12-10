@@ -18,6 +18,7 @@
 --   | zone N x1 y1 z1 x2 y2 z2 | waypoint N x y z [colour] | label N x y z TEXT | unmark N | marks
 --   | fromlayout P [layout] | layouts | order P | build P [turtle-id] | halt [turtle-id] | turtles
 --   | say TEXT  (shows TEXT on this computer's screen, e.g. "showing the new stairs, have a look")
+--   | task T FILE [args]  (turtle T runs tasks/FILE.lua, a task Claude wrote into its folder)
 --   | foreman [on|off]  (what the foreman is doing; see foreman.log) | clearneeds  (empty the "needs a person" list)
 
 local args = { ... }
@@ -149,6 +150,14 @@ C.build = function(a)
   broadcast({ type = "build", name = a[1], to = tonumber(a[2]) }, "plan")
   return { sent = true, to = a[2] or "every waiting turtle" }
 end
+C.task = function(a)
+  local id = num(a[1], "turtle id")
+  assert(a[2], "usage: task <turtle> <file> [args]")
+  local rest = {}
+  for i = 3, #a do rest[#rest + 1] = a[i] end
+  broadcast({ type = "task", file = a[2], args = rest, to = id }, "plan")
+  return { sent = true, to = id, task = a[2] }
+end
 C.halt = function(a)
   broadcast({ type = "halt", to = tonumber(a[1]) }, "plan")
   return { sent = true }
@@ -212,6 +221,16 @@ local function foremanHears(id, b)
     end
   end
   if not b.job or b.job == "waiting" then return end
+  -- tasks Claude wrote: never re-run by themselves (a mining task run twice digs twice); log for Claude
+  if tostring(b.job):sub(1, 5) == "task:" then
+    if b.type == "finished" then flog("turtle " .. id .. " finished " .. b.job .. ": " .. tostring(b.reason))
+    elseif b.type == "stopped" then
+      flog("turtle " .. id .. " STOPPED " .. b.job .. ": " .. tostring(b.reason))
+      needs("turtle " .. id .. ", " .. b.job .. ": " .. tostring(b.reason))
+      note("task stopped: turtle " .. id .. " " .. b.job)
+    end
+    return
+  end
   if b.resultId then
     if seenResult[b.resultId] then return end
     seenResult[b.resultId] = true

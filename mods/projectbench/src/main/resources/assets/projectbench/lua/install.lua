@@ -6,7 +6,7 @@
 -- On a turtle or another computer, with that floppy in a disk drive next to it:
 --   disk/install                    copy them onto the turtle or computer
 
-local FILES = { "build", "buildd", "goto", "board", "planwatch", "planserver", "planlink", "depot", "plans", "install" }
+local FILES = { "build", "buildd", "tasklib", "goto", "board", "planwatch", "planserver", "planlink", "depot", "plans", "install" }
 local here = fs.getDir(shell.getRunningProgram())
 local target = ({ ... })[1]
 local dest = ""
