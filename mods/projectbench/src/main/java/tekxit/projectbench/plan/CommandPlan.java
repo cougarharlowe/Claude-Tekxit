@@ -19,10 +19,10 @@ import java.util.List;
  */
 public class CommandPlan extends CommandBase {
 
-    private static final List<String> SUB = Arrays.asList("list", "shown", "show", "hide", "layer", "progress", "next", "materials",
+    private static final List<String> SUB = Arrays.asList("list", "shown", "show", "hide", "layer", "progress", "next", "materials", "items", "job",
             "save", "delete", "replace", "rotate", "flip", "download");
     /** Anyone may use these; the rest need operator rights (level 2). */
-    private static final List<String> OPEN = Arrays.asList("list", "shown", "progress", "next", "materials", "download");
+    private static final List<String> OPEN = Arrays.asList("list", "shown", "progress", "next", "materials", "items", "job", "download");
 
     @Override
     public String getName() {
@@ -32,7 +32,7 @@ public class CommandPlan extends CommandBase {
     @Override
     public String getUsage(ICommandSender sender) {
         return "/pbplan list | shown | show <plan> [x y z] | hide <plan|all> | layer <plan> all|single|below [n] | progress <plan> | next <plan> [n]"
-                + " | materials <plan> | save <name> x1 y1 z1 x2 y2 z2 | delete <plan> | replace <plan> <from> <to> | rotate <plan> <up|down|north|south|east|west>"
+                + " | materials <plan> | items <plan> | job <plan> | save <name> x1 y1 z1 x2 y2 z2 | delete <plan> | replace <plan> <from> <to> | rotate <plan> <up|down|north|south|east|west>"
                 + " | flip <plan> <up|north|west> | download <plan>";
     }
 
@@ -132,6 +132,34 @@ public class CommandPlan extends CommandBase {
                     }
                     for (java.util.Map.Entry<String, Integer> e : m.entrySet()) {
                         say(sender, e.getValue() + " x " + e.getKey());
+                    }
+                    break;
+                }
+                case "items": {
+                    need(args, 2, sender);
+                    java.util.Map<String, Integer> m = PlanControl.itemsNeeded(args[1]);
+                    int total = 0;
+                    for (java.util.Map.Entry<String, Integer> e : m.entrySet()) {
+                        say(sender, e.getValue() + " x " + e.getKey());
+                        total += e.getValue();
+                    }
+                    say(sender, args[1] + ": " + total + " items still needed");
+                    break;
+                }
+                case "job": {
+                    need(args, 2, sender);
+                    PlanControl.BuildJob j = PlanControl.buildJob(args[1]);
+                    say(sender, "Turtle job " + j.name + ": corner " + j.x0 + " " + j.z0 + ", " + j.w + " x " + j.d + ", "
+                            + j.layers.size() + " layers, " + j.palette.size() + " kinds");
+                    for (PlanControl.BuildEntry e : j.palette) {
+                        say(sender, "  " + e.item + (e.damage >= 0 ? "@" + e.damage : "") + " -> " + e.block
+                                + (e.bmeta >= 0 ? ":" + e.bmeta : "") + (e.face != null ? " facing " + e.face : ""));
+                    }
+                    for (java.util.Map.Entry<Integer, String> e : j.layers.entrySet()) {
+                        say(sender, "  y" + e.getKey() + " " + e.getValue());
+                    }
+                    if (!j.noItem.isEmpty()) {
+                        say(sender, "  no item places: " + String.join(", ", j.noItem));
                     }
                     break;
                 }

@@ -46,9 +46,23 @@ same way. What is shown is saved with the world (`data/projectbench_plans.dat`).
 | `save(name, x1, y1, z1, x2, y2, z2)` | survey a box into a new plan |
 | `rotate(name, axis)`, `flip(name, axis)` | a turned or flipped copy; returns its name |
 | `replace(name, from, to)` | swap a block everywhere in the plan |
+| `items(name)` | `{["mod:item@damage"] = count}` items still needed (empty cells and wrong blocks), in Plethora's `findItem` form for AE2 |
+| `export(name)` | the shown plan as a turtle build job (`build bench`), in world coordinates |
 
 Errors come back as `nil, "message"`. `lua/plans.lua` is a ready-made program (`plans show brain`).
 Operators can do the same with `/pbplan list | shown | show | hide | layer | progress | next`.
+
+### Turtles and AE2 (0.9.0)
+
+- `lua/planserver.lua` on the computer next to the bench (wireless modem) hands turtles the plan that is
+  shown, where it is shown: on the turtle, `build bench <plan>` (GPS, or `build bench <plan> x y z facing`).
+  Inside the plan's box the turtle only touches cells the plan sets; between its start and the plan it
+  digs natural rock only.
+- When the turtle starts it sends the whole list of what the plan still needs to the depot
+  (`depot.lua` next to AE2, Plethora). The depot has AE2 craft whatever is short, and answers with what
+  is in stock, being crafted and missing. `planserver order <plan>` does the same by hand, and
+  `planserver need <plan>` just lists it.
+- `/pbplan items <plan>` and `/pbplan job <plan>` show the same from chat.
 
 ### Everything else from Schematica (0.8.0)
 

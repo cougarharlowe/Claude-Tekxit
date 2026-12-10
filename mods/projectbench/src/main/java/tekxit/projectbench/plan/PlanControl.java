@@ -329,6 +329,144 @@ public final class PlanControl {
         return out;
     }
 
+    /** The item that places a block, as "mod:item@damage" (Plethora's findItem form), or null if it has none. */
+    @Nullable
+    public static String itemKey(IBlockState state) {
+        net.minecraft.item.ItemStack st = tekxit.projectbench.client.MaterialList.itemFor(state);
+        if (st.isEmpty() || st.getItem().getRegistryName() == null) {
+            return null;
+        }
+        return st.getItem().getRegistryName() + "@" + st.getItemDamage();
+    }
+
+    /** Items still needed for the whole shown plan (empty cells and wrong blocks), by "mod:item@damage". */
+    public static Map<String, Integer> itemsNeeded(String raw) throws PlanException {
+        String name = existing(raw);
+        PlacedPlan p = data().get(name);
+        if (p == null) {
+            throw new PlanException("Plan '" + name + "' is not shown");
+        }
+        Survey s = survey(name);
+        World w = world(p.dimension);
+        String[] keys = new String[s.palette.size()];
+        for (int i = 0; i < keys.length; i++) {
+            IBlockState st = s.palette.get(i);
+            keys[i] = Survey.isIgnored(st) || st.getBlock() == Blocks.AIR ? null : itemKey(st);
+        }
+        Map<String, Integer> out = new java.util.TreeMap<>();
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int y = 0; y < s.sizeY; y++) {
+            for (int z = 0; z < s.sizeZ; z++) {
+                for (int x = 0; x < s.sizeX; x++) {
+                    int idx = s.blocks[s.index(x, y, z)];
+                    if (keys[idx] == null) {
+                        continue;
+                    }
+                    at.setPos(p.anchor.getX() + x, p.anchor.getY() + y, p.anchor.getZ() + z);
+                    // Chunks that aren't loaded count as still to do.
+                    String kind = w.isBlockLoaded(at) ? classify(w, at, s.palette.get(idx), null) : "place";
+                    if ("place".equals(kind) || "replace".equals(kind)) {
+                        out.merge(keys[idx], 1, Integer::sum);
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    /** One palette entry of a turtle build job (build.lua's format). */
+    public static final class BuildEntry {
+        public String item;
+        public int damage = -1;
+        public String block;
+        public int bmeta = -1;
+        public String face;
+    }
+
+    /** The shown plan as a turtle build job: palette and run-length layers, in world coordinates. */
+    public static final class BuildJob {
+        public String name;
+        public int x0;
+        public int z0;
+        public int w;
+        public int d;
+        public final List<BuildEntry> palette = new ArrayList<>();
+        public final Map<Integer, String> layers = new java.util.LinkedHashMap<>();
+        public final List<String> noItem = new ArrayList<>();
+    }
+
+    @SuppressWarnings({"rawtypes"})
+    public static BuildJob buildJob(String raw) throws PlanException {
+        String name = existing(raw);
+        PlacedPlan p = data().get(name);
+        if (p == null) {
+            throw new PlanException("Plan '" + name + "' is not shown");
+        }
+        Survey s = survey(name);
+        BuildJob job = new BuildJob();
+        job.name = name;
+        job.x0 = p.anchor.getX();
+        job.z0 = p.anchor.getZ();
+        job.w = s.sizeX;
+        job.d = s.sizeZ;
+        int[] pal = new int[s.palette.size()];   // survey palette -> job palette (1-based, 0 = keep)
+        for (int i = 0; i < pal.length; i++) {
+            IBlockState st = s.palette.get(i);
+            if (Survey.isIgnored(st)) {
+                continue;
+            }
+            BuildEntry e = new BuildEntry();
+            if (st.getBlock() == Blocks.AIR) {
+                e.item = "minecraft:air";
+                e.block = "minecraft:air";
+            } else {
+                net.minecraft.item.ItemStack it = tekxit.projectbench.client.MaterialList.itemFor(st);
+                if (it.isEmpty() || it.getItem().getRegistryName() == null) {
+                    job.noItem.add(nameOf(st));
+                    continue; // nothing places it: leave those cells alone
+                }
+                e.item = it.getItem().getRegistryName().toString();
+                e.damage = it.getItemDamage();
+                e.block = nameOf(st);
+                net.minecraft.block.properties.IProperty facing = tekxit.projectbench.util.BlockStateHelper.getProperty(st, "facing");
+                Object f = facing == null ? null : st.getValue(facing);
+                if (f instanceof net.minecraft.util.EnumFacing && ((net.minecraft.util.EnumFacing) f).getAxis().isHorizontal()) {
+                    e.face = ((net.minecraft.util.EnumFacing) f).getName();
+                } else {
+                    e.bmeta = st.getBlock().getMetaFromState(st);
+                }
+            }
+            job.palette.add(e);
+            pal[i] = job.palette.size();
+        }
+        for (int y = 0; y < s.sizeY; y++) {
+            StringBuilder sb = new StringBuilder();
+            int prev = -1;
+            int count = 0;
+            boolean any = false;
+            for (int z = 0; z < s.sizeZ; z++) {
+                for (int x = 0; x < s.sizeX; x++) {
+                    int v = pal[s.blocks[s.index(x, y, z)]];
+                    any |= v != 0;
+                    if (v == prev) {
+                        count++;
+                    } else {
+                        if (prev >= 0) {
+                            sb.append(sb.length() == 0 ? "" : ",").append(count).append(':').append(prev);
+                        }
+                        prev = v;
+                        count = 1;
+                    }
+                }
+            }
+            sb.append(sb.length() == 0 ? "" : ",").append(count).append(':').append(prev);
+            if (any) {
+                job.layers.put(p.anchor.getY() + y, sb.toString());
+            }
+        }
+        return job;
+    }
+
     /** Survey a box in the world into a plan (Schematica's /schematicaSave). */
     public static Survey save(String raw, World world, BlockPos a, BlockPos b, String author) throws PlanException {
         String name = SurveyStore.cleanName(raw);

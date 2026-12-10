@@ -33,7 +33,9 @@ import java.util.Map;
  * pb.next("brain", 16)           -- up to 16 cells still to do: {x, y, z, kind, block, meta}
  * pb.hide("brain")   pb.hideAll()
  * pb.project("brain")            -- the bench's own small hologram
- * pb.materials("brain")          -- {["mod:block:meta"] = count} still to place, for an AE2 order
+ * pb.materials("brain")          -- {["mod:block:meta"] = count} still to place
+ * pb.items("brain")              -- {["mod:item@damage"] = count} items still needed, ready for AE2 (Plethora findItem)
+ * pb.export("brain")             -- the shown plan as a turtle build job for build.lua
  * pb.save("room", x1,y1,z1, x2,y2,z2) -- survey a box in the world into a plan
  * pb.rotate("brain", "north")    -- turned copy (any axis); pb.flip("brain", "up") flipped copy; both return the new name
  * pb.replace("brain", "minecraft:glass", "chisel:glass:8") -- swap a block everywhere in the plan
@@ -42,7 +44,7 @@ import java.util.Map;
 public class ProjectionPeripheral implements IPeripheral {
 
     private static final String[] METHODS = {"list", "info", "show", "hide", "hideAll", "shown", "layer", "progress", "next", "project",
-            "materials", "save", "rotate", "flip", "replace"};
+            "materials", "save", "rotate", "flip", "replace", "items", "export"};
 
     private final TileProjectionBench bench;
 
@@ -234,6 +236,50 @@ public class ProjectionPeripheral implements IPeripheral {
                 String from = str(a, 1);
                 String to = str(a, 2);
                 return context.executeMainThreadTask(() -> run(() -> PlanControl.replace(name, from, to)));
+            }
+            case 15: {
+                String name = str(a, 0);
+                return context.executeMainThreadTask(() -> run(() -> {
+                    Map<Object, Object> t = new HashMap<>();
+                    t.putAll(PlanControl.itemsNeeded(name));
+                    return t;
+                }));
+            }
+            case 16: {
+                String name = str(a, 0);
+                return context.executeMainThreadTask(() -> run(() -> {
+                    PlanControl.BuildJob job = PlanControl.buildJob(name);
+                    Map<Object, Object> t = new HashMap<>();
+                    t.put("name", job.name);
+                    t.put("x0", job.x0);
+                    t.put("z0", job.z0);
+                    t.put("w", job.w);
+                    t.put("d", job.d);
+                    java.util.List<Object> pal = new java.util.ArrayList<>();
+                    for (PlanControl.BuildEntry e : job.palette) {
+                        Map<Object, Object> m = new HashMap<>();
+                        m.put("item", e.item);
+                        m.put("block", e.block);
+                        if (e.damage >= 0) {
+                            m.put("damage", e.damage);
+                        }
+                        if (e.bmeta >= 0) {
+                            m.put("bmeta", e.bmeta);
+                        }
+                        if (e.face != null) {
+                            m.put("face", e.face);
+                        }
+                        pal.add(m);
+                    }
+                    t.put("palette", list(pal));
+                    Map<Object, Object> layers = new HashMap<>();
+                    for (Map.Entry<Integer, String> e : job.layers.entrySet()) {
+                        layers.put(String.valueOf(e.getKey()), e.getValue());
+                    }
+                    t.put("layers", layers);
+                    t.put("noItem", list(job.noItem));
+                    return t;
+                }));
             }
             default:
                 return null;
