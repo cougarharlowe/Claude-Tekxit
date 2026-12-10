@@ -34,6 +34,23 @@ if args[4] then
   local h = fs.open("home.txt", "w"); h.write(table.concat({ args[1], args[2], args[3], args[4] }, " ")); h.close()
 end
 
+-- after a server restart in the middle of a task: the turtle is not at home; go back first
+if fs.exists("where.txt") and fs.exists("home.txt") and fs.exists("tasklib.lua") then
+  local h = fs.open("where.txt", "r"); local w = h.readAll(); h.close()
+  local h2 = fs.open("home.txt", "r"); local hm = h2.readAll(); h2.close()
+  local wx, wy, wz = w:match("^(%-?%d+) (%-?%d+) (%-?%d+)")
+  local hx, hy, hz = hm:match("^(%-?%d+) (%-?%d+) (%-?%d+)")
+  if wx and hx and (wx ~= hx or wy ~= hy or wz ~= hz) then
+    print("not at home after a restart: going back")
+    local ok, err = pcall(function()
+      local T = dofile("tasklib.lua")
+      T.start("return-home")
+      T.run(function() return "back home after a restart" end)
+    end)
+    if not ok then print("could not go home: " .. tostring(err)) end
+  end
+end
+
 -- run one task program; a broken program (it won't even load) is reported, not just printed
 local function runTask(file, targs)
   local path = fs.combine("tasks", (file:gsub("%.lua$", "")) .. ".lua")
@@ -56,8 +73,18 @@ end
 
 local lastJob
 local function idle()
-  -- with how the last build ended, so the foreman hears it even if it missed the turtle's own report
+  -- with how the last build ended, so the foreman hears it even if it missed the turtle's own report;
+  -- and where it is, how much fuel and room it has, so planlink (and Claude) always know its state
   local m = { type = "idle", job = "waiting", fuel = turtle.getFuelLevel() }
+  local free = 0
+  for s = 1, 16 do if turtle.getItemCount(s) == 0 then free = free + 1 end end
+  m.free = free
+  if fs.exists("where.txt") then
+    local h = fs.open("where.txt", "r"); local w = {}
+    for v in h.readAll():gmatch("%S+") do w[#w + 1] = v end
+    h.close()
+    m.x, m.y, m.z, m.facing = tonumber(w[1]), tonumber(w[2]), tonumber(w[3]), w[4]
+  end
   if lastJob and fs.exists(lastJob .. ".result") then
     local h = fs.open(lastJob .. ".result", "r"); local r = textutils.unserialize(h.readAll()); h.close()
     if type(r) == "table" then m.last = { job = r.job or lastJob, status = r.status, reason = r.reason, id = r.id, needsPerson = r.needsPerson } end

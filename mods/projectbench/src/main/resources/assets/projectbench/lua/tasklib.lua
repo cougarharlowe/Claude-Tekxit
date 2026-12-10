@@ -82,10 +82,22 @@ function T.inZone(x, y, z)
 end
 
 ------------------------------------------------------------------ position
+-- where.txt: where the turtle is and which way it faces, saved after every move and turn, so the next
+-- task (or buildd after a server restart) knows where it really is: "x y z facing task"
 local function savePos()
-  local h = fs.open("tasks/" .. NAME .. ".pos", "w")
-  h.write(textutils.serialize({ x = P.x, y = P.y, z = P.z, d = P.d, home = HOME })); h.close()
+  local h = fs.open("where.txt", "w")
+  h.write(("%d %d %d %s %s"):format(P.x, P.y, P.z, NAMES[P.d], NAME)); h.close()
 end
+local function readWhere()
+  if not fs.exists("where.txt") then return nil end
+  local h = fs.open("where.txt", "r"); local w = {}
+  for v in h.readAll():gmatch("%S+") do w[#w + 1] = v end
+  h.close()
+  local x, y, z, d = tonumber(w[1]), tonumber(w[2]), tonumber(w[3]), DIRS[w[4] or ""]
+  if x and y and z and d then return { x = x, y = y, z = z, d = d, task = w[5] } end
+end
+T.readWhere = readWhere
+function T.atHome() return P.x == HOME.x and P.y == HOME.y and P.z == HOME.z end
 function T.pos() return P.x, P.y, P.z, NAMES[P.d] end
 function T.home() return HOME end
 
@@ -106,9 +118,10 @@ function T.turnTo(d)
   if type(d) == "string" then d = DIRS[d] end
   if (d - P.d) % 4 == 3 then turtle.turnLeft(); P.d = (P.d + 3) % 4 end
   while P.d ~= d do turtle.turnRight(); P.d = (P.d + 1) % 4 end
+  savePos()
 end
-function T.turnRight() turtle.turnRight(); P.d = (P.d + 1) % 4 end
-function T.turnLeft() turtle.turnLeft(); P.d = (P.d + 3) % 4 end
+function T.turnRight() turtle.turnRight(); P.d = (P.d + 1) % 4; savePos() end
+function T.turnLeft() turtle.turnLeft(); P.d = (P.d + 3) % 4; savePos() end
 
 ------------------------------------------------------------------ inventory and fuel
 local function freeSlots()
@@ -296,8 +309,15 @@ function T.start(name, opts)
     assert(x, "no home.txt and no GPS: start buildd with x y z facing")
     HOME = { x = x, y = y, z = z, d = DIRS[opts.facing or "north"] }
   end
-  -- the turtle starts a task at home (buildd only takes orders there)
-  P = { x = HOME.x, y = HOME.y, z = HOME.z, d = HOME.d }
+  -- start from where the last task left the turtle (where.txt), else home; GPS, if there is one, wins
+  local w = readWhere()
+  P = w and { x = w.x, y = w.y, z = w.z, d = w.d } or { x = HOME.x, y = HOME.y, z = HOME.z, d = HOME.d }
+  local gx, gy, gz = gps and gps.locate(2)
+  if gx and (gx ~= P.x or gy ~= P.y or gz ~= P.z) then
+    T.log(("GPS says %d,%d,%d, my notes said %d,%d,%d: going by GPS"):format(gx, gy, gz, P.x, P.y, P.z))
+    P.x, P.y, P.z = gx, gy, gz
+  end
+  savePos()
   -- no-dig zones from planserver
   if modem then
     rednet.broadcast({ type = "marks" }, "plan")
@@ -329,11 +349,22 @@ local function writeResult(status, text)
 end
 
 -- run a task body safely: errors are caught, the turtle heads home, the result is written and reported
-function T.run(body)
+-- opts.stay = true: when the task ends well, stay where it is (the next task carries on from here).
+-- After an error it always heads home.
+function T.run(body, opts)
+  opts = opts or {}
   local ok, err = pcall(body)
   local text = ok and (type(err) == "string" and err or "done") or tostring(err)
   if not ok then T.log("STOPPED: " .. text) end
   busyHome = true
+  if ok and opts.stay then
+    local summary = string.format("%s - moved %d, dug %d, ores %d, unloads %d, fuel %s; staying at %d,%d,%d", text, stats.moved,
+      stats.dug, stats.ores, stats.unloads, tostring(turtle.getFuelLevel()), P.x, P.y, P.z)
+    T.log("finished: " .. summary)
+    writeResult("finished", summary)
+    T.report("finished", { reason = summary, stats = stats })
+    return true, text
+  end
   local hok, herr = pcall(function()
     T.goTo(HOME.x, HOME.y, HOME.z, (HOME.d + 2) % 4)
     local has, data = turtle.inspect()
@@ -346,7 +377,6 @@ function T.run(body)
   T.log((ok and "finished: " or "stopped: ") .. summary)
   writeResult(ok and "finished" or "stopped", summary)
   T.report(ok and "finished" or "stopped", { reason = summary, stats = stats })
-  if fs.exists("tasks/" .. NAME .. ".pos") then fs.delete("tasks/" .. NAME .. ".pos") end
   return ok, text
 end
 

@@ -313,6 +313,8 @@ local function linkLoop()
       t.id, t.job, t.last, t.state = a, b.job or t.job, stamp(), b.type
       if b.x then t.x, t.y, t.z = b.x, b.y, b.z end
       if b.fuel then t.fuel = b.fuel end
+      if b.free then t.free = b.free end
+      if b.facing then t.facing = b.facing end
       if b.reason then t.reason = b.reason end
       t.heard = now(); t.warned = nil
       if b.type == "stopped" then note("turtle " .. a .. " stopped: " .. tostring(b.reason)) end

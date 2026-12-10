@@ -1,11 +1,13 @@
 -- branchmine: written by Claude. A 1x2 main tunnel straight ahead from home, with side branches
 -- left and right every few blocks; every ore it sees on the way (and the whole vein) is mined.
---   task <turtle> branchmine [main length] [branch length] [spacing]     (default 24 8 3)
+--   task <turtle> branchmine [main length] [branch length] [spacing] [stay]     (default 24 8 3)
+-- "stay": stay at the end of the tunnel afterwards (for a follow-up task) instead of going home.
 local T = dofile("tasklib.lua")
 local args = { ... }
 local MAIN = tonumber(args[1]) or 24
 local BRANCH = tonumber(args[2]) or 8
 local SPACING = tonumber(args[3]) or 3
+local STAY = args[4] == "stay"
 
 T.start("branchmine")
 T.run(function()
@@ -38,4 +40,4 @@ T.run(function()
     end
   end
   return ("branch mine done: %d main + branches every %d"):format(MAIN, SPACING)
-end)
+end, { stay = STAY })
