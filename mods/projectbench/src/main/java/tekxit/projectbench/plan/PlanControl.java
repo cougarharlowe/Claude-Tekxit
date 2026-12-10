@@ -309,16 +309,23 @@ public final class PlanControl {
                         r.unloaded++;
                         continue;
                     }
-                    classify(w, at, want, r);
+                    classify(w, at, want, s.paletteFaces.get(s.blocks[s.index(x, y, z)]), r);
                 }
             }
         }
         return r;
     }
 
+    /** A lever, button or pressure plate switched off: on/off is not part of what a plan asks for. */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static IBlockState unpowered(IBlockState st) {
+        net.minecraft.block.properties.IProperty p = tekxit.projectbench.util.BlockStateHelper.getProperty(st, "powered");
+        return p != null && p.getAllowedValues().contains(Boolean.FALSE) ? st.withProperty(p, Boolean.FALSE) : st;
+    }
+
     /** Returns the job kind for one cell, or null when the cell is right; counts it in r if given. */
     @Nullable
-    private static String classify(World w, BlockPos at, IBlockState want, @Nullable Progress r) {
+    private static String classify(World w, BlockPos at, IBlockState want, @Nullable String wantFace, @Nullable Progress r) {
         boolean wantAir = want.getBlock() == Blocks.AIR;
         boolean isAir = w.isAirBlock(at) || tekxit.projectbench.PBConfig.isExtraAirBlock(w.getBlockState(at).getBlock());
         String kind = null;
@@ -332,8 +339,14 @@ public final class PlanControl {
             IBlockState have = w.getBlockState(at);
             if (have.getBlock() != want.getBlock()) {
                 kind = "replace";
-            } else if (have.getBlock().getMetaFromState(have) != want.getBlock().getMetaFromState(want)) {
+            } else if (have.getBlock().getMetaFromState(unpowered(have)) != want.getBlock().getMetaFromState(unpowered(want))) {
                 kind = "turn";
+            } else if (wantFace != null) {
+                // Machines that keep their facing in their own data (IC2, Thermal, Ender IO, AE2).
+                String haveFace = tekxit.projectbench.survey.ModCompat.facingAt(w, at);
+                if (haveFace != null && !haveFace.equals(wantFace)) {
+                    kind = "turn";
+                }
             }
         }
         if (r != null) {
@@ -380,7 +393,7 @@ public final class PlanControl {
                     if (!w.isBlockLoaded(at)) {
                         continue;
                     }
-                    String kind = classify(w, at, want, null);
+                    String kind = classify(w, at, want, s.paletteFaces.get(s.blocks[s.index(x, y, z)]), null);
                     if (kind != null) {
                         out.add(new Job(at.toImmutable(), kind, nameOf(want), want.getBlock().getMetaFromState(want)));
                     }
@@ -412,7 +425,7 @@ public final class PlanControl {
                     if (!w.isBlockLoaded(at)) {
                         continue;
                     }
-                    String kind = classify(w, at, want, null);
+                    String kind = classify(w, at, want, null, null);
                     if ("place".equals(kind) || "replace".equals(kind)) {
                         out.merge(nameOf(want) + ":" + want.getBlock().getMetaFromState(want), 1, Integer::sum);
                     }
@@ -461,7 +474,7 @@ public final class PlanControl {
                     }
                     at.setPos(p.anchor.getX() + x, p.anchor.getY() + y, p.anchor.getZ() + z);
                     // Chunks that aren't loaded count as still to do.
-                    String kind = w.isBlockLoaded(at) ? classify(w, at, s.palette.get(idx), null) : "place";
+                    String kind = w.isBlockLoaded(at) ? classify(w, at, s.palette.get(idx), null, null) : "place";
                     if ("place".equals(kind) || "replace".equals(kind)) {
                         out.merge(keys[idx], 1, Integer::sum);
                     }
@@ -527,6 +540,9 @@ public final class PlanControl {
                 e.block = nameOf(st);
                 net.minecraft.block.properties.IProperty facing = tekxit.projectbench.util.BlockStateHelper.getProperty(st, "facing");
                 Object f = facing == null ? null : st.getValue(facing);
+                if (s.paletteFaces.containsKey(i)) {
+                    f = net.minecraft.util.EnumFacing.byName(s.paletteFaces.get(i)); // facing kept in the machine's data
+                }
                 if (f instanceof net.minecraft.util.EnumFacing && ((net.minecraft.util.EnumFacing) f).getAxis().isHorizontal()) {
                     e.face = ((net.minecraft.util.EnumFacing) f).getName();
                 } else {

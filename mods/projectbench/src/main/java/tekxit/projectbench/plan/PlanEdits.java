@@ -160,24 +160,32 @@ public final class PlanEdits {
                 ProjectBench.LOGGER.warn("Edit mode: {}", e.getMessage());
                 continue; // never change a plan whose old version couldn't be kept
             }
-            set(s, x, y, z, now);
+            boolean tile = now.getBlock().hasTileEntity(now);
+            set(s, x, y, z, now, tile ? tekxit.projectbench.survey.ModCompat.pickItem(world, pos, now) : null,
+                    tile ? tekxit.projectbench.survey.ModCompat.tileFacing(world, pos, now) : null);
             DIRTY.add(p.survey);
             log(p.survey, who + " " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " " + describe(old) + " -> " + describe(now));
         }
     }
 
-    private static void set(Survey s, int x, int y, int z, IBlockState st) {
-        int i = s.palette.indexOf(st);
-        if (i < 0 || s.paletteItems.containsKey(i)) {
-            i = -1;
-            for (int k = 0; k < s.palette.size(); k++) {
-                if (s.palette.get(k) == st && !s.paletteItems.containsKey(k)) {
-                    i = k;
-                }
+    /** Sets one cell, keeping which item placed it (a pipe's type) and a machine's facing. */
+    private static void set(Survey s, int x, int y, int z, IBlockState st, @javax.annotation.Nullable String item,
+                            @javax.annotation.Nullable String face) {
+        int i = -1;
+        for (int k = 0; k < s.palette.size() && i < 0; k++) {
+            if (s.palette.get(k) == st && java.util.Objects.equals(s.paletteItems.get(k), item)
+                    && java.util.Objects.equals(s.paletteFaces.get(k), face)) {
+                i = k;
             }
-            if (i < 0) {
-                i = s.palette.size();
-                s.palette.add(st);
+        }
+        if (i < 0) {
+            i = s.palette.size();
+            s.palette.add(st);
+            if (item != null) {
+                s.paletteItems.put(i, item);
+            }
+            if (face != null) {
+                s.paletteFaces.put(i, face);
             }
         }
         s.blocks[s.index(x, y, z)] = i;
@@ -287,6 +295,7 @@ public final class PlanEdits {
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         List<int[]> changed = new ArrayList<>();
         List<IBlockState> states = new ArrayList<>();
+        List<String[]> extra = new ArrayList<>(); // per change: placing item, machine facing
         for (int y = 0; y < s.sizeY; y++) {
             for (int z = 0; z < s.sizeZ; z++) {
                 for (int x = 0; x < s.sizeX; x++) {
@@ -301,6 +310,10 @@ public final class PlanEdits {
                     if (!same && planned != now) {
                         changed.add(new int[]{x, y, z});
                         states.add(now);
+                        boolean tile = now.getBlock().hasTileEntity(now);
+                        BlockPos here = at.toImmutable();
+                        extra.add(new String[]{tile ? tekxit.projectbench.survey.ModCompat.pickItem(w, here, now) : null,
+                                tile ? tekxit.projectbench.survey.ModCompat.tileFacing(w, here, now) : null});
                     }
                 }
             }
@@ -326,7 +339,7 @@ public final class PlanEdits {
         out.name = target;
         for (int i = 0; i < changed.size(); i++) {
             int[] c = changed.get(i);
-            set(out, c[0], c[1], c[2], states.get(i));
+            set(out, c[0], c[1], c[2], states.get(i), extra.get(i)[0], extra.get(i)[1]);
             log(target, "take-edits " + (p.anchor.getX() + c[0]) + " " + (p.anchor.getY() + c[1]) + " " + (p.anchor.getZ() + c[2]) + " -> " + describe(states.get(i)));
         }
         try {

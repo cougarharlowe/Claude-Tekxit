@@ -155,7 +155,8 @@ public final class Snapshots {
                         r.skipped++;
                         continue;
                     }
-                    w.setBlockState(at, want, 2);
+                    // Flag 3: neighbours hear of it, so cables, pipes and multiblocks reconnect.
+                    w.setBlockState(at, want, 3);
                     NBTTagCompound tag = snap.tileAt(x, y, z);
                     if (tag != null) {
                         TileEntity te = w.getTileEntity(at);
@@ -164,12 +165,17 @@ public final class Snapshots {
                             for (String k : Arrays.asList("Items", "Inventory", "inventory", "items")) {
                                 copy.removeTag(k);
                             }
+                            // Modded machines keep items under many names (inv, input, patterns, upgrades):
+                            // never put back what they held, or undo would copy items.
+                            tekxit.projectbench.survey.ModCompat.stripItems(copy);
                             copy.setInteger("x", at.getX());
                             copy.setInteger("y", at.getY());
                             copy.setInteger("z", at.getZ());
                             try {
                                 te.readFromNBT(copy);
                                 te.markDirty();
+                                IBlockState now = w.getBlockState(at);
+                                w.notifyBlockUpdate(at, now, now, 3);
                             } catch (RuntimeException e) {
                                 // the block is back; its settings could not be
                             }

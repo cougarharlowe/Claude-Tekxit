@@ -178,9 +178,14 @@ local function isNatural(data)
   return false
 end
 local function isFluid(n) return n:find("water", 1, true) or n:find("lava", 1, true) or n:find("fluid", 1, true) or n:find("oil", 1, true) end
+-- on/off doesn't count: a lever, button or pressure plate switched the other way is still right
+local SWITCH = {["minecraft:lever"] = 8, ["minecraft:stone_button"] = 8, ["minecraft:wooden_button"] = 8,
+  ["minecraft:stone_pressure_plate"] = 1, ["minecraft:wooden_pressure_plate"] = 1}
 local function matches(data, e)
   if data.name ~= e.block then return false end
-  return e.bmeta == nil or data.metadata == e.bmeta
+  if e.bmeta == nil or data.metadata == e.bmeta then return true end
+  local bit = SWITCH[data.name]
+  return bit ~= nil and data.metadata % bit == e.bmeta % bit
 end
 
 local INSPECT = {fwd = turtle.inspect, up = turtle.inspectUp, down = turtle.inspectDown}
@@ -192,10 +197,16 @@ local SUCK = {fwd = turtle.suck, up = turtle.suckUp, down = turtle.suckDown}
 local stats = {placed = 0, dug = 0, skipped = 0}
 
 -- empty a neighbouring cell we are allowed to enter; false + reason if it must not be dug
-local function clearForMove(side)
+local function clearForMove(side, nx, ny, nz)
   for _ = 1, 30 do
     local ok, data = INSPECT[side]()
     if not ok then return true end
+    -- a block of the plan that is already right (built earlier, or before a restart): never dig it, go around
+    local pp = nx and planAt(nx, ny, nz) or 0
+    if pp > 0 and not AIR[pp] and matches(data, PAL[pp]) then
+      if ny == CUR.y then DONE[(nz - J.z0) * W + (nx - J.x0) + 1] = true end
+      return false, "finished " .. data.name
+    end
     if isFluid(data.name) then return false, "fluid " .. data.name .. " in the way" end
     if not isNatural(data) then return false, "protected block " .. data.name .. " in the way" end
     turtle.select(1)
@@ -246,7 +257,7 @@ local function step(nx, ny, nz)
     side, move = "fwd", turtle.forward
   end
   for _ = 1, 10 do
-    local ok, why = clearForMove(side); if not ok then return false, why .. " at " .. key(nx, ny, nz) end
+    local ok, why = clearForMove(side, nx, ny, nz); if not ok then return false, why .. " at " .. key(nx, ny, nz) end
     if move() then P.x, P.y, P.z = nx, ny, nz; savePos(); return true end
     sleep(0.5)
   end
@@ -372,13 +383,20 @@ end
 local OPP = {[0] = 2, 3, 0, 1}
 -- ways to reach cell (x,y,z): stand at a cell and use a side. A faced block is placed from above (turtle turned
 -- so the block faces e.face) or from the cell in front of it; others also from below or any side.
+-- blocks that hang on the side of another (wall torches, levers, buttons, ladders, wall signs)
+local function attached(e)
+  local b = e.block or ""
+  return b:find("torch", 1, true) or b:find("lever", 1, true) or b:find("button", 1, true)
+      or b:find("ladder", 1, true) or b:find("wall_sign", 1, true) or b:find("tripwire_hook", 1, true)
+end
 local function approaches(x, y, z, e)
   local list = {}
   local f = e.face and DIRS[e.face]
-  list[#list + 1] = {x, y + 1, z, "down", f and OPP[f]}
-  if f then
-    list[#list + 1] = {x + DX[f], y, z + DZ[f], "fwd", OPP[f]}
-  else
+  -- A faced block goes in from the cell in front first: machines that can also face up or down
+  -- (IC2 transformers) would face up if placed from above. A wall torch only ever from the front.
+  if f then list[#list + 1] = {x + DX[f], y, z + DZ[f], "fwd", OPP[f]} end
+  if not (f and attached(e)) then list[#list + 1] = {x, y + 1, z, "down", f and OPP[f]} end
+  if not f then
     list[#list + 1] = {x, y - 1, z, "up"}
     for d = 0, 3 do list[#list + 1] = {x - DX[d], y, z - DZ[d], "fwd", d} end
   end
@@ -501,6 +519,11 @@ for _, y in ipairs(YS) do
     end
   end
   table.sort(first, function(a, b) return (dist[key(a[1], y, a[2])] or 1e9) > (dist[key(b[1], y, b[2])] or 1e9) end)
+  -- torches, levers and buttons last, once the blocks they hang on are there
+  local plain, hang = {}, {}
+  for _, c in ipairs(rest) do local l = attached(PAL[c[4]]) and hang or plain; l[#l + 1] = c end
+  for _, c in ipairs(hang) do plain[#plain + 1] = c end
+  rest = plain
   for _, list in ipairs({first, rest}) do
     for _, c in ipairs(list) do
       CUR.i = c[3]

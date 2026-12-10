@@ -48,6 +48,11 @@ public class Survey {
      * pipe_holder, placed by many different pipe items): palette index to "mod:item" or "mod:item@damage".
      */
     public final Map<Integer, String> paletteItems = new HashMap<>();
+    /**
+     * Palette entries whose machine faces a way its block meta doesn't say (IC2, Thermal, Ender IO
+     * and AE2 keep the facing in the machine's own data): palette index to a horizontal facing name.
+     */
+    public final Map<Integer, String> paletteFaces = new HashMap<>();
 
     /** The item that places this palette entry: its override if it has one, else the block's own item. */
     public net.minecraft.item.ItemStack itemFor(int paletteIndex) {
@@ -84,21 +89,33 @@ public class Survey {
         s.dimension = world.provider.getDimension();
         s.blocks = new int[s.sizeX * s.sizeY * s.sizeZ];
 
-        Map<IBlockState, Integer> index = new HashMap<>();
+        Map<Object, Integer> index = new HashMap<>();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int y = 0; y < s.sizeY; y++) {
             for (int z = 0; z < s.sizeZ; z++) {
                 for (int x = 0; x < s.sizeX; x++) {
                     p.setPos(min.getX() + x, min.getY() + y, min.getZ() + z);
                     IBlockState state = world.getBlockState(p);
-                    Integer id = index.get(state);
+                    boolean hasTile = state.getBlock().hasTileEntity(state);
+                    // Machines and pipes: the item that really places this one (a BuildCraft pipe's
+                    // type, an AE2 cable's colour, an Ender IO conduit) and a facing kept in its data.
+                    String item = hasTile ? ModCompat.pickItem(world, p.toImmutable(), state) : null;
+                    String face = hasTile ? ModCompat.tileFacing(world, p.toImmutable(), state) : null;
+                    Object key = item == null && face == null ? state : java.util.Arrays.asList(state, item, face);
+                    Integer id = index.get(key);
                     if (id == null) {
                         id = s.palette.size();
                         s.palette.add(state);
-                        index.put(state, id);
+                        if (item != null) {
+                            s.paletteItems.put(id, item);
+                        }
+                        if (face != null) {
+                            s.paletteFaces.put(id, face);
+                        }
+                        index.put(key, id);
                     }
                     s.blocks[s.index(x, y, z)] = id;
-                    if (state.getBlock().hasTileEntity(state)) {
+                    if (hasTile) {
                         TileEntity te = world.getTileEntity(p);
                         if (te != null) {
                             try {
@@ -218,6 +235,9 @@ public class Survey {
             if (paletteItems.containsKey(i)) {
                 e.setString("Item", paletteItems.get(i));
             }
+            if (paletteFaces.containsKey(i)) {
+                e.setString("Face", paletteFaces.get(i));
+            }
             pal.appendTag(e);
         }
         tag.setTag("Palette", pal);
@@ -251,6 +271,9 @@ public class Survey {
             }
             if (e.hasKey("Item")) {
                 s.paletteItems.put(i, e.getString("Item"));
+            }
+            if (e.hasKey("Face")) {
+                s.paletteFaces.put(i, e.getString("Face"));
             }
         }
         s.blocks = tag.getIntArray("Blocks");

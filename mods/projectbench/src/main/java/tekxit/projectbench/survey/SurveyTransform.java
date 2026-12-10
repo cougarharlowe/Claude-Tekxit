@@ -99,16 +99,33 @@ public final class SurveyTransform {
         out.sizeZ = d.getZ();
         out.blocks = new int[s.blocks.length];
         out.missingBlocks.addAll(s.missingBlocks);
-        Map<IBlockState, Integer> index = new HashMap<>();
+        Map<Object, Integer> index = new HashMap<>();
         int[] remap = new int[s.palette.size()];
         for (int i = 0; i < remap.length; i++) {
             IBlockState st = s.palette.get(i);
             IBlockState t = rotate ? rotateBlock(st, axis) : flipBlock(st, axis);
-            Integer id = index.get(t);
+            // Keep which item places it (a pipe's type) and turn a facing kept in the machine's data.
+            String item = s.paletteItems.get(i);
+            String face = s.paletteFaces.get(i);
+            if (face != null) {
+                EnumFacing f = EnumFacing.byName(face);
+                if (f != null) {
+                    EnumFacing g = rotate ? getRotatedFacing(axis, f) : (f.getAxis() == axis.getAxis() ? f.getOpposite() : f);
+                    face = g.getAxis().isHorizontal() ? g.getName() : null;
+                }
+            }
+            Object key = item == null && face == null ? t : java.util.Arrays.asList(t, item, face);
+            Integer id = index.get(key);
             if (id == null) {
                 id = out.palette.size();
                 out.palette.add(t);
-                index.put(t, id);
+                if (item != null) {
+                    out.paletteItems.put(id, item);
+                }
+                if (face != null) {
+                    out.paletteFaces.put(id, face);
+                }
+                index.put(key, id);
             }
             remap[i] = id;
         }
