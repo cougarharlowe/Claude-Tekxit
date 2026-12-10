@@ -52,8 +52,12 @@ if fs.exists("where.txt") and fs.exists("home.txt") and fs.exists("tasklib.lua")
 end
 
 -- run one task program; a broken program (it won't even load) is reported, not just printed
-local function runTask(file, targs)
+local function runTask(file, targs, code)
   local path = fs.combine("tasks", (file:gsub("%.lua$", "")) .. ".lua")
+  if type(code) == "string" and #code > 0 then
+    -- the hub sent the task's code with the order (Claude writes tasks once, on the hub)
+    local h = fs.open(path, "w"); h.write(code); h.close()
+  end
   if not fs.exists(path) then
     rednet.broadcast({ type = "stopped", job = "task:" .. file, reason = "no task file " .. path }, "build")
     return
@@ -75,7 +79,7 @@ local lastJob
 local function idle()
   -- with how the last build ended, so the foreman hears it even if it missed the turtle's own report;
   -- and where it is, how much fuel and room it has, so planlink (and Claude) always know its state
-  local m = { type = "idle", job = "waiting", fuel = turtle.getFuelLevel() }
+  local m = { type = "idle", job = "waiting", fuel = turtle.getFuelLevel(), tasks = fs.exists("tasklib.lua") }
   local free = 0
   for s = 1, 16 do if turtle.getItemCount(s) == 0 then free = free + 1 end end
   m.free = free
@@ -103,7 +107,7 @@ while true do
   elseif e == "rednet_message" and c == "plan" and forMe(b) and b.to == me and b.type == "task" and type(b.file) == "string" then
     print("order: task " .. b.file)
     local halted = false
-    parallel.waitForAny(function() runTask(b.file, b.args) end, function()
+    parallel.waitForAny(function() runTask(b.file, b.args, b.code) end, function()
       while true do
         local _, m = rednet.receive("plan")
         if forMe(m) and m.type == "halt" then halted = true return end

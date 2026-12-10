@@ -9,9 +9,20 @@
 -- Usage: depot [craft] [chest]   "craft" also starts AE2 crafting jobs for blocks the system has too few of;
 --        chest = the supply chest's peripheral name, if it is not found by itself (see "peripherals").
 -- Everything the turtles report is printed here and appended to depot.log (one line per event).
+--
+-- Docking stations: a turtle at its dock asks for its task's kit ("need" with dock = true); the depot
+-- sends it into that dock's loader chest (the chest above the turtle). docks.txt on this computer says
+-- which loader chest belongs to which turtle, one per line:  <turtle id> <peripheral name of its loader>
+-- e.g. "904 minecraft:chest_3" (wired modem on the loader) or "904 bottom" (the loader touches this computer).
+-- Without an ME system, "depot stock <name>" sends from a plain chest instead (Plethora), for testing.
 
-local allowCraft, chestArg = false, nil
-for _, a in ipairs({...}) do if a == "craft" then allowCraft = true else chestArg = a end end
+local allowCraft, chestArg, stockName = false, nil, nil
+local argv = {...}
+for i, a in ipairs(argv) do
+  if a == "craft" then allowCraft = true
+  elseif a == "stock" then stockName = argv[i + 1]
+  elseif argv[i - 1] ~= "stock" then chestArg = a end
+end
 local LOG = "depot.log"
 local function log(msg)
   local line = string.format("[day %d %s] %s", os.day(), textutils.formatTime(os.time(), true), msg)
@@ -25,20 +36,45 @@ for _, name in ipairs(peripheral.getNames()) do
   if p.findItem and not me then me, meName = p, name end
   if (name == chestArg or not chestArg and peripheral.getType(name):find("ender")) and p.list then chestName = name end
 end
-assert(me, "no ME block found on the network (needs Plethora and a wired modem on an ME Interface)")
-assert(chestName, "no ender chest found on the network (put a wired modem on the supply ender chest)")
+local stock = stockName and peripheral.wrap(stockName)
+assert(me or stock, "no ME block found on the network (needs Plethora and a wired modem on an ME Interface)")
+meName = meName or ("stock chest " .. stockName)
+-- docks.txt: turtle id -> its loader chest
+local docks = {}
+if fs.exists("docks.txt") then
+  local h = fs.open("docks.txt", "r")
+  for line in h.readAll():gmatch("[^\r\n]+") do
+    local id, name = line:match("^%s*(%d+)%s+(%S+)")
+    if id then docks[tonumber(id)] = name end
+  end
+  h.close()
+end
+local nDocks = 0
+for _ in pairs(docks) do nDocks = nDocks + 1 end
+assert(chestName or nDocks > 0, "no supply ender chest and no docks.txt: nowhere to send items")
 local wireless = peripheral.find("modem", function(_, m) return m.isWireless() end)
 assert(wireless, "no wireless or ender modem on this computer")
 rednet.open(peripheral.getName(wireless))
-log("depot ready: ME " .. meName .. ", supply chest " .. chestName .. (allowCraft and ", crafting on" or ""))
+log("depot ready: ME " .. meName .. ", supply chest " .. tostring(chestName) .. ", " .. nDocks .. " dock(s)" .. (allowCraft and ", crafting on" or ""))
 
-local function send(it)
+local function send(it, target)
+  target = target or chestName
   local id = it.damage and (it.name .. "@" .. it.damage) or it.name
-  local ref = me.findItem(id)
   local sent = 0
+  if not me then
+    -- plain stock chest (Plethora): push matching stacks across
+    for slot, st in pairs(stock.list()) do
+      if sent >= it.count then break end
+      if st.name == it.name and (it.damage == nil or st.damage == it.damage) then
+        sent = sent + (stock.pushItems(target, slot, it.count - sent) or 0)
+      end
+    end
+    return sent, id
+  end
+  local ref = me.findItem(id)
   if ref then
     while sent < it.count do
-      local n = ref.export(chestName, it.count - sent)
+      local n = ref.export(target, it.count - sent)
       if not n or n == 0 then break end
       sent = sent + n
     end
@@ -54,7 +90,7 @@ local function order(from, m)
   local crafting, missing, stocked = {}, {}, 0
   for _, it in ipairs(m.items or {}) do
     local id = it.damage and (it.name .. "@" .. it.damage) or it.name
-    local ref = me.findItem(id)
+    local ref = me and me.findItem(id)
     local meta = ref and ref.getMetadata() or nil
     local have = meta and meta.count or 0
     local short = (it.count or 0) - have
@@ -83,11 +119,15 @@ while true do
       -- another depot's answer: nothing to do
     elseif m.type == "need" then
       local short = {}
+      local target = m.dock and docks[from] or chestName
+      if m.dock and not docks[from] then log("turtle " .. from .. " asked at its dock, but docks.txt has no loader for it") end
       for _, it in ipairs(m.items or {}) do
-        local sent, id = send(it)
+        local sent, id = 0, it.damage and (it.name .. "@" .. it.damage) or it.name
+        if target then sent, id = send(it, target) end
         if sent < it.count then short[#short + 1] = (it.count - sent) .. " x " .. id end
       end
-      log(string.format("turtle %d (%s) asked for %d kinds; %s", from, tostring(m.job), #(m.items or {}),
+      log(string.format("turtle %d (%s) asked for %d kinds%s; %s", from, tostring(m.job), #(m.items or {}),
+        m.dock and (" at its dock (" .. tostring(target) .. ")") or "",
         #short == 0 and "all sent" or ("SHORT: " .. table.concat(short, ", "))))
     else
       log(string.format("turtle %d (%s) %s at %s,%s,%s fuel %s placed %s%s%s", from, tostring(m.job), tostring(m.type),

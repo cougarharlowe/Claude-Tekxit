@@ -20,6 +20,14 @@
 --   | say TEXT  (shows TEXT on this computer's screen, e.g. "showing the new stairs, have a look")
 --   | task T FILE [args]  (turtle T runs tasks/FILE.lua, a task Claude wrote into its folder)
 --   | foreman [on|off]  (what the foreman is doing; see foreman.log) | clearneeds  (empty the "needs a person" list)
+--
+-- Fleet (ideas from SWARM and Mastermine): a job queue that hands work to free turtles, and one shared map.
+--   | queue FILE [args]   add a task to the queue; the next free turtle that can run tasks takes it
+--   | mine X Y Z FACING COUNT [main] [branch] [spacing] [want=a,b] [junk=drop]
+--                         queue COUNT branch mines side by side from X Y Z, far enough apart not to overlap
+--   | jobs | unqueue N | fleet on|off   (hand out queued jobs or not) | map  (how much of the world is mapped)
+-- Task files Claude writes into this computer's tasks/ folder are sent along with the order, so a turtle
+-- doesn't need its own copy. The shared map is fleetmap.txt ("x y z kind": 0 open 1 stone 2 ore 3 don't touch).
 
 local args = { ... }
 local PB = peripheral.find("projection_bench")
@@ -42,6 +50,87 @@ if fs.exists(LINKF) then
   local h = fs.open(LINKF, "r"); last = tonumber(h.readAll()) or 0; h.close()
 end
 local turtles, alerts = {}, {}
+
+-------------------------------------------------------------------- shared map (fleetmap.txt)
+local FMAP, fmapCount, fmapDirty = {}, 0, false
+local function fset(x, y, z, v)
+  local cx = FMAP[x]; if not cx then cx = {}; FMAP[x] = cx end
+  local cz = cx[z]; if not cz then cz = {}; cx[z] = cz end
+  if cz[y] == nil then fmapCount = fmapCount + 1 end
+  if cz[y] ~= v then cz[y] = v; fmapDirty = true end
+end
+if fs.exists("fleetmap.txt") then
+  local h = fs.open("fleetmap.txt", "r")
+  local line = h.readLine()
+  while line do
+    local x, y, z, v = line:match("^(%-?%d+) (%-?%d+) (%-?%d+) (%d)")
+    if x then fset(tonumber(x), tonumber(y), tonumber(z), tonumber(v)) end
+    line = h.readLine()
+  end
+  h.close()
+  fmapDirty = false
+end
+local function saveMap()
+  if not fmapDirty then return end
+  local h = fs.open("fleetmap.txt", "w")
+  for x, cx in pairs(FMAP) do
+    for z, cz in pairs(cx) do
+      for y, v in pairs(cz) do h.writeLine(x .. " " .. y .. " " .. z .. " " .. v) end
+    end
+  end
+  h.close()
+  fmapDirty = false
+end
+local function mapBox(r)
+  local cells = {}
+  for x = r.x0, r.x1 do
+    local cx = FMAP[x]
+    if cx then
+      for z = r.z0, r.z1 do
+        local cz = cx[z]
+        if cz then
+          for y = r.y0, r.y1 do
+            local v = cz[y]
+            if v then cells[#cells + 1] = { x, y, z, v }; if #cells >= 8000 then return cells end end
+          end
+        end
+      end
+    end
+  end
+  return cells
+end
+local function onFleetmap(id, m)
+  if m.type == "map" then
+    for _, c in ipairs(m.cells or {}) do fset(c[1], c[2], c[3], c[4]) end
+  elseif m.type == "mapget" and m.x0 and m.x1 - m.x0 < 400 and m.z1 - m.z0 < 400 then
+    rednet.send(id, { type = "mapdata", to = id, cells = mapBox(m) }, "fleetmap")
+  end
+end
+
+-------------------------------------------------------------------- job queue (fleetqueue.txt)
+local QFILE = "fleetqueue.txt"
+local queue, qNext, FLEET_ON = {}, 1, true
+if fs.exists(QFILE) then
+  local h = fs.open(QFILE, "r"); local t = textutils.unserialize(h.readAll() or ""); h.close()
+  if type(t) == "table" then queue, qNext = t.queue or {}, t.next or 1; FLEET_ON = t.on ~= false end
+end
+local function saveQueue()
+  -- finished jobs older than the last 50 are dropped
+  local keep, done = {}, 0
+  for i = #queue, 1, -1 do
+    local j = queue[i]
+    if j.state == "done" or j.state == "stopped" then done = done + 1 end
+    if done <= 50 or (j.state ~= "done" and j.state ~= "stopped") then table.insert(keep, 1, j) end
+  end
+  queue = keep
+  local h = fs.open(QFILE, "w"); h.write(textutils.serialize({ queue = queue, next = qNext, on = FLEET_ON })); h.close()
+end
+local function taskCode(file)
+  local p = fs.combine("tasks", (file:gsub("%.lua$", "")) .. ".lua")
+  if not fs.exists(p) then return nil end
+  local h = fs.open(p, "r"); local s = h.readAll(); h.close()
+  return s
+end
 
 local function stamp() return ("day %d %s"):format(os.day(), textutils.formatTime(os.time(), true)) end
 local function json(v)
@@ -155,8 +244,61 @@ C.task = function(a)
   assert(a[2], "usage: task <turtle> <file> [args]")
   local rest = {}
   for i = 3, #a do rest[#rest + 1] = a[i] end
-  broadcast({ type = "task", file = a[2], args = rest, to = id }, "plan")
+  broadcast({ type = "task", file = a[2], args = rest, to = id, code = taskCode(a[2]) }, "plan")
   return { sent = true, to = id, task = a[2] }
+end
+C.queue = function(a)
+  assert(a[1], "usage: queue <file> [args]")
+  local rest = {}
+  for i = 2, #a do rest[#rest + 1] = a[i] end
+  local j = { n = qNext, file = a[1], args = rest, state = "waiting", added = stamp() }
+  qNext = qNext + 1
+  queue[#queue + 1] = j
+  saveQueue()
+  return j
+end
+-- several branch mines side by side, one job each, so the fleet mines a whole area at once
+C.mine = function(a)
+  local x, y, z = num(a[1], "x"), num(a[2], "y"), num(a[3], "z")
+  local facing = a[4]
+  local fd = ({ south = 0, west = 1, north = 2, east = 3 })[facing or ""]
+  assert(fd, "facing must be north, south, east or west")
+  local count = num(a[5], "count")
+  local nums, extra = {}, {}
+  for i = 6, #a do
+    if a[i]:find("=", 1, true) then extra[#extra + 1] = a[i] else nums[#nums + 1] = a[i] end
+  end
+  local main, branch, spacing = tonumber(nums[1]) or 24, tonumber(nums[2]) or 8, tonumber(nums[3]) or 3
+  local DX, DZ = { [0] = 0, -1, 0, 1 }, { [0] = 1, 0, -1, 0 }
+  local side = (fd + 1) % 4 -- tunnels are laid out side by side along this direction
+  local gap = branch * 2 + 3
+  local added = {}
+  for i = 0, count - 1 do
+    local sx, sz = x + DX[side] * gap * i, z + DZ[side] * gap * i
+    local args = { tostring(main), tostring(branch), tostring(spacing), ("at=%d,%d,%d,%s"):format(sx, y, sz, facing) }
+    for _, e in ipairs(extra) do args[#args + 1] = e end
+    added[#added + 1] = C.queue({ "branchmine", table.unpack(args) }).n
+  end
+  return { queued = added, gap = gap }
+end
+C.jobs = function() return { on = FLEET_ON, queue = queue } end
+C.unqueue = function(a)
+  local n = num(a[1], "job number")
+  for i, j in ipairs(queue) do
+    if j.n == n then
+      assert(j.state == "waiting", "job " .. n .. " is " .. j.state .. ", not waiting")
+      table.remove(queue, i); saveQueue(); return true
+    end
+  end
+  error("no job " .. n, 0)
+end
+C.fleet = function(a)
+  if a[1] then FLEET_ON = onoff(a[1]); saveQueue() end
+  return { on = FLEET_ON }
+end
+C.map = function()
+  saveMap()
+  return { cells = fmapCount }
 end
 C.halt = function(a)
   broadcast({ type = "halt", to = tonumber(a[1]) }, "plan")
@@ -206,7 +348,8 @@ local function writeState()
   local ok, status = pcall(PB.status)
   local h = fs.open(STATEF, "w")
   h.write(json({ time = stamp(), computer = os.getComputerID(), plans = ok and status or {}, turtles = turtles, alerts = alerts,
-    foreman = { on = FOREMAN_ON, jobs = jobs, needsPerson = needsPerson } }))
+    foreman = { on = FOREMAN_ON, jobs = jobs, needsPerson = needsPerson },
+    fleet = { on = FLEET_ON, queue = queue, mapCells = fmapCount } }))
   h.close()
 end
 
@@ -223,6 +366,26 @@ local function foremanHears(id, b)
   if not b.job or b.job == "waiting" then return end
   -- tasks Claude wrote: never re-run by themselves (a mining task run twice digs twice); log for Claude
   if tostring(b.job):sub(1, 5) == "task:" then
+    -- a queued job: mark it running / done / stopped
+    local t = turtles[tostring(id)]
+    for _, j in ipairs(queue) do
+      if j.turtle == id and (j.state == "sent" or j.state == "running") and "task:" .. j.file == b.job then
+        if b.type == "start" or b.type == "layer" or b.type == "waiting" then
+          if j.state ~= "running" then j.state = "running"; j.started = stamp(); saveQueue() end
+        elseif b.type == "finished" or b.type == "stopped" then
+          j.state = b.type == "finished" and "done" or "stopped"
+          j.ended, j.result = stamp(), tostring(b.reason)
+          if t then
+            t.jobN = nil
+            -- a turtle that just failed rests 10 minutes before it gets new work
+            if b.type == "stopped" then t.restUntil = now() + 10 * 60 * 1000 end
+          end
+          flog("job " .. j.n .. " (" .. j.file .. ") " .. j.state .. " by turtle " .. id)
+          saveQueue()
+        end
+        break
+      end
+    end
     if b.type == "finished" then flog("turtle " .. id .. " finished " .. b.job .. ": " .. tostring(b.reason))
     elseif b.type == "stopped" then
       flog("turtle " .. id .. " STOPPED " .. b.job .. ": " .. tostring(b.reason))
@@ -290,6 +453,46 @@ local function foremanTick()
   end
 end
 
+-- hand waiting jobs to free turtles: idle, can run tasks, heard lately, not resting; the nearest to the job first
+local function dispatch()
+  if not FLEET_ON then return end
+  local t0 = now()
+  for _, j in ipairs(queue) do
+    if j.state == "sent" and t0 - (j.sentAt or 0) > 90 * 1000 then
+      -- the turtle never started it: give it back to the queue
+      local t = turtles[tostring(j.turtle)]
+      if t then t.jobN = nil end
+      flog("job " .. j.n .. ": turtle " .. tostring(j.turtle) .. " never started it, back in the queue")
+      j.state, j.turtle = "waiting", nil
+      saveQueue()
+    end
+  end
+  for _, j in ipairs(queue) do
+    if j.state == "waiting" then
+      local jx, jz
+      for _, s in ipairs(j.args or {}) do
+        local x, _, z = s:match("^at=(%-?%d+),(%-?%d+),(%-?%d+)")
+        if x then jx, jz = tonumber(x), tonumber(z) end
+      end
+      local best, bestD
+      for _, t in pairs(turtles) do
+        if t.state == "idle" and t.tasks and not t.jobN and t.heard and t0 - t.heard < 90 * 1000
+            and not (t.restUntil and t0 < t.restUntil) then
+          local d = (jx and t.x) and (math.abs(t.x - jx) + math.abs(t.z - jz)) or 0
+          if not bestD or d < bestD then best, bestD = t, d end
+        end
+      end
+      if not best then return end
+      local code = taskCode(j.file)
+      broadcast({ type = "task", file = j.file, args = j.args, to = best.id, code = code }, "plan")
+      j.state, j.turtle, j.sentAt = "sent", best.id, t0
+      best.jobN = j.n; best.state = "sent"
+      flog("job " .. j.n .. " (" .. j.file .. " " .. table.concat(j.args or {}, " ") .. ") to turtle " .. best.id)
+      saveQueue()
+    end
+  end
+end
+
 local function linkLoop()
   -- One timer, started again after every tick. Bench calls wait for the server and swallow other
   -- events (a second timer could be lost that way and never fire again); this one is always re-armed.
@@ -300,12 +503,17 @@ local function linkLoop()
     if e == "timer" and a == tick then
       local ok, err = pcall(readInbox)
       if not ok then print("inbox: " .. tostring(err)) end
+      local dok, derr = pcall(dispatch)
+      if not dok then print("dispatch: " .. tostring(derr)) end
       if os.clock() >= nextState then
         pcall(foremanTick)
         pcall(writeState)
+        pcall(saveMap)
         nextState = os.clock() + 30
       end
       tick = os.startTimer(1)
+    elseif e == "rednet_message" and c == "fleetmap" and type(b) == "table" then
+      pcall(onFleetmap, a, b)
     elseif e == "rednet_message" and c == "build" and type(b) == "table" then
       -- rednet_message: a = sender id, b = message, c = protocol
       local t = turtles[tostring(a)] or {}
@@ -315,6 +523,7 @@ local function linkLoop()
       if b.fuel then t.fuel = b.fuel end
       if b.free then t.free = b.free end
       if b.facing then t.facing = b.facing end
+      if b.tasks ~= nil then t.tasks = b.tasks end
       if b.reason then t.reason = b.reason end
       t.heard = now(); t.warned = nil
       if b.type == "stopped" then note("turtle " .. a .. " stopped: " .. tostring(b.reason)) end
