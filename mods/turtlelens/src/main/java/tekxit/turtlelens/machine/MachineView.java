@@ -185,12 +185,28 @@ public final class MachineView {
         try {
             s = Screen.open((WorldServer) world, pos, from != null ? from : EnumFacing.UP);
             out.put("screen", s == null ? reason("This block has no screen") : s.read());
+            ScreenGuide.Entry g = ScreenGuide.find(id == null ? null : id.toString(), s == null ? "" : s.container.getClass().getName());
+            explain(g, out);
         } catch (Throwable t) {
             out.put("screen", reason("The screen would not open here: " + t));
         } finally {
             if (s != null) s.close(null);
         }
         return out;
+    }
+
+    /** Adds "meanings" (what each saved number is) and, when the guide knows the pair, "progress" in %. */
+    @SuppressWarnings("unchecked")
+    private static void explain(@Nullable ScreenGuide.Entry g, Map<String, Object> out) {
+        if (g == null || !(out.get("numbers") instanceof Map)) return;
+        Map<String, Object> nums = (Map<String, Object>) out.get("numbers");
+        Map<String, Object> meanings = new LinkedHashMap<>();
+        for (String k : nums.keySet()) if (g.numbers.containsKey(k)) meanings.put(k, g.numbers.get(k));
+        if (!meanings.isEmpty()) out.put("meanings", meanings);
+        if (g.progressNumbers != null && nums.get(g.progressNumbers[0]) instanceof Number && nums.get(g.progressNumbers[1]) instanceof Number) {
+            double cur = ((Number) nums.get(g.progressNumbers[0])).doubleValue(), tot = ((Number) nums.get(g.progressNumbers[1])).doubleValue();
+            out.put("progress", tot > 0 ? (int) Math.max(0, Math.min(100, cur * 100 / tot)) : 0);
+        }
     }
 
     private static Map<String, Object> reason(String why) {

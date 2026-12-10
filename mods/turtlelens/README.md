@@ -83,6 +83,41 @@ state of the pack (`modid:block:meta`), the item that places it (`item`, `itemMe
 own item or another one (`how`: `block` or `item`, e.g. doors, beds, redstone, pipes), and which property says
 where it faces. Turtle builders use it to turn a schematic into a shopping list for AE2.
 
+## What each screen means: the screen guide (0.4)
+
+`lensMachine` now says what a machine's screen means, not just its raw numbers:
+
+- each slot gets a `role`: input, fuel, output, battery, upgrade, fluid container, storage, tool or special input;
+- bars get names (`cookTime`, `energy`, ...) and, where the pair is known, `progress` in %;
+- `meanings` says what each saved number is ("stored energy", "work done on the current item", "which way it faces", ...);
+- `fields` lists the values that IC2-style screens keep in step, read straight from the machine;
+- `known` is true when the guide has an entry for that screen.
+
+The guide is built from three layers, and later layers win:
+
+1. `assets/turtlelens/screens/guide.json` in the jar: about 500 screens and machines of Tekxit 3.14 Pi, made by a sweep;
+2. `world/turtlelens/sweep/learned.json`: from a sweep run on that world;
+3. `world/turtlelens/screens-guide.json`: hand fixes, in the same format.
+
+Entries are keyed by screen container class, or by block id for machines with no screen. `/lens guide reload` reads them again.
+
+### `/lens sweep` (operators, test copies only)
+
+`/lens sweep start <x> <y> <z>` tries every block of the pack that holds data, one per tick, at that spot. It places the block, fills its energy, and looks at it the way a lens turtle does. It also tests which items each slot takes, and matches the bars to the screen's own fields, the stored energy or the saved numbers. Then it removes the block.
+
+Results go to `world/turtlelens/sweep/`:
+
+- `results.jsonl`;
+- `summary.json`;
+- `learned.json`.
+
+Two more commands control a sweep:
+
+- `/lens sweep resume <x> <y> <z>` skips the block that was in progress when a server crashed, and records it as a crash.
+- `/lens sweep stop` and `/lens sweep status` do what they say.
+
+`tools/make_guide.py <results.jsonl> <out>` (in this folder) turns the results into the jar's guide.json. It also writes a readable `machines.md` and `machines.csv`.
+
 ## Energy Control cards (0.2)
 
 With Energy Control 0.1.16 installed the add-on registers two cards (nothing changes without it):

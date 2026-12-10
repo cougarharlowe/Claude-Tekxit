@@ -65,6 +65,12 @@ final class Screen implements AutoCloseable {
         Block block = state.getBlock();
         float hx = 0.5f + side.getXOffset() * 0.5f, hy = 0.5f + side.getYOffset() * 0.5f, hz = 0.5f + side.getZOffset() * 0.5f;
         block.onBlockActivated(world, pos, state, p, EnumHand.MAIN_HAND, side, hx, hy, hz);
+        if (p.captured == null && p.openContainer != null && p.openContainer != p.inventoryContainer) {
+            // mods that build the screen themselves and set it on the player (IC2 and others)
+            p.captured = p.openContainer;
+            net.minecraft.util.ResourceLocation id = block.getRegistryName();
+            p.capturedMod = id == null ? "?" : id.getNamespace();
+        }
         if (p.captured == null) {
             p.reset();
             return null;
@@ -93,8 +99,16 @@ final class Screen implements AutoCloseable {
         }
     }
 
+    /** The guide's entry for this screen, if the lens has been taught it. */
+    @Nullable
+    ScreenGuide.Entry guide() {
+        net.minecraft.util.ResourceLocation id = world.getBlockState(pos).getBlock().getRegistryName();
+        return ScreenGuide.find(id == null ? null : id.toString(), container.getClass().getName());
+    }
+
     Map<String, Object> read() {
         refresh();
+        ScreenGuide.Entry g = guide();
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("open", true);
         out.put("mod", mod);
@@ -109,6 +123,8 @@ final class Screen implements AutoCloseable {
             e.put("slot", s.slotNumber);
             e.put("x", s.xPos);
             e.put("y", s.yPos);
+            String role = g == null ? null : g.slots.get(s.slotNumber);
+            if (role != null) e.put("role", role);
             ItemStack st = s.getStack();
             if (!st.isEmpty()) {
                 filled++;
@@ -120,6 +136,7 @@ final class Screen implements AutoCloseable {
         out.put("filled", filled);
         List<Object> bars = new ArrayList<>();
         Map<Integer, String> names = vanillaNames();
+        if (g != null) names.putAll(g.bars);
         for (Map.Entry<Integer, Integer> p : listener.props.entrySet()) {
             Map<String, Object> e = new LinkedHashMap<>();
             e.put("id", p.getKey());
@@ -129,8 +146,12 @@ final class Screen implements AutoCloseable {
             bars.add(e);
         }
         out.put("bars", bars);
-        Integer pct = progress();
+        Map<String, Object> synced = syncedFields();
+        if (!synced.isEmpty()) out.put("fields", synced);
+        Integer pct = g != null && g.progress != null ? guided(g.progress) : progress();
         if (pct != null) out.put("progress", pct);
+        if (g != null && g.note != null) out.put("note", g.note);
+        out.put("known", g != null || !vanillaNames().isEmpty());
         return out;
     }
 
@@ -146,6 +167,60 @@ final class Screen implements AutoCloseable {
             n.put(1, "fuel");
         }
         return n;
+    }
+
+    @Nullable
+    private Integer guided(int[] p) {
+        Map<Integer, Integer> v = listener.props;
+        if (p.length == 1) return v.containsKey(p[0]) ? Math.max(0, Math.min(100, v.get(p[0]))) : null;
+        int cur = v.getOrDefault(p[0], 0), total = v.getOrDefault(p[1], 0);
+        return total > 0 ? (int) Math.max(0, Math.min(100, (long) cur * 100 / total)) : 0;
+    }
+
+    /**
+     * Screens that keep named machine fields in step with the player's screen (IC2's getNetworkedFields and
+     * the like): those names with their current values, read from the machine.
+     */
+    Map<String, Object> syncedFields() {
+        Map<String, Object> out = new LinkedHashMap<>();
+        net.minecraft.tileentity.TileEntity te = world.getTileEntity(pos);
+        if (te == null) return out;
+        java.util.List<?> names = null;
+        for (String m : new String[] { "getNetworkedFields", "getNetworkFields", "getSyncedFields" }) {
+            try {
+                java.lang.reflect.Method meth = container.getClass().getMethod(m);
+                Object r = meth.invoke(container);
+                if (r instanceof java.util.List) {
+                    names = (java.util.List<?>) r;
+                    break;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (names == null) return out;
+        for (Object n : names) {
+            String name = String.valueOf(n);
+            Object v = fieldValue(te, name);
+            if (v instanceof Number || v instanceof Boolean || v instanceof String) out.put(name, v);
+            else if (v != null) out.put(name, v.toString());
+            if (out.size() >= 32) break;
+        }
+        return out;
+    }
+
+    @Nullable
+    static Object fieldValue(Object o, String name) {
+        for (Class<?> k = o.getClass(); k != null && k != Object.class; k = k.getSuperclass()) {
+            try {
+                java.lang.reflect.Field f = k.getDeclaredField(name);
+                f.setAccessible(true);
+                return f.get(o);
+            } catch (NoSuchFieldException ignored) {
+            } catch (Throwable t) {
+                return null;
+            }
+        }
+        return null;
     }
 
     /** Percent done when the screen makes it clear; a guess from two bars otherwise. */

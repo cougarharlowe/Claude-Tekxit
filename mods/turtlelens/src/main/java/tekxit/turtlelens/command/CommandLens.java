@@ -37,7 +37,7 @@ public class CommandLens extends CommandBase {
 
     @Override
     public String getUsage(ICommandSender sender) {
-        return "/lens pos1|pos2|note <text>|notes|unnote <id>|turtles|registry";
+        return "/lens pos1|pos2|note <text>|notes|unnote <id>|turtles|registry|guide reload|sweep start|resume <x> <y> <z>|sweep stop|status";
     }
 
     @Override
@@ -111,6 +111,29 @@ public class CommandLens extends CommandBase {
                 case "registry": {
                     File f = RegistryDump.write();
                     say(sender, "Registry written: " + LensFiles.relative(f));
+                    return;
+                }
+                case "guide": {
+                    tekxit.turtlelens.machine.ScreenGuide.forget();
+                    say(sender, "Screen guide will be read again (jar, sweep/learned.json, screens-guide.json)");
+                    return;
+                }
+                case "sweep": {
+                    if (!sender.canUseCommand(2, getName())) {
+                        say(sender, "Only operators can run a sweep (it places and removes blocks)");
+                        return;
+                    }
+                    String what = args.length > 1 ? args[1] : "status";
+                    if (what.equals("status")) {
+                        say(sender, tekxit.turtlelens.machine.Sweep.status());
+                    } else if (what.equals("stop")) {
+                        say(sender, tekxit.turtlelens.machine.Sweep.stop());
+                    } else if ((what.equals("start") || what.equals("resume")) && args.length >= 5) {
+                        BlockPos at = parseBlockPos(sender, args, 2, false);
+                        say(sender, tekxit.turtlelens.machine.Sweep.start(server.getWorld(0), at, what.equals("resume")));
+                    } else {
+                        throw new WrongUsageException("/lens sweep start|resume <x> <y> <z>, /lens sweep stop, /lens sweep status");
+                    }
                     return;
                 }
                 default:
