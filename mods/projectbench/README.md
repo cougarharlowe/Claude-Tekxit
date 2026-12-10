@@ -88,6 +88,14 @@ the blueprint's position, layer and the block it wants where you are looking.
 Surveys are saved on the server in `world/projectbench/surveys/NAME.pbs` (gzip NBT: palette of
 registry name + meta, one index per block, tile entity data with relative positions).
 
+## World plans (draft on this branch, not built)
+
+This branch holds a cloud draft of world plans that was never compiled. The 0.7.0 that was built and
+tested is a separate commit made on the host PC; use that one. Kept here for parts that may be folded in
+later: reading Schematica `.schematic` files, an "In world: shown/hidden" switch on the Projection Bench
+screen, `/pb plans|show|hide|layers|progress|reload`, a `projection_bench` ComputerCraft peripheral, and
+`tools/make_plan.py` (writes `NAME.pbs` + `NAME.json` from a small JSON spec in world coordinates).
+
 ## Stages
 
 1. Build tools, Surveyor's Tool, survey saving, bench block, items, recipes. (0.1.0, built)

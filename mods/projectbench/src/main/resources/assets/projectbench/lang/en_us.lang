@@ -89,3 +89,10 @@ projectbench.key.left=Move blueprint left
 projectbench.key.right=Move blueprint right
 projectbench.key.up=Raise blueprint
 projectbench.key.down=Lower blueprint
+
+# World plans (0.7.0)
+projectbench.gui.inworld=In world: %s
+projectbench.gui.shown=shown
+projectbench.gui.hidden=hidden
+projectbench.gui.notplan=Not a world plan
+projectbench.gui.planat=Plan at %s %s %s

@@ -70,6 +70,15 @@ public final class ClientSurveyCache {
         }
     }
 
+    /** Forget one survey so it's fetched again (its file changed on the server). */
+    static void forget(String name) {
+        SURVEYS.remove(name);
+        REQUESTED.remove(name);
+        PARTS.remove(name);
+        HologramRenderer.clearAll();
+        GhostRenderer.markAllDirty();
+    }
+
     /** Forget everything, e.g. when leaving a server. */
     public static void clear() {
         SURVEYS.clear();
