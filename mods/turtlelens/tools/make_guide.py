@@ -171,7 +171,9 @@ def main(results, out):
             lines.append('| Machine | Result | Slots (roles) | Numbers it understands |')
             lines.append('|---|---|---|---|')
             for r in sorted(rs, key=lambda r: (r['result'] != 'screen', r['result'] != 'data', str(r.get('name')))):
-                roles = Counter(s['role'] for s in r.get('slots', []))
+                plain = sum(1 for x in r.get('slots', []) if x['class'] == 'Slot')
+                roles = Counter({'special input': 'output or special item',
+                                 'any item': 'storage' if plain >= 9 else 'input'}.get(s['role'], s['role']) for s in r.get('slots', []))
                 rtxt = ', '.join('%d %s' % (v, k) for k, v in roles.most_common())
                 names = r.get('numberNames') or []
                 mt = sorted(set(meaning(n) for n in names if meaning(n)))
