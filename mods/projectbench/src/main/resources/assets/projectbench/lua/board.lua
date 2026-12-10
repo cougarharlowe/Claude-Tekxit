@@ -101,6 +101,7 @@ local function ask()
 end
 
 local function onBuild(from, m)
+  if m.type == "alert" then addAlert(tostring(m.text), C.red) return end
   local t = turtles[from] or { job = m.job, state = "?" }
   turtles[from] = t
   t.seen = now()
@@ -112,6 +113,7 @@ local function onBuild(from, m)
   elseif m.type == "layer" then t.state = "building"; t.note = "layer y" .. tostring(m.layer)
   elseif m.type == "finished" then t.state = "finished"; addAlert("Turtle " .. from .. " finished " .. tostring(m.job), C.lime)
   elseif m.type == "stopped" then t.state = "stopped"; t.note = m.reason; addAlert("Turtle " .. from .. " stopped: " .. tostring(m.reason), C.red)
+  elseif m.type == "partial" then t.state = "stopped"; t.note = m.reason; addAlert("Turtle " .. from .. " left blocks: " .. tostring(m.reason), C.orange)
   elseif m.type == "need" then t.state = "restock"
   elseif m.type == "waiting" then t.state = "waiting"; t.note = m.missing and table.concat(m.missing, ", ") or nil
   elseif m.type == "goto" then t.state = "going"; t.note = m.to

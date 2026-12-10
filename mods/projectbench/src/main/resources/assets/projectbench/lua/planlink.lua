@@ -18,6 +18,7 @@
 --   | zone N x1 y1 z1 x2 y2 z2 | waypoint N x y z [colour] | label N x y z TEXT | unmark N | marks
 --   | fromlayout P [layout] | layouts | order P | build P [turtle-id] | halt [turtle-id] | turtles
 --   | say TEXT  (shows TEXT on this computer's screen, e.g. "showing the new stairs, have a look")
+--   | foreman [on|off]  (what the foreman is doing; see foreman.log) | clearneeds  (empty the "needs a person" list)
 
 local args = { ... }
 local PB = peripheral.find("projection_bench")
@@ -55,6 +56,25 @@ end
 local function note(text)
   table.insert(alerts, 1, stamp() .. " " .. text)
   while #alerts > 20 do table.remove(alerts) end
+end
+
+------------------------------------------------------------------ foreman
+-- Watches every build turtle and fixes what it can by itself, day and night: a turtle that stopped
+-- or left blocks undone is sent back to work after a pause (1, 2, then 4 minutes), with the missing
+-- items ordered from AE2 again first. After 3 tries at the same job it gives up and puts the job on
+-- the "needs a person" list (build board, state.json). Everything it does goes in foreman.log, which
+-- Claude reads first. "foreman off" in the inbox stops it; "foreman" shows what it is doing.
+local FOREMAN_ON, MAX_TRIES, SILENT_MS = true, 3, 20 * 60 * 1000
+local jobs = {}       -- "<turtle>|<plan>" -> {tries=, nextAt=, turtle=, plan=, why=}
+local needsPerson = {} -- list of text
+local function now() return os.epoch("utc") end
+local function flog(text)
+  local h = fs.open("foreman.log", "a"); h.writeLine(stamp() .. " " .. text); h.close()
+  print("foreman: " .. text)
+end
+local function needs(text)
+  table.insert(needsPerson, 1, stamp() .. " " .. text)
+  while #needsPerson > 20 do table.remove(needsPerson) end
 end
 
 local function onoff(s)
@@ -134,6 +154,11 @@ C.halt = function(a)
   return { sent = true }
 end
 C.turtles = function() return turtles end
+C.foreman = function(a)
+  if a[1] then FOREMAN_ON = onoff(a[1]); flog("switched " .. (FOREMAN_ON and "on" or "off") .. " by the inbox") end
+  return { on = FOREMAN_ON, jobs = jobs, needsPerson = needsPerson }
+end
+C.clearneeds = function() needsPerson = {}; return true end
 C.say = function(a)
   local text = table.concat(a, " ")
   print(">> " .. text)
@@ -171,22 +196,97 @@ end
 local function writeState()
   local ok, status = pcall(PB.status)
   local h = fs.open(STATEF, "w")
-  h.write(json({ time = stamp(), computer = os.getComputerID(), plans = ok and status or {}, turtles = turtles, alerts = alerts }))
+  h.write(json({ time = stamp(), computer = os.getComputerID(), plans = ok and status or {}, turtles = turtles, alerts = alerts,
+    foreman = { on = FOREMAN_ON, jobs = jobs, needsPerson = needsPerson } }))
   h.close()
 end
 
+local seenResult = {}
+local startedAt = os.epoch("utc") -- results from before this computer started are old news
+local function foremanHears(id, b)
+  -- an idle turtle repeats how its last build ended: covers a report this computer missed
+  if b.type == "idle" and type(b.last) == "table" and b.last.id and b.last.id > startedAt and not seenResult[b.last.id] then
+    local l = b.last
+    if l.status == "stopped" or l.status == "partial" or l.status == "finished" then
+      return foremanHears(id, { type = l.status, job = l.job, reason = l.reason, needsPerson = l.needsPerson, resultId = l.id })
+    end
+  end
+  if not b.job or b.job == "waiting" then return end
+  if b.resultId then
+    if seenResult[b.resultId] then return end
+    seenResult[b.resultId] = true
+  end
+  local k = id .. "|" .. tostring(b.job)
+  local j = jobs[k]
+  if b.type == "finished" then
+    if j then flog("turtle " .. id .. " finished " .. b.job .. " after " .. j.tries .. " retr" .. (j.tries == 1 and "y" or "ies")) end
+    jobs[k] = nil
+    -- done now: take it off the "needs a person" list
+    local keep = {}
+    for _, t in ipairs(needsPerson) do
+      if not t:find("turtle " .. id .. ", plan " .. b.job .. ":", 1, true) then keep[#keep + 1] = t end
+    end
+    needsPerson = keep
+    return
+  end
+  if b.type ~= "stopped" and b.type ~= "partial" then return end
+  if b.reason == "halted by planlink" then jobs[k] = nil; flog("turtle " .. id .. " halted on purpose: leaving " .. b.job .. " alone"); return end
+  if not FOREMAN_ON then return end
+  j = j or { tries = 0, turtle = id, plan = b.job }
+  jobs[k] = j
+  j.why = tostring(b.reason)
+  if j.tries >= MAX_TRIES or b.needsPerson then
+    flog("GIVING UP on " .. b.job .. " (turtle " .. id .. ") after " .. j.tries .. " tries" .. (b.needsPerson and ", trying again can't fix it" or "") .. ": " .. j.why)
+    needs("turtle " .. id .. ", plan " .. b.job .. ": " .. j.why)
+    note("NEEDS A PERSON: turtle " .. id .. " " .. b.job .. ": " .. j.why)
+    os.queueEvent("projectbench_alert", nil, "NEEDS A PERSON: turtle " .. id .. " " .. b.job)
+    if modem then rednet.broadcast({ type = "alert", text = "Needs a person: turtle " .. id .. " " .. b.job .. " - " .. j.why }, "build") end
+    j.nextAt = nil; j.gaveUp = true
+    return
+  end
+  local wait = 60 * 2 ^ j.tries
+  j.nextAt = now() + wait * 1000
+  flog("turtle " .. id .. " " .. b.type .. " on " .. b.job .. " (" .. j.why .. "): trying again in " .. wait .. " s")
+end
+
+local function foremanTick()
+  if not FOREMAN_ON then return end
+  local t0 = now()
+  for k, j in pairs(jobs) do
+    if j.nextAt and t0 >= j.nextAt then
+      j.tries = j.tries + 1; j.nextAt = nil
+      pcall(C.order, { j.plan })
+      broadcast({ type = "build", name = j.plan, to = j.turtle }, "plan")
+      flog("try " .. j.tries .. "/" .. MAX_TRIES .. ": re-ordered items and sent turtle " .. j.turtle .. " back to " .. j.plan)
+    end
+  end
+  for id, t in pairs(turtles) do
+    local busy = t.state == "start" or t.state == "layer" or t.state == "waiting"
+    if busy and t.heard and t0 - t.heard > SILENT_MS and not t.warned then
+      t.warned = true
+      flog("turtle " .. id .. " has said nothing for 20 minutes (last: " .. tostring(t.state) .. " at " .. tostring(t.x) .. "," .. tostring(t.y) .. "," .. tostring(t.z) .. ")")
+      needs("turtle " .. id .. " silent for 20 minutes near " .. tostring(t.x) .. "," .. tostring(t.y) .. "," .. tostring(t.z) .. " (chunk unloaded, broken, or stuck)")
+      note("turtle " .. id .. " silent for 20 minutes")
+    end
+  end
+end
+
 local function linkLoop()
-  local poll = os.startTimer(1)
-  local state = os.startTimer(2)
+  -- One timer, started again after every tick. Bench calls wait for the server and swallow other
+  -- events (a second timer could be lost that way and never fire again); this one is always re-armed.
+  local tick = os.startTimer(1)
+  local nextState = os.clock() + 2
   while true do
     local e, a, b, c = os.pullEvent()
-    if e == "timer" and a == poll then
+    if e == "timer" and a == tick then
       local ok, err = pcall(readInbox)
       if not ok then print("inbox: " .. tostring(err)) end
-      poll = os.startTimer(1)
-    elseif e == "timer" and a == state then
-      pcall(writeState)
-      state = os.startTimer(30)
+      if os.clock() >= nextState then
+        pcall(foremanTick)
+        pcall(writeState)
+        nextState = os.clock() + 30
+      end
+      tick = os.startTimer(1)
     elseif e == "rednet_message" and c == "build" and type(b) == "table" then
       -- rednet_message: a = sender id, b = message, c = protocol
       local t = turtles[tostring(a)] or {}
@@ -195,8 +295,11 @@ local function linkLoop()
       if b.x then t.x, t.y, t.z = b.x, b.y, b.z end
       if b.fuel then t.fuel = b.fuel end
       if b.reason then t.reason = b.reason end
+      t.heard = now(); t.warned = nil
       if b.type == "stopped" then note("turtle " .. a .. " stopped: " .. tostring(b.reason)) end
+      if b.type == "partial" then note("turtle " .. a .. " left blocks in " .. tostring(b.job) .. ": " .. tostring(b.reason)) end
       if b.type == "finished" then note("turtle " .. a .. " finished " .. tostring(b.job)) end
+      foremanHears(a, b)
     elseif e == "projectbench_alert" then
       note(tostring(c))
     end

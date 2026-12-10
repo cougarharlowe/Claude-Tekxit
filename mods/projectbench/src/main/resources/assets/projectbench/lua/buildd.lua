@@ -28,8 +28,15 @@ local me = os.getComputerID()
 
 local function forMe(m) return type(m) == "table" and (m.to == nil or m.to == me) end
 
+local lastJob
 local function idle()
-  rednet.broadcast({ type = "idle", job = "waiting", fuel = turtle.getFuelLevel() }, "build")
+  -- with how the last build ended, so the foreman hears it even if it missed the turtle's own report
+  local m = { type = "idle", job = "waiting", fuel = turtle.getFuelLevel() }
+  if lastJob and fs.exists(lastJob .. ".result") then
+    local h = fs.open(lastJob .. ".result", "r"); local r = textutils.unserialize(h.readAll()); h.close()
+    if type(r) == "table" then m.last = { job = r.job or lastJob, status = r.status, reason = r.reason, id = r.id, needsPerson = r.needsPerson } end
+  end
+  rednet.broadcast(m, "build")
 end
 
 print("buildd: turtle " .. me .. " waiting for build orders")
@@ -42,11 +49,16 @@ while true do
     beat = os.startTimer(30)
   elseif e == "rednet_message" and c == "plan" and forMe(b) and b.type == "build" and type(b.name) == "string" then
     print("order: build " .. b.name)
+    lastJob = b.name
+    if fs.exists(b.name .. ".result") then fs.delete(b.name .. ".result") end
     local runArgs = { "bench", b.name }
     for i = 1, 4 do if args[i] then runArgs[#runArgs + 1] = args[i] end end
     local halted = false
     parallel.waitForAny(function()
-      shell.run(buildProg, table.unpack(runArgs))
+      if not shell.run(buildProg, table.unpack(runArgs)) then
+        -- the build program itself failed (a Lua error): say so, so the foreman knows
+        rednet.broadcast({ type = "stopped", job = b.name, reason = "build program error (see the turtle's screen)", fuel = turtle.getFuelLevel() }, "build")
+      end
     end, function()
       while true do
         local _, m = rednet.receive("plan")

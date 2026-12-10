@@ -474,9 +474,42 @@ if J.order and modem then
   log("asked the depot for " .. #list .. " kinds of items")
 end
 local okAll, reason = true, nil
+-- One bad block no longer stops the build: the cell is set aside with its reason, everything else is
+-- built, then set-aside cells are tried again (end of their layer, and once more at the very end).
+-- Only running out of fuel stops the turtle at once.
+local LEFT = {}                   -- {x, y, z, p, idx, why}
+local DONEL = {}                  -- y -> DONE table of that layer
+local NOITEM = {}                 -- item key -> reason it could not be had (don't wait 30 minutes again)
+local function fatal(why) return tostring(why):find("out of fuel", 1, true) ~= nil end
+local function tryCell(c, y)
+  CUR.i = c[3]
+  local e = PAL[c[4]]
+  local k = e and itemKey(e.item, e.damage)
+  if k and not AIR[c[4]] and NOITEM[k] and not findSlot(e) then return false, NOITEM[k] end
+  local ok, why = doCell(c[1], y, c[2], c[4], y, c[3])
+  if not ok and k and not AIR[c[4]] and (tostring(why):find("supply", 1, true) or tostring(why):find("nothing arrived", 1, true)
+      or tostring(why):find("still no", 1, true)) then
+    NOITEM[k] = "no " .. k .. " (" .. tostring(why) .. ")"
+  end
+  return ok, why
+end
+local function retryLayer(y)
+  local again = {}
+  for _, c in ipairs(LEFT) do
+    if c[2] == y then
+      local ok, why = tryCell({c[1], c[3], c[5], c[4]}, y)
+      if not ok then
+        if fatal(why) then return false, why end
+        c[6] = why; again[#again + 1] = c
+      end
+    else again[#again + 1] = c end
+  end
+  LEFT = again
+  return true
+end
 for _, y in ipairs(YS) do
   local row = GRID[y]
-  CUR.y = y; DONE = {}
+  CUR.y = y; DONE = {}; DONEL[y] = DONE
   log("layer y" .. y)
   -- order: serpentine, but cells that can only be reached from the side (e.g. a ceiling's rim above the walls)
   -- go first, while the cells next to them can still be stood in
@@ -526,18 +559,57 @@ for _, y in ipairs(YS) do
   rest = plain
   for _, list in ipairs({first, rest}) do
     for _, c in ipairs(list) do
-      CUR.i = c[3]
-      local ok, why = doCell(c[1], y, c[2], c[4], y, c[3])
-      if not ok then okAll, reason = false, why break end
+      local ok, why = tryCell(c, y)
+      if not ok then
+        if fatal(why) then okAll, reason = false, why break end
+        log("set aside " .. key(c[1], y, c[2]) .. ": " .. tostring(why))
+        LEFT[#LEFT + 1] = {c[1], y, c[2], c[4], c[3], why}
+      end
     end
     if not okAll then break end
   end
   if not okAll then break end
+  local rok, rwhy = retryLayer(y)
+  if not rok then okAll, reason = false, rwhy break end
   report("layer", {layer = y})
 end
-log((okAll and "finished" or ("STOPPED: " .. tostring(reason))) ..
-  string.format(" - placed %d, already right %d, dug %d", stats.placed, stats.skipped, stats.dug))
-report(okAll and "finished" or "stopped", {reason = reason})
+-- last chance for everything set aside: blocks above may now give a way in, items may have arrived
+if okAll and #LEFT > 0 then
+  log("trying again " .. #LEFT .. " set-aside block(s)")
+  for _, y in ipairs(YS) do
+    CUR.y = y; DONE = DONEL[y] or {}
+    local rok, rwhy = retryLayer(y)
+    if not rok then okAll, reason = false, rwhy break end
+  end
+end
+local leftList = {}
+for _, c in ipairs(LEFT) do
+  local e = PAL[c[4]]
+  leftList[#leftList + 1] = key(c[1], c[2], c[3]) .. " " .. tostring(e and e.item) .. ": " .. tostring(c[6])
+end
+local status = not okAll and "stopped" or (#LEFT > 0 and "partial" or "finished")
+-- a block a person put there (not natural, so never dug) won't go away by trying again
+local function personOnly(why)
+  why = tostring(why)
+  return why:find("where the plan wants", 1, true) or why:find("plan says air but", 1, true) or why:find("protected block", 1, true)
+end
+local needsPerson = #LEFT > 0
+for _, c in ipairs(LEFT) do if not personOnly(c[6]) then needsPerson = false end end
+if status == "stopped" then
+  log("STOPPED: " .. tostring(reason) .. string.format(" - placed %d, already right %d, dug %d", stats.placed, stats.skipped, stats.dug))
+elseif status == "partial" then
+  log(string.format("finished all but %d block(s) - placed %d, already right %d, dug %d", #LEFT, stats.placed, stats.skipped, stats.dug))
+  for n, l in ipairs(leftList) do if n <= 30 then log("  left: " .. l) end end
+else
+  log(string.format("finished - placed %d, already right %d, dug %d", stats.placed, stats.skipped, stats.dug))
+end
+local h = fs.open(NAME .. ".result", "w")
+local resultId = os.epoch and os.epoch("utc") or os.clock()
+h.write(textutils.serialize({status = status, reason = reason, left = leftList, placed = stats.placed, id = resultId,
+  job = NAME, needsPerson = needsPerson or nil}))
+h.close()
+report(status, {reason = reason or (#LEFT > 0 and (#LEFT .. " block(s) left: " .. tostring(leftList[1])) or nil), left = leftList,
+  needsPerson = needsPerson or nil, resultId = resultId})
 local ok, why = goTo(J.start.x, J.start.y, J.start.z)
 if ok then face(DIRS[J.start.facing]); log("back home"); if okAll then fs.delete(POSF) end
 else log("could not return home: " .. tostring(why) .. " - turtle is at " .. key(P.x, P.y, P.z)) end
