@@ -1,10 +1,11 @@
 -- planlink: lets Claude (or any program on the server's PC) drive the Projection Bench.
+-- Computer folders on the server are world/computer/<id> (CC: Tweaked for 1.12).
 -- Run it on the computer next to the bench, with a wireless or ender modem:
 --
 --   projectbench/planlink           (or "install" once, and it starts by itself with the computer)
 --
 -- How it works: commands are written as lines into the file "inbox" in this computer's own folder
--- on the server's disk (world/computercraft/computer/<id>/inbox), one per line:
+-- on the server's disk (world/computer/<id>/inbox), one per line:
 --     <number> <command> <arguments...>
 -- planlink carries out every line with a number higher than the last one it did, and appends the
 -- answer to "outbox":  <number> ok <JSON>   or   <number> error <message>
@@ -178,7 +179,7 @@ local function linkLoop()
   local poll = os.startTimer(1)
   local state = os.startTimer(2)
   while true do
-    local e, a, b, c, d = os.pullEvent()
+    local e, a, b, c = os.pullEvent()
     if e == "timer" and a == poll then
       local ok, err = pcall(readInbox)
       if not ok then print("inbox: " .. tostring(err)) end
@@ -186,15 +187,16 @@ local function linkLoop()
     elseif e == "timer" and a == state then
       pcall(writeState)
       state = os.startTimer(30)
-    elseif e == "rednet_message" and d == "build" and type(c) == "table" then
-      local t = turtles[tostring(b)] or {}
-      turtles[tostring(b)] = t
-      t.id, t.job, t.last, t.state = b, c.job or t.job, stamp(), c.type
-      if c.x then t.x, t.y, t.z = c.x, c.y, c.z end
-      if c.fuel then t.fuel = c.fuel end
-      if c.reason then t.reason = c.reason end
-      if c.type == "stopped" then note("turtle " .. b .. " stopped: " .. tostring(c.reason)) end
-      if c.type == "finished" then note("turtle " .. b .. " finished " .. tostring(c.job)) end
+    elseif e == "rednet_message" and c == "build" and type(b) == "table" then
+      -- rednet_message: a = sender id, b = message, c = protocol
+      local t = turtles[tostring(a)] or {}
+      turtles[tostring(a)] = t
+      t.id, t.job, t.last, t.state = a, b.job or t.job, stamp(), b.type
+      if b.x then t.x, t.y, t.z = b.x, b.y, b.z end
+      if b.fuel then t.fuel = b.fuel end
+      if b.reason then t.reason = b.reason end
+      if b.type == "stopped" then note("turtle " .. a .. " stopped: " .. tostring(b.reason)) end
+      if b.type == "finished" then note("turtle " .. a .. " finished " .. tostring(b.job)) end
     elseif e == "projectbench_alert" then
       note(tostring(c))
     end

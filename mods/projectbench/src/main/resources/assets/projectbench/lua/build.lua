@@ -255,7 +255,8 @@ end
 
 local NB = {{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, 1, 0}, {0, -1, 0}}
 -- shortest path through walkable cells (breadth-first), then walk it
-local function goTo(tx, ty, tz)
+local BLOCKED = {} -- cells a turtle, mob or protected block stood in the way at; routed around
+local function goTo1(tx, ty, tz)
   if P.x == tx and P.y == ty and P.z == tz then return true end
   local start, goal = key(P.x, P.y, P.z), key(tx, ty, tz)
   local prev, q, qi, n = {[start] = false}, {{P.x, P.y, P.z}}, 1, 0
@@ -266,16 +267,26 @@ local function goTo(tx, ty, tz)
     for _, o in ipairs(NB) do
       local x, y, z = c[1] + o[1], c[2] + o[2], c[3] + o[3]
       local k = key(x, y, z)
-      if prev[k] == nil and walkable(x, y, z) then prev[k] = c; q[#q + 1] = {x, y, z} end
+      if prev[k] == nil and not BLOCKED[k] and walkable(x, y, z) then prev[k] = c; q[#q + 1] = {x, y, z} end
     end
   end
   if prev[goal] == nil then return false, "no path to " .. goal end
   local path, c = {}, {tx, ty, tz}
   while c do path[#path + 1] = c; c = prev[key(c[1], c[2], c[3])] end
   for i = #path - 1, 1, -1 do
-    local ok, why = step(path[i][1], path[i][2], path[i][3]); if not ok then return false, why end
+    local ok, why = step(path[i][1], path[i][2], path[i][3])
+    if not ok then return false, why, key(path[i][1], path[i][2], path[i][3]) end
   end
   return true
+end
+local function goTo(tx, ty, tz)
+  local ok, why, at
+  for _ = 1, 6 do
+    ok, why, at = goTo1(tx, ty, tz)
+    if ok or not at or why == "out of fuel" or at == key(tx, ty, tz) then return ok, why end
+    BLOCKED[at] = true -- something we may not dig or push is there: go around it
+  end
+  return ok, why
 end
 
 ------------------------------------------------------------------ supply
