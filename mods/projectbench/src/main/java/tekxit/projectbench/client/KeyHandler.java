@@ -46,6 +46,8 @@ public final class KeyHandler {
     private static KeyBinding printerToggle;
     private static KeyBinding pickBlock;
     private static KeyBinding load;
+    private static KeyBinding easyPlace;
+    private static KeyBinding markers;
 
     private KeyHandler() {
     }
@@ -67,6 +69,8 @@ public final class KeyHandler {
         printerToggle = key("printerToggle", Keyboard.KEY_NONE);
         pickBlock = key("pickBlock", Keyboard.KEY_NONE);
         load = key("load", Keyboard.KEY_DIVIDE);
+        easyPlace = key("easyPlace", Keyboard.KEY_NONE);
+        markers = key("markers", Keyboard.KEY_NONE);
     }
 
     private static KeyBinding key(String name, int code) {
@@ -150,6 +154,16 @@ public final class KeyHandler {
         }
         while (load.isPressed()) {
             mc.displayGuiScreen(new GuiSchematicLoad(null));
+        }
+        while (easyPlace.isPressed()) {
+            tekxit.projectbench.PBConfig.easyPlace = !tekxit.projectbench.PBConfig.easyPlace;
+            tekxit.projectbench.PBConfig.save();
+            mc.player.sendStatusMessage(new net.minecraft.util.text.TextComponentTranslation(tekxit.projectbench.PBConfig.easyPlace
+                    ? "projectbench.message.easyplace.on" : "projectbench.message.easyplace.off"), true);
+        }
+        while (markers.isPressed()) {
+            tekxit.projectbench.PBConfig.showMarkers = !tekxit.projectbench.PBConfig.showMarkers;
+            tekxit.projectbench.PBConfig.save();
         }
     }
 

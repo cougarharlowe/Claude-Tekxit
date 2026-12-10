@@ -92,6 +92,16 @@ public class PBConfig {
     @Config.RangeInt(min = 0)
     public static int playerQuotaKilobytes = 8192;
 
+    @Config.Comment("Server: seconds between drift-watch checks (one watched plan is checked each time, in turn).")
+    @Config.RangeInt(min = 5, max = 3600)
+    public static int watchSeconds = 10;
+
+    @Config.Comment("Client: easy place - right-click where a ghost block belongs and the right block goes there from your inventory.")
+    public static boolean easyPlace = false;
+
+    @Config.Comment("Client: draw waypoints, labels, no-dig zones and plan names in the world.")
+    public static boolean showMarkers = true;
+
     /** extraAirBlocks as blocks, rebuilt when the list changes. */
     private static java.util.Set<net.minecraft.block.Block> extraAir;
     private static String[] extraAirFrom;

@@ -25,22 +25,48 @@ public final class PlacedPlan {
     public final int layer;
     /** The survey file's time stamp, so players' games fetch it again when the file changes. */
     public final long stamp;
+    /** Draw the ghost blocks (off: still placed, so it can be watched, but nothing is drawn). */
+    public final boolean ghost;
+    /** Check it against the world now and then, and raise an alert when a finished build changes. */
+    public final boolean watch;
+    /** It has been seen complete (for the drift watch). */
+    public final boolean finished;
 
     public PlacedPlan(String survey, int dimension, BlockPos anchor, int layerMode, int layer, long stamp) {
+        this(survey, dimension, anchor, layerMode, layer, stamp, true, false, false);
+    }
+
+    public PlacedPlan(String survey, int dimension, BlockPos anchor, int layerMode, int layer, long stamp,
+                      boolean ghost, boolean watch, boolean finished) {
         this.survey = survey;
         this.dimension = dimension;
         this.anchor = anchor;
         this.layerMode = layerMode;
         this.layer = layer;
         this.stamp = stamp;
+        this.ghost = ghost;
+        this.watch = watch;
+        this.finished = finished;
     }
 
     public PlacedPlan withLayers(int mode, int newLayer) {
-        return new PlacedPlan(survey, dimension, anchor, mode, newLayer, stamp);
+        return new PlacedPlan(survey, dimension, anchor, mode, newLayer, stamp, ghost, watch, finished);
     }
 
     public PlacedPlan withStamp(long newStamp) {
-        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, newStamp);
+        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, newStamp, ghost, watch, finished);
+    }
+
+    public PlacedPlan withGhost(boolean on) {
+        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, stamp, on, watch, finished);
+    }
+
+    public PlacedPlan withWatch(boolean on) {
+        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, stamp, ghost, on, on && finished);
+    }
+
+    public PlacedPlan withFinished(boolean on) {
+        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, stamp, ghost, watch, on);
     }
 
     public boolean showLayer(int y) {
@@ -90,12 +116,16 @@ public final class PlacedPlan {
         t.setLong("Anchor", anchor.toLong());
         t.setInteger("LayerMode", layerMode);
         t.setInteger("Layer", layer);
+        t.setBoolean("Ghost", ghost);
+        t.setBoolean("Watch", watch);
+        t.setBoolean("Finished", finished);
         return t;
     }
 
     public static PlacedPlan read(NBTTagCompound t) {
         return new PlacedPlan(t.getString("Survey"), t.getInteger("Dim"), BlockPos.fromLong(t.getLong("Anchor")),
-                t.getInteger("LayerMode"), t.getInteger("Layer"), 0L);
+                t.getInteger("LayerMode"), t.getInteger("Layer"), 0L, !t.hasKey("Ghost") || t.getBoolean("Ghost"),
+                t.getBoolean("Watch"), t.getBoolean("Finished"));
     }
 
     public void write(ByteBuf buf) {
@@ -105,11 +135,14 @@ public final class PlacedPlan {
         buf.writeByte(layerMode);
         buf.writeInt(layer);
         buf.writeLong(stamp);
+        buf.writeBoolean(ghost);
+        buf.writeBoolean(watch);
+        buf.writeBoolean(finished);
     }
 
     public static PlacedPlan read(ByteBuf buf) {
         return new PlacedPlan(ByteBufUtils.readUTF8String(buf), buf.readInt(), BlockPos.fromLong(buf.readLong()),
-                buf.readByte(), buf.readInt(), buf.readLong());
+                buf.readByte(), buf.readInt(), buf.readLong(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean());
     }
 
     /** Changes whenever what the ghost shows changes. */

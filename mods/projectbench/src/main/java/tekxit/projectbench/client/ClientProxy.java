@@ -112,4 +112,9 @@ public class ClientProxy extends CommonProxy {
             GhostRenderer.placedPlans = plans;
         });
     }
+
+    @Override
+    public void handleMarkers(List<tekxit.projectbench.plan.Markers.Mark> marks) {
+        Minecraft.getMinecraft().addScheduledTask(() -> MarkerRenderer.marks = marks);
+    }
 }

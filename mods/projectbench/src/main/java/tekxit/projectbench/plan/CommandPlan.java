@@ -20,9 +20,9 @@ import java.util.List;
 public class CommandPlan extends CommandBase {
 
     private static final List<String> SUB = Arrays.asList("list", "shown", "show", "hide", "layer", "progress", "next", "materials", "items", "job",
-            "save", "delete", "replace", "rotate", "flip", "download");
+            "save", "delete", "replace", "rotate", "flip", "download", "snapshot", "snapshots", "undo", "watch", "ghost", "fromdoc", "layouts");
     /** Anyone may use these; the rest need operator rights (level 2). */
-    private static final List<String> OPEN = Arrays.asList("list", "shown", "progress", "next", "materials", "items", "job", "download");
+    private static final List<String> OPEN = Arrays.asList("list", "shown", "progress", "next", "materials", "items", "job", "download", "snapshots", "layouts");
 
     @Override
     public String getName() {
@@ -33,7 +33,8 @@ public class CommandPlan extends CommandBase {
     public String getUsage(ICommandSender sender) {
         return "/pbplan list | shown | show <plan> [x y z] | hide <plan|all> | layer <plan> all|single|below [n] | progress <plan> | next <plan> [n]"
                 + " | materials <plan> | items <plan> | job <plan> | save <name> x1 y1 z1 x2 y2 z2 | delete <plan> | replace <plan> <from> <to> | rotate <plan> <up|down|north|south|east|west>"
-                + " | flip <plan> <up|north|west> | download <plan>";
+                + " | flip <plan> <up|north|west> | download <plan> | snapshot <plan> | snapshots <plan> | undo <plan> [snapshot]"
+                + " | watch <plan> on|off | ghost <plan> on|off | fromdoc <name> [layout] | layouts";
     }
 
     @Override
@@ -71,7 +72,8 @@ public class CommandPlan extends CommandBase {
                     for (PlacedPlan p : shown) {
                         say(sender, p.survey + " at " + p.anchor.getX() + " " + p.anchor.getY() + " " + p.anchor.getZ()
                                 + " (dim " + p.dimension + ", layers " + PlacedPlan.layerModeName(p.layerMode)
-                                + (p.layerMode == PlacedPlan.LAYERS_ALL ? "" : " " + p.layer) + ")");
+                                + (p.layerMode == PlacedPlan.LAYERS_ALL ? "" : " " + p.layer) + (p.ghost ? "" : ", ghost off")
+                                + (p.watch ? ", watched" + (p.finished ? ", finished" : "") : "") + ")");
                     }
                     break;
                 case "show": {
@@ -163,6 +165,54 @@ public class CommandPlan extends CommandBase {
                     }
                     break;
                 }
+                case "snapshot": {
+                    need(args, 2, sender);
+                    say(sender, "Snapshot " + Snapshots.take(args[1], args.length > 2 ? args[2] : "") + " of " + args[1]
+                            + " saved (undo with /pbplan undo " + args[1] + ")");
+                    break;
+                }
+                case "snapshots": {
+                    need(args, 2, sender);
+                    List<String> snaps = Snapshots.list(args[1]);
+                    say(sender, snaps.isEmpty() ? "No snapshots of " + args[1] : args[1] + " snapshots (oldest first): " + String.join(", ", snaps));
+                    break;
+                }
+                case "undo": {
+                    need(args, 2, sender);
+                    Snapshots.Result r = Snapshots.undo(args[1], args.length > 2 ? args[2] : null);
+                    say(sender, "Put back " + r.changed + " block(s) from snapshot " + r.snapshot + (r.skipped > 0 ? "; left " + r.skipped
+                            + " alone (computers, turtles, no-dig zones)" : "") + (r.unloaded > 0 ? "; " + r.unloaded + " not loaded" : "")
+                            + ". The world before this undo is snapshot " + r.before);
+                    break;
+                }
+                case "watch":
+                case "ghost": {
+                    need(args, 3, sender);
+                    boolean on = "on".equalsIgnoreCase(args[2]) || "true".equalsIgnoreCase(args[2]) || "yes".equalsIgnoreCase(args[2]);
+                    PlacedPlan p = "watch".equals(args[0]) ? PlanControl.watch(args[1], on) : PlanControl.ghost(args[1], on);
+                    say(sender, p.survey + ": " + args[0] + " " + (on ? "on" : "off"));
+                    break;
+                }
+                case "layouts":
+                    say(sender, "Layouts: " + String.join(", ", tekxit.projectbench.sim.LineToPlan.templates())
+                            + " (or hold a Planning Document, or stand near a Planning Bench with one on it)");
+                    break;
+                case "fromdoc": {
+                    need(args, 2, sender);
+                    net.minecraft.item.ItemStack held = sender.getCommandSenderEntity() instanceof net.minecraft.entity.player.EntityPlayer
+                            ? ((net.minecraft.entity.player.EntityPlayer) sender.getCommandSenderEntity()).getHeldItemMainhand() : null;
+                    tekxit.projectbench.sim.LineToPlan.Result r = PlanControl.fromLayout(args[1], args.length > 2 ? args[2] : null,
+                            sender.getEntityWorld(), sender.getPosition(), held, sender.getName());
+                    say(sender, "Made plan " + r.survey.name + " (" + r.survey.sizeX + " x " + r.survey.sizeZ + "): " + r.machines + " machines, "
+                            + r.pipes + " pipe blocks. Show it with /pbplan show " + r.survey.name + " (its corner goes where you stood)");
+                    for (java.util.Map.Entry<String, Integer> e : r.skipped.entrySet()) {
+                        say(sender, "  left out: " + e.getValue() + " x " + e.getKey());
+                    }
+                    if (!r.unknownBlocks.isEmpty()) {
+                        say(sender, "  not in this pack: " + String.join(", ", r.unknownBlocks) + " (change sim/blocks.json)");
+                    }
+                    break;
+                }
                 case "save": {
                     need(args, 8, sender);
                     if (!tekxit.projectbench.PBConfig.saveEnabled && !sender.canUseCommand(2, getName())) {
@@ -225,7 +275,21 @@ public class CommandPlan extends CommandBase {
         if (args.length == 1) {
             return getListOfStringsMatchingLastWord(args, SUB);
         }
-        if (args.length == 2 && !"list".equals(args[0]) && !"shown".equals(args[0]) && !"save".equals(args[0])) {
+        if (args.length == 3 && ("watch".equals(args[0]) || "ghost".equals(args[0]))) {
+            return getListOfStringsMatchingLastWord(args, "on", "off");
+        }
+        if (args.length == 3 && "fromdoc".equals(args[0])) {
+            return getListOfStringsMatchingLastWord(args, tekxit.projectbench.sim.LineToPlan.templates());
+        }
+        if (args.length == 3 && "undo".equals(args[0])) {
+            try {
+                return getListOfStringsMatchingLastWord(args, Snapshots.list(args[1]));
+            } catch (PlanControl.PlanException e) {
+                return Collections.emptyList();
+            }
+        }
+        if (args.length == 2 && !"list".equals(args[0]) && !"shown".equals(args[0]) && !"save".equals(args[0])
+                && !"fromdoc".equals(args[0]) && !"layouts".equals(args[0])) {
             return getListOfStringsMatchingLastWord(args, PlanControl.available());
         }
         if (args.length == 3 && "layer".equals(args[0])) {

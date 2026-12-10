@@ -6,6 +6,9 @@
 --   planserver need <plan>   just list what <plan> still needs
 --
 -- Turtles ask on rednet protocol "plan"; orders go to the depot on protocol "build".
+-- It also answers the build board ("status": every shown plan, how far along, what is missing),
+-- and turtles going to a waypoint ("marks": waypoints and no-dig zones). Before a turtle starts on a
+-- plan it saves a snapshot, so "/pbplan undo <plan>" can put things back.
 
 local args = { ... }
 local pb = peripheral.find("projection_bench")
@@ -61,14 +64,42 @@ elseif args[1] == "need" then
   return
 end
 
+local function zones()
+  local out = {}
+  for _, mk in ipairs(pb.marks() or {}) do
+    if mk.kind == "zone" then out[#out + 1] = { name = mk.name, x0 = mk.x, y0 = mk.y, z0 = mk.z, x1 = mk.x1, y1 = mk.y1, z1 = mk.z1 } end
+  end
+  return out
+end
+
+local function status()
+  local plans = {}
+  for _, p in ipairs(pb.status() or {}) do
+    local e = { name = p.name, x = p.x, y = p.y, z = p.z, watch = p.watch, finished = p.finished, progress = p.progress }
+    local list = needList(p.name)
+    if list then
+      e.top = {}
+      for i = 1, math.min(3, #list) do e.top[i] = list[i].count .. " " .. list[i].name:gsub("^.-:", "") end
+    end
+    plans[#plans + 1] = e
+  end
+  return plans
+end
+
 log("planserver ready")
 while true do
   local from, m = rednet.receive("plan")
-  if type(m) == "table" and m.type == "get" and type(m.name) == "string" then
+  if type(m) == "table" and m.type == "status" then
+    rednet.send(from, { type = "status", plans = status() }, "plan")
+  elseif type(m) == "table" and m.type == "marks" then
+    rednet.send(from, { type = "marks", marks = pb.marks() or {} }, "plan")
+  elseif type(m) == "table" and m.type == "get" and type(m.name) == "string" then
     local plan, err = pb.export(m.name)
     if plan then
       local items = pb.items(m.name) or {}
-      rednet.send(from, { type = "plan", name = m.name, ok = true, plan = plan, items = items }, "plan")
+      local snap = pb.snapshot(m.name, "turtle" .. from)
+      if snap then log("snapshot " .. snap .. " of " .. m.name .. " (undo: /pbplan undo " .. m.name .. ")") end
+      rednet.send(from, { type = "plan", name = m.name, ok = true, plan = plan, items = items, zones = zones() }, "plan")
       log(("sent %s to turtle %d (%d x %d, %d kinds of block)"):format(m.name, from, plan.w, plan.d, #plan.palette))
       if plan.noItem and #plan.noItem > 0 then log("  no item places: " .. table.concat(plan.noItem, ", ") .. " (left alone)") end
     else

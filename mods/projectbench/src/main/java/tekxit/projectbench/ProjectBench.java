@@ -61,6 +61,7 @@ public class ProjectBench {
         NETWORK.registerMessage(tekxit.projectbench.network.PacketCapabilities.Handler.class, tekxit.projectbench.network.PacketCapabilities.class, id++, Side.CLIENT);
         NETWORK.registerMessage(tekxit.projectbench.network.PacketUpload.Handler.class, tekxit.projectbench.network.PacketUpload.class, id++, Side.SERVER);
         NETWORK.registerMessage(tekxit.projectbench.network.PacketDownload.Handler.class, tekxit.projectbench.network.PacketDownload.class, id++, Side.CLIENT);
+        NETWORK.registerMessage(tekxit.projectbench.network.PacketMarkers.Handler.class, tekxit.projectbench.network.PacketMarkers.class, id++, Side.CLIENT);
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
         proxy.preInit();
         LOGGER.info("{} {} loaded", Tags.MOD_NAME, Tags.VERSION);
@@ -82,6 +83,7 @@ public class ProjectBench {
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
         event.registerServerCommand(new CommandPlan());
+        event.registerServerCommand(new tekxit.projectbench.plan.CommandMark());
     }
 
     @Mod.EventHandler

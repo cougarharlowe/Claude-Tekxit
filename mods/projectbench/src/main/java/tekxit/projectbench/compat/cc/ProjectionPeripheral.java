@@ -36,6 +36,14 @@ import java.util.Map;
  * pb.materials("brain")          -- {["mod:block:meta"] = count} still to place
  * pb.items("brain")              -- {["mod:item@damage"] = count} items still needed, ready for AE2 (Plethora findItem)
  * pb.export("brain")             -- the shown plan as a turtle build job for build.lua
+ * pb.snapshot("brain")  pb.snapshots("brain")  pb.undo("brain" [, snapshot]) -- undo a build
+ * pb.watch("brain", true)        -- drift watch: "projectbench_alert" events when a finished build changes
+ * pb.ghost("brain", false)       -- stop drawing the ghost, keep the plan placed
+ * pb.status()                    -- every shown plan with its progress (for a build board)
+ * pb.marks()  pb.addZone(name, x1,y1,z1, x2,y2,z2)  pb.addWaypoint(name, x,y,z [, colour])
+ * pb.addLabel(name, text, x,y,z)  pb.removeMark(name) -- no-dig zones, waypoints, labels
+ * pb.fromLayout("refinery2" [, "refinery"]) -- a Planning Bench layout (bench within 8 blocks, or a built-in one) as a plan
+ * pb.layouts()                   -- the built-in layouts
  * pb.save("room", x1,y1,z1, x2,y2,z2) -- survey a box in the world into a plan
  * pb.rotate("brain", "north")    -- turned copy (any axis); pb.flip("brain", "up") flipped copy; both return the new name
  * pb.replace("brain", "minecraft:glass", "chisel:glass:8") -- swap a block everywhere in the plan
@@ -44,7 +52,9 @@ import java.util.Map;
 public class ProjectionPeripheral implements IPeripheral {
 
     private static final String[] METHODS = {"list", "info", "show", "hide", "hideAll", "shown", "layer", "progress", "next", "project",
-            "materials", "save", "rotate", "flip", "replace", "items", "export"};
+            "materials", "save", "rotate", "flip", "replace", "items", "export",
+            "snapshot", "snapshots", "undo", "watch", "ghost", "status", "marks", "addZone", "addWaypoint", "addLabel", "removeMark",
+            "fromLayout", "layouts"};
 
     private final TileProjectionBench bench;
 
@@ -104,7 +114,55 @@ public class ProjectionPeripheral implements IPeripheral {
         t.put("dimension", p.dimension);
         t.put("layers", PlacedPlan.layerModeName(p.layerMode));
         t.put("layer", p.layer);
+        t.put("ghost", p.ghost);
+        t.put("watch", p.watch);
+        t.put("finished", p.finished);
         return t;
+    }
+
+    private static Map<Object, Object> progressTable(PlanControl.Progress r) {
+        Map<Object, Object> t = new HashMap<>();
+        t.put("total", r.total);
+        t.put("done", r.done);
+        t.put("missing", r.missing);
+        t.put("wrong", r.wrong);
+        t.put("wrongFacing", r.wrongFacing);
+        t.put("shouldBeEmpty", r.shouldBeEmpty);
+        t.put("unloaded", r.unloaded);
+        return t;
+    }
+
+    private static Map<Object, Object> markTable(tekxit.projectbench.plan.Markers.Mark m) {
+        Map<Object, Object> t = new HashMap<>();
+        t.put("name", m.name);
+        t.put("kind", m.kind);
+        t.put("dimension", m.dimension);
+        t.put("x", m.x0);
+        t.put("y", m.y0);
+        t.put("z", m.z0);
+        t.put("x1", m.x1);
+        t.put("y1", m.y1);
+        t.put("z1", m.z1);
+        t.put("colour", m.colour);
+        t.put("text", m.text);
+        return t;
+    }
+
+    private static boolean bool(Object[] a, int i) throws LuaException {
+        if (i >= a.length || !(a[i] instanceof Boolean)) {
+            throw new LuaException("bad argument #" + (i + 1) + " (boolean expected)");
+        }
+        return (Boolean) a[i];
+    }
+
+    @Override
+    public void attach(@Nonnull IComputerAccess computer) {
+        CCCompat.ATTACHED.add(computer);
+    }
+
+    @Override
+    public void detach(@Nonnull IComputerAccess computer) {
+        CCCompat.ATTACHED.remove(computer);
     }
 
     @Nullable
@@ -281,9 +339,110 @@ public class ProjectionPeripheral implements IPeripheral {
                     return t;
                 }));
             }
+            case 17: {
+                String name = str(a, 0);
+                String why = has(a, 1) ? str(a, 1) : "";
+                return context.executeMainThreadTask(() -> run(() -> tekxit.projectbench.plan.Snapshots.take(name, why)));
+            }
+            case 18: {
+                String name = str(a, 0);
+                return context.executeMainThreadTask(() -> run(() -> list(tekxit.projectbench.plan.Snapshots.list(name))));
+            }
+            case 19: {
+                String name = str(a, 0);
+                String snap = has(a, 1) ? str(a, 1) : null;
+                return context.executeMainThreadTask(() -> run(() -> {
+                    tekxit.projectbench.plan.Snapshots.Result r = tekxit.projectbench.plan.Snapshots.undo(name, snap);
+                    Map<Object, Object> t = new HashMap<>();
+                    t.put("snapshot", r.snapshot);
+                    t.put("before", r.before);
+                    t.put("changed", r.changed);
+                    t.put("skipped", r.skipped);
+                    t.put("unloaded", r.unloaded);
+                    return t;
+                }));
+            }
+            case 20:
+            case 21: {
+                String name = str(a, 0);
+                boolean on = bool(a, 1);
+                boolean watch = method == 20;
+                return context.executeMainThreadTask(() -> run(() -> table(watch ? PlanControl.watch(name, on) : PlanControl.ghost(name, on))));
+            }
+            case 22:
+                return context.executeMainThreadTask(() -> run(() -> {
+                    java.util.List<Object> out = new java.util.ArrayList<>();
+                    for (PlacedPlan p : PlanControl.shown()) {
+                        Map<Object, Object> t = table(p);
+                        try {
+                            t.put("progress", progressTable(PlanControl.progress(p.survey)));
+                        } catch (PlanControl.PlanException e) {
+                            t.put("error", e.getMessage());
+                        }
+                        out.add(t);
+                    }
+                    return list(out);
+                }));
+            case 23:
+                return context.executeMainThreadTask(() -> run(() -> {
+                    java.util.List<Object> out = new java.util.ArrayList<>();
+                    for (tekxit.projectbench.plan.Markers.Mark m : tekxit.projectbench.plan.MarkerControl.all()) {
+                        out.add(markTable(m));
+                    }
+                    return list(out);
+                }));
+            case 24: {
+                String name = str(a, 0);
+                BlockPos p1 = new BlockPos(num(a, 1), num(a, 2), num(a, 3));
+                BlockPos p2 = new BlockPos(num(a, 4), num(a, 5), num(a, 6));
+                return context.executeMainThreadTask(() -> run(() -> markTable(tekxit.projectbench.plan.MarkerControl.add(name,
+                        tekxit.projectbench.plan.Markers.ZONE, dim(), p1, p2, 0xFF3030, ""))));
+            }
+            case 25: {
+                String name = str(a, 0);
+                BlockPos p1 = new BlockPos(num(a, 1), num(a, 2), num(a, 3));
+                int col = has(a, 4) ? (a[4] instanceof Number ? num(a, 4) : tekxit.projectbench.plan.CommandMark.colour(str(a, 4))) : 0x40FFFF;
+                return context.executeMainThreadTask(() -> run(() -> markTable(tekxit.projectbench.plan.MarkerControl.add(name,
+                        tekxit.projectbench.plan.Markers.WAYPOINT, dim(), p1, p1, col, ""))));
+            }
+            case 26: {
+                String name = str(a, 0);
+                String text = str(a, 1);
+                BlockPos p1 = new BlockPos(num(a, 2), num(a, 3), num(a, 4));
+                return context.executeMainThreadTask(() -> run(() -> markTable(tekxit.projectbench.plan.MarkerControl.add(name,
+                        tekxit.projectbench.plan.Markers.LABEL, dim(), p1, p1, 0xFFFFFF, text))));
+            }
+            case 27: {
+                String name = str(a, 0);
+                return context.executeMainThreadTask(() -> run(() -> tekxit.projectbench.plan.MarkerControl.remove(name)));
+            }
+            case 28: {
+                String name = str(a, 0);
+                String layout = has(a, 1) ? str(a, 1) : null;
+                return context.executeMainThreadTask(() -> run(() -> {
+                    tekxit.projectbench.sim.LineToPlan.Result r = PlanControl.fromLayout(name, layout, bench.getWorld(), bench.getPos(), null, "computer");
+                    Map<Object, Object> t = new HashMap<>();
+                    t.put("name", r.survey.name);
+                    t.put("sizeX", r.survey.sizeX);
+                    t.put("sizeZ", r.survey.sizeZ);
+                    t.put("machines", r.machines);
+                    t.put("pipes", r.pipes);
+                    Map<Object, Object> sk = new HashMap<>();
+                    sk.putAll(r.skipped);
+                    t.put("leftOut", sk);
+                    t.put("notInPack", list(new java.util.ArrayList<>(r.unknownBlocks)));
+                    return t;
+                }));
+            }
+            case 29:
+                return new Object[]{list(tekxit.projectbench.sim.LineToPlan.templates())};
             default:
                 return null;
         }
+    }
+
+    private int dim() {
+        return bench.getWorld() == null ? 0 : bench.getWorld().provider.getDimension();
     }
 
     private interface Work {

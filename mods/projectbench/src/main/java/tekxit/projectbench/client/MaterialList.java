@@ -73,7 +73,7 @@ public final class MaterialList {
         int[] counts = new int[n];
         for (int i = 0; i < n; i++) {
             want[i] = placement == null ? s.palette.get(i) : placement.transform(s.palette.get(i));
-            items[i] = itemFor(want[i]);
+            items[i] = s.paletteItems.containsKey(i) ? s.itemFor(i) : itemFor(want[i]);
             Block b = want[i].getBlock();
             counts[i] = b instanceof BlockSlab && ((BlockSlab) b).isDouble() ? 2 : 1;
         }

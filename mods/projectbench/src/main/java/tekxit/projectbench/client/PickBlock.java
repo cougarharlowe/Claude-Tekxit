@@ -50,7 +50,8 @@ public final class PickBlock {
                 if (Survey.isIgnored(want) || want.getBlock() == Blocks.AIR) {
                     continue;
                 }
-                give(mc, MaterialList.itemFor(p.transform(want)));
+                int pi = s.blocks[s.index(local[0], local[1], local[2])];
+                give(mc, s.paletteItems.containsKey(pi) ? s.itemFor(pi) : MaterialList.itemFor(p.transform(want)));
                 return;
             }
         }

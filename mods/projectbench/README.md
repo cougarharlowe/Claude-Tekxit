@@ -48,9 +48,51 @@ same way. What is shown is saved with the world (`data/projectbench_plans.dat`).
 | `replace(name, from, to)` | swap a block everywhere in the plan |
 | `items(name)` | `{["mod:item@damage"] = count}` items still needed (empty cells and wrong blocks), in Plethora's `findItem` form for AE2 |
 | `export(name)` | the shown plan as a turtle build job (`build bench`), in world coordinates |
+| `snapshot(name [, note])`, `snapshots(name)`, `undo(name [, snapshot])` | save the world in the plan's box; put it back |
+| `watch(name, on)`, `ghost(name, on)` | drift watch on/off; draw the ghost or not (the plan stays placed) |
+| `status()` | every shown plan with its `progress` (for a build board) |
+| `marks()`, `addZone(name, x1,y1,z1, x2,y2,z2)`, `addWaypoint(name, x,y,z [, colour])`, `addLabel(name, text, x,y,z)`, `removeMark(name)` | no-dig zones, waypoints, labels |
+| `fromLayout(name [, layout])`, `layouts()` | a Planning Bench layout as a placeable plan |
+
+Alerts arrive as the event `projectbench_alert` (kind, plan, text) on every computer next to a bench:
+kind is `done`, `whole`, `drift` or `zone`.
 
 Errors come back as `nil, "message"`. `lua/plans.lua` is a ready-made program (`plans show brain`).
 Operators can do the same with `/pbplan list | shown | show | hide | layer | progress | next`.
+
+### Base automation (0.10.0)
+
+- **Undo (snapshots):** `/pbplan snapshot <plan>` saves the world inside the plan's box
+  (planserver does this by itself before a turtle starts); `/pbplan undo <plan> [snapshot]` puts
+  back every block that changed, after saving the present state as a new snapshot (so an undo can
+  be undone). Undo never touches computers, turtles or no-dig zones. A container it replaces drops
+  what it holds; a container it puts back comes back empty, so nothing is doubled. Snapshots are in
+  `<world>/projectbench/snapshots/<plan>/` and are never deleted.
+- **No-dig zones:** `/pbmark zone <name> x1 y1 z1 x2 y2 z2`. Turtles, quarries and any other machine
+  that breaks blocks as a fake player can't break a block inside (players still can); an attempt
+  raises an alert. `build bench` turtles also plan around them. Drawn as red boxes.
+- **Drift watch:** `/pbplan watch <plan> on`. The server checks watched plans in turn (one every
+  `watchSeconds`, default 10) and raises an alert when it is finished, when a finished build stops
+  matching (with where and what), and when it is whole again. `/pbplan ghost <plan> off` stops
+  drawing a ghost but keeps it placed and watched. Alerts go to operators in chat, to
+  `<world>/projectbench/alerts.log`, and to computers (planwatch shows them).
+- **Easy place** (key, unbound by default; or `easyPlace` in the config): right-click where a ghost
+  block belongs and the right block goes there from your inventory, facing the right way, whatever
+  you hold; right-click into the air places the first ghost block along your view. While it is on
+  you can't place a block where the plan wants something else.
+- **Waypoints and labels:** `/pbmark waypoint <name> [x y z] [colour]` (a beam and its name with the
+  distance, seen from far and through walls), `/pbmark label <name> x y z <text>`, `/pbmark list`,
+  `/pbmark remove <name>`. Every ghost also shows its name and % done above it. The markers key
+  hides them. Turtles: `goto <waypoint>` (flies over, never digs).
+- **Build board:** `lua/board.lua` on a computer with a monitor and a wireless modem (the command
+  deck): each plan's % done bar, what is left and the items it needs most, each turtle's job,
+  position, state and fuel, and the newest alerts.
+- **Machine-line plans:** `/pbplan fromdoc <name>` turns the Planning Document in your hand (or on a
+  Planning Bench within 8 blocks) into a one-layer plan: every machine and pipe on its own block,
+  everything else left alone. `/pbplan fromdoc <name> refinery` uses the built-in refinery layout.
+  Pipes are BuildCraft's pipe block with the right pipe item for each, so materials, AE2 orders,
+  the printer, easy place and turtles all use the right pipes. Which block each machine becomes is
+  in `assets/projectbench/sim/blocks.json`; put a copy in `config/projectbench/blocks.json` to change it.
 
 ### Turtles and AE2 (0.9.0)
 

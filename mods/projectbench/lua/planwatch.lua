@@ -90,7 +90,8 @@ end
 local function checkPlans()
   local shown = pb.shown() or {}
   for _, p in ipairs(shown) do
-    local r = pb.progress(p.name)
+    -- plans the server watches itself ("/pbplan watch") come in as projectbench_alert events instead
+    local r = not p.watch and pb.progress(p.name)
     if r and r.unloaded == 0 and r.total > 0 then
       local wrong = r.missing + r.wrong + r.shouldBeEmpty
       if wrong == 0 and not state.finished[p.name] then
@@ -173,5 +174,10 @@ while true do
     timer = os.startTimer(INTERVAL)
   elseif ev[1] == "rednet_message" and ev[4] == "build" then
     onBuild(ev[2], ev[3])
+  elseif ev[1] == "projectbench_alert" then
+    -- from the server: kind = done, whole, drift (a watched build changed) or zone (a machine stopped at a no-dig zone)
+    local kind, text = ev[2], tostring(ev[4])
+    local good = kind == "done" or kind == "whole"
+    alert(good and "done" or "problem", text, good and colours.lime or colours.red)
   end
 end

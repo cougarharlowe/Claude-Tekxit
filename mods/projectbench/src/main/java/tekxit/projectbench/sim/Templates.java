@@ -26,6 +26,11 @@ public final class Templates {
             this.file = file;
         }
 
+        /** Short name: the file name without .json ("refinery"). */
+        public String id() {
+            return file.replaceFirst("\\.json$", "");
+        }
+
         /** A fresh copy of the plan, or an empty plan if the file can't be read. */
         public Plan load() {
             String path = "/assets/projectbench/sim/templates/" + file;

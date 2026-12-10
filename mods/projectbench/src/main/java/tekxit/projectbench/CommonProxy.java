@@ -55,4 +55,7 @@ public class CommonProxy {
 
     public void handleDownload(String name, byte[] data) {
     }
+
+    public void handleMarkers(List<tekxit.projectbench.plan.Markers.Mark> marks) {
+    }
 }

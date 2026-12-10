@@ -142,7 +142,7 @@ public final class PlanControl {
         }
         PlacedPlan old = d.get(name);
         PlacedPlan p = new PlacedPlan(name, dimension, at, old == null ? PlacedPlan.LAYERS_ALL : old.layerMode,
-                old == null ? 0 : old.layer, SurveyStore.stamp(name));
+                old == null ? 0 : old.layer, SurveyStore.stamp(name), old == null || old.ghost, old != null && old.watch, false);
         d.put(p);
         syncAll();
         return p;
@@ -177,6 +177,92 @@ public final class PlanControl {
         d.put(p);
         syncAll();
         return p;
+    }
+
+    public static WorldServer worldFor(int dim) throws PlanException {
+        return world(dim);
+    }
+
+    /** Draw the ghost or not; the plan stays placed either way (for progress, turtles and the watch). */
+    public static PlacedPlan ghost(String raw, boolean on) throws PlanException {
+        String name = existing(raw);
+        PlacedPlans d = data();
+        PlacedPlan p = d.get(name);
+        if (p == null) {
+            throw new PlanException("Plan '" + name + "' is not shown");
+        }
+        p = p.withGhost(on);
+        d.put(p);
+        syncAll();
+        return p;
+    }
+
+    /** Watch a shown plan: alerts when it is finished, when a finished build changes, and when it is whole again. */
+    public static PlacedPlan watch(String raw, boolean on) throws PlanException {
+        String name = existing(raw);
+        PlacedPlans d = data();
+        PlacedPlan p = d.get(name);
+        if (p == null) {
+            throw new PlanException("Plan '" + name + "' is not shown");
+        }
+        p = p.withWatch(on);
+        d.put(p);
+        WATCH_STATE.remove(name);
+        syncAll();
+        return p;
+    }
+
+    /** Drift watch: what each watched plan last looked like (cells wrong), so a change is told once. */
+    private static final Map<String, Integer> WATCH_STATE = new HashMap<>();
+    private static int watchTurn;
+
+    /** One watched plan per call, in turn. */
+    private static void checkWatched(PlacedPlans d) {
+        List<PlacedPlan> watched = new ArrayList<>();
+        for (PlacedPlan p : d.snapshot()) {
+            if (p.watch) {
+                watched.add(p);
+            }
+        }
+        if (watched.isEmpty()) {
+            return;
+        }
+        PlacedPlan p = watched.get(Math.floorMod(watchTurn++, watched.size()));
+        Progress r;
+        try {
+            r = progress(p.survey);
+        } catch (PlanException e) {
+            return;
+        }
+        if (r.unloaded > 0) {
+            return; // can't tell; try again when its chunks are loaded
+        }
+        int bad = r.total - r.done;
+        Integer last = WATCH_STATE.put(p.survey, bad);
+        if (bad == 0) {
+            if (!p.finished) {
+                d.put(p.withFinished(true));
+                Alerts.send("done", p.survey, "Plan " + p.survey + " is finished (" + r.total + " blocks)");
+            } else if (last != null && last > 0) {
+                Alerts.send("whole", p.survey, "Plan " + p.survey + " is whole again");
+            }
+            return;
+        }
+        if (p.finished && (last == null || bad > last)) {
+            StringBuilder where = new StringBuilder();
+            try {
+                World w = world(p.dimension);
+                for (Job j : jobs(p.survey, 3)) {
+                    IBlockState now = w.getBlockState(j.pos);
+                    where.append(where.length() == 0 ? "" : "; ").append(j.pos.getX()).append(' ').append(j.pos.getY()).append(' ')
+                            .append(j.pos.getZ()).append(" should be ").append("dig".equals(j.kind) ? "empty" : j.block)
+                            .append(", is ").append(now.getBlock() == Blocks.AIR ? "empty" : nameOf(now));
+                }
+            } catch (PlanException ignored) {
+                // just the count then
+            }
+            Alerts.send("drift", p.survey, "Plan " + p.survey + ": " + bad + " block(s) no longer match" + (where.length() > 0 ? " - " + where : ""));
+        }
     }
 
     private static WorldServer world(int dim) throws PlanException {
@@ -332,7 +418,11 @@ public final class PlanControl {
     /** The item that places a block, as "mod:item@damage" (Plethora's findItem form), or null if it has none. */
     @Nullable
     public static String itemKey(IBlockState state) {
-        net.minecraft.item.ItemStack st = tekxit.projectbench.client.MaterialList.itemFor(state);
+        return itemKey(tekxit.projectbench.client.MaterialList.itemFor(state));
+    }
+
+    @Nullable
+    public static String itemKey(net.minecraft.item.ItemStack st) {
         if (st.isEmpty() || st.getItem().getRegistryName() == null) {
             return null;
         }
@@ -351,7 +441,7 @@ public final class PlanControl {
         String[] keys = new String[s.palette.size()];
         for (int i = 0; i < keys.length; i++) {
             IBlockState st = s.palette.get(i);
-            keys[i] = Survey.isIgnored(st) || st.getBlock() == Blocks.AIR ? null : itemKey(st);
+            keys[i] = Survey.isIgnored(st) || st.getBlock() == Blocks.AIR ? null : itemKey(s.itemFor(i));
         }
         Map<String, Integer> out = new java.util.TreeMap<>();
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
@@ -420,7 +510,7 @@ public final class PlanControl {
                 e.item = "minecraft:air";
                 e.block = "minecraft:air";
             } else {
-                net.minecraft.item.ItemStack it = tekxit.projectbench.client.MaterialList.itemFor(st);
+                net.minecraft.item.ItemStack it = s.itemFor(i);
                 if (it.isEmpty() || it.getItem().getRegistryName() == null) {
                     job.noItem.add(nameOf(st));
                     continue; // nothing places it: leave those cells alone
@@ -465,6 +555,59 @@ public final class PlanControl {
             }
         }
         return job;
+    }
+
+    /**
+     * A Planning Bench layout as a placeable plan. The layout comes from a built-in template
+     * (template = "refinery"), else from the Planning Document in the player's hand or on a Planning
+     * Bench (or Simulation Station) within 8 blocks of near.
+     */
+    public static tekxit.projectbench.sim.LineToPlan.Result fromLayout(String raw, @Nullable String template, World world, BlockPos near,
+                                                                       @Nullable net.minecraft.item.ItemStack held, String author) throws PlanException {
+        String name = SurveyStore.cleanName(raw);
+        if (name == null) {
+            throw new PlanException("That name can't be used");
+        }
+        tekxit.projectbench.sim.Plan layout = null;
+        if (template != null) {
+            for (tekxit.projectbench.sim.Templates.Entry e : tekxit.projectbench.sim.Templates.list()) {
+                if (e.id().equalsIgnoreCase(template) || e.name.equalsIgnoreCase(template)) {
+                    layout = e.load();
+                }
+            }
+            if (layout == null) {
+                throw new PlanException("No layout called " + template + " (have: " + String.join(", ", tekxit.projectbench.sim.LineToPlan.templates()) + ")");
+            }
+        } else if (held != null && held.getItem() instanceof tekxit.projectbench.item.ItemPlanningDocument) {
+            layout = tekxit.projectbench.item.ItemPlanningDocument.getPlan(held);
+        } else {
+            double best = Double.MAX_VALUE;
+            for (BlockPos p : BlockPos.getAllInBoxMutable(near.add(-8, -8, -8), near.add(8, 8, 8))) {
+                net.minecraft.tileentity.TileEntity te = world.getTileEntity(p);
+                if (te instanceof tekxit.projectbench.block.TileDocumentHolder && ((tekxit.projectbench.block.TileDocumentHolder) te).hasDocument()) {
+                    double d = p.distanceSq(near);
+                    if (d < best) {
+                        best = d;
+                        layout = ((tekxit.projectbench.block.TileDocumentHolder) te).getPlan();
+                    }
+                }
+            }
+            if (layout == null) {
+                throw new PlanException("Hold a Planning Document, stand near a Planning Bench with one on it, or name a layout ("
+                        + String.join(", ", tekxit.projectbench.sim.LineToPlan.templates()) + ")");
+            }
+        }
+        if (layout.nodes.isEmpty()) {
+            throw new PlanException("That layout is empty");
+        }
+        tekxit.projectbench.sim.LineToPlan.Result r = tekxit.projectbench.sim.LineToPlan.convert(layout, name, author, near);
+        r.survey.dimension = world.provider.getDimension();
+        try {
+            SurveyStore.save(r.survey);
+        } catch (java.io.IOException e) {
+            throw new PlanException("Could not save: " + e.getMessage());
+        }
+        return r;
     }
 
     /** Survey a box in the world into a plan (Schematica's /schematicaSave). */
@@ -623,6 +766,9 @@ public final class PlanControl {
             return;
         }
         PlacedPlans d = PlacedPlans.get(s.getWorld(0));
+        if (ticks % (20 * tekxit.projectbench.PBConfig.watchSeconds) < 100) {
+            checkWatched(d);
+        }
         boolean changed = false;
         for (PlacedPlan p : d.snapshot()) {
             long stamp;
@@ -642,6 +788,7 @@ public final class PlanControl {
     }
 
     public static void serverStopped() {
+        WATCH_STATE.clear();
         SURVEYS.clear();
         SURVEY_STAMPS.clear();
     }

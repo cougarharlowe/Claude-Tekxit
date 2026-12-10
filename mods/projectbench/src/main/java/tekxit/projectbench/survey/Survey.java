@@ -43,6 +43,30 @@ public class Survey {
     public NBTTagList tiles = new NBTTagList();
     /** Entities (item frames, paintings, armour stands...) with Pos relative to the low corner, as Schematica keeps them. */
     public NBTTagList entities = new NBTTagList();
+    /**
+     * Palette entries placed by an item other than the block's own (a BuildCraft pipe is one block,
+     * pipe_holder, placed by many different pipe items): palette index to "mod:item" or "mod:item@damage".
+     */
+    public final Map<Integer, String> paletteItems = new HashMap<>();
+
+    /** The item that places this palette entry: its override if it has one, else the block's own item. */
+    public net.minecraft.item.ItemStack itemFor(int paletteIndex) {
+        String o = paletteItems.get(paletteIndex);
+        if (o != null) {
+            String[] p = o.split("@");
+            net.minecraft.item.Item it = net.minecraft.item.Item.getByNameOrId(p[0]);
+            if (it == null) {
+                return net.minecraft.item.ItemStack.EMPTY;
+            }
+            return new net.minecraft.item.ItemStack(it, 1, p.length > 1 ? Integer.parseInt(p[1]) : 0);
+        }
+        return tekxit.projectbench.client.MaterialList.itemFor(palette.get(paletteIndex));
+    }
+
+    public net.minecraft.item.ItemStack itemAt(int x, int y, int z) {
+        return itemFor(blocks[index(x, y, z)]);
+    }
+
     /** Registry names that did not exist when this survey was loaded (mod removed or renamed). */
     public final Set<String> missingBlocks = new LinkedHashSet<>();
 
@@ -185,11 +209,15 @@ public class Survey {
         tag.setLong("Origin", origin.toLong());
         tag.setInteger("Dimension", dimension);
         NBTTagList pal = new NBTTagList();
-        for (IBlockState state : palette) {
+        for (int i = 0; i < palette.size(); i++) {
+            IBlockState state = palette.get(i);
             NBTTagCompound e = new NBTTagCompound();
             ResourceLocation rl = state.getBlock().getRegistryName();
             e.setString("Name", rl == null ? "minecraft:air" : rl.toString());
             e.setInteger("Meta", state.getBlock().getMetaFromState(state));
+            if (paletteItems.containsKey(i)) {
+                e.setString("Item", paletteItems.get(i));
+            }
             pal.appendTag(e);
         }
         tag.setTag("Palette", pal);
@@ -220,6 +248,9 @@ public class Survey {
                 s.palette.add(Blocks.STRUCTURE_VOID.getDefaultState());
             } else {
                 s.palette.add(block.getStateFromMeta(e.getInteger("Meta")));
+            }
+            if (e.hasKey("Item")) {
+                s.paletteItems.put(i, e.getString("Item"));
             }
         }
         s.blocks = tag.getIntArray("Blocks");

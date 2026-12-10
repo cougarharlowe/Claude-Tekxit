@@ -218,7 +218,7 @@ public final class GhostRenderer {
             }
         }
         for (PlacedPlan plan : placedPlans) {
-            if (plan.dimension == dim) {
+            if (plan.dimension == dim && plan.ghost) {
                 String k = plan.key();
                 if (seen.add(k) && !GHOSTS.containsKey(k)) {
                     // Size 0 until the survey arrives; build() fills in the real size.

@@ -200,6 +200,69 @@ public final class Printer {
         }
     }
 
+    /**
+     * What a ghost wants at this spot: null when no ghost covers it (or the plan leaves it alone),
+     * else the wanted state (air included).
+     */
+    @javax.annotation.Nullable
+    public static IBlockState ghostWants(BlockPos pos) {
+        Target t = targetAt(pos);
+        if (t == null) {
+            return null;
+        }
+        int[] local = t.placement.fromWorld(pos);
+        IBlockState raw = t.survey.getState(local[0], local[1], local[2]);
+        return Survey.isIgnored(raw) ? null : t.placement.transform(raw);
+    }
+
+    @javax.annotation.Nullable
+    private static Target targetAt(BlockPos pos) {
+        for (GhostRenderer.Ghost g : GhostRenderer.all()) {
+            Survey s = ClientSurveyCache.get(g.getSurvey());
+            if (s == null) {
+                continue;
+            }
+            Placement p = g.getPlacement();
+            if (p.sizeX != s.sizeX || p.sizeY != s.sizeY || p.sizeZ != s.sizeZ) {
+                continue;
+            }
+            int[] local = p.fromWorld(pos);
+            if (local != null && g.showLayer(local[1])) {
+                return new Target(s, p, g);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Easy place: put the ghost's block at this one spot from the inventory, turned the right way.
+     * Returns true if a block was placed (or its settings copied).
+     */
+    public static boolean placeAt(BlockPos pos) {
+        WorldClient world = MC.world;
+        EntityPlayerSP player = MC.player;
+        if (world == null || player == null || MC.playerController == null) {
+            return false;
+        }
+        Target t = targetAt(pos);
+        if (t == null) {
+            return false;
+        }
+        int[] local = t.placement.fromWorld(pos);
+        TIMEOUT.remove(pos);
+        IBlockState before = world.getBlockState(pos);
+        final int slot = player.inventory.currentItem;
+        final boolean isSneaking = player.isSneaking();
+        syncSneaking(player, true);
+        try {
+            placeBlock(world, player, t, local, pos);
+        } finally {
+            player.inventory.currentItem = slot;
+            syncSneaking(player, isSneaking);
+        }
+        return world.getBlockState(pos) != before;
+    }
+
     /** True when the printer is done for this tick. */
     private static boolean placeBlock(WorldClient world, EntityPlayerSP player, Target t, int[] local, BlockPos realPos) {
         Integer wait = TIMEOUT.get(realPos);
@@ -253,7 +316,7 @@ public final class Printer {
             return false;
         }
 
-        final ItemStack itemStack = MaterialList.itemFor(blockState);
+        final ItemStack itemStack = t.survey.itemAt(local[0], local[1], local[2]);
         if (itemStack.isEmpty()) {
             return false;
         }
