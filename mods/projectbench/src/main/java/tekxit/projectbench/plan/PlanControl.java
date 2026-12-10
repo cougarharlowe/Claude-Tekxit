@@ -142,7 +142,7 @@ public final class PlanControl {
         }
         PlacedPlan old = d.get(name);
         PlacedPlan p = new PlacedPlan(name, dimension, at, old == null ? PlacedPlan.LAYERS_ALL : old.layerMode,
-                old == null ? 0 : old.layer, SurveyStore.stamp(name), old == null || old.ghost, old != null && old.watch, false);
+                old == null ? 0 : old.layer, SurveyStore.stamp(name), old == null || old.ghost, old != null && old.watch, false, old != null && old.edit);
         d.put(p);
         syncAll();
         return p;
@@ -175,6 +175,13 @@ public final class PlanControl {
         int l = Math.max(0, Math.min(layer, s.sizeY - 1));
         p = p.withLayers(mode, l);
         d.put(p);
+        syncAll();
+        return p;
+    }
+
+    /** Store a changed shown plan and tell everyone. */
+    public static PlacedPlan putShown(PlacedPlan p) throws PlanException {
+        data().put(p);
         syncAll();
         return p;
     }

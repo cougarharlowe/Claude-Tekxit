@@ -1,0 +1,63 @@
+-- buildd: a turtle that waits for build orders. Put it on a mining turtle with a wireless modem,
+-- an ender chest in slot 16 (the depot's supply colours) and the build program next to it:
+--
+--   buildd                    (GPS finds where it is)
+--   buildd x y z facing       (where it stands now, if there is no GPS)
+--   buildd install [...]      start by itself whenever the turtle starts
+--
+-- It says "idle" every 30 seconds. "build <plan>" from planlink (Claude) or planlink's computer
+-- starts "build bench <plan>"; "halt" stops it between two moves (it saves its place, so a later
+-- build of the same plan carries on). Afterwards it goes back home and waits again.
+
+local args = { ... }
+if args[1] == "install" then
+  local rest = table.concat(args, " ", 2)
+  local h = fs.open("startup.lua", "w")
+  h.writeLine('shell.run("' .. shell.getRunningProgram() .. (rest ~= "" and (" " .. rest) or "") .. '")')
+  h.close()
+  print("buildd will start with this turtle. This is turtle " .. os.getComputerID() .. ".")
+  return
+end
+
+local modem = peripheral.find("modem", function(_, m) return m.isWireless == nil or m.isWireless() end)
+if not modem then error("buildd needs a wireless or ender modem", 0) end
+rednet.open(peripheral.getName(modem))
+local here = fs.getDir(shell.getRunningProgram())
+local buildProg = fs.combine(here, "build")
+local me = os.getComputerID()
+
+local function forMe(m) return type(m) == "table" and (m.to == nil or m.to == me) end
+
+local function idle()
+  rednet.broadcast({ type = "idle", job = "waiting", fuel = turtle.getFuelLevel() }, "build")
+end
+
+print("buildd: turtle " .. me .. " waiting for build orders")
+idle()
+local beat = os.startTimer(30)
+while true do
+  local e, a, b, c = os.pullEvent()
+  if e == "timer" and a == beat then
+    idle()
+    beat = os.startTimer(30)
+  elseif e == "rednet_message" and c == "plan" and forMe(b) and b.type == "build" and type(b.name) == "string" then
+    print("order: build " .. b.name)
+    local runArgs = { "bench", b.name }
+    for i = 1, 4 do if args[i] then runArgs[#runArgs + 1] = args[i] end end
+    local halted = false
+    parallel.waitForAny(function()
+      shell.run(buildProg, table.unpack(runArgs))
+    end, function()
+      while true do
+        local _, m = rednet.receive("plan")
+        if forMe(m) and m.type == "halt" then halted = true return end
+      end
+    end)
+    if halted then
+      print("halted")
+      rednet.broadcast({ type = "stopped", job = b.name, reason = "halted by planlink", fuel = turtle.getFuelLevel() }, "build")
+    end
+    idle()
+    beat = os.startTimer(30)
+  end
+end

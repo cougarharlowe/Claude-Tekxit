@@ -69,6 +69,7 @@ public class ProjectBench {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        DevKeepLoaded.init();
         if (Loader.isModLoaded("computercraft")) {
             try {
                 // Only touches ComputerCraft's classes when it is installed.
@@ -84,6 +85,11 @@ public class ProjectBench {
     public void serverStarting(FMLServerStartingEvent event) {
         event.registerServerCommand(new CommandPlan());
         event.registerServerCommand(new tekxit.projectbench.plan.CommandMark());
+    }
+
+    @Mod.EventHandler
+    public void serverStarted(net.minecraftforge.fml.common.event.FMLServerStartedEvent event) {
+        DevKeepLoaded.apply(net.minecraftforge.fml.common.FMLCommonHandler.instance().getMinecraftServerInstance().getWorld(0));
     }
 
     @Mod.EventHandler

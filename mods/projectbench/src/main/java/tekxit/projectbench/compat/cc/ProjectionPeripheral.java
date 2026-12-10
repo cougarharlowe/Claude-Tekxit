@@ -44,6 +44,9 @@ import java.util.Map;
  * pb.addLabel(name, text, x,y,z)  pb.removeMark(name) -- no-dig zones, waypoints, labels
  * pb.fromLayout("refinery2" [, "refinery"]) -- a Planning Bench layout (bench within 8 blocks, or a built-in one) as a plan
  * pb.layouts()                   -- the built-in layouts
+ * pb.edit("brain", true)         -- edit mode: blocks players place or break inside change the plan
+ * pb.takeEdits("brain" [, "brain-v2"]) -- everything changed in its box since edit mode went on goes into the plan
+ * pb.history("brain")            -- old versions kept before edits
  * pb.save("room", x1,y1,z1, x2,y2,z2) -- survey a box in the world into a plan
  * pb.rotate("brain", "north")    -- turned copy (any axis); pb.flip("brain", "up") flipped copy; both return the new name
  * pb.replace("brain", "minecraft:glass", "chisel:glass:8") -- swap a block everywhere in the plan
@@ -54,7 +57,7 @@ public class ProjectionPeripheral implements IPeripheral {
     private static final String[] METHODS = {"list", "info", "show", "hide", "hideAll", "shown", "layer", "progress", "next", "project",
             "materials", "save", "rotate", "flip", "replace", "items", "export",
             "snapshot", "snapshots", "undo", "watch", "ghost", "status", "marks", "addZone", "addWaypoint", "addLabel", "removeMark",
-            "fromLayout", "layouts"};
+            "fromLayout", "layouts", "edit", "takeEdits", "history"};
 
     private final TileProjectionBench bench;
 
@@ -117,6 +120,7 @@ public class ProjectionPeripheral implements IPeripheral {
         t.put("ghost", p.ghost);
         t.put("watch", p.watch);
         t.put("finished", p.finished);
+        t.put("edit", p.edit);
         return t;
     }
 
@@ -155,14 +159,39 @@ public class ProjectionPeripheral implements IPeripheral {
         return (Boolean) a[i];
     }
 
+    /** The programs that come with the mod (planlink, planserver, board, build ...), read-only. */
+    private static dan200.computercraft.api.filesystem.IMount programs;
+    private final Map<IComputerAccess, String> mounted = new java.util.concurrent.ConcurrentHashMap<>();
+
     @Override
     public void attach(@Nonnull IComputerAccess computer) {
         CCCompat.ATTACHED.add(computer);
+        try {
+            if (programs == null) {
+                programs = dan200.computercraft.api.ComputerCraftAPI.createResourceMount(ProjectionPeripheral.class, "projectbench", "lua");
+            }
+            if (programs != null) {
+                String at = computer.mount("projectbench", programs);
+                if (at != null) {
+                    mounted.put(computer, at);
+                }
+            }
+        } catch (RuntimeException e) {
+            tekxit.projectbench.ProjectBench.LOGGER.warn("Could not give computer {} the Project Bench programs", computer.getID(), e);
+        }
     }
 
     @Override
     public void detach(@Nonnull IComputerAccess computer) {
         CCCompat.ATTACHED.remove(computer);
+        String at = mounted.remove(computer);
+        if (at != null) {
+            try {
+                computer.unmount(at);
+            } catch (RuntimeException ignored) {
+                // already gone
+            }
+        }
     }
 
     @Nullable
@@ -436,6 +465,30 @@ public class ProjectionPeripheral implements IPeripheral {
             }
             case 29:
                 return new Object[]{list(tekxit.projectbench.sim.LineToPlan.templates())};
+            case 30: {
+                String name = str(a, 0);
+                boolean on = bool(a, 1);
+                return context.executeMainThreadTask(() -> run(() -> table(tekxit.projectbench.plan.PlanEdits.setEdit(name, on))));
+            }
+            case 31: {
+                String name = str(a, 0);
+                String saveAs = has(a, 1) ? str(a, 1) : null;
+                return context.executeMainThreadTask(() -> run(() -> {
+                    tekxit.projectbench.plan.PlanEdits.Taken t = tekxit.projectbench.plan.PlanEdits.take(name, saveAs);
+                    Map<Object, Object> r = new HashMap<>();
+                    r.put("plan", t.plan);
+                    r.put("changed", t.changed);
+                    r.put("base", t.base);
+                    if (t.history != null) {
+                        r.put("history", t.history);
+                    }
+                    return r;
+                }));
+            }
+            case 32: {
+                String name = str(a, 0);
+                return context.executeMainThreadTask(() -> run(() -> list(tekxit.projectbench.plan.PlanEdits.history(name))));
+            }
             default:
                 return null;
         }

@@ -31,13 +31,15 @@ public final class PlacedPlan {
     public final boolean watch;
     /** It has been seen complete (for the drift watch). */
     public final boolean finished;
+    /** Edit mode: blocks players place or break inside the plan change the plan itself, at once. */
+    public final boolean edit;
 
     public PlacedPlan(String survey, int dimension, BlockPos anchor, int layerMode, int layer, long stamp) {
-        this(survey, dimension, anchor, layerMode, layer, stamp, true, false, false);
+        this(survey, dimension, anchor, layerMode, layer, stamp, true, false, false, false);
     }
 
     public PlacedPlan(String survey, int dimension, BlockPos anchor, int layerMode, int layer, long stamp,
-                      boolean ghost, boolean watch, boolean finished) {
+                      boolean ghost, boolean watch, boolean finished, boolean edit) {
         this.survey = survey;
         this.dimension = dimension;
         this.anchor = anchor;
@@ -47,26 +49,31 @@ public final class PlacedPlan {
         this.ghost = ghost;
         this.watch = watch;
         this.finished = finished;
+        this.edit = edit;
     }
 
     public PlacedPlan withLayers(int mode, int newLayer) {
-        return new PlacedPlan(survey, dimension, anchor, mode, newLayer, stamp, ghost, watch, finished);
+        return new PlacedPlan(survey, dimension, anchor, mode, newLayer, stamp, ghost, watch, finished, edit);
     }
 
     public PlacedPlan withStamp(long newStamp) {
-        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, newStamp, ghost, watch, finished);
+        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, newStamp, ghost, watch, finished, edit);
     }
 
     public PlacedPlan withGhost(boolean on) {
-        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, stamp, on, watch, finished);
+        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, stamp, on, watch, finished, edit);
     }
 
     public PlacedPlan withWatch(boolean on) {
-        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, stamp, ghost, on, on && finished);
+        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, stamp, ghost, on, on && finished, edit);
+    }
+
+    public PlacedPlan withEdit(boolean on) {
+        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, stamp, ghost, watch, finished, on);
     }
 
     public PlacedPlan withFinished(boolean on) {
-        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, stamp, ghost, watch, on);
+        return new PlacedPlan(survey, dimension, anchor, layerMode, layer, stamp, ghost, watch, on, edit);
     }
 
     public boolean showLayer(int y) {
@@ -119,13 +126,14 @@ public final class PlacedPlan {
         t.setBoolean("Ghost", ghost);
         t.setBoolean("Watch", watch);
         t.setBoolean("Finished", finished);
+        t.setBoolean("Edit", edit);
         return t;
     }
 
     public static PlacedPlan read(NBTTagCompound t) {
         return new PlacedPlan(t.getString("Survey"), t.getInteger("Dim"), BlockPos.fromLong(t.getLong("Anchor")),
                 t.getInteger("LayerMode"), t.getInteger("Layer"), 0L, !t.hasKey("Ghost") || t.getBoolean("Ghost"),
-                t.getBoolean("Watch"), t.getBoolean("Finished"));
+                t.getBoolean("Watch"), t.getBoolean("Finished"), t.getBoolean("Edit"));
     }
 
     public void write(ByteBuf buf) {
@@ -138,11 +146,12 @@ public final class PlacedPlan {
         buf.writeBoolean(ghost);
         buf.writeBoolean(watch);
         buf.writeBoolean(finished);
+        buf.writeBoolean(edit);
     }
 
     public static PlacedPlan read(ByteBuf buf) {
         return new PlacedPlan(ByteBufUtils.readUTF8String(buf), buf.readInt(), BlockPos.fromLong(buf.readLong()),
-                buf.readByte(), buf.readInt(), buf.readLong(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean());
+                buf.readByte(), buf.readInt(), buf.readLong(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean());
     }
 
     /** Changes whenever what the ghost shows changes. */

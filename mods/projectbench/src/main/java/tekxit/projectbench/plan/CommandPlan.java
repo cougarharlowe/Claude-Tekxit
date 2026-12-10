@@ -20,9 +20,9 @@ import java.util.List;
 public class CommandPlan extends CommandBase {
 
     private static final List<String> SUB = Arrays.asList("list", "shown", "show", "hide", "layer", "progress", "next", "materials", "items", "job",
-            "save", "delete", "replace", "rotate", "flip", "download", "snapshot", "snapshots", "undo", "watch", "ghost", "fromdoc", "layouts");
+            "save", "delete", "replace", "rotate", "flip", "download", "snapshot", "snapshots", "undo", "watch", "ghost", "fromdoc", "layouts", "edit", "takeedits", "history");
     /** Anyone may use these; the rest need operator rights (level 2). */
-    private static final List<String> OPEN = Arrays.asList("list", "shown", "progress", "next", "materials", "items", "job", "download", "snapshots", "layouts");
+    private static final List<String> OPEN = Arrays.asList("list", "shown", "progress", "next", "materials", "items", "job", "download", "snapshots", "layouts", "history");
 
     @Override
     public String getName() {
@@ -34,7 +34,8 @@ public class CommandPlan extends CommandBase {
         return "/pbplan list | shown | show <plan> [x y z] | hide <plan|all> | layer <plan> all|single|below [n] | progress <plan> | next <plan> [n]"
                 + " | materials <plan> | items <plan> | job <plan> | save <name> x1 y1 z1 x2 y2 z2 | delete <plan> | replace <plan> <from> <to> | rotate <plan> <up|down|north|south|east|west>"
                 + " | flip <plan> <up|north|west> | download <plan> | snapshot <plan> | snapshots <plan> | undo <plan> [snapshot]"
-                + " | watch <plan> on|off | ghost <plan> on|off | fromdoc <name> [layout] | layouts";
+                + " | watch <plan> on|off | ghost <plan> on|off | fromdoc <name> [layout] | layouts"
+                + " | edit <plan> on|off | takeedits <plan> [save-as] | history <plan>";
     }
 
     @Override
@@ -73,7 +74,7 @@ public class CommandPlan extends CommandBase {
                         say(sender, p.survey + " at " + p.anchor.getX() + " " + p.anchor.getY() + " " + p.anchor.getZ()
                                 + " (dim " + p.dimension + ", layers " + PlacedPlan.layerModeName(p.layerMode)
                                 + (p.layerMode == PlacedPlan.LAYERS_ALL ? "" : " " + p.layer) + (p.ghost ? "" : ", ghost off")
-                                + (p.watch ? ", watched" + (p.finished ? ", finished" : "") : "") + ")");
+                                + (p.watch ? ", watched" + (p.finished ? ", finished" : "") : "") + (p.edit ? ", EDIT MODE" : "") + ")");
                     }
                     break;
                 case "show": {
@@ -193,6 +194,26 @@ public class CommandPlan extends CommandBase {
                     say(sender, p.survey + ": " + args[0] + " " + (on ? "on" : "off"));
                     break;
                 }
+                case "edit": {
+                    need(args, 3, sender);
+                    boolean on = "on".equalsIgnoreCase(args[2]) || "true".equalsIgnoreCase(args[2]) || "yes".equalsIgnoreCase(args[2]);
+                    PlacedPlan p = PlanEdits.setEdit(args[1], on);
+                    say(sender, p.survey + ": edit mode " + (on ? "on - blocks players place or break inside it change the plan" : "off"));
+                    break;
+                }
+                case "takeedits": {
+                    need(args, 2, sender);
+                    PlanEdits.Taken t = PlanEdits.take(args[1], args.length > 2 ? args[2] : null);
+                    say(sender, t.changed == 0 ? "No changes since " + t.base : "Took " + t.changed + " change(s) since " + t.base + " into " + t.plan
+                            + (t.history != null ? " (old version kept as history/" + t.history + ")" : ""));
+                    break;
+                }
+                case "history": {
+                    need(args, 2, sender);
+                    List<String> h = PlanEdits.history(args[1]);
+                    say(sender, h.isEmpty() ? "No old versions of " + args[1] : "Old versions (oldest first, in surveys/history): " + String.join(", ", h));
+                    break;
+                }
                 case "layouts":
                     say(sender, "Layouts: " + String.join(", ", tekxit.projectbench.sim.LineToPlan.templates())
                             + " (or hold a Planning Document, or stand near a Planning Bench with one on it)");
@@ -275,7 +296,7 @@ public class CommandPlan extends CommandBase {
         if (args.length == 1) {
             return getListOfStringsMatchingLastWord(args, SUB);
         }
-        if (args.length == 3 && ("watch".equals(args[0]) || "ghost".equals(args[0]))) {
+        if (args.length == 3 && ("watch".equals(args[0]) || "ghost".equals(args[0]) || "edit".equals(args[0]))) {
             return getListOfStringsMatchingLastWord(args, "on", "off");
         }
         if (args.length == 3 && "fromdoc".equals(args[0])) {
