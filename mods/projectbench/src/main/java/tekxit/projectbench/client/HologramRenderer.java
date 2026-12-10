@@ -172,7 +172,7 @@ public class HologramRenderer extends TileEntitySpecialRenderer<TileProjectionBe
         int[] colour = new int[n];
         for (int i = 0; i < n; i++) {
             IBlockState st = s.palette.get(i);
-            air[i] = st.getBlock() == Blocks.AIR;
+            air[i] = st.getBlock() == Blocks.AIR || Survey.isIgnored(st);
             colour[i] = air[i] ? 0 : colourOf(st, blockColours);
         }
 

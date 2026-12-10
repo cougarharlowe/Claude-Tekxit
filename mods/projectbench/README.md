@@ -20,6 +20,32 @@ Plan: https://claude.ai/artifact/QGqMohwqTNWLTMzAUPDEqY
 | Planning Bench | paper x2, blue dye, planks x4, basic circuit | Drafting table. Right-click with a Planning Document: lay it on the bench. Right-click: open it on the map screen. Sneak + right-click with an empty hand: take it back. Edits save into the document when the screen closes. |
 | Simulation Station | hardened glass, advanced circuit x2, gold gear, steel x2, redstone | Put a Planning Document in and the plan floats above it in 3D: machines as glowing boxes, pipes in the colour of what they carry with the flow running along them, bottlenecks pulsing red, the headline on top. Look at a machine for its name and numbers. Right-click: the map screen with the numbers (read-only); its View menu turns or spins the 3D view. |
 
+### Plans in place, switched from a computer (0.7.0)
+
+A plan made outside the game (by `plan2build.py`, which writes `.pbs` files) carries the world
+corner it was drawn for. Drop it into `world/projectbench/surveys/` and it shows up as ghost blocks
+right where it belongs, for everyone, with no blueprint and no lining up. A newer copy of the file
+replaces the shown one within 5 seconds. Cells a plan leaves alone are `minecraft:structure_void`,
+which every part of Project Bench skips; blocks from mods that aren't installed are skipped the
+same way. What is shown is saved with the world (`data/projectbench_plans.dat`).
+
+**From a computer** (CC: Tweaked) next to a Projection Bench, peripheral type `projection_bench`:
+
+| Method | Does |
+|---|---|
+| `list()` | every plan on the server |
+| `info(name)` | size, `origin` (where it belongs), block count, missing mods |
+| `show(name [, x, y, z])` | show it at its own corner, or with its low corner at x y z |
+| `hide(name)`, `hideAll()` | stop showing |
+| `shown()` | what is shown, where, which layers |
+| `layer(name, "all"\|"single"\|"below", n)` | layers counted from the plan's bottom |
+| `progress(name)` | `{total, done, missing, wrong, wrongFacing, shouldBeEmpty, unloaded}` |
+| `next(name [, n])` | up to n cells still to do, bottom first: `{x, y, z, kind, block, meta}`, kind = place, replace, turn or dig |
+| `project(name)` | the bench's own small hologram |
+
+Errors come back as `nil, "message"`. `lua/plans.lua` is a ready-made program (`plans show brain`).
+Operators can do the same with `/pbplan list | shown | show | hide | layer | progress | next`.
+
 ### Screens (Schematica layouts)
 
 - **Save** (Surveyor's Tool): Red point / Blue point buttons move a point to where you stand, X Y Z
@@ -98,9 +124,11 @@ registry name + meta, one index per block, tile entity data with relative positi
    hologram look). (0.4.0)
 4. Flow simulation: mB/t and per-hour totals for BuildCraft refinery parts and Railcraft tanks,
    bottlenecks in red (rules ported from the refinery planner's model.js). Simulation Station
-   with the plan in 3D and the flow running. **(0.5.0, this)**
+   with the plan in 3D and the flow running. (0.5.0)
 5. Editor: the refinery map page on the Planning Bench, drag and drop machines, draw pipes,
-   undo, ready-made refinery plan. **(0.5.0, this)**
+   undo, ready-made refinery plan. (0.5.0)
+5b. Plans in place: generated plans shown at their own coordinates for everyone, switched on and off
+   from ComputerCraft or /pbplan, with build progress and a next-blocks list for turtles. **(0.7.0, this)**
 6. Import and export plans to the web refinery editor.
 7. Go live (only after the owner types OK in the project thread).
 
@@ -113,7 +141,7 @@ Gradle 9.7 with RetroFuturaGradle 2.0.3 needs Java 25 to run; it compiles the mo
 
 ```
 cd mods\projectbench
-gradlew.bat build          # jar in build\libs\projectbench-<version>.jar
+gradlew.bat build          # jar in build\libs\projectbench-<version>.jar (needs libs\cc-tweaked-1.12.2-1.89.2.jar from the pack)
 gradlew.bat runClient      # dev game with only this mod
 gradlew.bat runServer      # dev server with only this mod
 ```

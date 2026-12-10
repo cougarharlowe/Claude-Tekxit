@@ -104,10 +104,19 @@ public class Survey {
         return sizeX * sizeY * sizeZ;
     }
 
+    /**
+     * True for a cell the survey says nothing about: structure void, which generated plans use for
+     * "leave this block as it is", and blocks from mods that are not installed. Ghosts, holograms,
+     * material lists and progress counts skip these cells.
+     */
+    public static boolean isIgnored(IBlockState state) {
+        return state.getBlock() == Blocks.STRUCTURE_VOID;
+    }
+
     public int countNonAir() {
         boolean[] air = new boolean[palette.size()];
         for (int i = 0; i < air.length; i++) {
-            air[i] = palette.get(i).getBlock() == Blocks.AIR;
+            air[i] = palette.get(i).getBlock() == Blocks.AIR || isIgnored(palette.get(i));
         }
         int n = 0;
         for (int id : blocks) {
@@ -161,7 +170,7 @@ public class Survey {
             Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(blockName));
             if (block == null || (block == Blocks.AIR && !"minecraft:air".equals(blockName))) {
                 s.missingBlocks.add(blockName);
-                s.palette.add(Blocks.AIR.getDefaultState());
+                s.palette.add(Blocks.STRUCTURE_VOID.getDefaultState());
             } else {
                 s.palette.add(block.getStateFromMeta(e.getInteger("Meta")));
             }

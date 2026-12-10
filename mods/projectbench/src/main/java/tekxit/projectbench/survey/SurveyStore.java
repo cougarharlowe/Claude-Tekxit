@@ -143,6 +143,12 @@ public final class SurveyStore {
         return s.isEmpty() ? null : s;
     }
 
+    /** The survey file's last change time, or 0 if there is no such survey. */
+    public static long stamp(String name) {
+        File f = new File(folder(), name + EXTENSION);
+        return f.isFile() ? f.lastModified() : 0L;
+    }
+
     public static boolean exists(String name) {
         return new File(folder(), name + EXTENSION).isFile();
     }

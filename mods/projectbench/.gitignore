@@ -23,3 +23,6 @@ build
 # other
 eclipse
 run
+
+# third-party jars to compile against (not ours to share)
+libs

@@ -87,7 +87,7 @@ public final class MaterialList {
             for (int z = 0; z < s.sizeZ; z++) {
                 for (int x = 0; x < s.sizeX; x++) {
                     int idx = s.blocks[s.index(x, y, z)];
-                    if (want[idx].getBlock() == Blocks.AIR || items[idx].isEmpty()) {
+                    if (want[idx].getBlock() == Blocks.AIR || Survey.isIgnored(want[idx]) || items[idx].isEmpty()) {
                         continue;
                     }
                     Line line = lineFor[idx];

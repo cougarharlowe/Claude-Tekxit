@@ -19,6 +19,7 @@ public final class ClientSurveyCache {
     private static final Map<String, Survey> SURVEYS = new HashMap<>();
     private static final Map<String, Long> REQUESTED = new HashMap<>();
     private static final Map<String, byte[][]> PARTS = new HashMap<>();
+    private static final Map<String, Long> STAMPS = new HashMap<>();
 
     private ClientSurveyCache() {
     }
@@ -37,6 +38,20 @@ public final class ClientSurveyCache {
             ProjectBench.NETWORK.sendToServer(new PacketRequestSurvey(name));
         }
         return null;
+    }
+
+    /** A shown plan's file stamp from the server: if it changed since we fetched it, fetch it again. */
+    public static void checkStamp(String name, long stamp) {
+        if (stamp == 0L) {
+            return;
+        }
+        Long had = STAMPS.put(name, stamp);
+        if (had != null && had != stamp) {
+            SURVEYS.remove(name);
+            REQUESTED.remove(name);
+            GhostRenderer.markAllDirty();
+            HologramRenderer.clearAll();
+        }
     }
 
     static void receive(PacketSurveyPart part) {
@@ -75,6 +90,7 @@ public final class ClientSurveyCache {
         SURVEYS.clear();
         REQUESTED.clear();
         PARTS.clear();
+        STAMPS.clear();
         HologramRenderer.clearAll();
     }
 }

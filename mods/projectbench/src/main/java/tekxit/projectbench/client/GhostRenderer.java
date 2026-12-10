@@ -29,6 +29,7 @@ import org.lwjgl.opengl.GL14;
 import tekxit.projectbench.PBConfig;
 import tekxit.projectbench.Tags;
 import tekxit.projectbench.item.ItemBlueprint;
+import tekxit.projectbench.plan.PlacedPlan;
 import tekxit.projectbench.survey.Placement;
 import tekxit.projectbench.survey.Survey;
 
@@ -68,7 +69,7 @@ public final class GhostRenderer {
     /** One placed blueprint. */
     public static final class Ghost {
         final String survey;
-        final Placement placement;
+        Placement placement;
         final int layerMode;
         final int layer;
         int lists = -1;
@@ -109,6 +110,8 @@ public final class GhostRenderer {
     }
 
     private static final Map<String, Ghost> GHOSTS = new LinkedHashMap<>();
+    /** Plans shown in the world for everyone (sent by the server; set on the client thread). */
+    public static List<PlacedPlan> placedPlans = new ArrayList<>();
     private static final WorldListener LISTENER = new WorldListener();
     private static World listenedWorld;
     private static int ticks;
@@ -169,6 +172,7 @@ public final class GhostRenderer {
     public static void onDisconnect(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
         Minecraft.getMinecraft().addScheduledTask(() -> {
             clearAll();
+            placedPlans = new ArrayList<>();
             ClientSurveyCache.clear();
         });
     }
@@ -213,6 +217,15 @@ public final class GhostRenderer {
                 }
             }
         }
+        for (PlacedPlan plan : placedPlans) {
+            if (plan.dimension == dim) {
+                String k = plan.key();
+                if (seen.add(k) && !GHOSTS.containsKey(k)) {
+                    // Size 0 until the survey arrives; build() fills in the real size.
+                    GHOSTS.put(k, new Ghost(plan.survey, new Placement(plan.anchor, 0, false, 0, 0, 0), plan.layerMode, plan.layer));
+                }
+            }
+        }
         Iterator<Map.Entry<String, Ghost>> it = GHOSTS.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry<String, Ghost> e = it.next();
@@ -240,14 +253,17 @@ public final class GhostRenderer {
         Placement p = g.placement;
         if (p.sizeX != s.sizeX || p.sizeY != s.sizeY || p.sizeZ != s.sizeZ) {
             p = new Placement(p.anchor, p.rotation, p.mirror, s.sizeX, s.sizeY, s.sizeZ);
+            g.placement = p;
         }
         int n = s.palette.size();
         IBlockState[] want = new IBlockState[n];
         boolean[] air = new boolean[n];
+        boolean[] ignored = new boolean[n];
         IBakedModel[] models = new IBakedModel[n];
         for (int i = 0; i < n; i++) {
             want[i] = p.transform(s.palette.get(i));
-            air[i] = want[i].getBlock() == Blocks.AIR;
+            ignored[i] = Survey.isIgnored(want[i]);
+            air[i] = want[i].getBlock() == Blocks.AIR || ignored[i];
             models[i] = air[i] ? null : modelFor(brd, want[i]);
         }
 
@@ -270,6 +286,9 @@ public final class GhostRenderer {
             for (int z = 0; z < s.sizeZ; z++) {
                 for (int x = 0; x < s.sizeX; x++) {
                     int idx = s.blocks[s.index(x, y, z)];
+                    if (ignored[idx]) {
+                        continue;
+                    }
                     BlockPos local = p.toLocal(x, y, z);
                     wp.setPos(p.anchor.getX() + local.getX(), p.anchor.getY() + local.getY(), p.anchor.getZ() + local.getZ());
                     if (!world.isBlockLoaded(wp)) {

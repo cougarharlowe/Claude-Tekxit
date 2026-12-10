@@ -12,6 +12,7 @@ import tekxit.projectbench.CommonProxy;
 import tekxit.projectbench.block.ContainerProjectBench;
 import tekxit.projectbench.item.ItemBlueprint;
 import tekxit.projectbench.network.PacketSurveyPart;
+import tekxit.projectbench.plan.PlacedPlan;
 import tekxit.projectbench.survey.SurveySummary;
 
 import java.util.ArrayList;
@@ -79,5 +80,15 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void handleSurveyPart(PacketSurveyPart part) {
         Minecraft.getMinecraft().addScheduledTask(() -> ClientSurveyCache.receive(part));
+    }
+
+    @Override
+    public void handlePlacedPlans(List<PlacedPlan> plans) {
+        Minecraft.getMinecraft().addScheduledTask(() -> {
+            for (PlacedPlan p : plans) {
+                ClientSurveyCache.checkStamp(p.survey, p.stamp);
+            }
+            GhostRenderer.placedPlans = plans;
+        });
     }
 }

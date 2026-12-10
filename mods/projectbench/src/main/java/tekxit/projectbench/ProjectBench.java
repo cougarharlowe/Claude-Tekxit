@@ -2,7 +2,10 @@ package tekxit.projectbench;
 
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
+import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
@@ -11,6 +14,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import tekxit.projectbench.network.PacketBenchPrint;
 import tekxit.projectbench.network.PacketBlueprintAction;
+import tekxit.projectbench.network.PacketPlacedPlans;
 import tekxit.projectbench.network.PacketPlanUpdate;
 import tekxit.projectbench.network.PacketProjectorSettings;
 import tekxit.projectbench.network.PacketRequestSurvey;
@@ -18,6 +22,8 @@ import tekxit.projectbench.network.PacketSaveSurvey;
 import tekxit.projectbench.network.PacketSurveyList;
 import tekxit.projectbench.network.PacketSurveyPart;
 import tekxit.projectbench.network.PacketSurveyorCorners;
+import tekxit.projectbench.plan.CommandPlan;
+import tekxit.projectbench.plan.PlanControl;
 import tekxit.projectbench.survey.SurveyStore;
 
 /**
@@ -51,13 +57,33 @@ public class ProjectBench {
         NETWORK.registerMessage(PacketSurveyPart.Handler.class, PacketSurveyPart.class, id++, Side.CLIENT);
         NETWORK.registerMessage(PacketProjectorSettings.Handler.class, PacketProjectorSettings.class, id++, Side.SERVER);
         NETWORK.registerMessage(PacketPlanUpdate.Handler.class, PacketPlanUpdate.class, id++, Side.SERVER);
+        NETWORK.registerMessage(PacketPlacedPlans.Handler.class, PacketPlacedPlans.class, id++, Side.CLIENT);
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
         proxy.preInit();
         LOGGER.info("{} {} loaded", Tags.MOD_NAME, Tags.VERSION);
     }
 
     @Mod.EventHandler
+    public void init(FMLInitializationEvent event) {
+        if (Loader.isModLoaded("computercraft")) {
+            try {
+                // Only touches ComputerCraft's classes when it is installed.
+                Class.forName("tekxit.projectbench.compat.cc.CCCompat").getMethod("register").invoke(null);
+                LOGGER.info("Projection Bench works as a ComputerCraft peripheral");
+            } catch (ReflectiveOperationException | LinkageError e) {
+                LOGGER.error("Could not hook into ComputerCraft", e);
+            }
+        }
+    }
+
+    @Mod.EventHandler
+    public void serverStarting(FMLServerStartingEvent event) {
+        event.registerServerCommand(new CommandPlan());
+    }
+
+    @Mod.EventHandler
     public void serverStopped(FMLServerStoppedEvent event) {
         SurveyStore.clearCache();
+        PlanControl.serverStopped();
     }
 }
