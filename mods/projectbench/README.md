@@ -243,3 +243,19 @@ gradlew.bat runServer      # dev server with only this mod
   `python3 art/planning.py src/main/resources/assets/projectbench`
   and `python3 art/gui.py src/main/resources/assets/projectbench/textures/gui/project_bench.png`,
   `python3 art/gui_projector.py src/main/resources/assets/projectbench/textures/gui/projection_bench.png`, needs Pillow).
+
+
+## 0.11.0: planlink, edit mode, take edits
+- **Programs inside the jar.** Any computer next to a Projection Bench sees them in `projectbench/`.
+  `projectbench/install` copies them onto the computer; `projectbench/install disk` copies them to a floppy (then `disk/install` on a turtle).
+- **planlink** (bench computer, wireless modem): reads numbered command lines from `inbox` in its folder on the server
+  (`world/computer/<id>/inbox`), answers in `outbox`, writes `state.json` every 30 s, and runs planserver alongside.
+  `projectbench/planlink install` makes it start with the computer. Commands: list, shown, status, show, hide, layer, progress,
+  items, snapshot, undo, watch, ghost, edit, takeedits, history, zone, waypoint, label, marks, fromlayout, order, build, halt, turtles, say.
+- **buildd** (turtle): waits for `build` orders from planlink and runs `build bench <plan>`; `halt` stops it. `buildd install` starts it with the turtle.
+- **Edit mode** `/pbplan edit <plan> on|off`: blocks players place or break inside the shown plan change the plan at once (saved within a second).
+  The old version is kept in `surveys/history/` first; every change is logged in `projectbench/edits/<plan>.log`.
+- **Take edits** `/pbplan takeedits <plan> [save-as]`: everything in the plan's box that changed since edit mode went on (players, turtles, anything)
+  goes into the plan, or into a new plan. `/pbplan history <plan>` lists old versions.
+- build.lua routes around turtles, mobs and protected blocks in its way instead of stopping.
+- For testing only: `config/projectbench/devtest-keeploaded.txt` ("x z" per line) keeps those chunks ticking with nobody online. Leave it absent on real servers.
