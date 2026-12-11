@@ -316,6 +316,9 @@ public final class GhostRenderer {
                         if (ghosts.size() < MAX_MODELS) {
                             ghosts.add(new int[]{local.getX(), local.getY(), local.getZ(), idx});
                         }
+                    } else {
+                        // the plan wants this cell empty and it is: done (clearing plans are all such cells)
+                        done++;
                     }
                     if (!PBConfig.highlight && type != EXTRA_BLOCK) {
                         type = 0;
