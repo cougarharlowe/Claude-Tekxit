@@ -39,13 +39,6 @@ dependencies {
     // Include OSXNarratorBlocker by default for the dev env, for M1+ Macs
     runtimeOnly 'com.cleanroommc:osxnarratorblocker:1.0'
 
-    // CC: Tweaked 1.89.2 for the Projection Bench peripheral: the exact jar from the server's mods
-    // folder, copied into libs/ (nothing is downloaded). Without it the build leaves the
-    // ComputerCraft part out and the mod works the same apart from the peripheral.
-    if (file('libs/cc-tweaked-1.12.2-1.89.2.jar').exists()) {
-        compileOnly rfg.deobf(files('libs/cc-tweaked-1.12.2-1.89.2.jar'))
-    }
-
     // Example - Dependency descriptor:
     // 'com.google.code.gson:gson:2.8.6' << group: com.google.code.gson, name:gson, version:2.8.6
     // 'group:name:version:classifier' where classifier is optional
@@ -100,9 +93,4 @@ tasks.shadowJar {
     enabled = !project.configurations.shade.dependencies.empty
     archiveClassifier = 'uberdev'
     configurations = [ project.configurations.shade ]
-}
-
-// No CC: Tweaked jar in libs/: build without the ComputerCraft peripheral.
-if (!file('libs/cc-tweaked-1.12.2-1.89.2.jar').exists()) {
-    sourceSets.main.java.exclude 'tekxit/projectbench/compat/cc/**'
 }
