@@ -23,6 +23,3 @@ build
 # other
 eclipse
 run
-
-# Mod jars copied from the server for compiling against (not ours to share)
-libs/

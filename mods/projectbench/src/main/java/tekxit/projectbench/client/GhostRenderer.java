@@ -29,7 +29,6 @@ import org.lwjgl.opengl.GL14;
 import tekxit.projectbench.PBConfig;
 import tekxit.projectbench.Tags;
 import tekxit.projectbench.item.ItemBlueprint;
-import tekxit.projectbench.plan.WorldPlan;
 import tekxit.projectbench.survey.Placement;
 import tekxit.projectbench.survey.Survey;
 
@@ -43,8 +42,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Ghost blocks for every placed blueprint in the player's inventory and every shown world plan,
- * drawn the way Schematica
+ * Ghost blocks for every placed blueprint in the player's inventory, drawn the way Schematica
  * draws a loaded schematic: the blocks still to place as solid ghost blocks (see-through if
  * enableAlpha is on), and coloured boxes at a quarter opacity: light blue = missing, red = wrong
  * block, orange = right block with the wrong state (facing), purple = should be air. The whole
@@ -172,7 +170,6 @@ public final class GhostRenderer {
         Minecraft.getMinecraft().addScheduledTask(() -> {
             clearAll();
             ClientSurveyCache.clear();
-            ClientWorldPlans.clear();
         });
     }
 
@@ -216,16 +213,6 @@ public final class GhostRenderer {
                 }
             }
         }
-        // World plans: shown for everyone at their own coordinates, no Blueprint needed.
-        for (WorldPlan wp : ClientWorldPlans.all()) {
-            if (wp.shown && wp.dimension == dim) {
-                Placement pl = wp.placement();
-                String k = "plan:" + wp.name + "|" + pl.key() + "|" + wp.layerMode + "|" + wp.layer + "|" + wp.version;
-                if (seen.add(k) && !GHOSTS.containsKey(k)) {
-                    GHOSTS.put(k, new Ghost(wp.name, pl, wp.layerMode, wp.layer));
-                }
-            }
-        }
         Iterator<Map.Entry<String, Ghost>> it = GHOSTS.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry<String, Ghost> e = it.next();
@@ -258,13 +245,10 @@ public final class GhostRenderer {
         IBlockState[] want = new IBlockState[n];
         boolean[] air = new boolean[n];
         IBakedModel[] models = new IBakedModel[n];
-        boolean[] ignore = new boolean[n];
         for (int i = 0; i < n; i++) {
             want[i] = p.transform(s.palette.get(i));
             air[i] = want[i].getBlock() == Blocks.AIR;
-            // Structure void means "leave whatever is there": no ghost, no colour.
-            ignore[i] = want[i].getBlock() == Blocks.STRUCTURE_VOID;
-            models[i] = air[i] || ignore[i] ? null : modelFor(brd, want[i]);
+            models[i] = air[i] ? null : modelFor(brd, want[i]);
         }
 
         // Classify every position, in placed (world-facing) coordinates, with a 1-block border.
@@ -286,9 +270,6 @@ public final class GhostRenderer {
             for (int z = 0; z < s.sizeZ; z++) {
                 for (int x = 0; x < s.sizeX; x++) {
                     int idx = s.blocks[s.index(x, y, z)];
-                    if (ignore[idx]) {
-                        continue;
-                    }
                     BlockPos local = p.toLocal(x, y, z);
                     wp.setPos(p.anchor.getX() + local.getX(), p.anchor.getY() + local.getY(), p.anchor.getZ() + local.getZ());
                     if (!world.isBlockLoaded(wp)) {

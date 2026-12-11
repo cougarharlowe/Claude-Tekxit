@@ -13,8 +13,6 @@ import tekxit.projectbench.Tags;
 import tekxit.projectbench.block.TileProjectionBench;
 import tekxit.projectbench.block.TileProjectionBench.Setting;
 import tekxit.projectbench.network.PacketProjectorSettings;
-import tekxit.projectbench.network.PacketWorldPlanAction;
-import tekxit.projectbench.plan.WorldPlan;
 import tekxit.projectbench.survey.Survey;
 import tekxit.projectbench.survey.SurveySummary;
 
@@ -24,8 +22,7 @@ import java.util.List;
 /**
  * Projection Bench screen. Left: the surveys saved in this world (click one to project it).
  * Right: projector on/off, colours, size, turn, spin, layers and height. Changes go to the
- * server and every nearby player sees the same hologram. World plans are listed in gold; the
- * button under the list shows or hides the selected one in the world, at its own coordinates.
+ * server and every nearby player sees the same hologram.
  */
 public class GuiProjectionBench extends GuiScreen {
 
@@ -36,7 +33,7 @@ public class GuiProjectionBench extends GuiScreen {
     private static final int LIST_Y = 20;
     private static final int LIST_W = 110;
     private static final int ROW_H = 11;
-    private static final int ROWS = 11;
+    private static final int ROWS = 13;
     private static final int CTRL_X = 126;
     private static final int CTRL_W = 114;
 
@@ -48,7 +45,6 @@ public class GuiProjectionBench extends GuiScreen {
     private GuiButton btnOn;
     private GuiButton btnColours;
     private GuiButton btnSpin;
-    private GuiButton btnInWorld;
 
     public GuiProjectionBench(BlockPos pos) {
         this.pos = pos;
@@ -80,7 +76,6 @@ public class GuiProjectionBench extends GuiScreen {
         addButton(new GuiButton(8, x + CTRL_W - 20, y + 110, 20, 20, "+"));
         addButton(new GuiButton(9, x, y + 132, 20, 20, "-"));
         addButton(new GuiButton(10, x + CTRL_W - 20, y + 132, 20, 20, "+"));
-        btnInWorld = addButton(new GuiButton(11, left + LIST_X, top + LIST_Y + ROWS * ROW_H + 4, LIST_W, 20, ""));
         updateLabels();
     }
 
@@ -103,10 +98,6 @@ public class GuiProjectionBench extends GuiScreen {
         btnOn.displayString = I18n.format("projectbench.gui.projector", I18n.format(te.isOn() ? "projectbench.gui.on" : "projectbench.gui.off"));
         btnColours.displayString = I18n.format("projectbench.gui.colours", I18n.format(te.isBlockColours() ? "projectbench.gui.colours.blocks" : "projectbench.gui.colours.blue"));
         btnSpin.displayString = I18n.format("projectbench.gui.spin", I18n.format("projectbench.gui.spin." + te.getSpin()));
-        WorldPlan plan = te.getSurvey().isEmpty() ? null : ClientWorldPlans.get(te.getSurvey());
-        btnInWorld.enabled = plan != null;
-        btnInWorld.displayString = plan == null ? I18n.format("projectbench.gui.notplan")
-                : I18n.format("projectbench.gui.inworld", I18n.format(plan.shown ? "projectbench.gui.shown" : "projectbench.gui.hidden"));
     }
 
     private void send(Setting setting, int value) {
@@ -152,14 +143,6 @@ public class GuiProjectionBench extends GuiScreen {
             case 10:
                 send(Setting.HEIGHT, te.getHeight() + 1);
                 break;
-            case 11: {
-                WorldPlan plan = te.getSurvey().isEmpty() ? null : ClientWorldPlans.get(te.getSurvey());
-                if (plan != null) {
-                    ProjectBench.NETWORK.sendToServer(new PacketWorldPlanAction(pos, plan.name,
-                            plan.shown ? PacketWorldPlanAction.HIDE : PacketWorldPlanAction.SHOW));
-                }
-                break;
-            }
             default:
                 break;
         }
@@ -248,8 +231,7 @@ public class GuiProjectionBench extends GuiScreen {
             if (sel) {
                 drawRect(left + LIST_X, y, left + LIST_X + LIST_W, y + ROW_H, 0xFF2C6E86);
             }
-            int colour = sel ? 0xFFFFFF : ClientWorldPlans.get(s.name) != null ? 0xFFD27F : 0x9FE8FF;
-            fontRenderer.drawString(fontRenderer.trimStringToWidth(s.name, LIST_W - 6), left + LIST_X + 3, y + 2, colour);
+            fontRenderer.drawString(fontRenderer.trimStringToWidth(s.name, LIST_W - 6), left + LIST_X + 3, y + 2, sel ? 0xFFFFFF : 0x9FE8FF);
         }
         if (list.size() > ROWS) {
             int h = ROWS * ROW_H;
@@ -268,12 +250,8 @@ public class GuiProjectionBench extends GuiScreen {
                     : I18n.format("projectbench.gui.layerof", te.getLayer() + 1, Math.max(layers, te.getLayer() + 1));
             centre(I18n.format("projectbench.gui.layer", layer), cx, y + 116);
             centre(I18n.format("projectbench.gui.height", te.getHeight()), cx, y + 138);
-            WorldPlan plan = current.isEmpty() ? null : ClientWorldPlans.get(current);
             if (!current.isEmpty() && ClientSurveyCache.get(current) == null) {
                 fontRenderer.drawString(I18n.format("projectbench.gui.loading"), left + CTRL_X, top + 7, 0x404040);
-            } else if (plan != null) {
-                String at = I18n.format("projectbench.gui.planat", plan.origin.getX(), plan.origin.getY(), plan.origin.getZ());
-                fontRenderer.drawString(at, left + W - 8 - fontRenderer.getStringWidth(at), top + 7, 0x404040);
             }
         }
         super.drawScreen(mouseX, mouseY, partialTicks);

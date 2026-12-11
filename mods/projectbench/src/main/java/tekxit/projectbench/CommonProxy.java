@@ -5,7 +5,6 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import tekxit.projectbench.block.ContainerProjectBench;
 import tekxit.projectbench.network.PacketSurveyPart;
-import tekxit.projectbench.plan.WorldPlan;
 import tekxit.projectbench.survey.SurveySummary;
 
 import java.util.List;
@@ -45,8 +44,5 @@ public class CommonProxy {
     }
 
     public void handleSurveyPart(PacketSurveyPart part) {
-    }
-
-    public void handleWorldPlans(List<WorldPlan> plans) {
     }
 }
