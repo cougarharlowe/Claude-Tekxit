@@ -125,6 +125,7 @@ final class Screen implements AutoCloseable {
             e.put("y", s.yPos);
             String role = g == null ? null : g.slots.get(s.slotNumber);
             if (role != null) e.put("role", role);
+            if (ghost(s)) e.put("ghost", true);
             ItemStack st = s.getStack();
             if (!st.isEmpty()) {
                 filled++;
@@ -245,6 +246,23 @@ final class Screen implements AutoCloseable {
 
     // ---------- working the screen ----------
 
+    /**
+     * A slot that only shows a picture of an item (a filter, a recipe grid, a preview of the result). Items must
+     * never go in or come out of one this way: a real item put in would be lost, and one taken out would be made
+     * from nothing (AE2 Stuff's encoder refills its preview for free). Mods name these classes plainly.
+     */
+    static boolean ghost(Slot s) {
+        for (Class<?> k = s.getClass(); k != null && k != Slot.class; k = k.getSuperclass()) {
+            String n = k.getSimpleName();
+            if (n.contains("Fake") || n.contains("Phantom") || n.contains("Ghost") || n.contains("FalseCopy") || n.contains("SlotPreview")) return true;
+        }
+        return false;
+    }
+
+    private static void real(Slot s, int number) throws ScreenException {
+        if (ghost(s)) throw new ScreenException("Slot " + number + " only shows a picture of an item; nothing can go in or out of it");
+    }
+
     /** How many of this stack the slot could take right now. */
     static int room(Slot slot, ItemStack moving) {
         if (moving.isEmpty() || !slot.isItemValid(moving)) return 0;
@@ -276,6 +294,8 @@ final class Screen implements AutoCloseable {
     /** Machine slot to machine slot, as a player dragging the stack. */
     int move(int from, int to, int count) throws ScreenException {
         Slot a = machineSlot(from), b = machineSlot(to);
+        real(a, from);
+        real(b, to);
         ItemStack s = a.getStack();
         if (s.isEmpty()) return 0;
         if (!a.canTakeStack(player)) throw new ScreenException("Slot " + from + " won't let items be taken");
@@ -297,6 +317,7 @@ final class Screen implements AutoCloseable {
     /** From the actor's own inventory (turtle or Lens Link buffer) into a machine slot. */
     int put(IItemHandler buffer, int bufSlot, int to, int count) throws ScreenException {
         Slot b = machineSlot(to);
+        real(b, to);
         if (bufSlot < 0 || bufSlot >= buffer.getSlots()) throw new ScreenException("No buffer slot " + (bufSlot + 1));
         ItemStack src = buffer.getStackInSlot(bufSlot);
         if (src.isEmpty()) return 0;
@@ -318,6 +339,7 @@ final class Screen implements AutoCloseable {
     /** From a machine slot into the actor's inventory; bufSlot -1 = first slot with room. */
     int take(int from, IItemHandler buffer, int bufSlot, int count) throws ScreenException {
         Slot a = machineSlot(from);
+        real(a, from);
         ItemStack s = a.getStack();
         if (s.isEmpty()) return 0;
         if (!a.canTakeStack(player)) throw new ScreenException("Slot " + from + " won't let items be taken");

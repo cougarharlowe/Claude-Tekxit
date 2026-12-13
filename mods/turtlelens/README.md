@@ -144,6 +144,33 @@ A watch re-reads a machine on server ticks and records only changes. Claude read
 or a PC session can follow `events.jsonl` while the server runs); `liveToConsole=true` also prints each line in the
 server console.
 
+## AE2 patterns (0.5)
+
+`lensPattern(dir, recipe)` on a lens turtle, or `pattern(side, recipe)` on a Lens Link (side `nil` = the first encoder it
+touches), makes one encoded pattern in an ME **Pattern Terminal** or an AE2 Stuff **Pattern Encoder**, the way a player
+does: it shows the recipe in the picture slots, uses one blank pattern from the turtle or link, and hands back the pattern.
+
+```lua
+local q = { name = "quark:basalt" }                      -- meta defaults to 0
+lens.pattern("front", { inputs = { q, q, false, q, q } })   -- 4 polished basalt; false = empty square, rows left to right
+lens.pattern("front", { mode = "processing",
+  inputs = { { name = "minecraft:iron_ore" } },
+  outputs = { { name = "thermalfoundation:material", meta = 0, count = 2 } } })
+lens.put("down", 4, 40)                                  -- pattern from turtle slot 4 into an ME Interface (slots 40 to 75)
+```
+
+Optional: `blankSlot`, `intoSlot`, `substitute` (terminal only), and for crafting `outputs` as a check on the result.
+It returns `true, info` (`slot`, `outputs`, `target`, ...) or `nil, reason`. `lensPatternInfo(slot)` / `patternInfo(slot)`
+reads a pattern you hold. `lua/makepattern.lua` makes a whole list from a file.
+
+- The encoder only does crafting recipes and always allows substitutes. Use a Pattern Terminal for processing.
+- Refused, with nothing used: no such recipe, no blank, no room, a pattern already waiting in the terminal, network off,
+  or `ae2 security denied` (a Security Terminal card for `[TurtleLens]` without the crafting permission).
+- The recipe and mode a player left in the machine are put back afterwards.
+- Picture slots (`ghost = true`) refuse `move`, `put` and `take`.
+- An ME Interface pushes ingredients into any inventory it touches, a turtle included. Turn the interface towards its
+  assembler with a wrench, or keep the turtle away from it while it is crafting.
+
 ## Config (`config/turtlelens.cfg`, 0.2 and 0.3 lines)
 
 | Setting | Default | What it does |
@@ -160,6 +187,7 @@ server console.
 | `allowPlacing` | true | `lensPlace` and `lensRotate` may be used (0.3) |
 | `placeDenylist` | see above | items never placed and blocks never turned (0.3) |
 | `maxTurns` | 12 | most turns to get a block facing right (0.3) |
+| `allowPatterns` | true | `lensPattern` may make AE2 patterns (0.5) |
 
 ## Server side, no Lua needed
 
@@ -170,7 +198,7 @@ server console.
   turtles refuse to dig any of them.
 - Notes for Claude: `/lens pos1`, `/lens pos2` (the block you look at), `/lens note <text>`, `/lens notes`,
   `/lens unnote <id>`; saved in `world/turtlelens/notes.json` with the box and a count of what is in it.
-  `/lens turtles` and `/lens registry` write those files right away.
+  `/lens turtles` and `/lens registry` write those files right away. `/lens names` writes every item name to `names.json`.
 
 ## Building (on the PC)
 

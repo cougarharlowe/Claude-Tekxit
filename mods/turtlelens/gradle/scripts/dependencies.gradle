@@ -56,6 +56,12 @@ dependencies {
     } else {
         sourceSets.main.java.exclude 'tekxit/turtlelens/compat/ec/**'
     }
+    // AE2 Unofficial Extended Life: making patterns (lensPattern). AE2 Stuff's encoder needs no jar to compile.
+    if (file('libs/ae2-uel-v0.56.7-OJ9_PATCH.jar').exists()) {
+        compileOnly rfg.deobf(files('libs/ae2-uel-v0.56.7-OJ9_PATCH.jar'))
+    } else {
+        sourceSets.main.java.exclude 'tekxit/turtlelens/compat/ae2/**'
+    }
 
     // Example - Dependency descriptor:
     // 'com.google.code.gson:gson:2.8.6' << group: com.google.code.gson, name:gson, version:2.8.6

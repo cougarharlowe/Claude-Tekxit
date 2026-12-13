@@ -12,12 +12,15 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import tekxit.turtlelens.live.LiveFeed;
 import tekxit.turtlelens.machine.LuaScreens;
+import tekxit.turtlelens.machine.Patterns;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import static dan200.computercraft.api.lua.ArgumentHelper.getInt;
+import static dan200.computercraft.api.lua.ArgumentHelper.getTable;
 import static dan200.computercraft.api.lua.ArgumentHelper.optString;
 
 /**
@@ -34,10 +37,12 @@ import static dan200.computercraft.api.lua.ArgumentHelper.optString;
  *   watch(side[, seconds[, everyTicks]])  keep the live feed updated for a while
  *   unwatch()                             stop
  *   buffer()                              what the link holds
+ *   pattern(side, spec)                   make an AE2 pattern with one blank pattern from the buffer
+ *   patternInfo(bufferSlot)               what an encoded pattern in the buffer does
  */
 public class LinkPeripheral implements IPeripheral {
 
-    private static final String[] METHODS = { "view", "sides", "move", "put", "take", "button", "watch", "unwatch", "buffer" };
+    private static final String[] METHODS = { "view", "sides", "move", "put", "take", "button", "watch", "unwatch", "buffer", "pattern", "patternInfo" };
 
     private final TileLensLink link;
 
@@ -163,6 +168,12 @@ public class LinkPeripheral implements IPeripheral {
                     }
                     return new Object[] { out };
                 });
+            case "pattern": {
+                EnumFacing side = sideOnMain(context, args);
+                return Patterns.encode(context, world(), at().offset(side), side.getOpposite(), by(computer), getTable(args, 1), () -> link.buffer);
+            }
+            case "patternInfo":
+                return Patterns.info(context, world(), getInt(args, 0), () -> link.buffer);
             default:
                 throw new LuaException("Unknown method");
         }

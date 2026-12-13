@@ -86,6 +86,9 @@ public final class LensConfig {
     @Config.RangeInt(min = 10, max = 86400)
     public static int maxWatchSeconds = 3600;
 
+    @Config.Comment("Let computers make AE2 patterns (lensPattern, Lens Link pattern): each one uses one blank pattern, like a player does.")
+    public static boolean allowPatterns = true;
+
     @Config.Comment("Let Lens Modem turtles place blocks facing a chosen way (lensPlace) and turn blocks (lensRotate).")
     public static boolean allowPlacing = true;
 

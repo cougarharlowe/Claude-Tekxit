@@ -52,6 +52,12 @@ public final class LensFakePlayer extends FakePlayer {
         return p;
     }
 
+    /** The screen the last click opened, or null. */
+    @Nullable
+    public Container captured() {
+        return captured;
+    }
+
     static void forget() {
         PLAYERS.clear();
     }

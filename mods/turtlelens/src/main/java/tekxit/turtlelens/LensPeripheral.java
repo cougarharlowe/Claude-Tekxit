@@ -17,6 +17,7 @@ import net.minecraft.world.WorldServer;
 
 import tekxit.turtlelens.live.LiveFeed;
 import tekxit.turtlelens.machine.LuaScreens;
+import tekxit.turtlelens.machine.Patterns;
 import tekxit.turtlelens.place.Placer;
 
 import javax.annotation.Nonnull;
@@ -35,7 +36,7 @@ import static dan200.computercraft.api.lua.ArgumentHelper.optTable;
 public class LensPeripheral extends WirelessModemPeripheral {
 
     private static final String[] LENS_METHODS = { "lensPose", "lensLook", "lensScan", "lensSketch", "lensPhoto", "lensInfo",
-        "lensMachine", "lensMachineMove", "lensMachinePut", "lensMachineTake", "lensMachineButton", "lensWatch", "lensUnwatch", "lensPlace", "lensRotate", "lensFacing" };
+        "lensMachine", "lensMachineMove", "lensMachinePut", "lensMachineTake", "lensMachineButton", "lensWatch", "lensUnwatch", "lensPlace", "lensRotate", "lensFacing", "lensPattern", "lensPatternInfo" };
 
     private final ITurtleAccess turtle;
     private long lastPicture;
@@ -112,6 +113,7 @@ public class LensPeripheral extends WirelessModemPeripheral {
                 info.put("screenActions", LensConfig.allowScreenActions);
                 info.put("liveFeed", LensConfig.liveFeed);
                 info.put("placing", LensConfig.allowPlacing);
+                info.put("patterns", LensConfig.allowPatterns);
                 return new Object[] { info };
             }
             case "lensMachine": {
@@ -179,6 +181,13 @@ public class LensPeripheral extends WirelessModemPeripheral {
                 EnumFacing d = dir(args, 0);
                 return context.executeMainThreadTask(() -> new Object[] { Placer.facing((WorldServer) turtle.getWorld(), target(d)) });
             }
+            case "lensPattern": {
+                EnumFacing d = dir(args, 0);
+                return Patterns.encode(context, turtle.getWorld(), target(d), d.getOpposite(), by(computer),
+                    ArgumentHelper.getTable(args, 1), turtle::getItemHandler);
+            }
+            case "lensPatternInfo":
+                return Patterns.info(context, turtle.getWorld(), ArgumentHelper.getInt(args, 0), turtle::getItemHandler);
             default:
                 throw new LuaException("Unknown method");
         }

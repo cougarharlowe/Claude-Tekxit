@@ -81,6 +81,43 @@ public final class RegistryDump {
         return out;
     }
 
+    /**
+     * names.json: every item as its mod lists it, plus damage values 0 to 15 of items with variants (old worlds still
+     * hold variants a mod no longer lists), with its name key and the name the server shows. For finding broken names.
+     */
+    public static File names() throws IOException {
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (Item item : ForgeRegistries.ITEMS.getValuesCollection()) {
+            if (item.getRegistryName() == null || item == Items.AIR) continue;
+            Map<Integer, Boolean> metas = new java.util.TreeMap<>();
+            if (item.getHasSubtypes()) for (int i = 0; i < 16; i++) metas.put(i, false);
+            else metas.put(0, false);
+            net.minecraft.util.NonNullList<ItemStack> listed = net.minecraft.util.NonNullList.create();
+            try {
+                item.getSubItems(net.minecraft.creativetab.CreativeTabs.SEARCH, listed);
+            } catch (RuntimeException | LinkageError ignored) {
+            }
+            for (ItemStack st : listed) if (!st.isEmpty()) metas.put(st.getMetadata(), true);
+            for (Map.Entry<Integer, Boolean> e : metas.entrySet()) {
+                Map<String, Object> m = new LinkedHashMap<>();
+                m.put("id", item.getRegistryName().toString());
+                m.put("meta", e.getKey());
+                m.put("listed", e.getValue());
+                try {
+                    ItemStack st = new ItemStack(item, 1, e.getKey());
+                    m.put("key", st.getTranslationKey());
+                    m.put("name", st.getDisplayName());
+                } catch (RuntimeException | LinkageError x) {
+                    m.put("error", String.valueOf(x));
+                }
+                out.add(m);
+            }
+        }
+        File f = new File(new File(LensFiles.root(), "registry"), "names.json");
+        LensFiles.writeJson(f, out);
+        return f;
+    }
+
     public static File write() throws IOException {
         World world = DimensionManager.getWorld(0);
         List<Map<String, Object>> blocks = new ArrayList<>();

@@ -3063,6 +3063,115 @@
     "Dishwasher (cfm:dishwasher:0)"
    ]
   },
+  "net.bdew.ae2stuff.machines.encoder.ContainerEncoder": {
+   "slots": {
+    "0": "recipe picture (use lensPattern)",
+    "1": "recipe picture (use lensPattern)",
+    "2": "recipe picture (use lensPattern)",
+    "3": "recipe picture (use lensPattern)",
+    "4": "recipe picture (use lensPattern)",
+    "5": "recipe picture (use lensPattern)",
+    "6": "recipe picture (use lensPattern)",
+    "7": "recipe picture (use lensPattern)",
+    "8": "recipe picture (use lensPattern)",
+    "9": "result picture",
+    "10": "blank patterns",
+    "11": "pattern preview (use lensPattern)"
+   },
+   "numbers": {},
+   "machines": [
+    "Pattern Encoder (ae2stuff:encoder:0)"
+   ]
+  },
+  "appeng.container.implementations.ContainerPatternTerm": {
+   "slots": {
+    "5": "recipe picture (use lensPattern)",
+    "6": "recipe picture (use lensPattern)",
+    "7": "recipe picture (use lensPattern)",
+    "8": "recipe picture (use lensPattern)",
+    "9": "recipe picture (use lensPattern)",
+    "10": "recipe picture (use lensPattern)",
+    "11": "recipe picture (use lensPattern)",
+    "12": "recipe picture (use lensPattern)",
+    "13": "recipe picture (use lensPattern)",
+    "14": "result picture",
+    "15": "result picture",
+    "16": "result picture",
+    "17": "result picture",
+    "18": "blank patterns",
+    "19": "encoded pattern"
+   },
+   "numbers": {},
+   "machines": [
+    "ME Pattern Terminal (part on appliedenergistics2:cable_bus)"
+   ]
+  },
+  "appeng.container.implementations.ContainerInterface": {
+   "slots": {
+    "0": "upgrade",
+    "1": "upgrade",
+    "2": "upgrade",
+    "3": "upgrade",
+    "40": "encoded pattern",
+    "41": "encoded pattern",
+    "42": "encoded pattern",
+    "43": "encoded pattern",
+    "44": "encoded pattern",
+    "45": "encoded pattern",
+    "46": "encoded pattern",
+    "47": "encoded pattern",
+    "48": "encoded pattern",
+    "49": "encoded pattern",
+    "50": "encoded pattern",
+    "51": "encoded pattern",
+    "52": "encoded pattern",
+    "53": "encoded pattern",
+    "54": "encoded pattern",
+    "55": "encoded pattern",
+    "56": "encoded pattern",
+    "57": "encoded pattern",
+    "58": "encoded pattern",
+    "59": "encoded pattern",
+    "60": "encoded pattern",
+    "61": "encoded pattern",
+    "62": "encoded pattern",
+    "63": "encoded pattern",
+    "64": "encoded pattern",
+    "65": "encoded pattern",
+    "66": "encoded pattern",
+    "67": "encoded pattern",
+    "68": "encoded pattern",
+    "69": "encoded pattern",
+    "70": "encoded pattern",
+    "71": "encoded pattern",
+    "72": "encoded pattern",
+    "73": "encoded pattern",
+    "74": "encoded pattern",
+    "75": "encoded pattern",
+    "76": "stock setting picture",
+    "77": "stock setting picture",
+    "78": "stock setting picture",
+    "79": "stock setting picture",
+    "80": "stock setting picture",
+    "81": "stock setting picture",
+    "82": "stock setting picture",
+    "83": "stock setting picture",
+    "84": "stock setting picture",
+    "85": "storage",
+    "86": "storage",
+    "87": "storage",
+    "88": "storage",
+    "89": "storage",
+    "90": "storage",
+    "91": "storage",
+    "92": "storage",
+    "93": "storage"
+   },
+   "numbers": {},
+   "machines": [
+    "ME Interface (appliedenergistics2:interface:0)"
+   ]
+  },
   "net.bdew.ae2stuff.machines.inscriber.ContainerInscriber": {
    "slots": {
     "0": "output or special item",

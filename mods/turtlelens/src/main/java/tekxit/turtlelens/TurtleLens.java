@@ -40,13 +40,15 @@ import tekxit.turtlelens.network.PacketPhotoRequest;
  * <li>Placing (0.3): lensPlace puts any block of the pack in front of, above or below a turtle facing the way a plan
  * says (turned with rotateBlock until it does), lensRotate and lensFacing; registry/placeable.json says which item
  * places which block.</li>
+ * <li>Patterns (0.5): lensPattern encodes AE2 patterns on a Pattern Terminal or an AE2 Stuff Pattern Encoder, one blank each;
+ * lensPatternInfo reads one.</li>
  * </ul>
  *
  * Ideas taken from ClaudeCraft (BigPixelLab, MIT): agent-eye screenshots by switching the client camera,
  * notes with marked areas, registry browsing; and from turtle-control (MIT): a block map from what turtles see.
  */
 @Mod(modid = Tags.MOD_ID, name = Tags.MOD_NAME, version = Tags.VERSION, acceptedMinecraftVersions = "[1.12.2]",
-    dependencies = "required-after:computercraft;after:plethora-core;after:energycontrol")
+    dependencies = "required-after:computercraft;after:plethora-core;after:energycontrol;after:appliedenergistics2;after:ae2stuff")
 public class TurtleLens {
 
     public static final Logger LOGGER = LogManager.getLogger(Tags.MOD_NAME);

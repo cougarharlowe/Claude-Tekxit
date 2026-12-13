@@ -37,7 +37,7 @@ public class CommandLens extends CommandBase {
 
     @Override
     public String getUsage(ICommandSender sender) {
-        return "/lens pos1|pos2|note <text>|notes|unnote <id>|turtles|registry|guide reload|sweep start|resume <x> <y> <z>|sweep stop|status";
+        return "/lens pos1|pos2|note <text>|notes|unnote <id>|turtles|registry|names|guide reload|sweep start|resume <x> <y> <z>|sweep stop|status";
     }
 
     @Override
@@ -113,6 +113,10 @@ public class CommandLens extends CommandBase {
                     say(sender, "Registry written: " + LensFiles.relative(f));
                     return;
                 }
+                case "names": {
+                    say(sender, "Item names written: " + LensFiles.relative(RegistryDump.names()));
+                    return;
+                }
                 case "guide": {
                     tekxit.turtlelens.machine.ScreenGuide.forget();
                     say(sender, "Screen guide will be read again (jar, sweep/learned.json, screens-guide.json)");
@@ -147,7 +151,7 @@ public class CommandLens extends CommandBase {
     @Override
     public List<String> getTabCompletions(MinecraftServer server, ICommandSender sender, String[] args, @Nullable BlockPos pos) {
         if (args.length == 1) {
-            return getListOfStringsMatchingLastWord(args, "pos1", "pos2", "note", "notes", "unnote", "turtles", "registry");
+            return getListOfStringsMatchingLastWord(args, "pos1", "pos2", "note", "notes", "unnote", "turtles", "registry", "names");
         }
         return Collections.emptyList();
     }

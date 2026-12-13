@@ -16,6 +16,11 @@
 -- Placing (Turtle Lens 0.3):
 --   place(dir, slot, opts)   any block of the pack, facing opts.facing; falls back to turtle.place
 --   rotate(dir, facing)      turn a block that is already there; facing(dir) reads which way it faces
+-- AE2 patterns (Turtle Lens 0.5), facing a Pattern Terminal or an AE2 Stuff Pattern Encoder:
+--   pattern(dir, spec)       uses one blank pattern, returns true, { outputs, inputs, mode, slot } or nil, reason
+--                            spec = { mode = "crafting"|"processing", inputs = { 3x3 grid, false = empty },
+--                            outputs = {...} (processing), substitute, blankSlot, intoSlot }
+--   patternInfo(slot)        what an encoded pattern in the turtle does
 local M = {}
 local FACING = { north = 0, east = 1, south = 2, west = 3 }
 M.FACING = FACING
@@ -50,6 +55,8 @@ function M.take(dir, slot, tslot, count) return call("lensMachineTake", dir or "
 function M.button(dir, id) return call("lensMachineButton", dir or "front", id) end
 function M.watch(dir, seconds, every) return call("lensWatch", dir or "front", seconds, every) end
 function M.unwatch() return call("lensUnwatch") end
+function M.pattern(dir, spec) return call("lensPattern", dir or "front", spec) end
+function M.patternInfo(slot) return call("lensPatternInfo", slot) end
 
 -- Placing (Turtle Lens 0.3). dir: "front" | "up" | "down"; slot 1-16.
 -- opts: facing = "north"|"south"|"east"|"west"|"up"|"down" (where the block's front should point),
