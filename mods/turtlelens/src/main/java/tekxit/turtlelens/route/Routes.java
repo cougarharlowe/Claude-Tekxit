@@ -223,7 +223,12 @@ public final class Routes {
         if (!j.world.isBlockLoaded(goal)) return "the target " + str(goal) + " is in a chunk that is not loaded";
         Byte c = cellKind(j, goal);
         if (c == 1) return "the target " + str(goal) + " is " + j.world.getBlockState(goal).getBlock().getRegistryName() + ", not air";
-        if (c == 4) return "the target " + str(goal) + " has another turtle in it";
+        if (c == 4) { // a turtle on the target: fine if it can move (it leaves or is asked aside on arrival), refused if it has no fuel
+            TileEntity te = j.world.getTileEntity(goal);
+            ITurtleAccess them = te instanceof TileTurtle ? ((TileTurtle) te).getAccess() : null;
+            if (them != null && them.isFuelNeeded() && them.getFuelLevel() <= 0)
+                return "the target " + str(goal) + " has turtle " + ((TileTurtle) te).getComputerID() + " in it, with no fuel";
+        }
         if (c == 3) return "the target " + str(goal) + " is a liquid (pass liquids = true to allow it)";
         return null;
     }
@@ -268,7 +273,7 @@ public final class Routes {
     private static boolean walkable(Job j, BlockPos p, long k) {
         if (k == j.goal) {
             byte c = cellKind(j, p);
-            return c == 0 || (c == 3 && j.o.liquids);
+            return c == 0 || c == 4 || (c == 3 && j.o.liquids); // 4: a movable turtle (goalProblem refused one with no fuel)
         }
         byte c = cellKind(j, p);
         if (c == 2) {
@@ -403,6 +408,18 @@ public final class Routes {
 
     /** lensRouteDone(): the walk is over (arrived or gave up); everything is released. */
     /** The turtle moved aside (or gave up trying): forget that it was asked. */
+    /** id of a turtle that cannot give way -> { the turtle it cannot give way to, until (ticks) }: that one gives way instead. */
+    private static final Map<Integer, long[]> NOYIELD = new HashMap<>();
+
+    public static synchronized void cannotYield(int id, int other) {
+        NOYIELD.put(id, new long[] { other, ticks + 20 * 60 });
+    }
+
+    private static boolean saidCannotYield(int id, int other) {
+        long[] v = NOYIELD.get(id);
+        return v != null && v[0] == other && v[1] > ticks;
+    }
+
     public static synchronized void answered(int id) {
         ASKED.remove(id);
     }
@@ -462,10 +479,17 @@ public final class Routes {
         if (noFuel) out.put("cannotMove", "turtle " + other + " has no fuel");
         // a parked, waiting or finished turtle always moves aside when asked; between two moving ones, the higher number yields
         boolean iYield = !parked && myId > other;
+        // the one that should give way said it cannot (a dead end on my goal, say): then I give way, and it does not
+        if (!parked && saidCannotYield(other, myId)) iYield = true;
+        if (saidCannotYield(myId, other)) iYield = false;
         out.put("yield", iYield);
         Route mine = ROUTES.get(myId);
         if (theirs != null && !theirs.cells.isEmpty()) {
             out.put("myCellIsTheirGoal", theirs.cells.get(theirs.cells.size() - 1) == me.getPosition().toLong());
+            BlockPos tg = BlockPos.fromLong(theirs.cells.get(theirs.cells.size() - 1));
+            Map<String, Object> g = new HashMap<>();
+            g.put("x", tg.getX()); g.put("y", tg.getY()); g.put("z", tg.getZ());
+            out.put("theirGoal", g);
         }
         if (iYield) {
             String aside = aside(w, me.getPosition(), me.getDirection(), theirs);
@@ -535,6 +559,7 @@ public final class Routes {
         HOLDS.clear();
         ROUTES.clear();
         ASKED.clear();
+        NOYIELD.clear();
         QUEUE.clear();
         finished.clear();
     }

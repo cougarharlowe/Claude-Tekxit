@@ -152,6 +152,7 @@ function M.routeState() return call("lensRouteState") end
 function M.routeDone() return call("lensRouteDone") end
 function M.blocked(dir) return call("lensBlocked", dir or "front") end
 function M.aside() return call("lensAside") end
+function M.cannotYield(id) return call("lensCannotYield", id) end
 
 local DIR = { N = 0, E = 1, S = 2, W = 3 }
 local OFF = { [0] = { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } }   -- facing -> dx, dz (north, east, south, west)
@@ -223,8 +224,16 @@ local function yieldTo(b, f, trail, opts, say)
     local ok; ok, f = stepAside(f, b.aside)
     if ok then say("stepped aside (" .. b.aside .. ") for turtle " .. tostring(b.id)) sleep(opts.asideWait or 6) return true end
   end
+  local tg = b.theirGoal
+  local function theirGoalHere(p) return tg and p.x == tg.x and p.y == tg.y and p.z == tg.z end
   for k = #trail - 1, 1, -1 do
     local p = M.pose()
+    -- going back would take me into a dead end at their goal: a pocket here (not on their goal) is better
+    local nk = trail[k]
+    if tg and nk[1] == tg.x and nk[2] == tg.y and nk[3] == tg.z and not theirGoalHere(p) then
+      local ok; ok, f = pocket(f, opts.pocketBelow or 57, p.y)
+      if ok then say("dug a waiting pocket for turtle " .. tostring(b.id) .. " (behind me is where it is going)") sleep(opts.asideWait or 8) return true end
+    end
     local ok; ok, f = stepTo(f, trail[k], { p.x, p.y, p.z })
     if not ok then break end
     table.remove(trail)
@@ -240,7 +249,9 @@ local function yieldTo(b, f, trail, opts, say)
     if ok then say("dug a waiting pocket for turtle " .. tostring(b.id)) sleep(opts.asideWait or 8) return true end
     say("waiting: neither of us can move aside (" .. tostring(why) .. "); trying again")
   else
-    say("waiting: my cell is where turtle " .. tostring(b.id) .. " is going; no pocket here; trying again")
+    -- a pocket here would leave me shut in beside its goal: it gives way to me instead
+    pcall(call, "lensCannotYield", b.id)
+    say("asked turtle " .. tostring(b.id) .. " to give way: my cell is where it is going and I cannot get out of its way")
   end
   sleep(3)
   return false
