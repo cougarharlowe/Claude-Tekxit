@@ -37,7 +37,7 @@ public class LensPeripheral extends WirelessModemPeripheral {
 
     private static final String[] LENS_METHODS = { "lensPose", "lensLook", "lensScan", "lensSketch", "lensPhoto", "lensInfo",
         "lensMachine", "lensMachineMove", "lensMachinePut", "lensMachineTake", "lensMachineButton", "lensWatch", "lensUnwatch", "lensPlace", "lensRotate", "lensFacing", "lensPattern", "lensPatternInfo",
-        "lensRoute", "lensRouteState", "lensRouteDone", "lensBlocked", "lensAside", "lensAnswered", "lensHistory", "lensCannotYield" };
+        "lensRoute", "lensRouteState", "lensRouteDone", "lensBlocked", "lensAside", "lensAnswered", "lensHistory", "lensCannotYield", "lensStillToPass" };
 
     private final ITurtleAccess turtle;
     private long lastPicture;
@@ -216,6 +216,11 @@ public class LensPeripheral extends WirelessModemPeripheral {
                 return new Object[] { tekxit.turtlelens.route.Routes.state(computer.getID()) };
             case "lensRouteDone":
                 return new Object[] { tekxit.turtlelens.route.Routes.drop(computer.getID()) };
+            case "lensStillToPass": {
+                int other = ArgumentHelper.getInt(args, 0);
+                BlockPos c = new BlockPos(ArgumentHelper.getInt(args, 1), ArgumentHelper.getInt(args, 2), ArgumentHelper.getInt(args, 3));
+                return new Object[] { tekxit.turtlelens.route.Routes.stillToPass(other, c.toLong()) };
+            }
             case "lensCannotYield": {
                 int other = ArgumentHelper.getInt(args, 0);
                 tekxit.turtlelens.route.Routes.cannotYield(computer.getID(), other);

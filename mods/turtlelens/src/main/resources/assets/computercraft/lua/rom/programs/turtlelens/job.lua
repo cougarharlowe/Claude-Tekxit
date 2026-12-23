@@ -260,7 +260,11 @@ local function cleanup()
   local done = {}
   for _, f in ipairs(fs.list("jobs")) do
     local n = f:match("^(.+)%.finished$")
-    if n then done[#done + 1] = { n = n, t = fs.attributes and fs.attributes("jobs/" .. f).modified or 0 } end
+    if n then
+      local a = fs.attributes and fs.attributes("jobs/" .. f) or {}
+      -- the job that just finished is always the newest (file times are not always there)
+      done[#done + 1] = { n = n, t = n == name and math.huge or (a.modified or a.modification or 0) }
+    end
   end
   table.sort(done, function(a, b) return a.t > b.t end)
   for k = KEEP_DONE + 1, #done do

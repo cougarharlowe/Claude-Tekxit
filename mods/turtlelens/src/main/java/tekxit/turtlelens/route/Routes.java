@@ -417,6 +417,17 @@ public final class Routes {
     /** id of a turtle that cannot give way -> { the turtle it cannot give way to, until (ticks) }: that one gives way instead. */
     private static final Map<Integer, long[]> NOYIELD = new HashMap<>();
 
+    /** "ahead" while turtle `other` still has `cell` ahead on its route (or is planning), "past" once it is on a route
+     *  without it or standing on it, "none" when it has no route (stopped, waiting or finished somewhere else). */
+    public static synchronized String stillToPass(int other, long cell) {
+        for (Job j : QUEUE) if (j.id == other) return "ahead";
+        Route r = ROUTES.get(other);
+        if (r == null) return "none";
+        if (r.turtle.getPosition().toLong() == cell) return "past";
+        for (int i = r.index; i < r.cells.size(); i++) if (r.cells.get(i) == cell) return "ahead";
+        return "past";
+    }
+
     public static synchronized void cannotYield(int id, int other) {
         NOYIELD.put(id, new long[] { other, ticks + 20 * 60 });
     }
@@ -536,7 +547,13 @@ public final class Routes {
             inWay = true;
             out.put("inTheWay", true);
         }
-        String a = aside(me.getWorld(), p, me.getDirection(), null);
+        // off every other turtle's way: a step back along a one-wide tunnel is no way aside
+        java.util.Set<Long> ways = new java.util.HashSet<>();
+        for (Route r : ROUTES.values()) {
+            if (r.id == id) continue;
+            for (int i = r.index; i < r.cells.size(); i++) ways.add(r.cells.get(i));
+        }
+        String a = aside(me.getWorld(), p, me.getDirection(), ways, true);
         if (a != null) out.put("aside", a);
         return out;
     }
@@ -546,9 +563,17 @@ public final class Routes {
     private static String aside(World w, BlockPos p, EnumFacing facing, @Nullable Route theirs) {
         java.util.Set<Long> path = new java.util.HashSet<>();
         if (theirs != null) for (int i = theirs.index; i < theirs.cells.size(); i++) path.add(theirs.cells.get(i));
+        // giving way on the move: only a side cell counts (back or forward is along the way; backing out is the
+        // turtle's own job, along its trail)
+        return aside(w, p, facing, path, false);
+    }
+
+    @Nullable
+    private static String aside(World w, BlockPos p, EnumFacing facing, java.util.Set<Long> path, boolean along) {
         Object[][] tries = { { "left", facing.rotateYCCW() }, { "right", facing.rotateY() }, { "up", EnumFacing.UP },
-            { "down", EnumFacing.DOWN }, { "back", facing.getOpposite() } };
+            { "down", EnumFacing.DOWN }, { "back", facing.getOpposite() }, { "forward", facing } };
         for (Object[] t : tries) {
+            if (!along && ("back".equals(t[0]) || "forward".equals(t[0]))) continue;
             BlockPos c = p.offset((EnumFacing) t[1]);
             if (!w.isBlockLoaded(c) || path.contains(c.toLong())) continue;
             IBlockState st = w.getBlockState(c);

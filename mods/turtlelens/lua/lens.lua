@@ -189,6 +189,7 @@ local function stepAside(f, aside)
   if aside == "up" then return turtle.up(), f end
   if aside == "down" then return turtle.down(), f end
   if aside == "back" then return turtle.back(), f end
+  if aside == "forward" then return turtle.forward(), f end
   if aside == "left" then f = face(f, (f + 3) % 4) return turtle.forward(), f end
   if aside == "right" then f = face(f, (f + 1) % 4) return turtle.forward(), f end
   return false, f
@@ -219,10 +220,26 @@ local function pocket(f, below, y)
 end
 
 -- I am the one to give way: aside into air, else back along my own way to a spot where it can pass, else a pocket
+-- after stepping aside: wait until the other turtle has gone past the cell I left (at most a minute), then go on
+local function waitPassed(id, cell, opts)
+  sleep(1)
+  local t, none = 0, 0
+  while t < (opts.passWait or 60) do
+    local ok, s = pcall(call, "lensStillToPass", id, cell[1], cell[2], cell[3])
+    if not ok or s == "past" then break end
+    -- no route: it may be between two plans; after 15 s of that it is not coming
+    if s == "none" then none = none + 1 if none >= 15 then break end else none = 0 end
+    sleep(1) t = t + 1
+  end
+  sleep(1)
+end
+
 local function yieldTo(b, f, trail, opts, say)
+  local hp = M.pose()
+  local here = hp and { hp.x, hp.y, hp.z } or { 0, 0, 0 }
   if b.aside then
     local ok; ok, f = stepAside(f, b.aside)
-    if ok then say("stepped aside (" .. b.aside .. ") for turtle " .. tostring(b.id)) sleep(opts.asideWait or 6) return true end
+    if ok then say("stepped aside (" .. b.aside .. ") for turtle " .. tostring(b.id) .. " from " .. here[1] .. "," .. here[2] .. "," .. here[3]) waitPassed(b.id, here, opts) return true end
   end
   local tg = b.theirGoal
   local function theirGoalHere(p) return tg and p.x == tg.x and p.y == tg.y and p.z == tg.z end
@@ -232,22 +249,26 @@ local function yieldTo(b, f, trail, opts, say)
     local nk = trail[k]
     if tg and nk[1] == tg.x and nk[2] == tg.y and nk[3] == tg.z and not theirGoalHere(p) then
       local ok; ok, f = pocket(f, opts.pocketBelow or 57, p.y)
-      if ok then say("dug a waiting pocket for turtle " .. tostring(b.id) .. " (behind me is where it is going)") sleep(opts.asideWait or 8) return true end
+      if ok then say("dug a waiting pocket for turtle " .. tostring(b.id) .. " (behind me is where it is going)") waitPassed(b.id, { p.x, p.y, p.z }, opts) return true end
     end
     local ok; ok, f = stepTo(f, trail[k], { p.x, p.y, p.z })
     if not ok then break end
     table.remove(trail)
     local a = M.aside()
-    if a and a.aside then
+    local p2 = M.pose()
+    -- backing out: only a cell to the side (or up, down) lets it pass; back or forward is still the corridor
+    if a and a.aside and a.aside ~= "back" and a.aside ~= "forward" then
       ok, f = stepAside(f, a.aside)
-      if ok then say("backed out " .. (#trail == 0 and 1 or 1) .. " and stepped aside for turtle " .. tostring(b.id)) sleep(opts.asideWait or 6) return true end
+      if ok then say("backed out and stepped aside for turtle " .. tostring(b.id)) waitPassed(b.id, { p2.x, p2.y, p2.z }, opts) return true end
     end
   end
   if not b.myCellIsTheirGoal then
     local p = M.pose()
     local ok, _, why = pocket(f, opts.pocketBelow or 57, p.y)
-    if ok then say("dug a waiting pocket for turtle " .. tostring(b.id)) sleep(opts.asideWait or 8) return true end
-    say("waiting: neither of us can move aside (" .. tostring(why) .. "); trying again")
+    if ok then say("dug a waiting pocket for turtle " .. tostring(b.id)) waitPassed(b.id, { p.x, p.y, p.z }, opts) return true end
+    -- nowhere for me: let the other one try to back out (it gives way the next time we meet, for a minute)
+    pcall(call, "lensCannotYield", b.id)
+    say("waiting: I cannot move aside (" .. tostring(why) .. "); asked turtle " .. tostring(b.id) .. " to give way instead")
   else
     -- a pocket here would leave me shut in beside its goal: it gives way to me instead
     pcall(call, "lensCannotYield", b.id)
@@ -266,6 +287,7 @@ function M.goTo(x, y, z, opts)
   opts = opts or {}
   local say = opts.say or print
   local avoid, noRoute, waited = {}, 0, 0
+  local trail = {}
   while true do
     local p = M.pose()
     if not p then return nil, "no lens" end
@@ -297,7 +319,9 @@ function M.goTo(x, y, z, opts)
       if r.startIn then say("leaving in " .. r.startIn .. " s: others are on the same way out") sleep(r.startIn) end
       local f = p.f
       local again, steps = false, 0
-      local trail = { { p.x, p.y, p.z } }
+      -- the way I came is kept across re-plans, so I can still back out along it after a give-way that did not work
+      local last = trail[#trail]
+      if not (last and last[1] == p.x and last[2] == p.y and last[3] == p.z) then trail = { { p.x, p.y, p.z } } end
       for letter, count in r.moves:gmatch("(%a)(%d*)") do
         count = tonumber(count) or 1
         for _ = 1, count do
