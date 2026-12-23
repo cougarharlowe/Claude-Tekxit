@@ -200,7 +200,7 @@ public final class Routes {
                 // ten per step, plus two for a turn: straight runs are cheaper for a turtle;
                 // a cell with a turtle in it costs more (it may move, or it may be parked)
                 int cost = gp + 10 + (fromDir >= 0 && fromDir != d && d < 4 && fromDir < 4 ? 2 : 0)
-                    + (cellKind(j, np) == 4 ? 60 : 0);
+                    + (cellKind(j, np) == 4 ? 60 : 0) + (heldByLower(j, n) ? 40 : 0);
                 Integer old = j.g.get(n);
                 if (old != null && old <= cost) continue;
                 j.g.put(n, cost);
@@ -270,6 +270,11 @@ public final class Routes {
         return r;
     }
 
+    private static boolean heldByLower(Job j, long k) {
+        Hold h = HOLDS.get(k);
+        return h != null && h.id < j.id && h.until > ticks;
+    }
+
     private static boolean walkable(Job j, BlockPos p, long k) {
         if (k == j.goal) {
             byte c = cellKind(j, p);
@@ -286,10 +291,11 @@ public final class Routes {
         Hold h = HOLDS.get(k);
         if (h != null && h.id != j.id && h.until > ticks) {
             // right of way: a lower computer id may cross a higher id's reservation
+            // a lower id's reserved cell is not refused (waiting on whole-route holds locked up full tunnels): it costs
+            // more, and if we meet there the higher number gives way as usual
             if (h.id < j.id) {
                 j.hitReserved = true;
                 j.reservedBy = h.id;
-                return false;
             }
         }
         return true;

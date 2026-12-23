@@ -273,7 +273,10 @@ function M.goTo(x, y, z, opts)
     local r, why = M.route(x, y, z, { liquids = opts.liquids, avoid = avoid })
     if not r and tostring(why):find("reserved by turtle", 1, true) then
       local a = M.aside()
-      if a and a.inTheWay and a.aside then stepAside(p.f, a.aside) say("stepped off the way of a lower number") end
+      if a and a.inTheWay then
+        if a.aside and stepAside(p.f, a.aside) then say("stepped off the way of a lower number")
+        elseif pocket(p.f, opts.pocketBelow or 57, p.y) then say("dug a waiting pocket off the way of a lower number") end
+      end
       waited = waited + 2
       if opts.waitSeconds and waited > opts.waitSeconds then return nil, why end
       say("waiting: " .. why)
@@ -363,6 +366,8 @@ function M.makeWay()
   local p = M.pose()
   local moved = false
   if a.aside then moved = stepAside(p.f, a.aside) end
+  -- no air beside me off the other's way (a one-wide tunnel): a waiting pocket in natural rock gets me out of it
+  if not moved then moved = pocket(p.f, M.pocketBelow or 57, p.y) end
   if not moved then
     for _, d in ipairs({ "up", "down", "back", "left", "right" }) do
       if select(1, stepAside(p.f, d)) then moved = true break end
