@@ -33,7 +33,8 @@ import java.util.Map;
  * fleet file) that may work there.</li>
  * <li>noMachines: never dig a block that holds items or energy (machines, chests, pipes with buffers). A turtle may
  * still pick up an ender chest it set down itself in the last 24 hours, since the server started (its dump chest).</li>
- * <li>waterDistance: never dig a block with water or lava within this many blocks (0 = off; 1 = right beside).</li>
+ * <li>waterDistance: never dig a block with water or lava within this many blocks in any direction, diagonals
+ * included (default 3, Cougar's standing rule; 0 = off; 1 = right beside).</li>
  * <li>torches: never dig a block a torch stands on or hangs from.</li>
  * <li>attack: false = turtles never attack.</li>
  * </ul>
@@ -58,7 +59,7 @@ public final class SafetyRules {
         public boolean enabled = true;
         public List<Zone> keepZones = new ArrayList<>();
         public boolean noMachines = true;
-        public int waterDistance = 1;
+        public int waterDistance = 3;
         public boolean torches = true;
         public boolean attack = false;
         /** job names (or their start) that may ignore noMachines / waterDistance / torches */
@@ -145,7 +146,7 @@ public final class SafetyRules {
             for (int dx = -d; dx <= d; dx++)
                 for (int dy = -d; dy <= d; dy++)
                     for (int dz = -d; dz <= d; dz++) {
-                        if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) > d || (dx == 0 && dy == 0 && dz == 0)) continue;
+                        if (dx == 0 && dy == 0 && dz == 0) continue;   // every block in the cube around it
                         m.setPos(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
                         if (!w.isBlockLoaded(m)) continue;
                         IBlockState s = w.getBlockState(m);

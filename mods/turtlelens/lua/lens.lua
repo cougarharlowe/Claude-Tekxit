@@ -172,6 +172,7 @@ local function natural(d)
   if PLAIN[d.name] then return (d.metadata or 0) == 0 end
   return d.name:find("_ore", 1, true) or d.name:find(":ore", 1, true) or d.name:find("ore_", 1, true)
 end
+M.natural = natural
 local function fluid(name) return name and (name:find("water") or name:find("lava") or name:find("oil") or name:find("fluid")) end
 
 -- one step to a neighbouring cell (any direction); returns true when moved

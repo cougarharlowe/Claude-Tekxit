@@ -6,6 +6,9 @@
 --   kind  "dig"  dig every cell of the box, layer by layer from the top (serpentine)
 --         "fill" place blocks of `block` into every air cell of the box (needs = count is checked first)
 --         "walk" go to `to` = { x, y, z } and stay
+--         "swap" floor swap: each natural block of the box is dug and `block` (with `meta`) put in its place at once,
+--                one cell at a time, so a shortage never leaves a hole; skips blocks someone placed, blocks a torch
+--                hangs on (server rule) and cells that already hold the block. Checks it holds one before each dig.
 --   cells (instead of box): run-length rows { y, z, x0, count } ... for irregular areas; size = true cell count
 --   dump  "ender" (ender chest in slot 16, placed above or below and picked up again) or "home" (chest at home)
 --   fuel  fuel to keep after the job (default 200); keep = { "minecraft:torch", ... } items never dumped
@@ -113,8 +116,13 @@ TOTAL = #CELLS
 ------------------------------------------------------------------ supplies
 local function count(item)
   local n = 0
-  for s = 1, 16 do local d = turtle.getItemDetail(s) if d and d.name == item then n = n + d.count end end
+  for s = 1, 16 do local d = turtle.getItemDetail(s)
+    if d and d.name == item and (JOB.meta == nil or d.damage == JOB.meta) then n = n + d.count end end
   return n
+end
+local function slotOf(item)
+  for s = 1, 15 do local d = turtle.getItemDetail(s)
+    if d and d.name == item and (JOB.meta == nil or d.damage == JOB.meta) then return s end end
 end
 local function freeSlots()
   local n = 0
@@ -154,12 +162,12 @@ local function missing(fromHere)
   local fuel = turtle.getFuelLevel()
   local need = (JOB.fuel or 200) + (TOTAL - STATE.done) * (JOB.kind == "dig" and 2 or 1) + (fromHere or 0)
   if fuel ~= "unlimited" and fuel < need then return ("fuel: %d needed, %d in the tank"):format(need, fuel), "fuel" end
-  if JOB.kind == "fill" then
+  if JOB.kind == "fill" or JOB.kind == "swap" then
     local left = TOTAL - STATE.done
     local have = count(JOB.block)
     if have == 0 and left > 0 then return ("out of %s: %d still to place"):format(JOB.block, left), "blocks" end
   end
-  if JOB.kind == "dig" and freeSlots() == 0 then
+  if (JOB.kind == "dig" or JOB.kind == "swap") and freeSlots() == 0 then
     local ok, why = dump()
     if not ok then return why, "room" end
   end
@@ -292,6 +300,41 @@ local function body()
           -- a refusal by the safety rules (a keep zone, a machine, water near...) leaves that cell and goes on
           log("left alone: " .. tostring(w))
           STATE.skipped = (STATE.skipped or 0) + 1
+        end
+      end
+    elseif JOB.kind == "swap" then
+      if near > 1 or p.y ~= c[2] + 1 or p.x ~= c[1] or p.z ~= c[3] then
+        local ok, w = go(c[1], c[2] + 1, c[3])
+        if not ok then error("no route above the floor cell: " .. tostring(w), 0) end
+      end
+      local has, d = turtle.inspectDown()
+      if has and d.name == JOB.block and (JOB.meta == nil or d.metadata == JOB.meta) then
+        -- already done
+      elseif has and not lens.natural(d) then
+        log(("left alone: %s at %s was placed by someone"):format(d.name, table.concat(c, ",")))
+        STATE.skipped = (STATE.skipped or 0) + 1
+      else
+        local slot = slotOf(JOB.block)
+        while not slot do
+          waitFor(("out of %s: %d floor cells still to swap"):format(JOB.block, TOTAL - STATE.done))
+          slot = slotOf(JOB.block)
+        end
+        local dug, why = true, nil
+        if has then dug, why = turtle.digDown() end
+        if not dug then
+          log(("left alone at %s: %s"):format(table.concat(c, ","), tostring(why)))   -- torch, water, keep zone...
+          STATE.skipped = (STATE.skipped or 0) + 1
+        else
+          turtle.select(slot)
+          local placed = turtle.placeDown()
+          turtle.select(1)
+          if not placed then
+            -- put back what came out, so no hole stays open
+            for s = 1, 15 do local it = turtle.getItemDetail(s)
+              if it and has and it.name == d.name then turtle.select(s) turtle.placeDown() break end end
+            turtle.select(1)
+            error("could not place " .. JOB.block .. " at " .. table.concat(c, ",") .. ": put the dug block back and stopped", 0)
+          end
         end
       end
     elseif JOB.kind == "fill" then
