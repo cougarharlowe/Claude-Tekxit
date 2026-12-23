@@ -28,6 +28,13 @@ import java.util.Map;
  */
 final class Screen implements AutoCloseable {
 
+    /** A protection (land claim) refused the click. */
+    static final class Protected extends RuntimeException {
+        Protected(String why) {
+            super(why);
+        }
+    }
+
     final LensFakePlayer player;
     final Container container;
     final ScreenListener listener = new ScreenListener();
@@ -56,6 +63,25 @@ final class Screen implements AutoCloseable {
      */
     @Nullable
     static Screen open(WorldServer world, BlockPos pos, EnumFacing side) {
+        return open(world, pos, side, null);
+    }
+
+    /** Blocks that opened no screen when clicked: read-only looks never click them again. */
+    private static final java.util.Set<String> NO_SCREEN = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+
+    static boolean knownNoScreen(IBlockState state) {
+        net.minecraft.util.ResourceLocation id = state.getBlock().getRegistryName();
+        return id != null && NO_SCREEN.contains(id + ":" + state.getBlock().getMetaFromState(state));
+    }
+
+    /**
+     * As {@link #open(WorldServer, BlockPos, EnumFacing)}. If the click opened no screen but the block handed the
+     * empty hand an item (a drying rack, a flower pot, a pedestal), the item is given back: first to the block, by
+     * clicking again with it, then to the buffer, else dropped in front of the block. The stand-in is never reset
+     * while it holds anything.
+     */
+    @Nullable
+    static Screen open(WorldServer world, BlockPos pos, EnumFacing side, @Nullable IItemHandler buffer) {
         LensFakePlayer p = LensFakePlayer.get(world);
         p.reset();
         BlockPos stand = pos.offset(side);
@@ -64,6 +90,13 @@ final class Screen implements AutoCloseable {
         IBlockState state = world.getBlockState(pos);
         Block block = state.getBlock();
         float hx = 0.5f + side.getXOffset() * 0.5f, hy = 0.5f + side.getYOffset() * 0.5f, hz = 0.5f + side.getZOffset() * 0.5f;
+        // the same check a player's click goes through: land claims and protection mods can say no
+        net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock ev = net.minecraftforge.common.ForgeHooks.onRightClickBlock(
+            p, EnumHand.MAIN_HAND, pos, side, new net.minecraft.util.math.Vec3d(pos.getX() + hx, pos.getY() + hy, pos.getZ() + hz));
+        if (ev.isCanceled() || ev.getUseBlock() == net.minecraftforge.fml.common.eventhandler.Event.Result.DENY) {
+            p.reset();
+            throw new Protected("A land claim or protection refused opening this block");
+        }
         block.onBlockActivated(world, pos, state, p, EnumHand.MAIN_HAND, side, hx, hy, hz);
         if (p.captured == null && p.openContainer != null && p.openContainer != p.inventoryContainer) {
             // mods that build the screen themselves and set it on the player (IC2 and others)
@@ -72,6 +105,9 @@ final class Screen implements AutoCloseable {
             p.capturedMod = id == null ? "?" : id.getNamespace();
         }
         if (p.captured == null) {
+            net.minecraft.util.ResourceLocation id = block.getRegistryName();
+            if (id != null) NO_SCREEN.add(id + ":" + block.getMetaFromState(state));
+            handBack(p, world, pos, side, buffer, hx, hy, hz);
             p.reset();
             return null;
         }
@@ -251,6 +287,55 @@ final class Screen implements AutoCloseable {
      * never go in or come out of one this way: a real item put in would be lost, and one taken out would be made
      * from nothing (AE2 Stuff's encoder refills its preview for free). Mods name these classes plainly.
      */
+    /** Everything the stand-in holds, taken out of it. */
+    private static List<ItemStack> holding(LensFakePlayer p) {
+        List<ItemStack> all = new ArrayList<>(p.drops);
+        p.drops.clear();
+        for (int i = 0; i < p.inventory.getSizeInventory(); i++) {
+            ItemStack st = p.inventory.getStackInSlot(i);
+            if (!st.isEmpty()) all.add(st.copy());
+        }
+        p.inventory.clear();
+        return all;
+    }
+
+    /** Puts back what a no-screen click handed over. Returns how many items had to be dropped. */
+    static int handBack(LensFakePlayer p, WorldServer world, BlockPos pos, EnumFacing side, @Nullable IItemHandler buffer,
+                        float hx, float hy, float hz) {
+        List<ItemStack> got = holding(p);
+        if (got.isEmpty()) return 0;
+        if (got.size() == 1) {
+            // the block gave exactly one stack: offer it straight back, the way a player would put it back
+            p.inventory.currentItem = 0;
+            p.setHeldItem(EnumHand.MAIN_HAND, got.get(0));
+            try {
+                IBlockState state = world.getBlockState(pos);
+                state.getBlock().onBlockActivated(world, pos, state, p, EnumHand.MAIN_HAND, side, hx, hy, hz);
+            } catch (Throwable ignored) {
+            }
+            got = holding(p);
+            if (p.openContainer != p.inventoryContainer) {
+                try {
+                    p.openContainer.onContainerClosed(p);
+                } catch (Throwable ignored) {
+                }
+                got.addAll(holding(p));
+            }
+        }
+        int dropped = 0;
+        BlockPos at = pos.offset(side);
+        for (ItemStack st : got) {
+            ItemStack rest = buffer == null ? st : insert(buffer, -1, st, false);
+            if (!rest.isEmpty()) {
+                dropped += rest.getCount();
+                InventoryHelper.spawnItemStack(world, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, rest);
+            }
+        }
+        if (!got.isEmpty()) tekxit.turtlelens.TurtleLens.LOGGER.info("Lens gave back {} stack(s) a click took from {} at {}", got.size(),
+            world.getBlockState(pos).getBlock().getRegistryName(), pos);
+        return dropped;
+    }
+
     static boolean ghost(Slot s) {
         for (Class<?> k = s.getClass(); k != null && k != Slot.class; k = k.getSuperclass()) {
             String n = k.getSimpleName();

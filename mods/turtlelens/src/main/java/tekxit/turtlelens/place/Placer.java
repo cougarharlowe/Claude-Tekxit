@@ -1,5 +1,7 @@
 package tekxit.turtlelens.place;
 
+import tekxit.turtlelens.TurtleLens;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.IBlockState;
@@ -154,6 +156,15 @@ public final class Placer {
                     result = held.onItemUse(player, world, clickPos, EnumHand.MAIN_HAND, face, hx, hy, hz);
                 }
             }
+        } catch (RuntimeException crash) {
+            // the block's own placement code failed. If the block is in the world now, one item was used,
+            // even when the code crashed before taking it from the hand: never hand back the full stack.
+            if (world.getBlockState(target) != before) {
+                ItemStack held = player.getHeldItemMainhand();
+                if (!held.isEmpty() && held.getCount() == countBefore && held.isItemEqual(stack)) held.shrink(1);
+            }
+            refused = "The block's own code failed while placing: " + crash;
+            TurtleLens.LOGGER.warn("lensPlace: {} failed at {}: {}", name(before), target, crash.toString());
         } finally {
             player.setSneaking(false);
             giveBack(world, from, inv, slot, player);
@@ -212,6 +223,12 @@ public final class Placer {
 
     /** Which way a block faces, from its state (any EnumFacing property) or from its machine. */
     public static Map<String, Object> facing(WorldServer world, BlockPos target) {
+        if (!world.isBlockLoaded(target)) {
+            Map<String, Object> out = new LinkedHashMap<>();
+            out.put("name", "unloaded");
+            out.put("facing", null);
+            return out;
+        }
         Map<String, Object> how = new LinkedHashMap<>();
         Map<String, Object> out = describe(world, target);
         EnumFacing f = facingOf(world, target, how);

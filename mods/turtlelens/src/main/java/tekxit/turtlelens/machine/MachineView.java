@@ -67,7 +67,13 @@ public final class MachineView {
 
     /** Looks at the machine and records it on the live feed under the given channel. */
     public static Map<String, Object> view(World world, BlockPos pos, @Nullable EnumFacing from, String channel, String by) {
-        Map<String, Object> out = look(world, pos, from, by);
+        return view(world, pos, from, channel, by, null);
+    }
+
+    /** As view, with the computer's own inventory as the place to hand back anything a click gives out. */
+    public static Map<String, Object> view(World world, BlockPos pos, @Nullable EnumFacing from, String channel, String by,
+                                           @Nullable IItemHandler buffer) {
+        Map<String, Object> out = look(world, pos, from, by, buffer);
         LiveFeed.record(channel, by, out);
         return out;
     }
@@ -94,7 +100,12 @@ public final class MachineView {
         String why = blocked(world, pos);
         if (why != null) throw new ScreenException(why);
         EnumFacing side = from != null ? from : EnumFacing.UP;
-        Screen s = Screen.open((WorldServer) world, pos, side);
+        Screen s;
+        try {
+            s = Screen.open((WorldServer) world, pos, side, buffer);
+        } catch (Screen.Protected t) {
+            throw new ScreenException(t.getMessage());
+        }
         if (s == null) throw new ScreenException("This block opened no screen");
         int done;
         boolean pressed = false;
@@ -152,11 +163,27 @@ public final class MachineView {
 
     /** A look that is not recorded (watches record only when something changed). */
     public static Map<String, Object> lookOnly(World world, BlockPos pos, @Nullable EnumFacing from, String by) {
-        return look(world, pos, from, by);
+        return look(world, pos, from, by, null);
     }
 
     private static Map<String, Object> look(World world, BlockPos pos, @Nullable EnumFacing from, String by) {
+        return look(world, pos, from, by, null);
+    }
+
+    private static Map<String, Object> look(World world, BlockPos pos, @Nullable EnumFacing from, String by, @Nullable IItemHandler buffer) {
         Map<String, Object> out = new LinkedHashMap<>();
+        if (!world.isBlockLoaded(pos)) {
+            // never read across into a chunk that is not loaded: reading it would load (or even generate) it
+            out.put("block", "unloaded");
+            out.put("x", pos.getX());
+            out.put("y", pos.getY());
+            out.put("z", pos.getZ());
+            out.put("dim", world.provider.getDimension());
+            out.put("time", System.currentTimeMillis());
+            out.put("by", by);
+            out.put("screen", reason("That block is not loaded"));
+            return out;
+        }
         IBlockState state = world.getBlockState(pos);
         ResourceLocation id = state.getBlock().getRegistryName();
         out.put("block", id == null ? "unknown" : id.toString());
@@ -183,14 +210,20 @@ public final class MachineView {
         }
         Screen s = null;
         try {
-            s = Screen.open((WorldServer) world, pos, from != null ? from : EnumFacing.UP);
+            if (Screen.knownNoScreen(state)) {
+                out.put("screen", reason("This block has no screen"));
+                return out;
+            }
+            s = Screen.open((WorldServer) world, pos, from != null ? from : EnumFacing.UP, buffer);
             out.put("screen", s == null ? reason("This block has no screen") : s.read());
             ScreenGuide.Entry g = ScreenGuide.find(id == null ? null : id.toString(), s == null ? "" : s.container.getClass().getName());
             explain(g, out);
+        } catch (Screen.Protected t) {
+            out.put("screen", reason(t.getMessage()));
         } catch (Throwable t) {
             out.put("screen", reason("The screen would not open here: " + t));
         } finally {
-            if (s != null) s.close(null);
+            if (s != null) s.close(buffer);
         }
         return out;
     }

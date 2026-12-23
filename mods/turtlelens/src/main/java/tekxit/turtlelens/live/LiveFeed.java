@@ -76,6 +76,8 @@ public final class LiveFeed {
     private static final Map<String, Entry> LATEST = new ConcurrentHashMap<>();
     private static final Map<String, Watch> WATCHES = new ConcurrentHashMap<>();
     private static final Map<String, Long> LAST_WRITE = new ConcurrentHashMap<>();
+    /** channel -> {time, json}: a full write held back by the once-a-second limit. */
+    private static final Map<String, Object[]> PENDING = new ConcurrentHashMap<>();
     private static volatile Entry last;
     private static ExecutorService io;
     private static long ticks;
@@ -115,7 +117,14 @@ public final class LiveFeed {
         long now = e.time;
         Long lw = LAST_WRITE.get(channel);
         boolean writeFull = lw == null || now - lw >= 1000;
-        if (writeFull) LAST_WRITE.put(channel, now);
+        if (writeFull) {
+            LAST_WRITE.put(channel, now);
+            PENDING.remove(channel);
+        } else {
+            // too soon after the last full write: keep it, and tick() writes it once the second is over,
+            // so the newest state always reaches <channel>.json and latest.json
+            PENDING.put(channel, new Object[] { now, json });
+        }
         File dir = new File(LensFiles.root(), "live");
         String file = safe(channel) + ".json";
         io().submit(() -> {
@@ -189,6 +198,7 @@ public final class LiveFeed {
     /** Server tick: run the watches that are due. Only changed views are recorded. */
     public static void tick() {
         ticks++;
+        if (!PENDING.isEmpty() && ticks % 5 == 0) flushPending();
         if (WATCHES.isEmpty()) return;
         for (Watch w : new ArrayList<>(WATCHES.values())) {
             WorldServer world = DimensionManager.getWorld(w.dim);
@@ -213,7 +223,31 @@ public final class LiveFeed {
         }
     }
 
+    private static void flushPending() {
+        long now = System.currentTimeMillis();
+        for (Map.Entry<String, Object[]> p : new ArrayList<>(PENDING.entrySet())) {
+            String channel = p.getKey();
+            Long lw = LAST_WRITE.get(channel);
+            if (lw != null && now - lw < 1000) continue;
+            if (!PENDING.remove(channel, p.getValue())) continue;
+            LAST_WRITE.put(channel, now);
+            String json = (String) p.getValue()[1];
+            File dir = new File(LensFiles.root(), "live");
+            String file = safe(channel) + ".json";
+            io().submit(() -> {
+                try {
+                    dir.mkdirs();
+                    write(new File(dir, file), json);
+                    write(new File(dir, "latest.json"), json);
+                } catch (IOException ex) {
+                    TurtleLens.LOGGER.warn("Live feed write failed: {}", ex.toString());
+                }
+            });
+        }
+    }
+
     public static void clear() {
+        PENDING.clear();
         WATCHES.clear();
         LATEST.clear();
         LAST_WRITE.clear();

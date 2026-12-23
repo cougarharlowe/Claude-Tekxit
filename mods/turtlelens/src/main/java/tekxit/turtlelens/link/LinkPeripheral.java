@@ -111,7 +111,7 @@ public class LinkPeripheral implements IPeripheral {
         switch (METHODS[method]) {
             case "view": {
                 EnumFacing side = sideOnMain(context, args);
-                return LuaScreens.view(context, world(), at().offset(side), side.getOpposite(), channel(), by(computer));
+                return LuaScreens.view(context, world(), at().offset(side), side.getOpposite(), channel(), by(computer), () -> link.buffer);
             }
             case "sides":
                 return context.executeMainThreadTask(() -> {
@@ -181,6 +181,12 @@ public class LinkPeripheral implements IPeripheral {
 
     /** Main-thread results travel back as Lua values, so the side comes back by name. */
     private EnumFacing sideOnMain(ILuaContext context, Object[] args) throws LuaException, InterruptedException {
+        // a side given by name needs no look at the world: one server tick per call instead of two
+        if (args.length > 0 && args[0] instanceof String) {
+            EnumFacing named = EnumFacing.byName(((String) args[0]).toLowerCase());
+            if (named == null) throw new LuaException("Side must be north, south, east, west, up or down, not " + args[0]);
+            return named;
+        }
         Object[] r = context.executeMainThreadTask(() -> new Object[] { side(args).getName() });
         EnumFacing f = r.length > 0 && r[0] instanceof String ? EnumFacing.byName((String) r[0]) : null;
         if (f == null) throw new LuaException("No machine touches this Lens Link");

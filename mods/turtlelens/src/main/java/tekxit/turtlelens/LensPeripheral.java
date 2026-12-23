@@ -118,7 +118,7 @@ public class LensPeripheral extends WirelessModemPeripheral {
             }
             case "lensMachine": {
                 EnumFacing d = dir(args, 0);
-                return LuaScreens.view(context, turtle.getWorld(), target(d), d.getOpposite(), channel(computer), by(computer));
+                return LuaScreens.view(context, turtle.getWorld(), target(d), d.getOpposite(), channel(computer), by(computer), turtle::getItemHandler);
             }
             case "lensMachineMove": {
                 EnumFacing d = dir(args, 0);

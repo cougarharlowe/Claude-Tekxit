@@ -42,12 +42,12 @@ public class CommandLens extends CommandBase {
 
     @Override
     public int getRequiredPermissionLevel() {
-        return 0;
+        return 2;
     }
 
     @Override
     public boolean checkPermission(MinecraftServer server, ICommandSender sender) {
-        return true;
+        return sender.canUseCommand(getRequiredPermissionLevel(), getName());
     }
 
     private static void say(ICommandSender sender, String text) {

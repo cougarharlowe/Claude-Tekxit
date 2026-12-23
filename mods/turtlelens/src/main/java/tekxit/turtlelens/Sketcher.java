@@ -164,11 +164,22 @@ public final class Sketcher {
         meta.put("png", LensFiles.relative(png));
         meta.put("counts", counts);
         meta.put("palette", palette);
-        meta.put("ids", idRows);
-        meta.put("depth", depthRows);
+        boolean both = bool(opts, "writeOldFormat");
         try {
             LensFiles.writePng(png, img);
-            LensFiles.writeJson(json, meta);
+            if (both) {
+                // the 0.5 layout (one number per cell, pretty printed), only on request: for checking the new one
+                Map<String, Object> old = new LinkedHashMap<>(meta);
+                old.put("ids", idRows);
+                old.put("depth", depthRows);
+                LensFiles.writeJson(new File(dir, now + "-sketch-v1.json"), old);
+            }
+            // format 2: each row run-length coded as "value*count,value,..." (lossless), written compact
+            meta.put("format", 2);
+            meta.put("ids", runLength(idRows));
+            meta.put("depth", runLength(depthRows));
+            LensFiles.writeCompactJson(json, meta);
+            prune(dir, LensConfig.sketchesKept);
         } catch (IOException e) {
             throw new LuaException("Could not save the sketch: " + e.getMessage());
         }
@@ -184,6 +195,40 @@ public final class Sketcher {
         out.put("seen", top);
         if (blit) out.put("blit", blitRows(rgb, w, h));
         return new Object[] { out };
+    }
+
+    /** One string per row: "v*n" for n equal values in a row, "v" for one. Decode by splitting on ',' and '*'. */
+    static List<String> runLength(int[][] rows) {
+        List<String> out = new ArrayList<>(rows.length);
+        StringBuilder b = new StringBuilder();
+        for (int[] row : rows) {
+            b.setLength(0);
+            int i = 0;
+            while (i < row.length) {
+                int v = row[i], n = 1;
+                while (i + n < row.length && row[i + n] == v) n++;
+                if (b.length() > 0) b.append(',');
+                b.append(v);
+                if (n > 1) b.append('*').append(n);
+                i += n;
+            }
+            out.add(b.toString());
+        }
+        return out;
+    }
+
+    /** Keeps the newest `keep` sketches (png + json) in a computer's folder; 0 keeps all. */
+    static void prune(File dir, int keep) {
+        if (keep <= 0) return;
+        File[] f = dir.listFiles((d, n) -> n.endsWith("-sketch.png"));
+        if (f == null || f.length <= keep) return;
+        java.util.Arrays.sort(f, (a, b) -> b.getName().compareTo(a.getName()));
+        for (int i = keep; i < f.length; i++) {
+            String stem = f[i].getName().substring(0, f[i].getName().length() - "-sketch.png".length());
+            f[i].delete();
+            new File(dir, stem + "-sketch.json").delete();
+            new File(dir, stem + "-sketch-v1.json").delete();
+        }
     }
 
     /** Rows for monitor.blit(text, fg, bg): one pixel per character cell, drawn as background colour. */

@@ -62,6 +62,11 @@ public final class LensFakePlayer extends FakePlayer {
         PLAYERS.clear();
     }
 
+    /** A dimension unloaded: let its stand-in (which holds that world) go. */
+    public static void forget(World world) {
+        PLAYERS.remove(world);
+    }
+
     public void reset() {
         captured = null;
         capturedMod = null;

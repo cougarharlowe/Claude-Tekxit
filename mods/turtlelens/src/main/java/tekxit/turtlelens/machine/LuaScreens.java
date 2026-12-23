@@ -26,7 +26,13 @@ public final class LuaScreens {
 
     public static Object[] view(ILuaContext ctx, World w, BlockPos pos, @Nullable EnumFacing face, String channel, String by)
         throws LuaException, InterruptedException {
-        return ctx.executeMainThreadTask(() -> new Object[] { MachineView.toLua(MachineView.view(w, pos, face, channel, by)) });
+        return view(ctx, w, pos, face, channel, by, () -> null);
+    }
+
+    /** buffer: where anything a click hands out goes back (the turtle or the link's buffer). */
+    public static Object[] view(ILuaContext ctx, World w, BlockPos pos, @Nullable EnumFacing face, String channel, String by,
+                                Supplier<IItemHandler> buffer) throws LuaException, InterruptedException {
+        return ctx.executeMainThreadTask(() -> new Object[] { MachineView.toLua(MachineView.view(w, pos, face, channel, by, buffer.get())) });
     }
 
     public static Object[] act(ILuaContext ctx, World w, BlockPos pos, @Nullable EnumFacing face, String channel, String by,

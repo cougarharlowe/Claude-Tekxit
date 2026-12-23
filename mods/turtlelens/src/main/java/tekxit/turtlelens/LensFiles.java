@@ -48,6 +48,16 @@ public final class LensFiles {
         return dir;
     }
 
+    /** As writeJson, on one line (no pretty printing). */
+    public static void writeCompactJson(File target, Object value) throws IOException {
+        target.getParentFile().mkdirs();
+        File tmp = new File(target.getParentFile(), target.getName() + ".tmp");
+        try (Writer w = new OutputStreamWriter(Files.newOutputStream(tmp.toPath()), StandardCharsets.UTF_8)) {
+            COMPACT.toJson(value, w);
+        }
+        Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
+    }
+
     public static void writeJson(File target, Object value) throws IOException {
         target.getParentFile().mkdirs();
         File tmp = new File(target.getParentFile(), target.getName() + ".tmp");

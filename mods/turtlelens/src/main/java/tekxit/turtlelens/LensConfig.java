@@ -41,6 +41,10 @@ public final class LensConfig {
         + "view switches to the turtle for a few frames. Toggle in game with the Turtle Lens key (Controls).")
     public static boolean allowPhotos = false;
 
+    @Config.Comment("Sketches kept per computer in world/turtlelens/<id>/ (older ones are deleted; 0 = keep all).")
+    @Config.RangeInt(min = 0, max = 1000)
+    public static int sketchesKept = 5;
+
     @Config.Comment("Seconds between writes of world/turtlelens/turtles.json (0 = off).")
     @Config.RangeInt(min = 0, max = 3600)
     public static int fleetListSeconds = 30;
