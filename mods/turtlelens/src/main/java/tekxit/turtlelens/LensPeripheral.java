@@ -36,7 +36,8 @@ import static dan200.computercraft.api.lua.ArgumentHelper.optTable;
 public class LensPeripheral extends WirelessModemPeripheral {
 
     private static final String[] LENS_METHODS = { "lensPose", "lensLook", "lensScan", "lensSketch", "lensPhoto", "lensInfo",
-        "lensMachine", "lensMachineMove", "lensMachinePut", "lensMachineTake", "lensMachineButton", "lensWatch", "lensUnwatch", "lensPlace", "lensRotate", "lensFacing", "lensPattern", "lensPatternInfo" };
+        "lensMachine", "lensMachineMove", "lensMachinePut", "lensMachineTake", "lensMachineButton", "lensWatch", "lensUnwatch", "lensPlace", "lensRotate", "lensFacing", "lensPattern", "lensPatternInfo",
+        "lensRoute", "lensRouteState", "lensRouteDone", "lensBlocked", "lensAside", "lensAnswered", "lensHistory" };
 
     private final ITurtleAccess turtle;
     private long lastPicture;
@@ -87,7 +88,8 @@ public class LensPeripheral extends WirelessModemPeripheral {
             }
             case "lensScan": {
                 int radius = clamp(optInt(args, 0, 4), 1, LensConfig.maxScanRadius);
-                return context.executeMainThreadTask(() -> new Object[] { Scanner.scan(turtle.getWorld(), turtle.getPosition(), radius) });
+                Scanner.Filter filter = Scanner.filter(optTable(args, 1, null));
+                return context.executeMainThreadTask(() -> new Object[] { Scanner.scan(turtle.getWorld(), turtle.getPosition(), radius, filter) });
             }
             case "lensSketch": {
                 cooldown();
@@ -118,27 +120,28 @@ public class LensPeripheral extends WirelessModemPeripheral {
             }
             case "lensMachine": {
                 EnumFacing d = dir(args, 0);
-                return LuaScreens.view(context, turtle.getWorld(), target(d), d.getOpposite(), channel(computer), by(computer), turtle::getItemHandler);
+                return LuaScreens.view(context, turtle.getWorld(), target(d), d.getOpposite(), channel(computer), by(computer), turtle::getItemHandler,
+                    LuaScreens.full(args, 1));
             }
             case "lensMachineMove": {
                 EnumFacing d = dir(args, 0);
                 return LuaScreens.act(context, turtle.getWorld(), target(d), d.getOpposite(), channel(computer), by(computer),
-                    LuaScreens.move(args, 1), turtle::getItemHandler);
+                    LuaScreens.withFull(LuaScreens.move(args, 1), args, 4), turtle::getItemHandler);
             }
             case "lensMachinePut": {
                 EnumFacing d = dir(args, 0);
                 return LuaScreens.act(context, turtle.getWorld(), target(d), d.getOpposite(), channel(computer), by(computer),
-                    LuaScreens.put(args, 1), turtle::getItemHandler);
+                    LuaScreens.withFull(LuaScreens.put(args, 1), args, 4), turtle::getItemHandler);
             }
             case "lensMachineTake": {
                 EnumFacing d = dir(args, 0);
                 return LuaScreens.act(context, turtle.getWorld(), target(d), d.getOpposite(), channel(computer), by(computer),
-                    LuaScreens.take(args, 1), turtle::getItemHandler);
+                    LuaScreens.withFull(LuaScreens.take(args, 1), args, 4), turtle::getItemHandler);
             }
             case "lensMachineButton": {
                 EnumFacing d = dir(args, 0);
                 return LuaScreens.act(context, turtle.getWorld(), target(d), d.getOpposite(), channel(computer), by(computer),
-                    LuaScreens.button(args, 1), turtle::getItemHandler);
+                    LuaScreens.withFull(LuaScreens.button(args, 1), args, 2), turtle::getItemHandler);
             }
             case "lensWatch": {
                 EnumFacing d = dir(args, 0);
@@ -188,6 +191,52 @@ public class LensPeripheral extends WirelessModemPeripheral {
             }
             case "lensPatternInfo":
                 return Patterns.info(context, turtle.getWorld(), ArgumentHelper.getInt(args, 0), turtle::getItemHandler);
+            case "lensRoute": {
+                int x = ArgumentHelper.getInt(args, 0), y = ArgumentHelper.getInt(args, 1), z = ArgumentHelper.getInt(args, 2);
+                Map<?, ?> o = optTable(args, 3, new HashMap<>());
+                tekxit.turtlelens.route.Routes.Options opts = new tekxit.turtlelens.route.Routes.Options();
+                opts.liquids = Boolean.TRUE.equals(o.get("liquids"));
+                if (o.get("reserve") instanceof Boolean) opts.reserve = (Boolean) o.get("reserve");
+                if (o.get("maxLength") instanceof Number) opts.maxLength = clamp(((Number) o.get("maxLength")).intValue(), 1, 4096);
+                opts.maxNodes = LensConfig.routeMaxNodes;
+                if (o.get("avoid") instanceof Map) {
+                    for (Object v : ((Map<?, ?>) o.get("avoid")).values()) {
+                        if (v instanceof Map) {
+                            Map<?, ?> c = (Map<?, ?>) v;
+                            Object cx = c.get(1.0), cy = c.get(2.0), cz = c.get(3.0);
+                            if (cx instanceof Number && cy instanceof Number && cz instanceof Number) {
+                                opts.avoid.add(new net.minecraft.util.math.BlockPos(((Number) cx).intValue(), ((Number) cy).intValue(), ((Number) cz).intValue()).toLong());
+                            }
+                        }
+                    }
+                }
+                return new Object[] { tekxit.turtlelens.route.Routes.request(computer, turtle, new net.minecraft.util.math.BlockPos(x, y, z), opts) };
+            }
+            case "lensRouteState":
+                return new Object[] { tekxit.turtlelens.route.Routes.state(computer.getID()) };
+            case "lensRouteDone":
+                return new Object[] { tekxit.turtlelens.route.Routes.drop(computer.getID()) };
+            case "lensAnswered":
+                tekxit.turtlelens.route.Routes.answered(computer.getID());
+                return new Object[] { true };
+            case "lensHistory": {
+                Map<?, ?> line = ArgumentHelper.getTable(args, 0);
+                Map<String, Object> m = new java.util.LinkedHashMap<>();
+                for (Map.Entry<?, ?> e : line.entrySet()) m.put(String.valueOf(e.getKey()), e.getValue());
+                m.put("computer", computer.getID());
+                m.put("logged", System.currentTimeMillis());
+                History.add(m);
+                return new Object[] { true };
+            }
+            case "lensAside": {
+                int id = computer.getID();
+                return context.executeMainThreadTask(() -> new Object[] { tekxit.turtlelens.route.Routes.asideFor(id, turtle) });
+            }
+            case "lensBlocked": {
+                EnumFacing d = dir(args, 0);
+                int id = computer.getID();
+                return context.executeMainThreadTask(() -> new Object[] { tekxit.turtlelens.route.Routes.blocked(id, turtle, d) });
+            }
             default:
                 throw new LuaException("Unknown method");
         }

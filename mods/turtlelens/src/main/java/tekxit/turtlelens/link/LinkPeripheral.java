@@ -111,7 +111,8 @@ public class LinkPeripheral implements IPeripheral {
         switch (METHODS[method]) {
             case "view": {
                 EnumFacing side = sideOnMain(context, args);
-                return LuaScreens.view(context, world(), at().offset(side), side.getOpposite(), channel(), by(computer), () -> link.buffer);
+                return LuaScreens.view(context, world(), at().offset(side), side.getOpposite(), channel(), by(computer), () -> link.buffer,
+                    LuaScreens.full(args, 1));
             }
             case "sides":
                 return context.executeMainThreadTask(() -> {
@@ -130,22 +131,22 @@ public class LinkPeripheral implements IPeripheral {
             case "move": {
                 EnumFacing side = sideOnMain(context, args);
                 return LuaScreens.act(context, world(), at().offset(side), side.getOpposite(), channel(), by(computer),
-                    LuaScreens.move(args, 1), () -> link.buffer);
+                    LuaScreens.withFull(LuaScreens.move(args, 1), args, 4), () -> link.buffer);
             }
             case "put": {
                 EnumFacing side = sideOnMain(context, args);
                 return LuaScreens.act(context, world(), at().offset(side), side.getOpposite(), channel(), by(computer),
-                    LuaScreens.put(args, 1), () -> link.buffer);
+                    LuaScreens.withFull(LuaScreens.put(args, 1), args, 4), () -> link.buffer);
             }
             case "take": {
                 EnumFacing side = sideOnMain(context, args);
                 return LuaScreens.act(context, world(), at().offset(side), side.getOpposite(), channel(), by(computer),
-                    LuaScreens.take(args, 1), () -> link.buffer);
+                    LuaScreens.withFull(LuaScreens.take(args, 1), args, 4), () -> link.buffer);
             }
             case "button": {
                 EnumFacing side = sideOnMain(context, args);
                 return LuaScreens.act(context, world(), at().offset(side), side.getOpposite(), channel(), by(computer),
-                    LuaScreens.button(args, 1), () -> link.buffer);
+                    LuaScreens.withFull(LuaScreens.button(args, 1), args, 2), () -> link.buffer);
             }
             case "watch": {
                 EnumFacing side = sideOnMain(context, args);

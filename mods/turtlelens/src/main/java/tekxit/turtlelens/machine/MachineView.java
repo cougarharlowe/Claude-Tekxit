@@ -51,6 +51,8 @@ public final class MachineView {
     public static final class Action {
         final Kind kind;
         final int a, b, count;
+        /** Lua asked for the full answer ({full = true}). */
+        public boolean full;
 
         public Action(Kind kind, int a, int b, int count) {
             this.kind = kind;

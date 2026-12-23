@@ -41,6 +41,18 @@ public final class LensConfig {
         + "view switches to the turtle for a few frames. Toggle in game with the Turtle Lens key (Controls).")
     public static boolean allowPhotos = false;
 
+    @Config.Comment("Route planning (lensRoute): search steps per server tick, shared by every turtle.")
+    @Config.RangeInt(min = 100, max = 200000)
+    public static int routeNodesPerTick = 4000;
+
+    @Config.Comment("Route planning: most milliseconds of server time per tick, whatever the step count.")
+    @Config.RangeInt(min = 1, max = 40)
+    public static int routeMillisPerTick = 4;
+
+    @Config.Comment("Route planning: most search steps for one route before it answers 'no route found'.")
+    @Config.RangeInt(min = 1000, max = 2000000)
+    public static int routeMaxNodes = 150000;
+
     @Config.Comment("Sketches kept per computer in world/turtlelens/<id>/ (older ones are deleted; 0 = keep all).")
     @Config.RangeInt(min = 0, max = 1000)
     public static int sketchesKept = 5;

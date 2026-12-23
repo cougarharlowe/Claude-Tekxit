@@ -65,6 +65,7 @@ public class TurtleLens {
         NETWORK.registerMessage(PacketPhotoRequest.Handler.class, PacketPhotoRequest.class, 0, Side.CLIENT);
         NETWORK.registerMessage(PacketPhotoPart.Handler.class, PacketPhotoPart.class, 1, Side.SERVER);
         MinecraftForge.EVENT_BUS.register(new ServerEvents());
+        MinecraftForge.EVENT_BUS.register(new SafetyRules());
         if (Loader.isModLoaded("energycontrol")) {
             try {
                 // By name, so the jar still builds without Energy Control in libs/ (then the cards are left out).
@@ -105,6 +106,9 @@ public class TurtleLens {
         PhotoService.clear();
         Notes.clearSelections();
         LiveFeed.clear();
+        FleetFile.clear();
+        SafetyRules.clear();
+        tekxit.turtlelens.route.Routes.clear();
         MachineView.forget();
     }
 }

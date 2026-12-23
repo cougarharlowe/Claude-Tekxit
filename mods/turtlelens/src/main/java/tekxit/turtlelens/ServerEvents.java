@@ -16,10 +16,12 @@ public class ServerEvents {
         if (event.phase != TickEvent.Phase.END) return;
         PhotoService.tick();
         LiveFeed.tick();
+        tekxit.turtlelens.route.Routes.tick();
         ticks++;
         if (LensConfig.fleetListSeconds > 0 && ticks % (LensConfig.fleetListSeconds * 20) == 0) {
             try {
                 FleetList.write();
+                FleetFile.update();
             } catch (Exception e) {
                 TurtleLens.LOGGER.warn("Could not write the fleet list: {}", e.toString());
             }
