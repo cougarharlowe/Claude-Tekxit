@@ -10,7 +10,9 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.energy.CapabilityEnergy;
+import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.items.CapabilityItemHandler;
@@ -32,7 +34,10 @@ import java.util.Map;
  * <li>keepZones: boxes where no turtle digs or places. Each may list allowJobs: job names (or their start, from the
  * fleet file) that may work there.</li>
  * <li>noMachines: never dig a block that holds items or energy (machines, chests, pipes with buffers). A turtle may
- * still pick up an ender chest it set down itself in the last 24 hours, since the server started (its dump chest).</li>
+ * always pick up an ender chest it set down itself (its dump chest), whatever the other rules say: the owner of each
+ * ender chest is kept in world/turtlelens/ender-chests.json, so this holds across restarts. An ender chest another
+ * turtle or a player set down is refused. One from before 0.6.0 (no owner known) may be picked up by programs other
+ * than the shared job program (old programs only ever dig their own dump chest), not by the shared job program.</li>
  * <li>waterDistance: never dig a block with water or lava within this many blocks in any direction, diagonals
  * included (default 3, Cougar's standing rule; 0 = off; 1 = right beside).</li>
  * <li>torches: never dig a block a torch stands on or hangs from.</li>
@@ -70,8 +75,8 @@ public final class SafetyRules {
 
     private static Rules rules = new Rules();
     private static long readAt, fileTime = -1;
-    /** where turtles set an ender chest down: pos -> time */
-    private static final Map<Long, Long> OWN_CHESTS = new HashMap<>();
+    /** who set each ender chest down: "dim:x,y,z" -> "turtle:<id>" or "player:<name>" (world/turtlelens/ender-chests.json) */
+    private static Map<String, String> CHESTS;
 
     public static synchronized Rules rules() {
         long now = System.currentTimeMillis();
@@ -133,12 +138,21 @@ public final class SafetyRules {
             if (z.contains(dim, pos) && !allowed(z.allowJobs, job)) return "keep zone '" + z.name + "' at " + str(pos);
         }
         String n = name(state);
+        if (n.startsWith("enderstorage:")) {
+            // a turtle's own dump chest always comes back (it was set into an open cell, so taking it opens nothing)
+            String owner = chestOwner(dim, pos);
+            int me = id(t);
+            if (owner == null) {
+                if (job.isEmpty()) return null;   // from before 0.6.0, dug by an old program: only its own dump chest
+                return n + " at " + str(pos) + " was set down before Turtle Lens 0.6.0 (owner not known)";
+            }
+            if (owner.equals("turtle:" + me)) return null;
+            if (owner.startsWith("turtle:")) return n + " at " + str(pos) + " is turtle " + owner.substring(7) + "'s ender chest";
+            return n + " at " + str(pos) + " was set down by " + owner.substring(7);
+        }
         if (r.noMachines && !allowed(r.machineJobs, job)) {
             TileEntity te = state.getBlock().hasTileEntity(state) ? w.getTileEntity(pos) : null;
-            if (te != null) {
-                boolean own = n.startsWith("enderstorage:") && ownChest(pos);
-                if (!own && (hasCap(te, true) || hasCap(te, false))) return n + " at " + str(pos) + " is a machine or container";
-            }
+            if (te != null && (hasCap(te, true) || hasCap(te, false))) return n + " at " + str(pos) + " is a machine or container";
         }
         if (r.waterDistance > 0 && !allowed(r.waterJobs, job)) {
             int d = r.waterDistance;
@@ -177,9 +191,76 @@ public final class SafetyRules {
         return false;
     }
 
-    private static synchronized boolean ownChest(BlockPos p) {
-        Long t = OWN_CHESTS.get(p.toLong());
-        return t != null && System.currentTimeMillis() - t < 24L * 3600 * 1000;
+    private static String key(int dim, BlockPos p) {
+        return dim + ":" + str(p);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static synchronized Map<String, String> chests() {
+        if (CHESTS == null) {
+            CHESTS = new HashMap<>();
+            File f = new File(LensFiles.root(), "ender-chests.json");
+            try {
+                if (f.exists()) {
+                    Map<String, String> m = LensFiles.GSON.fromJson(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8), Map.class);
+                    if (m != null) CHESTS.putAll(m);
+                }
+            } catch (IOException | RuntimeException e) {
+                TurtleLens.LOGGER.warn("Could not read {}: {}", f, e.toString());
+            }
+        }
+        return CHESTS;
+    }
+
+    private static synchronized String chestOwner(int dim, BlockPos p) {
+        return chests().get(key(dim, p));
+    }
+
+    private static synchronized void setChest(int dim, BlockPos p, String owner) {
+        Map<String, String> m = chests();
+        String k = key(dim, p);
+        if (owner == null ? m.remove(k) == null : owner.equals(m.put(k, owner))) return;
+        try {
+            LensFiles.writeCompactJson(new File(LensFiles.root(), "ender-chests.json"), new java.util.TreeMap<>(m));
+        } catch (IOException | RuntimeException e) {
+            TurtleLens.LOGGER.warn("Could not write ender-chests.json: {}", e.toString());
+        }
+    }
+
+    /** a player sets an ender chest down: theirs (turtles set theirs down through onPlace below) */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onPlayerPlace(BlockEvent.PlaceEvent e) {
+        if (e.isCanceled() || e.getPlayer() == null || e.getPlayer() instanceof FakePlayer) return;
+        if (!name(e.getPlacedBlock()).startsWith("enderstorage:")) return;
+        setChest(e.getWorld().provider.getDimension(), e.getPos(), "player:" + e.getPlayer().getName());
+    }
+
+    /** ender chests that may have just been taken: checked on the next tick (a break event alone is no proof: turtles
+     *  fire one as a permission check before they dig) */
+    private static final List<Object[]> GONE_CHECK = new ArrayList<>();
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onBreak(BlockEvent.BreakEvent e) {
+        if (e.isCanceled() || !name(e.getState()).startsWith("enderstorage:")) return;
+        synchronized (SafetyRules.class) {
+            GONE_CHECK.add(new Object[] { e.getWorld(), e.getPos().toImmutable() });
+        }
+    }
+
+    @SubscribeEvent
+    public void onTick(net.minecraftforge.fml.common.gameevent.TickEvent.ServerTickEvent e) {
+        if (e.phase != net.minecraftforge.fml.common.gameevent.TickEvent.Phase.END) return;
+        List<Object[]> todo;
+        synchronized (SafetyRules.class) {
+            if (GONE_CHECK.isEmpty()) return;
+            todo = new ArrayList<>(GONE_CHECK);
+            GONE_CHECK.clear();
+        }
+        for (Object[] c : todo) {
+            World w = (World) c[0];
+            BlockPos p = (BlockPos) c[1];
+            if (w.isBlockLoaded(p) && !name(w.getBlockState(p)).startsWith("enderstorage:")) setChest(w.provider.getDimension(), p, null);
+        }
     }
 
     private static String str(BlockPos p) {
@@ -206,11 +287,9 @@ public final class SafetyRules {
             }
         }
         ResourceLocation item = e.getStack().getItem().getRegistryName();
-        if (item != null && item.getNamespace().equals("enderstorage")) {
-            synchronized (SafetyRules.class) {
-                OWN_CHESTS.put(e.getPos().toLong(), System.currentTimeMillis());
-                if (OWN_CHESTS.size() > 512) OWN_CHESTS.values().removeIf(t -> System.currentTimeMillis() - t > 24L * 3600 * 1000);
-            }
+        if (item != null && item.getNamespace().equals("enderstorage") 
+            && e.getWorld().getBlockState(e.getPos()).getBlock().isReplaceable(e.getWorld(), e.getPos())) {
+            setChest(e.getWorld().provider.getDimension(), e.getPos(), "turtle:" + id(e.getTurtle()));
         }
     }
 
@@ -222,6 +301,7 @@ public final class SafetyRules {
     public static synchronized void clear() {
         readAt = 0;
         fileTime = -1;
-        OWN_CHESTS.clear();
+        CHESTS = null;
+        GONE_CHECK.clear();
     }
 }
