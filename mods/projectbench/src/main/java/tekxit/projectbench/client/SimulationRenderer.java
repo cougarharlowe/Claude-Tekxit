@@ -413,7 +413,7 @@ public class SimulationRenderer extends TileEntitySpecialRenderer<TileSimulation
             return "§7switched off";
         }
         if (n.bottleneck) {
-            return "§cflat out: holds the flow back";
+            return n.source() ? "§cgives all it has: holds the flow back" : "§cflat out: holds the flow back";
         }
         if (!n.problem.isEmpty()) {
             return "§6" + clip(n.problem, 44);

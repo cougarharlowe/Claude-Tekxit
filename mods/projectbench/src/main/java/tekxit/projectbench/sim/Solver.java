@@ -18,13 +18,19 @@ import java.util.Map;
  * Steady-state flow through a plan, the way the refinery map page worked it out: every machine runs
  * as fast as its inputs, its own speed and its outlets allow; every pipe carries at most its
  * capacity. Found by passing "what can be sent" forward and "what would be taken" backward until
- * nothing changes. A pipe or machine that is full while more waits behind it is a bottleneck.
+ * nothing changes. A pipe or machine that is full while more waits behind it is a bottleneck, and so
+ * is a source that gives all it has while more is wanted.
  */
 public final class Solver {
 
     private static final double INF = 1e12;
     private static final double EPS = 1e-7;
     private static final int ROUNDS = 80;
+    /** From this share of its speed on a machine or pipe counts as running flat out when it is tried out. */
+    private static final double FULL = 0.99;
+    /** How much more has to get done with a second one for the first to count as a bottleneck. */
+    private static final double GAIN = 1.003;
+    private static final int MAX_TRIES = 12;
 
     public static final class NodeResult {
         public final Plan.Node node;
@@ -40,13 +46,13 @@ public final class Solver {
         public boolean passthrough;
         public boolean sink;
         public boolean layout;
-        /** Running flat out while more waits upstream. */
+        /** Running flat out while more waits upstream; for a source, while more is wanted downstream. */
         public boolean bottleneck;
         /** Could run faster but an output has nowhere to go. */
         public boolean blocked;
         /** Something needed has no pipe in. */
         public String problem = "";
-        /** For a bottleneck: how much more of its main input waits behind it (per tick). */
+        /** For a bottleneck: how much more of its main input waits behind it, or is wanted of a source (per tick). */
         public double held;
 
         NodeResult(Plan.Node node, @Nullable Machine machine, @Nullable Mode mode) {
@@ -57,6 +63,11 @@ public final class Solver {
 
         public boolean active() {
             return node.on && machine != null && !layout;
+        }
+
+        /** Something comes out of it and nothing goes in: a fluid source, a creative engine. */
+        public boolean source() {
+            return in.isEmpty() && !out.isEmpty() && !passthrough && !sink;
         }
     }
 
@@ -108,6 +119,9 @@ public final class Solver {
     public final Map<String, Total> totals = new LinkedHashMap<>();
     /** What sets the pace: the worst bottleneck, as a sentence; empty if none. */
     public String headline = "";
+    /** The machine or the pipe the headline is about, or -1. */
+    public int paceNode = -1;
+    public int paceLink = -1;
 
     private boolean supplyOnly;
     private final Map<Integer, List<LinkResult>> inLinks = new HashMap<>();
@@ -118,14 +132,47 @@ public final class Solver {
         this.catalog = catalog;
     }
 
+    /** Works a plan out: every flow, what each machine does, and what sets the pace. */
+    public static Solver solve(Plan plan) {
+        Solver s = best(plan);
+        s.tryLimits();
+        s.rank();
+        return s;
+    }
+
     /**
      * Engines burning fuel the plan itself makes (gas from the distillers it powers) form a loop that
      * would settle anywhere. So engines are first taken as fuelled ("primed", as if their tanks were
      * full) and the plan is solved; then each engine is held to what its fuel really supports and the
-     * plan is solved again, until nothing changes.
+     * plan is solved again, until nothing changes. That can hold an engine lower than it needs to be,
+     * because it was judged while everything asked for more than there was. So engines that are offered
+     * more than they burn are let up again for as long as the plan gets more power out of it.
      */
-    public static Solver solve(Plan plan) {
+    private static Solver best(Plan plan) {
         Map<Integer, Double> primed = new HashMap<>();
+        Solver s = held(plan, primed);
+        double power = s.engineWork();
+        for (int up = 0; up < 30; up++) {
+            Map<Integer, Double> higher = s.letUp(primed);
+            if (higher.isEmpty()) {
+                break;
+            }
+            Map<Integer, Double> next = new HashMap<>(primed);
+            next.putAll(higher);
+            Solver t = held(plan, next);
+            double p = t.engineWork();
+            if (p < power * (1 + 1e-5)) {
+                break;
+            }
+            s = t;
+            power = p;
+            primed = next;
+        }
+        return s;
+    }
+
+    /** Solves with these engine speeds, lowering each engine to what its fuel supports until nothing changes. */
+    private static Solver held(Plan plan, Map<Integer, Double> primed) {
         Solver s = null;
         for (int outer = 0; outer < 12; outer++) {
             s = new Solver(plan, Catalog.get());
@@ -149,6 +196,37 @@ public final class Solver {
             }
         }
         return s;
+    }
+
+    /** All engines together: how many of them running flat out it comes to. */
+    private double engineWork() {
+        double sum = 0;
+        for (Integer id : primed.keySet()) {
+            NodeResult n = nodes.get(id);
+            sum += n == null || n.rate <= 0 ? 0 : n.cycles / n.rate;
+        }
+        return sum;
+    }
+
+    /** Engines held back whose power is wanted and whose pipes offer more than they burn: the speed that allows. */
+    private Map<Integer, Double> letUp(Map<Integer, Double> now) {
+        Map<Integer, Double> out = new HashMap<>();
+        for (Map.Entry<Integer, Double> e : now.entrySet()) {
+            NodeResult n = nodes.get(e.getKey());
+            if (n == null || !n.active() || e.getValue() >= n.rate - 1e-6 || wantedMore(n) <= 1e-4) {
+                continue;
+            }
+            double room = n.rate;
+            for (Map.Entry<String, Double> in : n.in.entrySet()) {
+                if (in.getValue() > 0) {
+                    room = Math.min(room, (sumOffer(ins(n, in.getKey())) + n.free.getOrDefault(in.getKey(), 0.0D)) / in.getValue());
+                }
+            }
+            if (room > e.getValue() * 1.001 + 1e-6) {
+                out.put(e.getKey(), room);
+            }
+        }
+        return out;
     }
 
     /** Engines (power out, fuel in): their top speed for this pass, regardless of the fuel offered. */
@@ -655,6 +733,16 @@ public final class Solver {
                     }
                 }
                 n.bottleneck = allMore;
+                for (Map.Entry<String, Double> e : n.in.entrySet()) {
+                    n.held = Math.max(n.held, Math.min(potentialIn(n, e.getKey()), 1e6) - n.cycles * e.getValue());
+                }
+            }
+            // A source giving all it has while what it feeds would take more. A tank takes whatever
+            // comes, which holds nothing back, so that ranks last.
+            if (n.source() && n.rate > 0 && n.cycles >= n.rate - 1e-6) {
+                double more = wantedMore(n);
+                n.bottleneck = more > 1e-4;
+                n.held = more > 1e6 ? 0 : more;
             }
         }
         for (LinkResult l : links.values()) {
@@ -663,33 +751,111 @@ public final class Solver {
             }
             l.behind = supplyBehind(l);
             l.bottleneck = l.limited() && l.flow >= l.cap - 1e-6 && l.behind > l.flow + 1e-4;
+            l.held = l.bottleneck ? Math.min(l.behind, 1e6) - l.flow : 0;
         }
-        // Headline: the bottleneck holding back the most.
-        double worst = 0;
+    }
+
+    /**
+     * Something can be at its limit with nothing seen waiting, because what would wait is slowed down by
+     * it in turn (engines short of water make the distillers ask for less oil). So whatever is at its
+     * limit and isn't marked yet is doubled on a copy of the plan: when more gets done there, it is a
+     * bottleneck too.
+     */
+    private void tryLimits() {
+        double work = work();
+        int left = MAX_TRIES;
+        for (NodeResult n : nodes.values()) {
+            if (left <= 0) {
+                return;
+            }
+            boolean runs = n.active() && !n.passthrough && !(n.sink && n.in.isEmpty()) && n.rate > 0;
+            if (!runs || n.bottleneck || n.cycles < n.rate * FULL || plan.nodes.size() >= Plan.MAX_NODES) {
+                continue;
+            }
+            left--;
+            Plan p = plan.copy();
+            Plan.Node c = PlanEdit.second(p, p.node(n.node.id), n.node.x, n.node.y);
+            Solver t = best(p);
+            if (t.work() > work * GAIN) {
+                n.bottleneck = true;
+                n.held = Math.max(0, t.mainFlow(t.nodes.get(n.node.id)) + t.mainFlow(t.nodes.get(c.id)) - mainFlow(n));
+            }
+        }
         for (LinkResult l : links.values()) {
-            if (l.bottleneck) {
-                double held = Math.min(l.behind, 1e6) - l.flow;
-                l.held = held;
-                if (held > worst) {
-                    worst = held;
-                    Resource r = catalog.resource(l.link.resource);
-                    headline = "The " + l.pipe.name + " pipe of " + (r == null ? l.link.resource : r.name) + " sets the pace";
-                }
+            if (left <= 0) {
+                return;
+            }
+            PipeType free = l.bottleneck || !l.limited() || l.flow < l.cap * FULL ? null : unlimited(l);
+            if (free == null) {
+                continue;
+            }
+            left--;
+            Plan p = plan.copy();
+            p.link(l.link.id).pipe = free.id;
+            Solver t = best(p);
+            if (t.work() > work * GAIN) {
+                l.bottleneck = true;
+                l.held = Math.max(0, t.links.get(l.link.id).flow - l.flow);
+                l.behind = Math.max(l.behind, l.flow + l.held);
+            }
+        }
+    }
+
+    @Nullable
+    private PipeType unlimited(LinkResult l) {
+        for (PipeType p : catalog.pipesFor(l.link.resource)) {
+            if (p.cap <= 0 && !p.voids) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    /** All machines together: how many of them running flat out it comes to. */
+    private double work() {
+        double sum = 0;
+        for (NodeResult n : nodes.values()) {
+            sum += n.in.isEmpty() || n.rate <= 0 || n.passthrough ? 0 : n.cycles / n.rate;
+        }
+        return sum;
+    }
+
+    /** Headline: the bottleneck holding back the most. */
+    private void rank() {
+        double worst = -1;
+        for (LinkResult l : links.values()) {
+            if (l.bottleneck && l.held > worst) {
+                worst = l.held;
+                paceLink = l.link.id;
+                Resource r = catalog.resource(l.link.resource);
+                headline = "The " + l.pipe.name + " pipe of " + (r == null ? l.link.resource : r.name) + " sets the pace";
             }
         }
         for (NodeResult n : nodes.values()) {
-            if (n.bottleneck && n.machine != null) {
-                double held = 0;
-                for (Map.Entry<String, Double> e : n.in.entrySet()) {
-                    held = Math.max(held, Math.min(potentialIn(n, e.getKey()), 1e6) - n.cycles * e.getValue());
-                }
-                n.held = held;
-                if (held > worst) {
-                    worst = held;
-                    headline = label(n) + " sets the pace";
-                }
+            if (n.bottleneck && n.machine != null && n.held > worst) {
+                worst = n.held;
+                paceNode = n.node.id;
+                paceLink = -1;
+                headline = label(n) + " sets the pace";
             }
         }
+    }
+
+    /** How much more the pipes out of a source or an engine would take than it gives (per tick). */
+    private double wantedMore(NodeResult n) {
+        double more = 0;
+        for (Map.Entry<String, Double> e : n.out.entrySet()) {
+            if (e.getValue() > 0) {
+                double want = 0;
+                double flow = 0;
+                for (LinkResult l : outs(n, e.getKey())) {
+                    want += Math.min(l.pipe.voids ? l.cap : l.want, INF);
+                    flow += l.flow;
+                }
+                more = Math.max(more, want - flow);
+            }
+        }
+        return more;
     }
 
     /** What could arrive of a resource if the machine took all it was sent: the most the pipes were offered. */
@@ -779,23 +945,37 @@ public final class Solver {
             Resource r = res == null ? null : catalog.resource(res);
             return r == null ? "" : fmt(r.display(f)) + " " + r.unit + " in";
         }
-        String res = null;
-        for (String k : main.keySet()) {
-            Resource r = catalog.resource(k);
-            if (r != null && !"power".equals(r.kind) && !"laser".equals(r.kind) && !"rf".equals(r.kind)) {
-                res = k;
-                break;
-            }
-        }
-        if (res == null) {
-            res = main.keySet().iterator().next();
-        }
+        String res = mainOf(main);
         Resource r = catalog.resource(res);
         double per = main.get(res);
         if (r == null) {
             return null;
         }
         return fmt(r.display(n.cycles * per)) + " of " + fmt(r.display(n.rate * per)) + " " + r.unit;
+    }
+
+    /** The resource a machine's speed is told in: its first input (or output) that isn't power, else its first. */
+    private String mainOf(Map<String, Double> main) {
+        for (String k : main.keySet()) {
+            Resource r = catalog.resource(k);
+            if (r != null && !"power".equals(r.kind) && !"laser".equals(r.kind) && !"rf".equals(r.kind)) {
+                return k;
+            }
+        }
+        return main.keySet().iterator().next();
+    }
+
+    /** The resource throughput() is told in, or null for a tank, a junction or something unknown. */
+    @Nullable
+    public Resource mainResource(NodeResult n) {
+        Map<String, Double> main = !n.in.isEmpty() && !hasOnlyPower(n.in) ? n.in : n.out;
+        return n.machine == null || n.layout || main.isEmpty() ? null : catalog.resource(mainOf(main));
+    }
+
+    /** How much of its main resource moves through a machine now (per tick). */
+    public double mainFlow(NodeResult n) {
+        Map<String, Double> main = !n.in.isEmpty() && !hasOnlyPower(n.in) ? n.in : n.out;
+        return main.isEmpty() ? 0 : n.cycles * main.get(mainOf(main));
     }
 
     private boolean hasOnlyPower(Map<String, Double> m) {
