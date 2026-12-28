@@ -1,0 +1,38 @@
+tower,layout_key,slot_1_to_9,pattern,staging_ingredient_change,script
+1,0-0-N,3,Reactant Dynamo,Steel,questline-tiers.zs
+1,0-0-S,3,Enervation Dynamo,Steel,questline-tiers.zs
+1,0-1-E,3,Magmatic Dynamo,Steel,questline-tiers.zs
+1,0-1-W,3,Compression Dynamo,Steel,questline-tiers.zs
+1,0-2-S,3,Steam Dynamo,Steel,questline-tiers.zs
+1,0-4-N,6,Travel Anchor,Invar,questline-tiers.zs
+1,0-5-S,1,Simple Machine Chassis,Steel,questline-tiers.zs
+1,0-6-E,1,Machine Frame (Thermal),Steel,questline-gates.zs
+1,0-7-N,8,Simple Alloy Smelter,Steel,questline-tiers.zs
+1,0-7-W,9,Energy Cell Frame,Invar,questline-tiers.zs
+2,1-0-N,3,Turbine Rotor Shaft,Steel,questline-tiers.zs
+2,1-0-S,3,Turbine Rotor Blade,Steel,questline-tiers.zs
+2,1-0-S,5,Package Recipe Encoder,Aluminum,questline-tiers.zs
+2,1-0-S,7,ME Package Component,Aluminum,questline-tiers.zs
+2,1-1-N,5,Reactor Coolant Port,Steel,questline-tiers.zs
+2,1-1-W,1,Simple Machine Chassis,Steel,questline-tiers.zs
+2,1-1-W,3,Turbine Housing,Steel,questline-tiers.zs
+2,1-2-N,3,Reactor Casing,Steel,questline-tiers.zs
+2,1-2-N,9,Unpackager,Aluminum,questline-tiers.zs
+2,1-2-S,1,Machine Frame (Thermal),Steel,questline-gates.zs
+2,1-2-S,2,Inscriber,Aluminum + steel gear,questline-tiers.zs
+2,1-2-S,3,Reactor Fuel Rod,Steel,questline-tiers.zs
+2,1-2-S,9,Packager Extension,Aluminum,questline-tiers.zs
+2,1-2-W,5,Reactor Access Port,Steel,questline-tiers.zs
+2,1-2-W,8,ME IO Port,Aluminum,questline-tiers.zs
+2,1-3-E,1,ME Interface,Aluminum,questline-tiers.zs
+2,1-3-W,1,Molecular Assembler,Aluminum,questline-gates.zs
+2,1-3-W,4,Charger,Aluminum + reception coil,questline-tiers.zs
+2,1-3-W,9,Packager,Aluminum,questline-tiers.zs
+2,1-4-S,2,Crystal Growth Accelerator,Aluminum,questline-tiers.zs
+2,1-6-S,4,Energy Acceptor,Aluminum,questline-tiers.zs
+2,1-7-E,8,ME Drive,Aluminum + electrum gear,questline-tiers.zs
+2,1-7-N,5,Package Recipe Holder,Aluminum,questline-tiers.zs
+3,2-1-N,9,Numismatic Dynamo,Steel,questline-tiers.zs
+3,2-1-W,1,Simple Machine Chassis,Steel,questline-tiers.zs
+3,2-2-S,1,Machine Frame (Thermal),Steel,questline-gates.zs
+3,2-4-W,6,Latex Processing Unit,Invar,questline-tiers.zs
