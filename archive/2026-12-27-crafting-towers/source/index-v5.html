@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crafting tower planner</title>
+<meta name="claude:search" content="An interactive planner for Applied Energistics 2 autocrafting towers in Minecraft 1.12. Set how many towers, floors and assemblers you build, tag each pattern as high, medium or low use, and it spreads the patterns across ME interfaces so busy patterns never share molecular assemblers. It sizes crafting CPUs, works out acceleration card tiers, crafting speed, idle and peak power, and the raw materials you still need.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#121318);--pan:light-dark(#ffffff,#1b1d24);--ink:light-dark(#15161b,#eceef4);--mut:light-dark(#585c68,#a3a8b6);--line:light-dark(#dcdfe6,#2e313b);--sky:#23262e;--fx:light-dark(#6a3fd6,#a98bff);--q:light-dark(#0a7fb5,#7fd3ff);--hy:light-dark(#a3128a,#ff7ad9);--hi:light-dark(#d23a2a,#ff7a6b);--md:light-dark(#b7790a,#f2c14e);--lo:light-dark(#3d7f52,#7fcf95);--warn:light-dark(#c62f3a,#ff6b74);--st:light-dark(#6a3fd6,#a98bff);--co:light-dark(#0a7fb5,#4fb8e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+p{max-width:72ch;margin:.3em 0 .8em}.mut{color:var(--mut)}
+.band{padding:clamp(22px,3.4vw,48px) max(4vw,16px);max-width:1320px;margin:0 auto}
+.top{background:var(--sky);color:#eef0f6}
+.top .band{padding-bottom:20px}
+.top p{color:#c4c8d4}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:12px}
+.nav a{color:#bfa9ff;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.kp{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:14px}
+.kp div b{display:block;font:700 clamp(26px,3.6vw,36px)/1 "Space Grotesk",sans-serif;color:#fff}
+.kp div span{font-size:14px;color:#c4c8d4}
+.kp div.w b{color:#ff8a91}
+.status{display:grid;gap:6px;margin-top:16px;max-width:960px}
+.status div{border-left:4px solid #ff6b74;padding:4px 12px;color:#f1d7d9;font-size:15px}
+.main{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.ctl{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px}
+@media(min-width:901px){.ctl.sticky{position:sticky;top:12px}}
+.ctl label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:10px;align-items:center}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input[type=number],input[type=text],select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:100%}
+input[type=range]{width:100%;min-height:32px;accent-color:#7c5cf0}
+output{font-weight:700;text-align:right}
+button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--pan);cursor:pointer;font-weight:600}
+button.pri{background:#6a3fd6;border-color:#6a3fd6;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--q);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;flex:1 1 auto;background:var(--bg);font-size:15px;padding:0 10px}
+.seg button[aria-pressed=true]{background:#6a3fd6;color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.save{font-size:13px;color:var(--mut)}
+.towers{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tw{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px}
+.tw h3{display:flex;justify-content:space-between;gap:8px;font-size:16px;margin-bottom:8px}
+.tw h3 span{font:500 13px Inter,sans-serif;color:var(--mut)}
+.fl{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));gap:4px;margin-bottom:4px}
+.fl>i{font:600 12px Inter,sans-serif;color:var(--mut);align-self:center;font-style:normal}
+.if{border:1px solid var(--line);border-radius:5px;padding:3px;min-height:34px;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;background:var(--bg)}
+.if.ln{border-color:var(--fx);border-width:2px}
+.chip{display:inline-block;width:12px;height:12px;min-height:0;border-radius:2px;cursor:pointer;border:0;padding:0}
+.chip.X{background:var(--hy);width:30px}.chip.H{background:var(--hi);width:20px}.chip.M{background:var(--md)}.chip.L{background:var(--lo)}
+.chip.sel{outline:2px solid var(--ink);outline-offset:1px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:4px 0 12px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.focus{min-height:24px;font-size:15px;margin-bottom:8px}
+.focus b{color:var(--fx)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pt input[type=text]{min-width:170px}
+.pt td.r{min-width:240px}
+.pt select{width:auto}.pt tr[hidden]{display:none}
+.pt input[type=number]{width:76px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tier{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;text-align:left;display:block;width:100%;font-weight:400;min-height:0}
+.tier[aria-pressed=true]{border:2px solid var(--fx)}
+.tier b.big{display:block;font:700 34px/1 "Space Grotesk",sans-serif;margin:4px 0}
+.tier ul{margin:6px 0 0;padding-left:1.1em;font-size:14px}.tier li{margin:2px 0}
+.bars{display:grid;gap:10px;max-width:900px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:3px 12px;align-items:center}
+.bar .l{grid-column:1/-1;font-weight:600;font-size:15px}
+.bar .t{height:14px;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden;position:relative}
+.bar .t i{display:block;height:100%;background:var(--fx)}
+.bar .t s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--warn)}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.ok{color:var(--lo);font-weight:700}.bad{color:var(--warn);font-weight:700}
+details{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.asm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.asm label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.note{font-size:14px;color:var(--mut)}
+.tick{width:22px;height:22px;accent-color:#7c5cf0;margin:0}#starT tr.rd td{background:color-mix(in srgb,var(--lo) 12%,transparent)}#starT tr.dn td{color:var(--mut)}#starT td{vertical-align:top}
+:root{--w-t:light-dark(#6b7080,#8d93a5);--w-i:light-dark(#2f7fc4,#5aa9ea);--w-a:light-dark(#6a3fd6,#a98bff);--w-c:light-dark(#d9730d,#ff9d45)}
+.fig{margin:0;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px}.fig figcaption{font-weight:600;font-size:15px;margin-bottom:8px}.fig svg{display:block;width:100%;height:auto;max-height:260px}
+.fig text{font:600 3.6px Inter,sans-serif;fill:var(--ink)}
+.sw{width:16px;height:16px;border-radius:3px;display:inline-block}
+ol.tips{padding-left:1.4em;max-width:76ch}ol.tips li{margin:.4em 0}
+#gapMsg{font-size:15px}
+.cpus{display:grid;gap:10px}
+.cpu{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cpu .nm{width:150px;font-size:14px;font-weight:600}
+.blk{display:inline-flex;flex-wrap:wrap;gap:2px}
+.blk i{width:18px;height:18px;border-radius:3px;display:inline-block}
+.blk i.s{background:var(--st)}.blk i.c{background:var(--co)}.blk i.g{background:transparent;border:1px dashed var(--mut);width:10px}
+.cpu .sp{font-size:14px;color:var(--mut)}
+.rec{background:var(--pan);border:2px solid var(--fx);border-radius:10px;padding:14px;margin-bottom:14px}
+.rec b.big{font:700 clamp(20px,2.6vw,26px)/1.15 "Space Grotesk",sans-serif;display:block}
+ul.tips{padding-left:1.2em;max-width:76ch}ul.tips li{margin:.4em 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.chk{display:flex!important;grid-template-columns:none;align-items:center;gap:10px}
+#needT tr.g td,#stageT tr.g td{background:color-mix(in srgb,var(--fx) 14%,transparent);font:700 16px "Space Grotesk",sans-serif}
+#needT td,#stageT td{vertical-align:top}@media(max-width:600px){#needT tr.g td,#stageT tr.g td{padding:8px 10px}#needT tr.g td::before,#stageT tr.g td::before{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="top"><div class="band">
+<h1>Crafting tower planner</h1>
+<p>Machines and ingredients first, then the Tekxit Star. Change anything below and the pattern spread, CPUs, card tiers, speed, power and materials redo themselves. Busy patterns get their own lane, so they never share an assembler with another busy pattern. Hyper important ones get a duplicate in every tower.</p>
+<div class="kp" id="kp"></div>
+<div class="status" id="status"></div>
+<nav class="nav"><a href="#star">Road to the Star</a><a href="#need">What it takes</a><a href="#grid">Pattern grid</a><a href="#wire">Spacing and wiring</a><a href="#cpu">CPUs</a><a href="#cards">Card tiers</a><a href="#power">Power</a><a href="#parts">Materials</a><a href="#patterns">Pattern list</a></nav>
+</div></header>
+
+<section class="band" id="star">
+<h2>Road to the Tekxit Star</h2>
+<p>Every machine one Star needs, in an order that works. Tick each one as you finish it and the next ones light up.</p>
+<div class="rec" id="starNext"></div>
+<div class="scroll"><table class="stack" id="starT"><thead><tr><th>Done</th><th>Machine</th><th>What it gives you</th><th>What to build</th><th class="n">RF/t</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Machine list read from your live server's recipes on Dec 26. "Up to" blocks fill the spots that hatches don't use. Every multiblock controller also needs 1 engineering processor, 1 Industrial Machine Chassis, 1 IC2 advanced circuit and 1 diamond, and most need a Thermal Machine Frame.</p>
+</section>
+
+<section class="band" id="need">
+<h2>What one Star takes</h2>
+<p>Everything one Tekxit Star uses, from your live server's recipes at 11 Infinity Catalysts per Infinity Ingot, against what your ME holds. Pick how long you want to take and the page works out the pace.</p>
+<div class="main">
+<div class="ctl sticky">
+<label>Days of server time to finish <span class="row"><input type="range" id="days" min="10" max="365" step="5"><output id="daysO"></output></span></label>
+<label class="chk"><input type="checkbox" class="tick" id="needM">Count the machines too</label>
+<label class="chk"><input type="checkbox" class="tick" id="needK">Count the Mk9 miner launch</label>
+<label class="chk"><input type="checkbox" class="tick" id="needS">Show only what I'm short of</label>
+<p class="note" style="margin:0">Server time means hours with the server on. Neutron Collectors stop when it's off or their chunk isn't loaded.</p>
+</div>
+<div>
+<div class="rec" id="needRec" role="status"></div>
+<div class="scroll" style="max-height:760px;overflow-y:auto"><table class="stack" id="needT"><thead><tr><th>Item</th><th class="n">Needed</th><th class="n">In your ME</th><th class="n">Short</th><th class="n">Per day</th><th>Where it comes from</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Stock from the 3:55 AM save on Dec 26. Metal blocks in ME count your ore as 2 dusts each and 9 dusts or ingots as 1 block, so they are close, not exact. Your diamonds show in both diamond rows. The Mk9 launch means a second set of all 9 Star Fragments, 2 Omnium and miners Mk1 to Mk9. The Launch Station itself may not be in the machine numbers.</p>
+</div>
+</div>
+<h3 style="margin-top:26px">Star patterns in build order</h3>
+<p>Work down this list. Each stage only needs things from the stages above it and the ingredient patterns further down.</p>
+<div class="scroll"><table class="stack" id="stageT"><thead><tr><th>Makes</th><th>Recipe</th><th>Made in</th><th class="n">Runs</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:26px">What autocrafting can't get you</h3>
+<ul class="tips">
+<li><b>Order matters:</b> spend your first set of Star Fragments on the Omnium and launch the Mk9 before you make the second set. The launch gives back a dragon heart, 4 chaos shards, 16 nether stars and 8 neutronium.</li>
+<li><b>Boss drops, two of each:</b> Ender Dragon (heart and pristine dragon matter), Wither (pristine wither matter), all 7 Twilight Forest trophies, the Chocolate Quest King's Crown and a Gaia Spirit. The Chaos Guardian has to cover 3 Chaotic Cores.</li>
+<li><b>Nether stars:</b> from the Wither, Mk6 and higher miners, or Deep Mob Learning.</li>
+<li><b>Dimension items:</b> about 120 of each of the 10 kinds, from the Twilight Forest, Aether, Atum, NetherEx, the Moon and the End. One extra Mk5 launch gives 16 of each.</li>
+<li><b>Ultimate Singularity:</b> 34 kinds of item, 4,096 of each.</li>
+<li><b>Star Core:</b> one run of 1 billion RF, by hand.</li>
+</ul>
+</section>
+
+<section class="band" id="grid">
+<div class="main">
+<div class="ctl sticky">
+<h3>Towers</h3>
+<label>Towers <span class="row"><input type="range" id="towers" min="1" max="12"><output id="towersO"></output></span></label>
+<label>Floors per tower (4 interfaces each) <span class="row"><input type="range" id="floors" min="1" max="12"><output id="floorsO"></output></span></label>
+<label>Assemblers <span class="seg" role="group" id="modeSeg"><button data-v="o">1 per interface</button><button data-v="c">Corners</button><button data-v="f">Every free face</button></span></label>
+<label>Pattern Expansion Cards per interface <span class="seg" role="group" id="expSeg"><button data-v="0">0</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></span></label>
+<label>Copies of each hyper important pattern <span class="row"><input type="range" id="xcopies" min="1" max="24"><output id="xcopiesO"></output></span></label>
+<label>Copies of each high-use pattern <span class="row"><input type="range" id="copies" min="1" max="24"><output id="copiesO"></output></span></label>
+<label>Copies of each medium pattern <span class="row"><input type="range" id="mcopies" min="1" max="6"><output id="mcopiesO"></output></span></label>
+<div class="btns"><button id="undo">Undo</button><button id="reset">Reset</button><button id="copy">Copy plan</button></div>
+<div class="save" id="saveMsg">Changes stay in this browser.</div>
+</div>
+<div>
+<h2>Where every pattern goes</h2>
+<div class="leg"><span><i class="chip X"></i>Hyper important</span><span><i class="chip H"></i>High use</span><span><i class="chip M"></i>Medium</span><span><i class="chip L"></i>Low</span><span><i class="if ln" style="min-height:14px;width:22px;display:inline-block"></i>Lane: its assemblers touch no other lane</span></div>
+<div class="rec" id="wave" style="font-size:15px"></div>
+<div class="focus" id="focus">Tap a square to see that pattern and every copy of it.</div>
+<div class="towers" id="towersGrid"></div>
+<p class="note">With 1 per interface, assemblers sit between the floors, so each one touches the interface above and the one below. That makes every other floor a lane with 2 assemblers of its own, and the floors between hold only medium and low-use patterns. With every free face covered, each floor has 4 corner assemblers (each shared by 2 interfaces) and 4 outer ones, plus one above each top-floor interface and one below each bottom-floor one: 72 per tower. North and south interfaces share no assembler, so they are the lanes for busy patterns; east and west share corners with both, so they hold low-use patterns only. Tower 1 as built has a different shape (rings at y42-56, 24 assemblers, 6 lanes). This grid shows the even layout you're building toward; tower 1's real card spots are under the card tiers.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="wire">
+<h2>Spacing and tunnel wiring</h2>
+<p>A Molecular Assembler joins the network on all 6 sides and passes up to 8 channels. So whatever an assembler touches gets connected, whether you meant it or not.</p>
+<div class="main">
+<div class="ctl">
+<h3>Tower spacing</h3>
+<label>Blocks from one trunk to the next <span class="row"><input type="range" id="gap" min="3" max="8"><output id="gapO"></output></span></label>
+<div id="gapMsg" role="status"></div>
+<p class="note" style="margin:0">Uses the assembler layout picked above. Covering every free face makes each tower 2 blocks wider.</p>
+</div>
+<div class="two">
+<figure class="fig"><figcaption>Two towers from above, one floor</figcaption><div id="gapMap"></div></figure>
+<figure class="fig"><figcaption>Tunnel cable over a tower top, from the side</figcaption><div id="anchorMap"></div></figure>
+</div>
+</div>
+<div class="leg" style="margin-top:14px"><span><i class="sw" style="background:var(--w-t)"></i>Trunk cable</span><span><i class="sw" style="background:var(--w-i)"></i>ME Interface</span><span><i class="sw" style="background:var(--w-a)"></i>Assembler</span><span><i class="sw" style="background:var(--w-c)"></i>Tunnel cable (controller B)</span><span><i class="sw" style="background:var(--ink);height:5px"></i>Cable Anchor</span></div>
+<h3 style="margin-top:22px">What happens when an assembler touches</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>It touches</th><th>What you get</th><th>Do this</th></tr></thead><tbody>
+<tr><td>Another tower, both linked</td><td>Every interface still gets a channel, but the towers share that assembler</td><td>Fine for low-use patterns, not for busy ones</td></tr>
+<tr><td>Another tower, only one linked</td><td>The unlinked tower takes channels from the working one. Up to 11 interfaces went dark in a two-tower simulation</td><td>Leave a 1-block gap</td></tr>
+<tr><td>The tunnel cable</td><td><span class="bad">Controller conflict.</span> The tunnel controller and your main controller land on one network and its channels drop</td><td>Cable Anchor on that side of the cable, before linking</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:22px">Order for each tower</h3>
+<ol class="tips">
+<li>Run the tunnel cable at y58 to the tower's centre. Use dense cable until the last block.</li>
+<li>Wherever that cable sits right above a top assembler (y57), put a Cable Anchor on its underside. For tower 1 that is a cable at 232,58,326 over the assembler at 232,57,326. Leaving that assembler out works too.</li>
+<li>Put the tunnel output above the trunk, facing down.</li>
+<li>Only then link it: Memory Card on a free controller B input in the cube, then on the tower's output.</li>
+<li>If the controller turns red, take out the last cable you placed. Something is touching the tunnel cable.</li>
+</ol>
+<p class="note">Tower 1 already has an assembler on an outer face, at 230,54,327. A tower centred at 228 on the same row would touch it with its interface at 229,54,327, so move that assembler first.</p>
+</section>
+
+<section class="band" id="cpu">
+<h2>Crafting CPUs</h2>
+<p>Each CPU runs one job at a time. Co-processors set how fast that job hands crafts to the assemblers; storage sets how big a job it can hold. Big CPUs feed the towers on big orders, small ones take the little requests so a big order never blocks them.</p>
+<div class="rec" id="cpuRec"></div>
+<div class="main">
+<div class="ctl">
+<h3>Big CPUs</h3>
+<label>How many <span class="row"><input type="range" id="bigN" min="0" max="12"><output id="bigNO"></output></span></label>
+<label>Co-processors each <span class="row"><input type="range" id="bigCo" min="0" max="63"><output id="bigCoO"></output></span></label>
+<label>Storage each <span class="seg" role="group" id="bigStSeg"><button data-v="1">1k</button><button data-v="4">4k</button><button data-v="16">16k</button><button data-v="64">64k</button></span></label>
+<h3>Small CPUs</h3>
+<label>How many <span class="row"><input type="range" id="smN" min="0" max="24"><output id="smNO"></output></span></label>
+<label>Co-processors each <span class="row"><input type="range" id="smCo" min="0" max="4"><output id="smCoO"></output></span></label>
+<label>Storage each <span class="seg" role="group" id="smStSeg"><button data-v="1">1k</button><button data-v="4">4k</button><button data-v="16">16k</button></span></label>
+<h3>Your use</h3>
+<label>Things that keep stock by themselves (crafting cards, level emitters, computer requests) <span class="row"><input type="range" id="autoJobs" min="0" max="40"><output id="autoJobsO"></output></span></label>
+<label>Small requests you make at once <span class="row"><input type="range" id="handJobs" min="0" max="10"><output id="handJobsO"></output></span></label>
+<button class="pri" id="useRec">Use the recommended CPUs</button>
+</div>
+<div>
+<h3>Your CPU rack</h3>
+<div class="leg"><span><span class="blk"><i class="s"></i></span>Crafting storage</span><span><span class="blk"><i class="c"></i></span>Co-processor</span><span><span class="blk"><i class="g"></i></span>Gap: any non-crafting block</span></div>
+<div class="cpus" id="cpuRack"></div>
+<h3 style="margin-top:22px">Building them</h3>
+<ul class="tips" id="cpuTips"></ul>
+</div>
+</div>
+</section>
+
+<section class="band" id="cards">
+<h2>Acceleration card tiers</h2>
+<p>Every tier fills an assembler to 5 cards before starting the next, because the 5th card doubles its speed. Tap a tier to use it for the speed, power and material numbers.</p>
+<div class="tiers" id="tiers"></div>
+<div class="two" style="margin-top:22px">
+<div>
+<h3>Speed of each busy pattern on one big order</h3>
+<p class="note">The red line is what one big CPU can hand out.</p>
+<div class="bars" id="speed"></div>
+</div>
+<div>
+<h3>Cards per assembler</h3>
+<div class="scroll"><table id="cardsTbl"><thead><tr><th class="n">Cards</th><th class="n">Ticks per craft</th><th class="n">Crafts/s</th><th class="n">AE per craft</th></tr></thead><tbody></tbody></table></div>
+<p class="note">From AE2 Extended Life's code on your server. Interfaces can't take Acceleration Cards.</p>
+<h3 style="margin-top:18px">Tower 1 as built: where the cards go</h3>
+<p class="note" id="t1cards"></p>
+</div>
+</div>
+</section>
+
+<section class="band" id="power">
+<div class="two">
+<div>
+<h2>Power</h2>
+<div class="bars" id="powerBars"></div>
+<p class="note" id="powerNote"></p>
+</div>
+<div id="parts">
+<h2>Materials</h2>
+<div class="scroll"><table class="stack" id="partsTbl"><thead><tr><th>Item</th><th class="n">Needed</th><th class="n">In your ME</th><th class="n">Short</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Raw items for the new interfaces, assemblers, cards, CPU blocks and blank patterns, using Tekxit's real recipes. Stock from the 3:55 AM save on Dec 26.</p>
+<div class="scroll"><table class="stack" id="buildTbl"><thead><tr><th>Part to make</th><th class="n">How many</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="patterns">
+<h2>Patterns</h2>
+<p>Ingredients for Ender IO, Thermal and AE2, plus the cables, machines and cavern blocks. ★ means the Tekxit Star needs it. Change the use level, copies or name, or add your own.</p>
+<div class="btns" style="margin-bottom:10px"><input type="text" id="newName" placeholder="New pattern, e.g. Ender Chest" style="max-width:260px"><select id="newUse" aria-label="Use"><option value="X">Hyper</option><option value="H">High</option><option value="M">Medium</option><option value="L" selected>Low</option></select><button class="pri" id="add">Add</button></div>
+<div class="btns" style="margin-bottom:10px;align-items:center"><input type="text" id="find" placeholder="Try: ender io, thermal, star" aria-label="Find a pattern, part or mod" style="max-width:320px"><span class="note" id="findN"></span></div>
+<div class="scroll" style="max-height:760px;overflow-y:auto"><table class="pt" id="pt"><thead><tr><th>Pattern</th><th>Use</th><th class="n">Copies</th><th>Recipe and notes</th><th>Made in</th><th></th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:26px" id="machines">Machine patterns</h3>
+<p class="note">These run in a machine, so they don't use tower slots. None of your machines touches an ME interface yet, so this wiring comes before the towers. ★ means the Tekxit Star needs it. Put each group on an interface touching its machine with blocking mode on, 9 patterns to an interface.</p>
+<div class="scroll"><table class="stack" id="mt"><thead><tr><th>Machine</th><th class="n">Patterns</th><th class="n">Interfaces</th><th>Placed now</th><th>Getting the result back to ME</th><th>What it makes</th></tr></thead><tbody></tbody></table></div>
+<details><summary>Numbers this page assumes</summary>
+<div class="asm" id="asm"></div>
+</details>
+</section>
+
+<script>
+{
+const TICKS=[10,8,6,5,4,2],RATE=TICKS.map(t=>20/t),AEC=[100,130,170,200,250,500];
+const STK={64:'64k',16:'16k',4:'4k',1:'1k'};
+const VER=5;
+const DEF_S={ver:VER,done:{ins:1,alloy:1,te:1,react:1},gap:4,xcopies:12,days:90,mach:1,mk9:1,only:0,towers:12,floors:8,mode:'o',exp:0,copies:4,mcopies:1,tier:'med',
+ bigN:2,bigCo:15,bigSt:64,smN:6,smCo:1,smSt:4,autoJobs:4,handJobs:2,
+ mainIdle:480,cellCap:1600000,baseBuf:2590000,rfPerAe:2,intake:9000,
+ stock:{cards:0,blanks:49,pureCertus:1040,grains:113,silicon:844,diamond:5656,redstone:13030,iron:134,ironDust:9508,gold:0,goldDust:11102,certus:6141,fluix:981,fluixDust:160,glass:2004,glowstone:875,dye:297}};
+const P=[
+['Glass Cable','X','1 quartz fiber + 2 fluix crystal (or pure) makes 4'],
+['Covered Cable','X','1 glass cable + 1 wool, any colour'],
+['Smart Cable','X','1 covered cable + 1 redstone + 1 glowstone dust'],
+['Quartz Glass','X','5 certus or nether quartz dust + 4 glass makes 4'],
+['Formation Core','X','1 certus crystal + 1 fluix dust + 1 logic processor makes 2'],
+['Annihilation Core','X','1 nether quartz + 1 fluix dust + 1 logic processor makes 2'],
+['Polished Andesite','H','4 andesite makes 4. Cavern floors need about 8,600'],
+['Light Blue Stained Glass','H','8 glass + 1 dye makes 8. Cavern needs 6,689'],
+['Lime Stained Glass','M','8 glass + 1 dye makes 8. Cavern needs 3,045'],
+['Yellow Stained Glass','M','8 glass + 1 dye makes 8. Cavern needs 2,147'],
+['Orange Stained Glass','L','Cavern needs 725'],['Cyan Stained Glass','L','Cavern needs 252'],
+['Dense Covered Cable','M','4 covered cable'],['Dense Smart Cable','M','1 dense covered + 1 redstone + 1 glowstone'],
+['Quartz Fiber','X','6 glass + 3 quartz dust makes 3'],['ME Interface','M','4 iron + 2 glass + annihilation + formation core'],
+['Molecular Assembler','M','4 iron + 2 quartz glass + both cores + Industrial Machine Chassis (needs Grains of Infinity)'],
+['Certus Quartz Seed','M','1 sand + 1 certus dust makes 2. Grow by your growth accelerators'],
+['Blank Pattern','M','2 quartz glass + 3 glowstone + 1 certus + 3 iron'],
+['Advanced Card','M','2 diamond + 3 iron + 1 redstone + 1 calculation processor makes 2'],
+['Acceleration Card','M','1 advanced card + 1 fluix crystal'],
+['Oak Planks','M','1 oak log makes 4'],['Stick','M','2 planks makes 4'],
+['Leadstone Fluxduct','M','6 redstone + 2 lead + 1 glass makes 6'],['Hardened Fluxduct','M','3 leadstone + 3 redstone + 1 invar makes 3'],
+['Redstone Energy Fluxduct (empty)','M','2 electrum + 1 hardened glass makes 6. Filling needs a transposer'],
+['Itemduct, opaque','M','2 tin + 1 lead makes 6'],['Fluiduct, opaque','M','2 copper + 1 lead makes 6'],
+['Insulated Copper Cable','M','6 rubber + 3 copper makes 6. Existing pattern: turn substitute on'],
+['Networking Cable','M','4 stone + 1 redstone makes 6'],['Cobblestone Item Pipe','M','2 cobblestone + 1 glass makes 8'],
+['Iron Bars','M','6 iron makes 16'],['Torch','M','coal or charcoal + stick makes 4'],['Chest','M','8 planks. Existing pattern'],
+['Copper Cable (bare)','L','3 copper makes 6'],['Servo','L','2 nugget + glass + 2 iron + redstone makes 2'],['Filter','L','2 nugget + glass + 2 iron + paper makes 2'],
+['Retriever','L','2 nugget + glass + 2 iron + eye of ender makes 2'],['Wired Modem','L','8 stone + 1 redstone'],['Wired Modem, full block','L','1 wired modem'],
+['Hopper','L','5 iron + 1 chest. Existing pattern'],['Piston','L','Existing pattern: turn substitute on'],['Sticky Piston','L','slimeball + piston'],
+['Redstone Torch','L',''],['Repeater','L',''],['Comparator','L',''],['Crafting Table','L',''],['Glass Pane','L','6 glass makes 16'],
+['Iron Chest','L','8 iron + 1 chest'],['Tin Gear','L','4 tin + 1 iron'],['Iron Gear','L','5 iron'],['Machine Frame (Thermal)','L','4 iron + 4 glass + tin gear'],
+['ME P2P Tunnel','L','3 iron + engineering processor + 3 fluix'],['Storage Bus','L',''],['Import Bus','L',''],['Export Bus','L',''],
+['Energy Cell','L','4 certus + 4 fluix dust + 1 quartz glass'],['Dense Energy Cell','L','8 energy cells + 1 calculation processor'],['Energy Acceptor','L',''],
+['Crafting Unit','L','4 iron + 2 calculation + 1 logic + 2 glass cable'],['Co-Processing Unit','L','crafting unit + engineering processor'],
+['Cable Anchor','L','metal ingot + quartz knife makes 3'],['Nether Quartz Seed','L','sand + nether quartz dust makes 2'],
+['Conduit Binder Composite','L','5 gravel + 2 clay + 2 sand makes 8, then smelt'],['Dry Rubber','L','Existing pattern'],['Sugar Cane','L','Existing: 6 UU-matter makes 48'],
+['Paper','L','Existing pattern'],['BuildCraft Tank','L','Existing: RE-ENCODE as crafting, it is processing now'],
+["Memory Card", "M", "1 calculation processor + 2 iron + 2 gold + 1 redstone. Links every P2P. Needs processors"],
+["Wireless Connector (AE2 Stuff)", "M", "4 pure fluix + 2 engineering processor + 2 iron + 1 wireless receiver. Needs processors"],
+["4k Crafting Storage", "M", "4k component + crafting unit. For the small CPUs"],
+["4k Storage Component", "M", "4 redstone + 1 calculation processor + 3 1k component + 1 quartz glass"],
+["1k Storage Component", "M", "4 redstone + 4 certus + 1 logic processor"],
+["Crystal Growth Accelerator", "M", "4 iron + 2 glass cable + 2 quartz glass + 1 fluix block. Pure certus is the bottleneck"],
+["Basic Card", "M", "2 gold + 3 iron + 1 redstone + 1 calculation processor makes 2"],
+["ME Interface Terminal", "M", "illuminated panel + engineering processor + interface. Manage 384 interfaces"],
+["Wireless Modem", "M", "8 stone + 1 ender pearl. Turtles and depot"],
+["Pipe Sealant", "M", "1 cactus green or slimeball. Every BC fluid pipe needs one"],
+["Cobblestone Fluid Pipe", "M", "cobblestone item pipe + sealant. 270 placed"],
+["Stone Fluid Pipe", "M", "stone item pipe + sealant. 228 placed"],
+["Fluiduct", "M", "2 copper + 1 glass makes 6. 254 placed"],
+["Itemduct", "M", "2 tin + 1 hardened glass makes 6. 158 placed"],
+["Item Conduit", "M", "6 conduit binder + 3 pulsating iron nugget makes 8. Needs alloy smelter parts"],
+["Energy Conduit", "M", "6 conduit binder + 3 conductive iron makes 8. Needs alloy smelter parts"],
+["Electronic Circuit", "M", "6 copper cable + 2 redstone + 1 refined iron. Needs refined iron (0 in ME)"],
+["Machine Block (IC2)", "M", "8 refined iron. Needs refined iron (0 in ME)"],
+["ME Pattern Terminal", "L", "engineering processor + crafting terminal"],
+["1k Crafting Storage", "L", "crafting unit + 1k component"],
+["16k Crafting Storage", "L", "crafting unit + 16k component"],
+["64k Crafting Storage", "L", "crafting unit + 64k component. Big CPUs"],
+["16k Storage Component", "L", "4 glowstone + 1 calculation processor + 3 4k component + 1 quartz glass"],
+["64k Storage Component", "L", "4 glowstone + 1 calculation processor + 3 16k component + 1 quartz glass"],
+["ME Storage Housing", "L", "2 quartz glass + 3 redstone + 3 iron"],
+["1k Storage Cell", "L", "housing + 1k component"],
+["4k Storage Cell", "L", "housing + 4k component"],
+["16k Storage Cell", "L", "housing + 16k component"],
+["64k Storage Cell", "L", "housing + 64k component"],
+["ME Drive", "L", "4 iron + 2 engineering processor + 2 glass cable"],
+["ME Terminal", "L", "formation core + illuminated panel + logic processor + annihilation core"],
+["ME Crafting Terminal", "L", "ME terminal + crafting table + calculation processor"],
+["Capacity Card", "L", "certus + basic card"],
+["Crafting Card", "L", "crafting table + basic card. For auto-stock"],
+["Redstone Card", "L", "redstone torch + basic card"],
+["Fuzzy Card", "L", "advanced card + wool"],
+["Inverter Card", "L", "redstone torch + advanced card"],
+["Level Emitter", "L", "redstone torch + calculation processor"],
+["Toggle Bus", "L", "2 redstone + 2 glass cable + 1 lever"],
+["Annihilation Plane", "L", "3 fluix + 2 iron + annihilation core"],
+["Formation Plane", "L", "3 fluix + 2 iron + formation core"],
+["Fluid Storage Bus", "L", "sticky piston + fluid interface + piston + lapis"],
+["Fluid Import Bus", "L", "2 lapis + annihilation core + 2 iron + sticky piston"],
+["Fluid Export Bus", "L", "2 iron + formation core + 2 lapis + piston"],
+["Fluid Interface", "L", "4 iron + 2 blue dye + both cores"],
+["Wireless Access Point", "L", "wireless receiver + calculation processor + glass cable"],
+["Wireless Receiver", "L", "fluix pearl + 3 iron + quartz fiber"],
+["Charger", "L", "5 iron + 2 fluix"],
+["Inscriber", "L", "5 iron + 2 sticky piston + 1 fluix. A second processor line"],
+["Fluix Block", "L", "4 fluix crystal"],
+["Fluix Pearl", "L", "4 fluix dust + 4 fluix + 1 ender pearl"],
+["Block of Quartz", "L", "4 nether quartz"],
+["Stone Item Pipe", "L", "2 stone + 1 glass makes 8"],
+["Quartz Fluid Pipe", "L", "quartz item pipe + sealant. 48 placed"],
+["Quartz Item Pipe", "L", "2 quartz block + 1 glass makes 8"],
+["Wood Fluid Pipe", "L", "wood item pipe + sealant"],
+["Wood Item Pipe", "L", "2 planks + 1 glass makes 8"],
+["Gold Item Pipe", "L", "2 gold + 1 glass makes 8"],
+["Iron Fluid Pipe", "L", "iron item pipe + sealant"],
+["Iron Item Pipe", "L", "2 iron + 1 glass makes 8"],
+["Redstone Engine", "L", "3 planks + glass + 2 wood gear + piston. 49 placed"],
+["Hardened Fluiduct", "L", "2 invar + 1 hardened glass makes 6"],
+["Redstone Servo", "L", "2 redstone + 1 iron"],
+["Lead Gear", "L", "4 lead + 1 iron"],
+["Energy Cell Frame", "L", "4 iron + 4 glass + lead gear"],
+["Fluid Conduit", "L", "6 binder + 3 fused glass makes 8"],
+["Redstone Conduit", "L", "6 binder + 3 redstone alloy makes 8"],
+["Basic Item Filter (EnderIO)", "L", "4 paper + 1 hopper"],
+["Glass Fibre Cable", "L", "6 glass + 2 redstone + 1 diamond makes 4"],
+["Gold Cable", "L", "3 gold makes 12"],
+["Insulated Gold Cable", "L", "4 rubber + 1 gold makes 4"],
+["Advanced Circuit", "L", "4 redstone + 2 lapis + 2 glowstone + electronic circuit"],
+["RE-Battery", "L", "copper cable + 4 tin + 2 redstone"],
+["Computer", "L", "7 stone + redstone + glass pane"],
+["Disk Drive", "L", "7 stone + 2 redstone"],
+["Monitor", "L", "8 stone + glass pane"],
+["Transfer Pipe (XU2)", "L", "6 stone slab + 2 glass + redstone makes 64"],
+["Conveyor Belt", "L", "6 plastic + 2 iron + redstone makes 4"],
+["Glowstone", "L", "4 glowstone dust"],
+["Block of Redstone", "L", "9 redstone"],
+["Redstone Lamp", "L", "4 redstone + glowstone"],
+["Lever", "L", "stick + cobblestone"],
+["Track", "L", "6 iron + stick makes 16"],
+["Ladder", "L", "7 sticks makes 3"]];
+const ING=[
+["Silicon (raw)", "X", "1 sand", "SAG Mill", "EIO", 1],
+["Electrical Steel", "H", "1 iron + 1 coal dust + 1 silicon", "Alloy Smelter", "EIO", 1],
+["Energetic Alloy", "H", "1 redstone + 1 gold + 1 glowstone dust", "Alloy Smelter", "EIO", 1],
+["Vibrant Alloy", "H", "1 energetic alloy + 1 ender pearl. Only 74 ender pearls in ME", "Alloy Smelter", "EIO", 1],
+["Redstone Alloy", "M", "1 redstone + 1 silicon", "Alloy Smelter", "EIO", 0],
+["Conductive Iron", "M", "1 redstone + 1 iron", "Alloy Smelter", "EIO", 0],
+["Pulsating Iron", "H", "1 iron + 1 ender pearl. Only 74 ender pearls in ME", "Alloy Smelter", "EIO", 1],
+["Dark Steel", "H", "1 iron + 1 coal dust + 1 obsidian", "Alloy Smelter", "EIO", 1],
+["Soularium", "M", "1 soul sand + 1 gold", "Alloy Smelter", "EIO", 1],
+["End Steel", "X", "1 end stone + 1 dark steel + 1 obsidian. Only 20 end stone in ME", "Alloy Smelter", "EIO", 1],
+["Construction Alloy", "L", "1 iron + 2 of copper, tin, lead, silver, aluminium or nickel makes 3", "Alloy Smelter", "EIO", 0],
+["Fused Quartz", "H", "4 nether quartz", "Alloy Smelter", "EIO", 1],
+["Fused Glass", "L", "1 glass", "Alloy Smelter", "EIO", 0],
+["Pulsating Iron Nugget", "M", "1 pulsating iron makes 9", "", "EIO", 1],
+["Vibrant Alloy Nugget", "M", "1 vibrant alloy makes 9", "", "EIO", 1],
+["Energetic Alloy Nugget", "L", "1 energetic alloy makes 9", "", "EIO", 0],
+["Dark Steel Nugget", "L", "1 dark steel makes 9", "", "EIO", 0],
+["Pulsating Iron Block", "M", "9 pulsating iron. Cleanroom uses these", "", "EIO", 1],
+["Dark Steel Block", "M", "9 dark steel. Hyperalloy Foundry casing is 40 blocks", "", "EIO", 1],
+["End Steel Block", "M", "9 end steel. Star Forge has 25 spots for these", "", "EIO", 1],
+["Electrical Steel Block", "M", "9 electrical steel. Chemical Reactor casing is 20 blocks", "", "EIO", 1],
+["Grains of Infinity", "H", "fire on bedrock, or an Infinity Dust Block. No bedrock farm yet", "SAG Mill", "EIO", 1],
+["Conduit Binder Composite", "M", "5 gravel + 2 clay ball + 2 sand makes 8", "", "EIO", 0],
+["Conduit Binder", "M", "1 binder composite makes 2", "Furnace", "EIO", 0],
+["Simple Machine Chassis", "H", "4 iron bars + 4 iron + 1 grains of infinity", "", "EIO", 1],
+["Machine Dye", "H", "2 lapis dust + 4 nether quartz dust + 2 organic green dye + 1 organic black dye makes 6", "", "EIO", 1],
+["Industrial Machine Chassis", "X", "1 simple chassis + 1 machine dye. 1 per Molecular Assembler", "Alloy Smelter", "EIO", 1],
+["Soul Machine Dye", "L", "2 soularium dust + 4 nether quartz dust + 2 organic brown dye + 1 organic black dye makes 6", "", "EIO", 1],
+["Soul Chassis", "L", "1 simple chassis + 1 soul machine dye", "Alloy Smelter", "EIO", 1],
+["End Iron Bars", "L", "6 end steel makes 16", "", "EIO", 1],
+["End Steel Chassis", "L", "4 end iron bars + 4 end steel + 1 grains of infinity", "", "EIO", 1],
+["Enhanced Machine Dye", "L", "4 pulsating powder + 4 nether quartz dust + 1 organic black dye makes 4", "", "EIO", 0],
+["Organic Green Dye", "M", "2 green dye + 1 slimeball + 2 coal dust makes 2", "Alloy Smelter", "EIO", 1],
+["Organic Black Dye", "M", "6 coal dust + 1 slimeball makes 2", "Alloy Smelter", "EIO", 1],
+["Organic Brown Dye", "L", "2 brown dye + 1 slimeball + 2 coal dust makes 2", "Alloy Smelter", "EIO", 1],
+["Basic Capacitor", "H", "4 gold nugget + 2 grains of infinity + 1 copper", "", "EIO", 1],
+["Double-Layer Capacitor", "M", "2 energetic alloy + 2 basic capacitor + 1 coal dust", "", "EIO", 1],
+["Octadic Capacitor", "M", "2 integrated circuit + 2 vibrant alloy + 2 double-layer capacitor + 1 engineering processor. Needs the Cleanroom and processors", "", "EIO", 1],
+["Pulsating Crystal", "H", "8 pulsating iron nugget + 1 diamond", "", "EIO", 1],
+["Vibrant Crystal", "H", "8 vibrant alloy nugget + 1 emerald", "", "EIO", 1],
+["Ender Crystal", "L", "1 vibrant crystal + enderman soul vial. Needs filled soul vials", "Soul Binder", "EIO", 0],
+["Prescient Crystal", "L", "1 vibrant crystal + shulker soul vial. Needs filled soul vials", "Soul Binder", "EIO", 0],
+["Weather Crystal", "L", "2 pulsating crystal + 2 vibrant crystal + 1 ender crystal", "", "EIO", 0],
+["Z-Logic Controller", "L", "2 soularium + 1 zombie head + 2 silicon + 1 redstone. Zombie heads are a mob drop", "Slice'n'Splice", "EIO", 1],
+["Wood Gear", "L", "4 stick", "", "EIO", 0],
+["Stone Gear", "L", "4 cobblestone + 1 wood gear", "", "EIO", 0],
+["Infinity Bimetal Gear", "L", "4 iron nugget + 4 iron + 1 grains of infinity", "", "EIO", 0],
+["Energized Bimetal Gear", "L", "8 energetic alloy nugget + 1 infinity bimetal gear", "", "EIO", 0],
+["Vibrant Bimetal Gear", "L", "8 vibrant alloy nugget + 1 infinity bimetal gear", "", "EIO", 0],
+["Item Conduit", "M", "6 conduit binder + 3 pulsating iron nugget makes 8", "", "EIO", 0],
+["Fluid Conduit", "L", "6 conduit binder + 3 fused glass makes 8", "", "EIO", 0],
+["Pressurized Fluid Conduit", "M", "6 conduit binder + 3 fused quartz makes 8", "", "EIO", 0],
+["Ender Fluid Conduit", "L", "6 conduit binder + 2 vibrant alloy + 1 fused quartz makes 8", "", "EIO", 0],
+["Energy Conduit", "M", "6 conduit binder + 3 conductive iron makes 8", "", "EIO", 0],
+["Enhanced Energy Conduit", "L", "6 conduit binder + 3 energetic alloy makes 8", "", "EIO", 0],
+["Ender Energy Conduit", "L", "6 conduit binder + 3 vibrant alloy makes 8", "", "EIO", 0],
+["Redstone Conduit", "L", "6 conduit binder + 3 redstone alloy makes 8", "", "EIO", 0],
+["Bronze", "M", "3 copper + 1 tin makes 4. 1 tin ingot in ME, smelt the 198 dust", "Induction Smelter", "TE", 0],
+["Electrum", "H", "1 gold + 1 silver makes 2", "Induction Smelter", "TE", 1],
+["Invar", "H", "2 iron + 1 nickel makes 3", "Induction Smelter", "TE", 1],
+["Constantan", "M", "1 copper + 1 nickel makes 2. Cryogenic Liquefier casing needs 180", "Induction Smelter", "TE", 1],
+["Steel", "H", "1 iron + 1 coal coke", "Induction Smelter", "TE", 1],
+["Signalum", "M", "3 copper + 1 silver + 10 redstone makes 4", "Alloy Smelter", "TE", 1],
+["Signalum Dust", "L", "3 copper dust + 1 silver dust + 1 bucket destabilized redstone makes 4", "", "TE", 1],
+["Lumium", "M", "3 tin + 1 silver + 4 glowstone dust makes 4. 1 tin ingot in ME", "Alloy Smelter", "TE", 1],
+["Enderium Dust", "M", "3 lead dust + 1 platinum dust + 1 bucket resonant ender makes 4. Platinum: 32 ingots + 68 ore", "", "TE", 1],
+["Enderium", "X", "1 enderium dust + 1 sand. 1 for every 2 Hyperalloy", "Alloy Smelter", "TE", 1],
+["Destabilized Redstone (1,000 mB)", "M", "10 redstone", "Magma Crucible", "TE", 1],
+["Resonant Ender (1,000 mB)", "M", "4 ender pearl. Only 74 ender pearls in ME", "Magma Crucible", "TE", 1],
+["Energized Glowstone (1,000 mB)", "L", "4 glowstone dust", "Magma Crucible", "TE", 0],
+["Liquid Cryotheum (1,000 mB)", "X", "4 cryotheum dust", "Magma Crucible", "TE", 1],
+["Pyrotheum Dust", "M", "2 blaze powder + 1 redstone + 1 sulfur makes 2. 1 blaze powder in ME", "", "TE", 1],
+["Cryotheum Dust", "X", "2 blizz powder + 1 redstone + 1 snowball makes 2. 0 blizz powder, needs a Blizz farm", "", "TE", 1],
+["Aerotheum Dust", "L", "2 blitz powder + 1 redstone + 1 saltpeter makes 2. 0 blitz powder", "", "TE", 0],
+["Petrotheum Dust", "M", "2 basalz powder + 1 redstone + 1 obsidian dust makes 2. 0 basalz powder", "", "TE", 1],
+["Obsidian Dust", "M", "1 obsidian makes 4", "Pulverizer", "TE", 1],
+["Hardened Glass", "H", "1 lead + 4 obsidian dust makes 2. Plant walls and controllers use a lot", "Induction Smelter", "TE", 1],
+["Hardened Steel Glass", "M", "1 steel + 4 obsidian dust makes 2. Check the recipe in JEI", "Induction Smelter", "TE", 1],
+["Iron Plate", "M", "1 iron", "Compactor", "TE", 0],
+["Steel Plate", "H", "1 steel", "Compactor", "TE", 1],
+["Invar Plate", "M", "1 invar", "Compactor", "TE", 1],
+["Electrum Plate", "M", "1 electrum", "Compactor", "TE", 1],
+["Signalum Plate", "L", "1 signalum", "Compactor", "TE", 1],
+["Lead Plate", "L", "1 lead", "Compactor", "TE", 0],
+["Tin Gear", "H", "4 tin + 1 iron. 1 per Machine Frame", "", "TE", 1],
+["Copper Gear", "M", "4 copper + 1 iron", "", "TE", 0],
+["Iron Gear", "M", "4 iron + 1 iron nugget", "", "TE", 0],
+["Invar Gear", "M", "4 invar + 1 iron", "", "TE", 1],
+["Electrum Gear", "M", "4 electrum + 1 iron", "", "TE", 1],
+["Bronze Gear", "M", "4 bronze + 1 iron", "", "TE", 1],
+["Silver Gear", "L", "4 silver + 1 iron", "", "TE", 1],
+["Lumium Gear", "L", "4 lumium + 1 iron", "", "TE", 1],
+["Signalum Gear", "L", "4 signalum + 1 iron", "", "TE", 0],
+["Lead Gear", "L", "4 lead + 1 iron", "", "TE", 0],
+["Nickel Gear", "L", "4 nickel + 1 iron", "", "TE", 0],
+["Constantan Gear", "L", "4 constantan + 1 iron", "", "TE", 0],
+["Redstone Servo", "M", "2 redstone + 1 iron", "", "TE", 0],
+["Redstone Reception Coil", "H", "2 redstone + 1 gold. 2 per energy input hatch step", "", "TE", 1],
+["Redstone Transmission Coil", "M", "2 redstone + 1 silver", "", "TE", 1],
+["Redstone Conductance Coil", "L", "2 redstone + 1 electrum", "", "TE", 0],
+["Machine Frame (Thermal)", "H", "2 iron + 4 glass + 1 tin gear + 2 steel plate + 1 seared bricks. Every multiblock controller uses one", "", "TE", 1],
+["Device Frame", "L", "4 tin + 4 glass + 1 copper gear. Check the recipe in JEI", "", "TE", 0],
+["Hardened Upgrade Kit", "L", "4 invar + 1 bronze gear + 2 redstone", "", "TE", 1],
+["Reinforced Upgrade Kit", "L", "4 electrum + 1 silver gear + 2 hardened glass", "", "TE", 1],
+["Signalum Upgrade Kit", "L", "4 signalum + 1 electrum gear + 2 cryotheum dust", "", "TE", 1],
+["Resonant Upgrade Kit", "M", "2 iridium plate + 4 enderium + 1 lumium gear + 2 pyrotheum dust. The Star needs 3", "", "TE", 1],
+["Resonant Energy Cell", "L", "Energy Cell + hardened, reinforced, signalum and resonant kits. The Star needs 3; check the recipe in JEI", "", "TE", 1],
+["Certus Quartz Dust", "H", "1 certus quartz crystal", "Macerator", "AE2", 1],
+["Nether Quartz Dust", "H", "1 nether quartz", "Macerator", "AE2", 1],
+["Fluix Dust", "H", "1 fluix crystal", "Macerator", "AE2", 1],
+["Ender Dust", "L", "1 ender pearl. Only 74 ender pearls in ME", "Macerator", "AE2", 1],
+["Silicon (smelted)", "H", "1 nether quartz dust. The 815 raw silicon counts too", "Furnace", "AE2", 1],
+["Charged Certus Quartz", "H", "1 certus quartz crystal", "Charger", "AE2", 1],
+["Fluix Crystal", "X", "1 charged certus + 1 redstone + 1 nether quartz makes 2", "Water drop (formation plane)", "AE2", 1],
+["Certus Quartz Seed", "M", "1 sand + 1 certus quartz dust makes 2", "", "AE2", 1],
+["Nether Quartz Seed", "L", "1 sand + 1 nether quartz dust makes 2", "", "AE2", 0],
+["Fluix Seed", "M", "1 sand + 1 fluix dust makes 2", "", "AE2", 1],
+["Pure Certus Quartz", "H", "1 certus seed", "Growth water", "AE2", 1],
+["Pure Nether Quartz", "L", "1 nether seed", "Growth water", "AE2", 0],
+["Pure Fluix", "H", "1 fluix seed", "Growth water", "AE2", 1],
+["Printed Silicon", "X", "1 silicon", "Inscriber", "AE2", 1],
+["Printed Logic Circuit", "X", "1 gold", "Inscriber", "AE2", 1],
+["Printed Calculation Circuit", "X", "1 pure certus quartz", "Inscriber", "AE2", 1],
+["Printed Engineering Circuit", "X", "1 diamond", "Inscriber", "AE2", 1],
+["Logic Processor", "X", "1 printed logic + 1 redstone + 1 printed silicon", "Inscriber", "AE2", 1],
+["Calculation Processor", "X", "1 printed calculation + 1 redstone + 1 printed silicon", "Inscriber", "AE2", 1],
+["Engineering Processor", "X", "1 printed engineering + 1 redstone + 1 printed silicon", "Inscriber", "AE2", 1],
+["Quartz Glass", "X", "5 certus quartz dust + 4 glass makes 4", "", "AE2", 1],
+["Vibrant Quartz Glass", "L", "1 quartz glass + 2 glowstone dust. Check the recipe in JEI", "", "AE2", 0],
+["Annihilation Core", "X", "1 nether quartz + 1 fluix dust + 1 logic processor makes 2", "", "AE2", 1],
+["Formation Core", "X", "1 certus quartz + 1 fluix dust + 1 logic processor makes 2", "", "AE2", 1],
+["1k Storage Component", "M", "4 redstone + 4 certus quartz + 1 logic processor", "", "AE2", 1],
+["4k Storage Component", "M", "4 redstone + 3 1k component + 1 calculation processor + 1 quartz glass", "", "AE2", 1],
+["16k Storage Component", "M", "4 glowstone dust + 3 4k component + 1 calculation processor + 1 quartz glass", "", "AE2", 1],
+["64k Storage Component", "M", "4 glowstone dust + 3 16k component + 1 calculation processor + 1 quartz glass", "", "AE2", 1],
+["ME Storage Housing", "M", "2 quartz glass + 3 redstone + 3 iron", "", "AE2", 1],
+["64k Storage Cell", "L", "1 housing + 1 64k component. Centre of the Logic fragment", "", "AE2", 1],
+["Crafting Unit", "M", "4 iron + 2 calculation processor + 2 glass cable + 1 logic processor", "", "AE2", 0],
+["Basic Card", "M", "2 gold + 3 iron + 1 redstone + 1 calculation processor makes 2", "", "AE2", 0],
+["Advanced Card", "M", "2 diamond + 3 iron + 1 redstone + 1 calculation processor makes 2", "", "AE2", 0],
+["Quartz Fiber", "X", "6 glass + 3 certus quartz dust makes 3", "", "AE2", 0],
+["Smooth Sky Stone", "L", "1 sky stone", "Furnace", "AE2", 1],
+["Sky Stone Brick", "L", "4 smooth sky stone makes 4. Check the recipe in JEI", "", "AE2", 0],
+["Sky Stone Small Brick", "L", "4 sky stone brick makes 4. Check the recipe in JEI", "", "AE2", 0],
+["Matter Ball", "L", "256 of any item", "Matter Condenser", "AE2", 0],
+["Singularity", "L", "256,000 items", "Matter Condenser", "AE2", 1],
+["Wireless Receiver", "L", "1 fluix pearl + 3 iron + 1 quartz fiber", "", "AE2", 0],
+["Fluix Pearl", "L", "4 fluix dust + 4 fluix crystal + 1 ender pearl", "", "AE2", 0]];
+const STARM=[["ins", "Inscribers", "Every processor", "6 inscribers and 4 presses", 60, "233-236,61,322; 232,61,323; 232,62,325", []], ["alloy", "Alloy Smelters", "Machine chassis, end steel, dark steel, vibrant and pulsating alloys, enderium", "4 Simple Alloy Smelters. A full Alloy Smelter is faster", 80, "287,63-65,297; 288,64,299", []], ["te", "Thermal line", "Steel, invar, electrum, constantan, hardened glass, plates, cryotheum", "3 Induction Smelters, 4 Pulverizers, 3 Compactors, 3 Magma Crucibles, 1 Fluid Transposer", 420, "x279-291, y63-65, z288-299", []], ["react", "Extreme Reactors reactor", "Ludicrite, blutonium, cyanite, graphite", "Already built, no ME link", 0, "218,69,284", []], ["diss", "Alchemistry Dissolver", "Tungsten, osmium, iridium, platinum, phosphorus", "1 Chemical Dissolver", 0, "", ["te"]], ["ec", "Extended Crafting tables", "5x5 for the Laser Drill and Fusion Core, 7x7 for shards and controllers", "Basic, Advanced and Elite tables", 0, "", ["ins", "te"]], ["cell", "Electrolytic Cell", "Hydrogen, oxygen, chlorine, sodium hydroxide", "Controller, 20 lead blocks. Hatches: Reinforced energy in, Normal fluid in, 3 Normal fluid out", 2000, "", ["ins", "alloy", "te"]], ["air", "Air Separation Plant", "Nitrogen, oxygen, argon, helium", "Controller, 24 aluminium blocks, up to 7 fused quartz and 2 reinforced stone. Hatches: Big energy in, 4 Normal fluid out", 4000, "", ["ins", "alloy", "te"]], ["tower", "Distillation Tower", "Methane, ethylene for plastic sheets, helium", "Controller, 36 steel blocks, up to 19 hardened glass. Hatches: Reinforced energy in, Normal fluid in, 4 Normal fluid out. Needs oil", 2000, "", ["ins", "alloy", "te"]], ["chem", "Chemical Reactor, build 2", "Acids, ammonia, polyethylene, trichlorosilane", "Each: controller, 20 electrical steel blocks. One for fluids (Reinforced energy, 3 Reinforced fluid in, 1 out), one for items", 3000, "", ["cell", "air"]], ["leach", "Ore Leacher", "Platinum and iridium. Hyperalloy needs iridium every run", "Controller, 20 seared bricks, 3 steel hardened glass. Hatches: Big energy in, Normal fluid in, Small item in and out", 3000, "", ["chem"]], ["found", "Hyperalloy Foundry", "Hyperalloy, used in almost everything at the top", "Controller, 40 dark steel blocks (360 dark steel), up to 23 hardened glass. Hatches: Reinforced energy in, Small fluid in, Normal item in, Small item out", 2000, "", ["alloy", "te", "diss", "leach"]], ["liq", "Cryogenic Liquefier", "Liquid helium and superconducting wire", "Controller, 20 constantan blocks (180 ingots). Hatches: Big energy in, Normal fluid in and out, Small item in and out", 6000, "", ["air", "tower", "found"]], ["clean", "Cleanroom", "Doped wafers, chips, Integrated Circuits", "Controller, 40 aluminium blocks, up to 23 fused quartz. Hatches: Big energy in, 2 Normal fluid in, Normal item in, Small item out", 4000, "", ["air", "chem", "diss"]], ["comb", "Combination crafting", "Quantum Circuits", "Crafting Core and 15 pedestals. Only takes 500 RF/t, so each circuit is slow", 500, "", ["ins", "clean", "found"]], ["dml", "Deep Mob Learning chamber", "Pristine matter for Living Matrix and the Chaos fragment", "Simulation Chamber, Loot Fabricator, data models for Wither, dragon and one cheap mob", 256, "", ["ins", "alloy"]], ["bio", "Bio-Reactor", "Living Matrix", "Controller, 20 livingwood planks, 3 managlass, mana input, and a Botania pool giving 20,000 mana a run", 1000, "", ["dml", "chem"]], ["mix", "Cryogenic Mixer", "Stabilised Coolant", "Controller, 20 graphite blocks, 3 hardened glass. Hatches: Reinforced energy in, 2 Normal fluid in, Normal fluid out, Small item in", 1000, "", ["liq", "react"]], ["space", "Galacticraft rockets and Astro Miner", "Desh, heavy-duty plates, titanium, moon items", "Tier 2 and 3 rockets, NASA Workbench, compressor, circuit fabricator", 0, "", ["ins", "te"]], ["bench", "Star Bench (9x9 table)", "The Tekxit Star and the Ultimate Singularity", "4 Quantum Circuits, 2 Elite tables, ultimate catalyst and component, black iron slate", 0, "", ["ec", "comb"]], ["line", "Assembly Line", "Stellar Circuits and all nine Star Fragments", "Controller, 8 draconium blocks, 36 steel blocks, up to 15 hardened glass. Hatches: Huge energy in, Big item in, Small item out", 10000, "", ["found", "comb", "liq"]], ["extreme", "Extreme Crafting Table", "Infinity Catalysts and Infinity Ingots", "20 crystal matrix ingots, 4 Hyperalloy, 4 Elite tables, 4 double compressed crafting tables", 0, "", ["ec", "found"]], ["neut", "Neutron Collectors, as many as you can", "Neutronium", "Each: 21 iron blocks, 10 quartz blocks, 20 redstone blocks, 7 crystal matrix ingots. About 8 hours per ingot per collector", 0, "", ["extreme"]], ["cond", "4 Matter Condensers", "Parts of the Neutronium Compressor, and singularities", "4 Matter Condensers", 0, "", ["ins"]], ["comp", "Neutronium Compressor", "The singularities in every catalyst", "12 iron blocks, 12 neutronium ingots, 1 neutronium block, 4 Hyperalloy, 6 crystal matrix, 4 Matter Condensers", 0, "", ["neut", "cond", "found", "ec"]], ["fusion", "Draconic Fusion Crafting", "Awakened and Chaotic Cores", "Fusion Crafting Core (5x5 table) and injectors", 0, "", ["ec", "comb"]], ["launch", "Launch Station", "16 Ultimate Ingots from one Mk9 miner launch", "5 by 3 by 5 multiblock. Hatches: Ludicrous energy in, Ludicrous fluid in. One launch takes 9,000 mB cryogenic rocket fuel", 100000, "", ["liq", "space", "line", "bench", "fusion"]], ["forge", "Star Forge", "The Star Core, 1 billion RF over 8 minutes", "Controller, 8 neutronium blocks, 60 draconium blocks, up to 50 quartz glass, 25 enderium blocks, 25 end steel blocks. Hatches: Ludicrous energy in, Ludicrous fluid in, Big item in, Small item out", 100000, "", ["line", "fusion", "comp", "mix", "bio", "space", "bench"]]];
+const MACH={"Alloy Smelter": [4, "287,63-65,297 and 288,64,299", "Set the output side to push into the interface"], "Induction Smelter": [3, "290,64,299 and 291,64,295-296", "Turn on auto-output toward the interface"], "Pulverizer": [4, "286,63-65,288 and 289,65,298", "Turn on auto-output toward the interface"], "Compactor": [3, "281,63-65,297", "Turn on auto-output toward the interface"], "Magma Crucible": [3, "279,63-65,295", "Fluid out through a fluiduct to a Fluid Interface"], "SAG Mill": [1, "289,63,297", "Set the output side to push into the interface"], "Slice'n'Splice": [1, "288,63,297", "Set the output side to push into the interface"], "Soul Binder": [1, "289,64,297", "Set the output side to push into the interface"], "Inscriber": [6, "233-236,61,322 (presses), 232,61,323 (processors), 232,62,325 (empty)", "Import bus on each. For processors: printed circuit in the top, printed silicon in the bottom, redstone in a side, so use filtered ducts"], "Charger": [1, "233,62,329", "Import bus on the charger"], "Growth water": [4, "236-238,62,332-334 (growth accelerators)", "Collector with a filter for finished crystals, so growing seeds stay in"], "Water drop (formation plane)": [0, "none seen", "Collector with a filter for fluix crystals only"], "Macerator": [3, "245,64,339-340 and 258,64,285", "Ejector upgrade, or an import bus"], "Furnace": [1, "276,63,370", "Import bus or hopper under it"], "Matter Condenser": [0, "none placed", "Import bus on the condenser"], "Cleanroom": [0, "Not built yet", "Import Bus on its output bus. It takes one kind of lens at a time, so give each chip its own Cleanroom or swap lenses between batches"], "Hyperalloy Foundry": [0, "Not built yet", "Import Bus on its output bus"], "Cryogenic Liquefier": [0, "Not built yet", "Import Bus on its output bus, and a Fluid Import Bus on its output hatch"], "Cryogenic Mixer": [0, "Not built yet", "Fluid Import Bus on its output hatch"], "Bio-Reactor": [0, "Not built yet", "Import Bus on its output bus. Mana comes from spreaders, not ME"], "Assembly Line": [0, "Not built yet", "Import Bus on its output bus"], "Neutronium Compressor": [0, "Not built yet", "Import Bus under it. Blocking mode must be on, because it takes one kind of block at a time"], "Elite Package Crafter": [0, "Not built yet", "PackagedAuto packages instead of normal patterns: a Packager and an Unpackager feed it"], "Extreme Package Crafter": [0, "Not built yet", "PackagedAuto packages instead of normal patterns: a Packager and an Unpackager feed it"]};
+// One Star's totals: need = a + b * catalysts (5 ingots x catalysts per ingot), m = extra for building the machines. Read from the live recipes.
+const NEED=[
+['Metal and gem blocks for the singularities'],
+['Block of Redstone',0,500,84,1753,'9 redstone, Compactor or assembler',1],['Block of Iron',0,400,96,7265,'Ore washers, then smelt, then 9 to a block',1],['Block of Copper',0,400,0,10480,'Same as iron',1],['Block of Tin',0,400,0,5755,'Same as iron',1],['Block of Nickel',0,400,0,523,'Same as iron',1],['Block of Lead',0,300,0,2236,'Same as iron',1],['Block of Silver',0,300,0,1357,'Same as iron',1],['Block of Diamond',0,300,0,585,'9 diamonds',1],['Block of Gold',0,200,0,2119,'Smelt your gold dust, then 9 to a block',1],['Lapis Block',0,200,6,3967,'9 lapis',1],['Block of Quartz',0,200,40,334,'4 nether quartz',1],['Block of Emerald',0,200,0,78,'9 emeralds',1],['Fluxed Electrum Block',0,100,0,0,'Electrum + destabilized redstone',1],['Block of Platinum',0,80,0,19,'Ore Leacher, Mk6 and Mk7 miners',1],['Block of Iridium',0,80,0,22,'Ore Leacher, Mk6 and Mk7 miners',1],
+['Top of the tree'],
+['Ultimate Ingot',16,0,0,0,'One Mk9 micro miner launch gives 16'],['Infinity Ingot',5,0,0,0,'Extreme table'],['Infinity Catalyst',0,1,0,0,'Extreme table'],['Endest Pearl',0,1,0,0,'Extreme table'],['Ultimate Stew',0,1,0,0,'Extreme table, a long list of foods'],['Cosmic Meatballs',0,1,0,0,'Extreme table, a long list of meats'],['Crystal Matrix Ingot',50,1,54,0,'4 diamond lattice + 2 nether star'],['Neutronium Ingot',141,5,101,0,'81 Piles of Neutrons'],['Hyperalloy',130,4,55,0,'Hyperalloy Foundry, 2 a run'],['Quantum Circuit',42,1,21,0,'Combination crafting'],['Dimensional Shard',24,1,8,0,'Elite table, 2 a craft'],['Living Matrix',9,1,4,0,'Bio-Reactor'],['Stellar Circuit',13,0,4,0,'Assembly Line'],['Crystaltine Ingot',54,2,24,0,'Elite table'],
+['Circuits and chips'],
+['Processor Chip',136,2,58,0,'Cleanroom'],['Integrated Circuit',84,2,42,0,'Cleanroom, 2 a run'],['Doped Wafer',179,3,80,0,'Cleanroom, 2 a run'],['IC2 Advanced Circuit',126,3,63,0,'Assembler'],['Vibrant Crystal',84,2,42,0,'Assembler'],['Advanced Wafer (IC2)',84,2,42,0,'Assembler'],['Polyethylene Sheet',210,5,105,0,'Chemical Reactor'],
+['Raw materials'],
+['Pile of Neutrons',11421,415,8181,0,'Neutron Collectors, just by waiting'],['Nether Star',138,3+8/9,122.6,0,'Wither, Mk6 and higher miners, Deep Mob Learning'],['Diamond',1432,41,1284,5268,'Ore, miners'],['Tungsten',276,8,112,0,'Chemical Dissolver, miners'],['Enderium Ingot',69,2,28,0,'Induction Smelter'],['End Steel Ingot',65,2,28,1,'Alloy Smelter'],['Desh Ingot',65,2,28,0,'Mars'],['Manyullyn Ingot',65,2,28,0,"Tinkers' smeltery"],['Iridium Ingot',65,2,28,0,'Ore Leacher'],['Pristine Matter, any kind',36,4,16,0,'Deep Mob Learning chamber'],['Ender Pearl',0,32,0,74,'Endermen, Deep Mob Learning'],['End Stone',0,24,0,20,'The End'],['Draconium Block',0,0,60,0,'Star Forge structure'],
+['Fluids and mana'],
+['Helium, mB',30000,0,4000,0,'Air Separation Plant, Distillation Tower'],['Stabilised Coolant, mB',17000,0,0,0,'Cryogenic Mixer'],['Trichlorosilane, mB',89500,1500,40000,0,'Chemical Reactor'],['Mana',180000,20000,80000,0,'Botania pools']];
+// what the Mk9 miner launch adds: second fragment set, Omnium, miners Mk1 to Mk9
+const BV={'Pile of Neutrons':4698,'Neutronium Ingot':58,'Diamond':512,'Nether Star':48,'Hyperalloy':152,'Quantum Circuit':49,'Living Matrix':9,'Dimensional Shard':31,'Stellar Circuit':18,'Crystaltine Ingot':64,'Processor Chip':170,'Integrated Circuit':102,'Doped Wafer':222,'IC2 Advanced Circuit':153,'Vibrant Crystal':98,'Advanced Wafer (IC2)':98,'Polyethylene Sheet':247,'Tungsten':320,'Enderium Ingot':80,'End Steel Ingot':76,'Desh Ingot':76,'Manyullyn Ingot':76,'Iridium Ingot':76,'Pristine Matter, any kind':36,'Helium, mB':20000,'Stabilised Coolant, mB':1000,'Trichlorosilane, mB':111000,'Mana':180000};
+const NK=Object.fromEntries(NEED.filter(r=>r.length>1).map(r=>[r[0],r]));
+// [stage, name, use, recipe, machine ('' = assembler, 'hand:...' = not a pattern), runs: [a,b,m,out]]
+const lat=[200,5,216,1],STAGE=['Raw intermediates','First Star parts','Chips and Star components','Shards and Quantum Circuits','Singularities, Stellar Circuits and mid miners','Catalysts and the first Star Fragments','Infinity Ingots and Omnium','Mk9 launch, second fragments and Star Core','The Star'];
+const nk=(k,out)=>[NK[k][1],NK[k][2],NK[k][3],out||1,BV[k]||0];
+const SING=[['Redstone','Block of Redstone'],['Iron','Block of Iron'],['Copper','Block of Copper'],['Tin','Block of Tin'],['Nickel','Block of Nickel'],['Lead','Block of Lead'],['Silver','Block of Silver'],['Diamond','Block of Diamond'],['Gold','Block of Gold'],['Lapis','Lapis Block'],['Quartz','Block of Quartz'],['Emerald','Block of Emerald'],['Fluxed','Fluxed Electrum Block'],['Platinum','Block of Platinum'],['Iridium','Block of Iridium']];
+const SP=[
+[1,'Record Fragment','L','1 music disc makes 8','',[0,1,0,8]],
+[1,'Diamond Lattice','H','5 diamond','',lat],
+[1,'Neutron Nugget','H','9 Piles of Neutrons','',[1269,46,909,1,522]],
+[1,'Neutronium Ingot','M','9 neutron nugget','',nk('Neutronium Ingot')],
+[2,'Crystal Matrix Ingot','M','4 diamond lattice + 2 nether star','',nk('Crystal Matrix Ingot')],
+[2,'Resonant Upgrade Kit','L','2 iridium plate + 4 enderium + 1 lumium gear + 2 pyrotheum','',[1,0,2,1,1]],
+[2,'Doped Wafer','H','1 raw silicon + 2 phosphorus + 1,000 mB trichlorosilane + 100 mB nitrogen makes 2','Cleanroom',nk('Doped Wafer',2)],
+[2,'Hyperalloy','H','1 each of enderium, end steel, desh, manyullyn, iridium + 4 tungsten + 250 mB cryotheum makes 2','Hyperalloy Foundry',nk('Hyperalloy',2)],
+[2,'Liquid Helium','M','1,000 mB helium makes 1,000 mB','Cryogenic Liquefier',[30,0,4,1,20]],
+[2,"Micro Miner Mk1",'L',"4 heavy-duty plating + 1 basic wafer + 2 compressed steel + 1 diamond pickaxe + 1 rocket engine. Check the Galacticraft parts in JEI","",[0,0,0,1,1]],
+[3,'Processor Chip','H','1 doped wafer, with its lens in the Cleanroom','Cleanroom',nk('Processor Chip')],
+[3,'Logic Chip','M','1 doped wafer, with its lens in the Cleanroom, makes 2','Cleanroom',[42,1,21,2,51]],
+[3,'Memory Chip','M','1 doped wafer, with its lens in the Cleanroom, makes 2','Cleanroom',[42,1,21,2,51]],
+[3,'Integrated Circuit','H','1 logic chip + 1 memory chip + 1 IC2 advanced circuit + 1 polyethylene + 1 pulsating crystal + 100 mB nitrogen makes 2','Cleanroom',nk('Integrated Circuit',2)],
+[3,'Superconducting Wire','M','1 Hyperalloy + 1,000 mB liquid helium makes 8','Cryogenic Liquefier',[13,0,4,1,19]],
+[3,'Living Matrix','M','1 terrasteel + 4 pristine matter + 1 breakfast + 1 ammonium nitrate + 1,000 mB water + 20,000 mana','Bio-Reactor',nk('Living Matrix')],
+[3,'Crystaltine Ingot','M','8 diamond + 10 lapis + 4 nether star nugget + 4 iron + 2 gold','Elite Package Crafter',nk('Crystaltine Ingot')],
+[3,'Stabilised Coolant','M','1,000 mB cryotheum + 1,000 mB liquid helium + 2 cyanite + 1 draconium dust makes 1,000 mB','Cryogenic Mixer',[17,0,0,1,1]],
+[3,"Micro Miner Mk2",'L',"4 compressed desh + 4 IC2 advanced circuit + 1 Tier 2 heavy-duty plate + 1 Mk1. Check the plate in JEI","",[0,0,0,1,1]],
+[3,"Micro Miner Mk3",'L',"4 compressed titanium + 4 Integrated Circuit + 1 heavy-duty plate + 1 Mk2","",[0,0,0,1,1]],
+[4,'Quantum Circuit','H','1 engineering processor + 2 IC2 advanced circuit + 2 advanced wafer + 2 vibrant crystal + 1 Hyperalloy + 2 Integrated Circuit + 2 processor chip + 4 polyethylene, 500,000 RF','hand:Crafting Core and pedestals',nk('Quantum Circuit')],
+[4,'Dimensional Shard','M','12 obsidian + 20 dimension items + 4 crystaltine + 4 Hyperalloy + 1 ender eye + 1 world thread makes 2','Elite Package Crafter',nk('Dimensional Shard',2)],
+[4,'Draconic Energy Storage Core','L','24 draconium + 2 lapotron crystal + 4 wyvern energy core + 4 Hyperalloy + 1 wyvern core + 2 resonant energy cell','hand:Elite table',[1,0,0,1,1]],
+[4,"Micro Miner Mk4",'L',"4 Hyperalloy + 4 Quantum Circuit + 1 heavy rocket engine + 1 Mk3","",[0,0,0,1,1]],
+...SING.map(([n,k])=>[5,n+' Singularity','M',NK[k][2]+' x '+k,'Neutronium Compressor',[0,1,0,1]]),
+[5,'Endest Pearl','M','24 end stone + 32 ender pearl + 4 neutronium + 1 nether star','Extreme Package Crafter',[0,1,0,1]],
+[5,'Stellar Circuit','M','2 Quantum Circuit + 1 shard + 1 nether star + 1 neutronium + 8 superconducting wire + 4 processor chip','Assembly Line',nk('Stellar Circuit')],
+[5,"Micro Miner Mk5",'L',"4 Dimensional Shard + 4 Living Matrix + 1 Quantum Circuit + 1 Mk4","",[0,0,0,1,1]],
+[5,"Micro Miner Mk6",'L',"4 neutronium + 3 Stellar Circuit + 1 Dimensional Shard + 1 Mk5","",[0,0,0,1,1]],
+[5,"Micro Miner Mk7",'L',"4 superconducting wire + 3 Stellar Circuit + 1 Dimensional Shard + 1 Mk6","",[0,0,0,1,1]],
+[6,'Infinity Catalyst','M','The 15 singularities + 13 other parts','Extreme Package Crafter',[0,1,0,1]],
+[6,"Micro Miner Mk8",'L',"4 Stellar Circuit + 1 Living Matrix + 2 Dimensional Shard + 1 Awakened Core + 1 Mk7","",[0,0,0,1,1]],
+[6,'First set of 9 Star Fragments','M','Each has its own recipe. Put the boss and dimension items in by hand. This set goes into the Omnium','hand:Assembly Line',[0,0,0,1,9]],
+[7,'Infinity Ingot','M','24 neutronium + 10 crystal matrix + the Infinity Catalysts','Extreme Package Crafter',[5,0,0,1]],
+[7,"Omnium Ingot",'L',"32 neutronium + the 9 Star Fragments + 4 Stellar Circuit makes 4. The Mk9 takes 2","hand:Star Bench",[0,0,0,1,1]],
+[8,"Micro Miner Mk9",'L',"2 Omnium + 3 Stellar Circuit + 1 Chaotic Core + 2 superconducting wire + 1 Mk8","",[0,0,0,1,1]],
+[8,"Mk9 launch",'L',"1 Mk9 + 9,000 mB cryogenic rocket fuel, 110 million RF, gives 16 Ultimate Ingots","hand:Launch Station",[0,0,0,1,1]],
+[8,'Second set of 9 Star Fragments','M','The same 9 recipes again. This set goes into the Star Core','hand:Assembly Line',[9,0,0,1]],
+[8,'Star Core','L','9 Star Fragments + 1 Infinity Ingot + 4 Stellar Circuit + 16,000 mB coolant, 1 billion RF','hand:Star Forge',[1,0,0,1,0]],
+[9,'Tekxit Star','L','Star Core + 16 Ultimate Ingot + 4 Infinity Ingot + 4 neutronium + 9 Hyperalloy + 8 Stellar Circuit + 8 Quantum Circuit + 6 shard + 5 Living Matrix + 4 crystaltine','hand:Star Bench',[1,0,0,1]]];
+{const have=new Map(P.map(r=>[r[0].toLowerCase(),r]));
+ for(const r of [...ING,...SP.filter(x=>!x[4].startsWith('hand:')).map(x=>[x[1],x[2],x[3],x[4],'STAR',1])]){const o=have.get(r[0].toLowerCase());if(!o){P.push(r);have.set(r[0].toLowerCase(),r)}else{if(r[1]==='X')o[1]='X';o[2]=r[2];o[3]=r[3];o[4]=r[4];o[5]=r[5]}}}
+const DEF_P=P.map((r,i)=>({id:'q'+i,n:r[0],u:r[1],note:r[2],c:null,...(r[3]?{k:r[3]}:{}),...(r[4]?{m:r[4]}:{}),...(r[5]?{star:1}:{})}));
+const COST={
+ card:{diamond:1,iron:1.5,redstone:1,pureCertus:.5,silicon:.5,fluix:1},
+ asm:{iron:9.5,glass:2,certus:.5,fluixDust:1,gold:1,silicon:1,redstone:1,grains:1,dye:1},
+ iface:{iron:4,glass:2,certus:.5,fluixDust:1,gold:1,silicon:1,redstone:1},
+ coproc:{iron:4,pureCertus:2,silicon:4,redstone:4,gold:1,diamond:1,glass:1,fluix:1},
+ st1:{iron:4,pureCertus:2,silicon:4,redstone:8,gold:2,certus:4,glass:1,fluix:1},
+ st4:{iron:4,pureCertus:3,silicon:7,redstone:23,gold:4,certus:12,glass:2,fluix:1},
+ st16:{iron:4,pureCertus:7,silicon:17,redstone:59,gold:10,certus:36,glowstone:4,glass:4,fluix:1},
+ st64:{iron:4,pureCertus:15,silicon:43,redstone:187,gold:28,certus:108,glowstone:16,glass:14,fluix:1},
+ blank:{glass:2,glowstone:3,certus:1,iron:3}};
+const NAMES={pureCertus:'Pure Certus Quartz',grains:'Grains of Infinity',fluixDust:'Fluix dust',silicon:'Silicon (raw silicon counts)',diamond:'Diamond',iron:'Iron ingot',redstone:'Redstone',fluix:'Fluix crystal (incl. pure)',glass:'Glass',certus:'Certus quartz crystal',gold:'Gold ingot',dye:'Industrial Dye Blend',glowstone:'Glowstone dust'};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let st={s:clone(DEF_S),p:clone(DEF_P),next:DEF_P.length};
+const hist=[];let sel=null;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'k':n>=100?Math.round(n).toLocaleString():(Math.round(n*10)/10).toLocaleString();
+const jobRate=c=>(c+1)*20/3;
+const SL=['gap','towers','floors','xcopies','copies','mcopies','bigN','bigCo','smN','smCo','autoJobs','handJobs','days'];
+const SEGS=[['modeSeg','mode',String],['expSeg','exp',Number],['bigStSeg','bigSt',Number],['smStSeg','smSt',Number]];
+
+function push(){hist.push(JSON.stringify(st));if(hist.length>60)hist.shift();$('undo').disabled=false}
+function copiesOf(p){return p.c!=null?p.c:p.u==='X'?st.s.xcopies:p.u==='H'?st.s.copies:p.u==='M'?st.s.mcopies:1}
+
+const craftP=()=>st.p.filter(p=>!p.k),procP=()=>st.p.filter(p=>p.k);
+function layout(){
+ const s=st.s,slots=9*(1+s.exp),m=s.mode;
+ const apl=m==='f'?3:2;
+ const ifs=[];
+ for(let t=0;t<s.towers;t++)for(let f=0;f<s.floors;f++)['N','E','S','W'].forEach(d=>ifs.push({t,f,d,lane:m==='o'?(f%2===1||s.floors===1):d==='N'||d==='S',pats:[]}));
+ const over=[],hasHigh=new Set(),hyper=new Set(),byId=Object.fromEntries(st.p.map(p=>[p.id,p]));
+ const seen=new Set(),inTower=(pid,t)=>seen.has(pid+'|'+t),nHi=Array(s.towers).fill(0);
+ const best=(l,c)=>{let m=l[0];for(let i=1;i<l.length;i++)if(c(l[i],m)<0)m=l[i];return m};
+ const cnt=t=>nHi[t];
+ const cp=craftP(),highs=[...cp.filter(p=>p.u==='X'),...cp.filter(p=>p.u==='H')];
+ const maxC=Math.max(0,...highs.map(copiesOf));
+ for(let k=0;k<maxC;k++)for(const p of highs){if(k>=copiesOf(p))continue;
+  const cand=ifs.filter(x=>x.lane&&!hasHigh.has(x));
+  if(!cand.length){over.push(p.n);continue}
+  const x=best(cand,(a,b)=>(inTower(p.id,a.t)-inTower(p.id,b.t))||(cnt(a.t)-cnt(b.t))||(a.f-b.f)||(a.t-b.t));
+  x.pats.push(p.id);seen.add(p.id+'|'+x.t);nHi[x.t]++;hasHigh.add(x);if(p.u==='X')hyper.add(x)}
+ const fill=(list,pref)=>{for(const p of list)for(let k=0;k<copiesOf(p);k++){
+  const cand=ifs.filter(x=>x.pats.length<slots&&!x.pats.includes(p.id));
+  if(!cand.length){over.push(p.n);continue}
+  const x=best(cand,(a,b)=>(pref(a)-pref(b))||(a.pats.length-b.pats.length)||(inTower(p.id,a.t)-inTower(p.id,b.t))||(a.f-b.f)||(a.t-b.t));
+  x.pats.push(p.id);seen.add(p.id+'|'+x.t)}};
+ fill(cp.filter(p=>p.u==='M'),x=>x.lane&&!hasHigh.has(x)?0:hasHigh.has(x)?1:2);
+ fill(cp.filter(p=>p.u==='L'),x=>hasHigh.has(x)?0:x.lane?2:1);
+ const ends=f=>m==='f'?(f===0?1:0)+(f===s.floors-1?1:0):0;
+ for(const x of ifs)x.a=m==='o'?(x.f>0?2:1):apl+ends(x.f);
+ const asmTower=s.floors*(m==='f'?8:4)+(m==='f'?8:0);
+ const sumA=list=>list.reduce((a,x)=>a+x.a,0);
+ return {hyperN:hyper.size,ifs,over,slots,apl,asmTower,asmAll:asmTower*s.towers,highCopies:hasHigh.size,highs,highA:sumA([...hasHigh])};
+}
+
+function filterPt(){const q=$('find').value.trim().toLowerCase();let n=0;
+ const by=Object.fromEntries(st.p.map(p=>[p.id,(p.n+' '+(p.note||'')+' '+(p.k||'assembler')+' '+({EIO:'ender io enderio eio',TE:'thermal expansion te',AE2:'ae2',STAR:'tekxit star part'}[p.m]||p.m||'')+(p.star?' star ★':'')).toLowerCase()]));
+ for(const tr of $('pt').tBodies[0].rows){const ok=!q||(by[tr.dataset.id]||'').includes(q);tr.hidden=!ok;n+=ok}
+ $('findN').textContent=q?n+' of '+st.p.length+' patterns':st.p.length+' patterns'}
+function drawStar(){const d=st.s.done||{},ok=m=>m[6].every(x=>d[x]),nm=Object.fromEntries(STARM.map(m=>[m[0],m[1]]));
+ const next=STARM.filter(m=>!d[m[0]]&&ok(m)),n=STARM.filter(m=>d[m[0]]).length;
+ $('starNext').innerHTML=`<b class="big">${n} of ${STARM.length} machines built</b><p class="note" style="margin:6px 0 0">${next.length?'Ready to build now: '+next.map(m=>esc(m[1].split(',')[0])).join(', ')+'.':'Everything is built. Make the fragments, the Star Core and the Star.'}</p>`;
+ $('starT').tBodies[0].innerHTML=STARM.map((m,i)=>{const on=!!d[m[0]],rd=!on&&ok(m),miss=m[6].filter(x=>!d[x]).map(x=>nm[x].split(',')[0]);
+  return `<tr class="${on?'dn':rd?'rd':''}"><td><input type="checkbox" class="tick" id="d_${m[0]}" data-d="${m[0]}" ${on?'checked':''} aria-label="${esc(m[1])} is built"></td><td><b>${i+1}. ${esc(m[1])}</b><br><span class="note">${m[5]?'Placed at '+esc(m[5]):on?'Built':rd?'<span class="ok">Ready to build</span>':'After: '+esc(miss.join(', '))}</span></td><td>${esc(m[2])}</td><td>${esc(m[3])}</td><td class="n">${m[4]?m[4].toLocaleString():''}</td></tr>`}).join('')}
+const big=n=>Math.ceil(n).toLocaleString();
+function drawNeed(){const s=st.s,c=55,mm=s.mach?1:0,k9=s.mk9?1:0,q=r=>r[1]+r[2]*c+r[3]*mm+(BV[r[0]]||0)*k9;
+ $('needM').checked=!!s.mach;$('needS').checked=!!s.only;$('needK').checked=!!s.mk9;
+ let rows='',head='',blocks=0,got=0;
+ for(const r of NEED){if(r.length===1){head=`<tr class="g"><td colspan="6" data-l="">${esc(r[0])}</td></tr>`;continue}
+  const n=Math.ceil(q(r)-1e-6),h=r[4],sh=Math.max(0,n-h),pd=sh/s.days;if(r[6]){blocks+=n;got+=Math.min(n,h)}
+  if(!n||(s.only&&!sh))continue;
+  rows+=head+`<tr><td><b>${esc(r[0])}</b></td><td class="n">${big(n)}</td><td class="n">${big(h)}</td><td class="n ${sh?'bad':'ok'}">${big(sh)}</td><td class="n">${!sh?'':pd<.1?'one-off':pd<10?(Math.round(pd*10)/10).toLocaleString():big(pd)}</td><td>${esc(r[5])}</td></tr>`;head=''}
+ $('needT').tBodies[0].innerHTML=rows;
+ const piles=q(NK['Pile of Neutrons']),nc=Math.max(1,Math.ceil(piles*7111/20/86400/s.days)),stars=q(NK['Nether Star']),pb=(blocks-got)/s.days;
+ $('needRec').innerHTML=`<b class="big">To finish in ${s.days} days: ${big(Math.round(pb/10)*10)} metal and gem blocks a day</b><p class="note" style="margin:6px 0 0">That is about ${big(pb*9/1440)} ingots or gems a minute, day and night. You also need ${nc} Neutron Collector${nc===1?'':'s'} and ${(Math.round(stars/s.days*10)/10).toLocaleString()} nether stars a day. In all it's 55 Infinity Catalysts and about ${(Math.round(blocks/1000)*1000).toLocaleString()} blocks, and your ME holds ${Math.round(got/blocks*100)}% of those.</p>`;
+ let g=0,t='';for(const x of SP){const [a,b,m,o,k=0]=x[5],n=a+b*c+m*mm+k*k9,hand=x[4].startsWith('hand:');if(!n)continue;
+  if(x[0]!==g){g=x[0];t+=`<tr class="g"><td colspan="4" data-l="">Stage ${g}: ${esc(STAGE[g-1])}</td></tr>`}
+  t+=`<tr><td><b>${esc(x[1])}</b></td><td>${esc(x[3])}</td><td>${hand?esc(x[4].slice(5))+' <span class="mut">by hand</span>':esc(x[4]||'Assembler')}</td><td class="n">${big(n/o)}</td></tr>`}
+ $('stageT').tBodies[0].innerHTML=t}
+function gapInfo(){
+ const s=st.s,ext=s.mode==='f'?2:1,need=2*ext+2,free=s.gap-2*ext-1,ok=s.gap>=need;
+ return {ext,need,free,ok,
+  head:ok?free+' free block'+(free===1?'':'s')+' between towers.':free<0?(free===-1?'Neighbouring towers would share outer assemblers.':'Neighbouring towers overlap.'):'Neighbouring towers touch.',
+  fix:ok?'They stay separate.':'Space them '+need+' blocks apart'+(s.mode==='f'?', or leave the outer faces open and keep 4.':'.')};
+}
+function drawWiring(){
+ const s=st.s,G=gapInfo(),c=10,cells={};
+ const put=(x,z,k)=>{const q=x+','+z;cells[q]=cells[q]&&cells[q]!==k?'x':(cells[q]===k&&k==='a'?'x':k)};
+ for(const o of [0,s.gap]){put(o,0,'t');
+  for(const [x,z] of [[1,0],[-1,0],[0,1],[0,-1]]){put(o+x,z,'i');if(s.mode==='f')put(o+2*x,2*z,'a')}
+  if(s.mode!=='o')for(const x of [-1,1])for(const z of [-1,1])put(o+x,z,'a')}
+ const x0=-G.ext,w=s.gap+2*G.ext+1,hh=2*G.ext+1;
+ let g='';
+ for(let x=x0;x<x0+w;x++)for(let z=-G.ext;z<=G.ext;z++){const k=cells[x+','+z];
+  g+=`<rect x="${(x-x0)*c+.6}" y="${(z+G.ext)*c+.6}" width="${c-1.2}" height="${c-1.2}" rx="1.4" fill="${k==='x'?'var(--warn)':k?'var(--w-'+k+')':'none'}" stroke="${k?'none':'var(--line)'}" stroke-width=".5"/>`}
+ $('gapMap').innerHTML=`<svg viewBox="0 0 ${w*c} ${hh*c}" role="img" aria-label="${esc(G.head)}">${g}</svg>`;
+ $('gapMsg').innerHTML=`<span class="${G.ok?'ok':'bad'}">${esc(G.head)}</span> ${esc(G.fix)}`+(s.mode==='o'?' <span class="mut">Assemblers sit above each interface in this layout.</span>':'');
+ const B=(x,y,k,t='')=>`<rect x="${x*c+.6}" y="${y*c+.6}" width="${c-1.2}" height="${c-1.2}" rx="1.4" fill="var(--w-${k})"/>`+(t?`<text x="${x*c+c/2}" y="${y*c+c/2+1.8}" text-anchor="middle" style="fill:var(--bg)">${t}</text>`:'');
+ $('anchorMap').innerHTML=`<svg viewBox="0 0 74 50" role="img" aria-label="The tunnel cable runs over the top assembler with a cable anchor between them, then ends in a tunnel output above the trunk">`+
+  B(0,1,'c')+B(1,1,'c')+B(2,1,'c')+B(3,1,'c')+B(2,2,'a')+B(4,2,'a')+B(3,2,'t')+B(3,3,'t')+B(3,4,'t')+B(2,3,'i')+B(4,3,'i')+B(2,4,'a')+B(4,4,'a')+
+  `<rect x="21" y="18.9" width="8" height="2.2" rx=".6" fill="var(--ink)"/><rect x="31.4" y="18.7" width="7.2" height="2.4" rx=".6" fill="var(--w-i)"/>`+
+  `<text x="0" y="7">tunnel cable, y58</text><text x="1" y="27">anchor</text><path d="M18.5 24.6 L23 21.6" stroke="var(--ink)" stroke-width=".7"/><text x="52" y="20">tunnel</text><text x="52" y="26">output</text><path d="M51 19.6 L39.6 19.9" stroke="var(--ink)" stroke-width=".7"/></svg>`;
+}
+
+function cpuInfo(){
+ const s=st.s,bigRate=jobRate(s.bigCo),smRate=jobRate(s.smCo);
+ return {bigRate,smRate,total:s.bigN*bigRate+s.smN*smRate,blocks:s.bigN*(s.bigCo+1)+s.smN*(s.smCo+1)};
+}
+
+function tierData(L,C){
+ const s=st.s;
+ const asmOf=Object.fromEntries(L.highs.map(p=>[p.id,L.ifs.filter(x=>x.pats.includes(p.id)).reduce((a,x)=>a+x.a,0)]));
+ const fastOf=(k,p)=>Math.min(asmOf[p.id],k==='low'?1:k==='med'?4:copiesOf(p));
+ const sumF=k=>Math.min(L.asmAll,L.highs.reduce((a,p)=>a+fastOf(k,p),0));
+ const defs=[
+  ['low','Low','1 fast assembler for each hyper and high-use pattern',sumF('low')],
+  ['med','Medium','4 fast assemblers for each hyper and high-use pattern',sumF('med')],
+  ['high','High','1 fast assembler on every copy of them',sumF('high')],
+  ['over','Overkill','Every assembler in every tower',L.asmAll]];
+ const bigJob=s.bigN?C.bigRate:C.smRate;
+ return defs.map(([k,name,what,a5])=>{
+  const cards=a5*5;
+  const perPat=L.highs.map(p=>{
+   const asm=asmOf[p.id],fast=fastOf(k,p);
+   const raw=fast*RATE[5]+(asm-fast)*RATE[0];
+   return {n:p.n,raw,got:Math.min(raw,bigJob),asm}});
+  const theo=a5*RATE[5]+(L.asmAll-a5)*RATE[0];
+  const real=Math.min(theo,C.total);
+  const peakAEt=(a5*RATE[5]*AEC[5]+(L.asmAll-a5)*RATE[0]*AEC[0])/20;
+  const realAEt=peakAEt*(theo?real/theo:0);
+  const best=Math.max(0,...perPat.map(x=>x.raw));
+  const needCo=Math.max(0,Math.min(63,Math.ceil(best*3/20)-1));
+  return {k,name,what,a5,cards,perPat,theo,real,peakAEt,realAEt,needCo,bigJob}});
+}
+
+function cpuRec(T){
+ const s=st.s,cur=T.find(x=>x.k===s.tier)||T[1];
+ const co=Math.min(63,Math.max(15,cur.needCo));
+ const bigN=Math.max(1,Math.min(12,Math.round(cur.a5*RATE[5]/jobRate(co)/1.5)));
+ const smN=Math.max(2,s.autoJobs+s.handJobs);
+ return {co,bigN,smN,cur};
+}
+
+function render(){
+ const s=st.s,L=layout(),C=cpuInfo(),T=tierData(L,C),R=cpuRec(T),cur=R.cur;
+ for(const k of SL){$(k).value=s[k];$(k+'O').textContent=s[k]}
+ for(const [id,k,f] of SEGS)for(const b of $(id).children)b.setAttribute('aria-pressed',String(f(b.dataset.v)===s[k]));
+ const placed=L.ifs.reduce((a,x)=>a+x.pats.length,0),rf=s.rfPerAe,ifIdle=4**s.exp;
+ const idleAE=s.mainIdle+L.ifs.length*ifIdle+s.towers*4+C.blocks;
+ const peakRF=(cur.realAEt+idleAE)*rf;
+ $('kp').innerHTML=[
+  [L.ifs.length,'interfaces, '+L.asmAll+' assemblers'],
+  [placed,'patterns in '+(L.ifs.length*L.slots).toLocaleString()+' slots, '+Math.round(placed/(L.ifs.length*L.slots)*100)+'% full'+(L.over.length?', '+L.over.length+' did not fit':''),L.over.length],
+  [s.bigN+' + '+s.smN,'big + small CPUs'],
+  [cur.cards,cur.name.toLowerCase()+' tier cards'],
+  [fmt(cur.real),'crafts/s at most'],
+  [fmt(idleAE*rf),'RF/t idle'],
+  [fmt(peakRF),'RF/t peak',peakRF>s.intake]
+ ].map(([b,t,w])=>`<div class="${w?'w':''}"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+ const G=gapInfo();
+ $('status').innerHTML=[...(G.ok?[]:[G.head+' '+G.fix]),'Nothing can craft yet. The controller cube is finished and powered (3:19 AM save), but no tower is linked. Each one needs its tunnel cable, a Cable Anchor over its top assembler, then a Memory Card link.','The crafting CPU column touches no cable and sits in the turtle drop. It can move to x225-226, y71-72, z311-312 (2 high, the same 8 blocks), clear of turtle lanes.'].map(t=>`<div>${esc(t)}</div>`).join('');
+ const byId=Object.fromEntries(st.p.map(p=>[p.id,p]));
+ $('towersGrid').innerHTML=Array.from({length:s.towers},(_,t)=>{
+  const mine=L.ifs.filter(x=>x.t===t),n=mine.reduce((a,x)=>a+x.pats.length,0);
+  let rows='';
+  for(let f=s.floors-1;f>=0;f--)rows+=`<div class="fl"><i>F${f+1}</i>`+['N','E','S','W'].map(d=>{const x=mine.find(y=>y.f===f&&y.d===d);
+    return `<div class="if${x.lane?' ln':''}" title="${esc('Tower '+(t+1)+', floor '+(f+1)+', '+d+' side: '+x.pats.length+' of '+L.slots)}">`+x.pats.map(id=>{const p=byId[id];return `<button class="chip ${p.u}${sel===id?' sel':''}" data-id="${id}" aria-label="${esc(p.n)}"></button>`}).join('')+'</div>'}).join('')+'</div>';
+  return `<div class="tw"><h3>Tower ${t+1}<span>${n} patterns</span></h3><div class="fl"><i></i><i>N</i><i>E</i><i>S</i><i>W</i></div>${rows}</div>`}).join('');
+ if(sel&&byId[sel]){const p=byId[sel],where=L.ifs.filter(x=>x.pats.includes(sel));
+  $('focus').innerHTML=`<b>${esc(p.n)}</b>: ${where.length} cop${where.length===1?'y':'ies'}, in `+where.map(x=>'tower '+(x.t+1)+' floor '+(x.f+1)+' '+x.d).map(esc).join(', ')}
+ else $('focus').textContent='Tap a square to see that pattern and every copy of it.';
+ $('cpuRec').innerHTML=`<b class="big">For the ${esc(cur.name.toLowerCase())} tier: ${R.bigN} big CPU${R.bigN>1?'s':''} with ${R.co} co-processors and 64k storage, plus ${R.smN} small CPUs with 1 co-processor and 4k storage.</b><p class="note" style="margin:6px 0 0">A big order usually runs several patterns at once (cable, then covered, then smart), so each big CPU gets at least 15 co-processors.${R.bigN>1?' More big CPUs let big orders run side by side and keep all the towers busy.':''} Small CPUs: one for each thing that keeps stock by itself, plus your own quick requests.</p>`;
+ const rack=[{nm:'Today: your line CPU',co:7,st:64}];
+ for(let i=0;i<s.bigN;i++)rack.push({nm:'Big CPU '+(i+1),co:s.bigCo,st:s.bigSt});
+ for(let i=0;i<Math.min(s.smN,12);i++)rack.push({nm:'Small CPU '+(i+1),co:s.smCo,st:s.smSt});
+ $('cpuRack').innerHTML=rack.map(c=>`<div class="cpu"><span class="nm">${esc(c.nm)}</span><span class="blk"><i class="s" title="${STK[c.st]} storage"></i>${'<i class="c"></i>'.repeat(c.co)}<i class="g"></i></span><span class="sp">${STK[c.st]}, ${c.co} co-proc, ${fmt(jobRate(c.co))} crafts/s</span></div>`).join('')+(s.smN>12?`<p class="note">and ${s.smN-12} more small CPUs</p>`:'');
+ $('cpuTips').innerHTML=[
+  'Your line CPU (64k + 7 co-processors) is fine as a shape: AE2 counts the blocks, not how they are arranged, so a column, a slab or a cube of the same blocks is equally fast. Its only problems are that it touches no cable and sits in the turtle drop.',
+  'Each CPU must be a solid box made only of crafting blocks, with at least one storage block, touching an ME cable or device.',
+  'Keep at least one non-crafting block between CPUs. Crafting blocks that touch join into one CPU, or into none if the shape stops being a solid box.',
+  `A big CPU with ${s.bigCo} co-processors hands out ${fmt(C.bigRate)} crafts a second. Past what its assemblers can take, more co-processors do nothing.`,
+  'How AE2 picks: a job you start on Automatic takes the free CPU with the most co-processors. A job from automation (crafting cards, level emitters, the turtles\' craft requests) takes the free CPU with the fewest co-processors that is big enough. So small CPUs soak up the automation and your big orders go to the big CPUs. A CPU too small for a job is never picked, and one job never splits across CPUs.',
+  'Job sizes: 64 glass cable with its quartz fiber steps is about 340 bytes. A 4k CPU holds about 700 cables or 10 interfaces from raw; a 64k holds about 11,000 cables or a whole tower\'s 32 interfaces from raw. The craft confirm screen shows the exact bytes.',
+  'Largest CPU: 16 by 16 by 16 blocks.',
+  `Your rack draws ${C.blocks} AE/t idle, 1 AE/t per crafting block. A small CPU (1 co-processor + 4k) costs 5 Pure Certus, so your 16 make only 3 until the certus seed farm runs.`
+ ].map(t=>`<li>${esc(t)}</li>`).join('');
+ $('tiers').innerHTML=T.map(x=>`<button class="tier" data-k="${x.k}" aria-pressed="${x.k===s.tier}"><b>${x.name}</b><b class="big">${x.cards} cards</b><span class="mut">${esc(x.what)}</span><ul><li>${x.a5} assemblers at 5 cards</li><li>${fmt(Math.min(x.theo,C.total))} crafts/s with your CPUs (${fmt(x.theo)} if they kept up)</li><li>${Math.ceil(x.cards/2)} Pure Certus for the cards (you have ${s.stock.pureCertus})</li><li>${x.needCo>s.bigCo?'<span class="bad">':'<span class="ok">'}${x.needCo} co-processors per big CPU to keep up</span></li><li>Crafting adds up to ${fmt(x.realAEt*rf)} RF/t</li></ul></button>`).join('');
+ const mx=Math.max(1,...cur.perPat.map(x=>x.raw),cur.bigJob);
+ $('speed').innerHTML=cur.perPat.length?cur.perPat.map(x=>`<div class="bar"><span class="l">${esc(x.n)} (${x.asm} assemblers)</span><span class="t"><i style="width:${x.got/mx*100}%"></i><s style="left:${cur.bigJob/mx*100}%"></s></span><span class="n">${fmt(x.got)}/s${x.raw>x.got+.01?' (CPU)':''}</span></div>`).join(''):'<p class="mut">No high-use patterns yet.</p>';
+ $('cardsTbl').tBodies[0].innerHTML=RATE.map((r,i)=>`<tr><td class="n">${i}</td><td class="n">${TICKS[i]}</td><td class="n">${fmt(r)}</td><td class="n">${AEC[i]}</td></tr>`).join('');
+ $('t1cards').textContent='Low (30 cards), one assembler per lane: 232,53,326; 232,53,328; 230,54,327; 233,53,327; 232,57,326; 232,57,328. Medium (110 cards): all 22 lane assemblers; leave 231,57,327 and 233,57,327 at 0.';
+ const pw=[['Idle, everything',idleAE*rf],['Peak, '+cur.name.toLowerCase()+' tier with your CPUs',peakRF],['Peak if every assembler ran flat out',(cur.peakAEt+idleAE)*rf],['One fluxduct into your ME carries',s.intake]];
+ const pm=Math.max(...pw.map(x=>x[1]),1);
+ $('powerBars').innerHTML=pw.map(([l,v])=>`<div class="bar"><span class="l">${esc(l)}</span><span class="t"><i style="width:${v/pm*100}%"></i></span><span class="n">${fmt(v)} RF/t</span></div>`).join('');
+ const burst=(peakRF-s.intake)/rf,buf=s.baseBuf+s.towers*s.cellCap;
+ $('powerNote').textContent=`Everything joined by the P2P links is one network, so your existing energy acceptor powers all the towers and every dense cell is one shared buffer: ${fmt(buf)} AE with ${s.towers} tower cells. `+(burst>0?`At this peak the buffer lasts about ${fmt(buf/burst/20)} s of nonstop crafting. To run it all day, feed ${Math.ceil(peakRF/s.intake)} acceptors on the main network.`:`Your one feed covers this peak; the cells smooth it out.`)+(s.exp?` Each interface with ${s.exp} expansion card${s.exp>1?'s':''} draws ${ifIdle} AE/t idle.`:'');
+ const newIf=Math.max(0,L.ifs.length-31),newAsm=Math.max(0,L.asmAll-24),blanks=Math.max(0,placed-15);
+ const stores=[...Array(s.bigN).fill(s.bigSt),...Array(s.smN).fill(s.smSt)],i64=stores.indexOf(64);if(i64>=0)stores.splice(i64,1);
+ const build=[['Acceleration Card',cur.cards,'card'],['ME Interface',newIf,'iface'],['Molecular Assembler',newAsm,'asm'],['Blank Pattern',blanks,'blank'],['Co-Processing Unit',Math.max(0,s.bigN*s.bigCo+s.smN*s.smCo-7),'coproc']];
+ for(const k of[1,4,16,64]){const n=stores.filter(x=>x===k).length;if(n)build.push([STK[k]+' Crafting Storage',n,'st'+k])}
+ const need={};for(const [,n,k] of build)for(const [r,a] of Object.entries(COST[k]))need[r]=(need[r]||0)+a*n;
+ const have=r=>r==='iron'?s.stock.iron+s.stock.ironDust:r==='gold'?s.stock.gold+(s.stock.goldDust||0):s.stock[r]??0;
+ $('partsTbl').tBodies[0].innerHTML=Object.keys(NAMES).filter(r=>need[r]).map(r=>{const a=Math.ceil(need[r]),h=have(r);return `<tr><td>${esc(NAMES[r])}${r==='iron'||r==='gold'?' (incl. dust to smelt)':''}</td><td class="n">${fmt(a)}</td><td class="n">${fmt(h)}</td><td class="n ${a>h?'bad':'ok'}">${a>h?fmt(a-h):'0'}</td></tr>`}).join('');
+ $('buildTbl').tBodies[0].innerHTML=build.filter(b=>b[1]>0).map(([n,a])=>`<tr><td>${esc(n)}</td><td class="n">${fmt(a)}</td></tr>`).join('')+`<tr><td>Calculation processors (1 Pure Certus each)</td><td class="n">${fmt(Math.ceil(need.pureCertus||0))}</td></tr>`;
+ const ptKey=JSON.stringify([st.p,s.copies,s.xcopies,s.mcopies]);
+ if(ptKey!==render.pt)$('pt').tBodies[0].innerHTML=st.p.map(p=>`<tr data-id="${p.id}"><td><input type="text" id="n_${p.id}" value="${esc(p.n)}" aria-label="Pattern name"></td><td><select id="u_${p.id}" aria-label="Use">${['X','H','M','L'].map(u=>`<option value="${u}"${u===p.u?' selected':''}>${{X:'Hyper',H:'High',M:'Medium',L:'Low'}[u]}</option>`).join('')}</select></td><td class="n">${p.k?'<span class="mut">machine</span>':`<input type="number" min="0" max="64" id="c_${p.id}" value="${copiesOf(p)}" aria-label="Copies">`}</td><td class="r"><input type="text" id="o_${p.id}" value="${esc(p.note||'')}" aria-label="Recipe and notes"></td><td>${esc(p.k||'Assembler')}${p.m?` <span class="mut">${esc({EIO:'Ender IO',TE:'Thermal',AE2:'AE2',STAR:'Star part'}[p.m]||p.m)}</span>`:''}${p.star?' ★':''}</td><td><button data-del="${p.id}" aria-label="Remove ${esc(p.n)}">Remove</button></td></tr>`).join('');
+ const A=[['mainIdle','Main network idle today, AE/t'],['cellCap','Dense energy cell, AE'],['baseBuf','Buffer you already have, AE'],['rfPerAe','RF per AE'],['intake','RF/t one fluxduct feed carries']];
+ const K={pureCertus:'Pure Certus',grains:'Grains of Infinity',silicon:'silicon',blanks:'blank patterns',cards:'acceleration cards',iron:'iron ingots',ironDust:'pulverized iron',gold:'gold ingots',goldDust:'pulverized gold',diamond:'diamonds',fluix:'fluix crystals',fluixDust:'fluix dust',certus:'certus crystals',glass:'glass',glowstone:'glowstone dust',dye:'Industrial Dye Blend',redstone:'redstone'};
+ $('asm').innerHTML=A.map(([k,l])=>`<label>${esc(l)}<input type="number" step="any" id="a_${k}" value="${s[k]}"></label>`).join('')+Object.entries(K).map(([k,l])=>`<label>In ME: ${esc(l)}<input type="number" min="0" id="k_${k}" value="${s.stock[k]??0}"></label>`).join('')+
+  '<p class="note" style="grid-column:1/-1">From AE2\'s code and your config: interface idle is 4 to the power of its expansion cards (1, 4, 16, 64 AE/t). Assemblers and cables draw nothing idle, each P2P end about 2 AE/t, each crafting block 1 AE/t, each controller block 3 AE/t. A 5-card assembler uses 250 AE/t while it works. 1 AE = 2 RF.</p>';
+ const canAsm=24+(s.stock.grains||0),wantAsm=L.asmAll,laneA=L.highCopies;
+ const hy=craftP().filter(p=>p.u==='X').length;
+ $('wave').innerHTML=`<b>${hy} hyper important patterns, ${s.xcopies} cop${s.xcopies===1?'y':'ies'} each${s.xcopies===s.towers?' (one per tower)':''}, every copy on its own assembler lane.</b> `+(canAsm>=wantAsm?`You have Grains of Infinity for all ${wantAsm} assemblers.`:`All ${wantAsm} assemblers need more Grains of Infinity than you have. You can run ${canAsm} now, so `+(canAsm>=laneA?`put one on each of the ${laneA} hyper and high lanes first and the other ${canAsm-laneA} on medium lanes.`:`start with the hyper lanes; ${laneA-canAsm} busy lanes would wait.`));
+ render.pt=ptKey;
+ const by={};for(const p of procP())(by[p.k]??=[]).push(p);
+ $('mt').tBodies[0].innerHTML=Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([k,l])=>`<tr><td><b>${esc(k)}</b></td><td class="n">${l.length}</td><td class="n">${Math.ceil(l.length/9)}</td><td>${MACH[k]?(MACH[k][0]?`${MACH[k][0]} at `:'')+esc(MACH[k][1]):''}</td><td>${esc(MACH[k]?.[2]||'')}</td><td>${l.map(p=>(p.star?'★ ':'')+esc(p.n)).join(', ')}</td></tr>`).join('');
+ drawStar();drawNeed();drawWiring();filterPt();
+ render.L=L;
+}
+
+let saveT,db=null;
+function changed(){render();try{localStorage.setItem('towerPlanner2',JSON.stringify(st))}catch(e){}
+ clearTimeout(saveT);saveT=setTimeout(saveDb,800)}
+async function saveDb(){if(!db)return;try{await db.doc('plan/current').set({json:JSON.stringify(st),at:Date.now()});$('saveMsg').textContent='Saved. Claude can read your plan.'}catch(e){$('saveMsg').textContent='Could not save online; kept in this browser.'}}
+function setS(k,v){push();st.s[k]=v;changed()}
+for(const k of SL){$(k).addEventListener('input',e=>{st.s[k]=+e.target.value;changed()});$(k).addEventListener('pointerdown',push);$(k).addEventListener('keydown',push)}
+for(const [id,k,f] of SEGS)$(id).addEventListener('click',e=>{const v=e.target.dataset.v;if(v!=null)setS(k,f(v))});
+$('tiers').addEventListener('click',e=>{const b=e.target.closest('.tier');if(b)setS('tier',b.dataset.k)});
+$('towersGrid').addEventListener('click',e=>{const id=e.target.dataset.id;if(id){sel=sel===id?null:id;render()}});
+$('useRec').addEventListener('click',()=>{const R=cpuRec(tierData(layout(),cpuInfo()));push();Object.assign(st.s,{bigN:R.bigN,bigCo:R.co,bigSt:64,smN:R.smN,smCo:1,smSt:4});changed()});
+$('find').addEventListener('input',filterPt);
+$('starT').addEventListener('change',e=>{const k=e.target.dataset.d;if(!k)return;push();st.s.done={...(st.s.done||{})};if(e.target.checked)st.s.done[k]=1;else delete st.s.done[k];changed();$('d_'+k)?.focus()});
+$('needM').addEventListener('change',e=>setS('mach',e.target.checked?1:0));$('needK').addEventListener('change',e=>setS('mk9',e.target.checked?1:0));$('needS').addEventListener('change',e=>setS('only',e.target.checked?1:0));
+$('undo').disabled=true;
+$('undo').addEventListener('click',()=>{const h=hist.pop();if(h){st=JSON.parse(h);changed()}$('undo').disabled=!hist.length});
+$('reset').addEventListener('click',()=>{push();st={s:clone(DEF_S),p:clone(DEF_P),next:DEF_P.length};changed()});
+$('copy').addEventListener('click',async()=>{const L=render.L,byId=Object.fromEntries(st.p.map(p=>[p.id,p]));
+ const txt=Array.from({length:st.s.towers},(_,t)=>'Tower '+(t+1)+'\n'+L.ifs.filter(x=>x.t===t&&x.pats.length).map(x=>'  F'+(x.f+1)+' '+x.d+': '+x.pats.map(id=>byId[id].n+(byId[id].u==='X'?' [HYPER]':byId[id].u==='H'?' [HIGH]':'')).join(', ')).join('\n')).join('\n');
+ try{await navigator.clipboard.writeText(txt);$('saveMsg').textContent='Plan copied.'}catch(e){$('saveMsg').textContent='Copy was blocked here.'}});
+$('add').addEventListener('click',()=>{const n=$('newName').value.trim();if(!n)return;push();st.p.push({id:'p'+(st.next++),n,u:$('newUse').value,note:'',c:null});$('newName').value='';changed()});
+$('pt').addEventListener('change',e=>{const tr=e.target.closest('tr');if(!tr)return;const p=st.p.find(x=>x.id===tr.dataset.id);if(!p)return;push();
+ const k=e.target.id[0];if(k==='n')p.n=e.target.value;else if(k==='u'){p.u=e.target.value;p.c=null}else if(k==='c')p.c=Math.max(0,+e.target.value||0);else if(k==='o')p.note=e.target.value;changed()});
+$('pt').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;push();st.p=st.p.filter(x=>x.id!==id);if(sel===id)sel=null;changed()});
+$('asm').addEventListener('change',e=>{const id=e.target.id,v=+e.target.value;if(!isFinite(v))return;push();if(id.startsWith('a_'))st.s[id.slice(2)]=v;else if(id.startsWith('k_'))st.s.stock[id.slice(2)]=v;changed()});
+const OLD={'Quartz Fiber':'M','Glass Cable':'H','Covered Cable':'H','Smart Cable':'H','Quartz Glass':'H','Formation Core':'H','Annihilation Core':'H'},OLDSTOCK={pureCertus:16,silicon:2010,iron:454,ironDust:9764,gold:3451,fluix:1173};
+function start(d){
+ if(d&&d.s)st=d;
+ else{try{const x=JSON.parse(localStorage.getItem('towerPlanner2')||'null');if(x&&x.s)st=x}catch(e){}}
+ const old=st.s.ver||1;
+ st.s=Object.assign(clone(DEF_S),st.s);
+ if(old<VER){ // bring a plan saved by an older page up to date without touching the owner's own changes
+  const have=new Map(st.p.map(p=>[p.n.toLowerCase(),p]));
+  for(const d of DEF_P){const p=have.get(d.n.toLowerCase());
+   if(!p)st.p.push({...clone(d),id:'q'+(st.next++)});
+   else{const od=OLD[d.n];if(d.u==='X'&&(!od||p.u===od))p.u='X';if(d.k)p.k=d.k;if(d.m)p.m=d.m;if(d.star)p.star=1;if(!p.note)p.note=d.note}}
+  for(const [k,v] of Object.entries(OLDSTOCK))if(st.s.stock&&st.s.stock[k]===v)st.s.stock[k]=DEF_S.stock[k];if(st.s.stock&&st.s.stock.goldDust==null)st.s.stock.goldDust=DEF_S.stock.goldDust;
+  st.s.ver=VER}
+st.s.stock=Object.assign(clone(DEF_S.stock),st.s.stock);
+ render();
+}
+window.claude?.hot?.snapshot(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+(async()=>{try{const u=window.claude&&await window.claude.use('db');if(!u)return;db=u;
+ const snap=await Promise.race([db.doc('plan/current').get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
+ if(snap&&snap.exists&&!(snap.metadata&&snap.metadata.fromCache)){const x=JSON.parse(snap.data().json);if(x&&x.s&&x.p&&x.p[0]&&String(x.p[0].id).startsWith('q')&&!hist.length){st=x;start(st)}}
+ $('saveMsg').textContent='Your changes save online, so Claude can read them.'}catch(e){}})();
+}
+</script>
+</body></html>

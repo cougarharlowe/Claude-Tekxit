@@ -1,0 +1,363 @@
+{
+  "Individual/Floors/orbit-y17-east.pbs": [],
+  "Individual/Floors/orbit-y17-west.pbs": [],
+  "Individual/Floors/orbit-y26-east.pbs": [],
+  "Individual/Floors/orbit-y26-west.pbs": [],
+  "Individual/Floors/orbit-y35.pbs": [],
+  "Individual/Floors/orbit-y44.pbs": [],
+  "Individual/Floors/orbit-y53.pbs": [],
+  "Individual/Orbital-Works/ow-01-manta.pbs": [],
+  "Individual/Orbital-Works/ow-02-peregrine.pbs": [],
+  "Individual/Orbital-Works/ow-03-nautilus.pbs": [],
+  "Individual/Orbital-Works/ow-04-longbow.pbs": [],
+  "Individual/Orbital-Works/ow-05-eden-lantern.pbs": [],
+  "Individual/Orbital-Works/ow-06-sunken-orchard.pbs": [],
+  "Individual/Orbital-Works/ow-07-trillium.pbs": [],
+  "Individual/Orbital-Works/ow-08-tidal-lens.pbs": [],
+  "Individual/Orbital-Works/ow-09-heat-harrier.pbs": [],
+  "Individual/Orbital-Works/ow-10-violet-ray.pbs": [],
+  "Individual/Orbital-Works/ow-11-stillwater.pbs": [],
+  "Individual/Orbital-Works/ow-12-crucible.pbs": [],
+  "Individual/Orbital-Works/ow-13-helios.pbs": [],
+  "Individual/Orbital-Works/ow-14-ion-keel.pbs": [],
+  "Individual/Orbital-Works/ow-15-event-horizon.pbs": [],
+  "Individual/Orbital-Works/ow-16-dynamo-reef.pbs": [],
+  "Individual/Orbital-Works/ow-17-switchyard.pbs": [],
+  "Individual/Orbital-Works/ow-18-fold-gate.pbs": [],
+  "Individual/Orbital-Works/ow-19-stack-array.pbs": [],
+  "Individual/Orbital-Works/ow-20-signal-crown.pbs": [],
+  "Individual/Orbital-Works/ow-21-prism-lab.pbs": [],
+  "Individual/Orbital-Works/ow-22-echo-vault.pbs": [],
+  "Individual/Orbital-Works/ow-23-atlas-loom.pbs": [],
+  "Individual/Orbital-Works/ow-24-night-ferry.pbs": [],
+  "Individual/Orbital-Works/ow-25-glasswing.pbs": [],
+  "Individual/Orbital-Works/ow-26-calyx.pbs": [],
+  "Individual/Orbital-Works/ow-27-parallax.pbs": [],
+  "Individual/Orbital-Works/ow-28-meridian.pbs": [],
+  "Individual/Orbital-Works/ow-29-hammerhead.pbs": [],
+  "Individual/Orbital-Works/ow-30-horizon.pbs": [],
+  "Individual/Orbital-Works/ow-31-tessera.pbs": [],
+  "Individual/Orbital-Works/ow-32-aurora.pbs": [],
+  "Individual/Pad-Works/arc-foundry.pbs": [],
+  "Individual/Pad-Works/seed-vault.pbs": [],
+  "Individual/Pad-Works/split-refinery.pbs": [],
+  "Individual/Pad-Works/trident-works.pbs": [],
+  "Combined/Project-Bench/cavern-y53/cavern-y53-01.pbs": [
+    "orbit-y53",
+    "ow-28-meridian"
+  ],
+  "Combined/Masters/cavern-y53.schematic": [
+    "orbit-y53",
+    "ow-28-meridian"
+  ],
+  "Combined/Project-Bench/cavern-y44/cavern-y44-01.pbs": [
+    "orbit-y44",
+    "ow-09-heat-harrier"
+  ],
+  "Combined/Masters/cavern-y44.schematic": [
+    "orbit-y44",
+    "ow-09-heat-harrier"
+  ],
+  "Combined/Project-Bench/cavern-y35/cavern-y35-01.pbs": [
+    "orbit-y35",
+    "ow-17-switchyard",
+    "ow-19-stack-array",
+    "ow-21-prism-lab"
+  ],
+  "Combined/Project-Bench/cavern-y35/cavern-y35-02.pbs": [
+    "orbit-y35",
+    "ow-17-switchyard",
+    "ow-19-stack-array",
+    "ow-21-prism-lab"
+  ],
+  "Combined/Masters/cavern-y35.schematic": [
+    "orbit-y35",
+    "ow-17-switchyard",
+    "ow-19-stack-array",
+    "ow-21-prism-lab"
+  ],
+  "Combined/Project-Bench/cavern-y26/cavern-y26-01.pbs": [
+    "orbit-y26-west",
+    "orbit-y26-east",
+    "ow-07-trillium",
+    "ow-26-calyx",
+    "ow-30-horizon",
+    "ow-10-violet-ray"
+  ],
+  "Combined/Project-Bench/cavern-y26/cavern-y26-02.pbs": [
+    "orbit-y26-west",
+    "orbit-y26-east",
+    "ow-07-trillium",
+    "ow-26-calyx",
+    "ow-30-horizon",
+    "ow-10-violet-ray"
+  ],
+  "Combined/Project-Bench/cavern-y26/cavern-y26-03.pbs": [
+    "orbit-y26-west",
+    "orbit-y26-east",
+    "ow-07-trillium",
+    "ow-26-calyx",
+    "ow-30-horizon",
+    "ow-10-violet-ray"
+  ],
+  "Combined/Project-Bench/cavern-y26/cavern-y26-04.pbs": [
+    "orbit-y26-west",
+    "orbit-y26-east",
+    "ow-07-trillium",
+    "ow-26-calyx",
+    "ow-30-horizon",
+    "ow-10-violet-ray"
+  ],
+  "Combined/Masters/cavern-y26.schematic": [
+    "orbit-y26-west",
+    "orbit-y26-east",
+    "ow-07-trillium",
+    "ow-26-calyx",
+    "ow-30-horizon",
+    "ow-10-violet-ray"
+  ],
+  "Combined/Project-Bench/cavern-y17/cavern-y17-01.pbs": [
+    "orbit-y17-west",
+    "orbit-y17-east",
+    "ow-27-parallax",
+    "ow-14-ion-keel",
+    "ow-16-dynamo-reef",
+    "ow-25-glasswing",
+    "ow-31-tessera",
+    "ow-02-peregrine",
+    "ow-04-longbow"
+  ],
+  "Combined/Project-Bench/cavern-y17/cavern-y17-02.pbs": [
+    "orbit-y17-west",
+    "orbit-y17-east",
+    "ow-27-parallax",
+    "ow-14-ion-keel",
+    "ow-16-dynamo-reef",
+    "ow-25-glasswing",
+    "ow-31-tessera",
+    "ow-02-peregrine",
+    "ow-04-longbow"
+  ],
+  "Combined/Project-Bench/cavern-y17/cavern-y17-03.pbs": [
+    "orbit-y17-west",
+    "orbit-y17-east",
+    "ow-27-parallax",
+    "ow-14-ion-keel",
+    "ow-16-dynamo-reef",
+    "ow-25-glasswing",
+    "ow-31-tessera",
+    "ow-02-peregrine",
+    "ow-04-longbow"
+  ],
+  "Combined/Project-Bench/cavern-y17/cavern-y17-04.pbs": [
+    "orbit-y17-west",
+    "orbit-y17-east",
+    "ow-27-parallax",
+    "ow-14-ion-keel",
+    "ow-16-dynamo-reef",
+    "ow-25-glasswing",
+    "ow-31-tessera",
+    "ow-02-peregrine",
+    "ow-04-longbow"
+  ],
+  "Combined/Project-Bench/cavern-y17/cavern-y17-05.pbs": [
+    "orbit-y17-west",
+    "orbit-y17-east",
+    "ow-27-parallax",
+    "ow-14-ion-keel",
+    "ow-16-dynamo-reef",
+    "ow-25-glasswing",
+    "ow-31-tessera",
+    "ow-02-peregrine",
+    "ow-04-longbow"
+  ],
+  "Combined/Masters/cavern-y17.schematic": [
+    "orbit-y17-west",
+    "orbit-y17-east",
+    "ow-27-parallax",
+    "ow-14-ion-keel",
+    "ow-16-dynamo-reef",
+    "ow-25-glasswing",
+    "ow-31-tessera",
+    "ow-02-peregrine",
+    "ow-04-longbow"
+  ],
+  "Combined/Masters/cavern-all-five.schematic": [
+    "orbit-y53",
+    "ow-28-meridian",
+    "orbit-y44",
+    "ow-09-heat-harrier",
+    "orbit-y35",
+    "ow-17-switchyard",
+    "ow-19-stack-array",
+    "ow-21-prism-lab",
+    "orbit-y26-west",
+    "orbit-y26-east",
+    "ow-07-trillium",
+    "ow-26-calyx",
+    "ow-30-horizon",
+    "ow-10-violet-ray",
+    "orbit-y17-west",
+    "orbit-y17-east",
+    "ow-27-parallax",
+    "ow-14-ion-keel",
+    "ow-16-dynamo-reef",
+    "ow-25-glasswing",
+    "ow-31-tessera",
+    "ow-02-peregrine",
+    "ow-04-longbow"
+  ],
+  "Combined/Project-Bench/gallery-01/gallery-01-01.pbs": [
+    "arc-foundry",
+    "seed-vault",
+    "split-refinery",
+    "trident-works"
+  ],
+  "Combined/Masters/gallery-01.schematic": [
+    "arc-foundry",
+    "seed-vault",
+    "split-refinery",
+    "trident-works"
+  ],
+  "Combined/Project-Bench/gallery-02/gallery-02-01.pbs": [
+    "ow-01-manta",
+    "ow-03-nautilus",
+    "ow-05-eden-lantern",
+    "ow-06-sunken-orchard"
+  ],
+  "Combined/Project-Bench/gallery-02/gallery-02-02.pbs": [
+    "ow-01-manta",
+    "ow-03-nautilus",
+    "ow-05-eden-lantern",
+    "ow-06-sunken-orchard"
+  ],
+  "Combined/Project-Bench/gallery-02/gallery-02-03.pbs": [
+    "ow-01-manta",
+    "ow-03-nautilus",
+    "ow-05-eden-lantern",
+    "ow-06-sunken-orchard"
+  ],
+  "Combined/Masters/gallery-02.schematic": [
+    "ow-01-manta",
+    "ow-03-nautilus",
+    "ow-05-eden-lantern",
+    "ow-06-sunken-orchard"
+  ],
+  "Combined/Project-Bench/gallery-03/gallery-03-01.pbs": [
+    "ow-08-tidal-lens",
+    "ow-11-stillwater",
+    "ow-12-crucible",
+    "ow-13-helios"
+  ],
+  "Combined/Project-Bench/gallery-03/gallery-03-02.pbs": [
+    "ow-08-tidal-lens",
+    "ow-11-stillwater",
+    "ow-12-crucible",
+    "ow-13-helios"
+  ],
+  "Combined/Masters/gallery-03.schematic": [
+    "ow-08-tidal-lens",
+    "ow-11-stillwater",
+    "ow-12-crucible",
+    "ow-13-helios"
+  ],
+  "Combined/Project-Bench/gallery-04/gallery-04-01.pbs": [
+    "ow-15-event-horizon",
+    "ow-18-fold-gate",
+    "ow-20-signal-crown",
+    "ow-22-echo-vault"
+  ],
+  "Combined/Project-Bench/gallery-04/gallery-04-02.pbs": [
+    "ow-15-event-horizon",
+    "ow-18-fold-gate",
+    "ow-20-signal-crown",
+    "ow-22-echo-vault"
+  ],
+  "Combined/Project-Bench/gallery-04/gallery-04-03.pbs": [
+    "ow-15-event-horizon",
+    "ow-18-fold-gate",
+    "ow-20-signal-crown",
+    "ow-22-echo-vault"
+  ],
+  "Combined/Masters/gallery-04.schematic": [
+    "ow-15-event-horizon",
+    "ow-18-fold-gate",
+    "ow-20-signal-crown",
+    "ow-22-echo-vault"
+  ],
+  "Combined/Project-Bench/gallery-05/gallery-05-01.pbs": [
+    "ow-23-atlas-loom",
+    "ow-24-night-ferry",
+    "ow-29-hammerhead",
+    "ow-32-aurora"
+  ],
+  "Combined/Project-Bench/gallery-05/gallery-05-02.pbs": [
+    "ow-23-atlas-loom",
+    "ow-24-night-ferry",
+    "ow-29-hammerhead",
+    "ow-32-aurora"
+  ],
+  "Combined/Project-Bench/gallery-05/gallery-05-03.pbs": [
+    "ow-23-atlas-loom",
+    "ow-24-night-ferry",
+    "ow-29-hammerhead",
+    "ow-32-aurora"
+  ],
+  "Combined/Project-Bench/gallery-05/gallery-05-04.pbs": [
+    "ow-23-atlas-loom",
+    "ow-24-night-ferry",
+    "ow-29-hammerhead",
+    "ow-32-aurora"
+  ],
+  "Combined/Masters/gallery-05.schematic": [
+    "ow-23-atlas-loom",
+    "ow-24-night-ferry",
+    "ow-29-hammerhead",
+    "ow-32-aurora"
+  ],
+  "Combined/Masters/all-43-with-exhibition.schematic": [
+    "orbit-y53",
+    "ow-28-meridian",
+    "orbit-y44",
+    "ow-09-heat-harrier",
+    "orbit-y35",
+    "ow-17-switchyard",
+    "ow-19-stack-array",
+    "ow-21-prism-lab",
+    "orbit-y26-west",
+    "orbit-y26-east",
+    "ow-07-trillium",
+    "ow-26-calyx",
+    "ow-30-horizon",
+    "ow-10-violet-ray",
+    "orbit-y17-west",
+    "orbit-y17-east",
+    "ow-27-parallax",
+    "ow-14-ion-keel",
+    "ow-16-dynamo-reef",
+    "ow-25-glasswing",
+    "ow-31-tessera",
+    "ow-02-peregrine",
+    "ow-04-longbow",
+    "arc-foundry",
+    "seed-vault",
+    "split-refinery",
+    "trident-works",
+    "ow-01-manta",
+    "ow-03-nautilus",
+    "ow-05-eden-lantern",
+    "ow-06-sunken-orchard",
+    "ow-08-tidal-lens",
+    "ow-11-stillwater",
+    "ow-12-crucible",
+    "ow-13-helios",
+    "ow-15-event-horizon",
+    "ow-18-fold-gate",
+    "ow-20-signal-crown",
+    "ow-22-echo-vault",
+    "ow-23-atlas-loom",
+    "ow-24-night-ferry",
+    "ow-29-hammerhead",
+    "ow-32-aurora"
+  ]
+}

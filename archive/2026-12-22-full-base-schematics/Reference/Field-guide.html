@@ -1,0 +1,1459 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tekxit · Schematic library</title>
+<style>
+:root{color-scheme:dark;--a:#98eee7;--b:#f4b965}*{box-sizing:border-box}body{background:#101821;color:#edf1f2;font:16px/1.55 system-ui,sans-serif;max-width:1100px;margin:auto;padding:4vw}
+p,li{max-width:80ch}h1,h2,h3{line-height:1.18;margin:1.3em 0 .6em}h1{font-size:clamp(30px,5vw,58px);margin-top:14px;letter-spacing:-.035em}h2{font-size:24px}h3{font-size:18px}a{color:var(--a);text-underline-offset:4px}a:hover{color:var(--b)}nav,.links{display:flex;gap:9px 18px;flex-wrap:wrap;margin:1.2em 0}small{letter-spacing:.13em;color:var(--b);font-weight:600}header{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}img{width:100%;border-radius:12px}.links a,summary{padding:8px 13px;border-radius:8px;background:#203142;text-decoration:none;font-weight:500}details{margin:10px 0}summary{cursor:pointer;color:var(--a)}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #35404d;vertical-align:top}th{color:var(--b)}.scroll{overflow:auto}code,pre{background:#202c38;color:#c8e7f4;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:14px}strong{color:#ffcf85}a,td{overflow-wrap:anywhere} @media(max-width:760px){header{display:block}td,th{min-width:110px}td:first-child{min-width:185px}}
+</style><body><nav><a href="../index.html">← Library</a><a href="Field-guide.md">Markdown</a></nav><h1>Orbital Works | design register</h1>
+<p>32 architectural models, 5 revised deck surfaces, 128 equipment zones. Review edition.</p>
+<p>The 16 on-pad models use the proposed world anchors below. They sit above the patterned surface. Their ground courses are part of the hull. The remaining 16 models use a neutral origin for inspection in a separate test area. Reposition these before use. The saved-world comparison found obstructions. No model is cleared for automatic printing, mining or placement. All air in the files is marked as ignored. No existing block is authorized for removal.</p>
+<h2>Floor references</h2>
+<p>Claude’s staircase-floor outlines define the five radii. The stair volume from staircase-stairs is reserved. The current deck-v8 basalt targets set the surface limits, including Y17 below the old Y18 clearance guide. Water buffers, the service shaft, planned lighting, utility buffers and non-target patches produce intentional holes. Dark omissions and purple stairs in the map have no replacement order. The floor plans include no machine, wire, track, fluid or excavation orders. A dashed network link is a proposed connection, not an instruction to tunnel.</p>
+<h2>ME distribution</h2>
+<p>The save contains an existing ME controller cluster at X229–235, Y61–67, Z313–319. The channels already in use, available faces and power reserve are unverified. Start from tested spare capacity on that network. Keep the existing turtle route clear. Reserve an independent dense feed for each row below, with no return connections between branches. Use insulated or color-separated runs at crossings. Keep the vertical drop in a surveyed service chase, outside the stairs. No hole is specified through a floor.</p>
+<p>Run the branch along the marked approach to the proposed handoff, then use normal smart cable inside the building. Use local ducts or conduits after the listed ME endpoints. The pack configuration enables channels with limits of 8 and 32. Budgets count the listed endpoints only. Devices added later, including directly connected third-party machines, need a separate count. Keep ME item routing independent from power, fluid and reactor protection.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Feed</th>
+<th>Building numbers</th>
+<th style="text-align: right;">Channels</th>
+<th style="text-align: right;">Free</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y53 A</td>
+<td>28</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>Y44 A</td>
+<td>09</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>Y35 A</td>
+<td>17, 19, 21</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Y26 A</td>
+<td>07, 26, 30, 10</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Y17 A</td>
+<td>27, 14, 16, 25</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Y17 B</td>
+<td>31, 02, 04</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">12</td>
+</tr>
+</tbody>
+</table></div>
+<p>Proposed total for the 16 deck buildings is 110 channels. This excludes all unassigned designs. Install and verify one branch at a time with a smart cable and the terminal. Use a stock limit and a return bin before adding automated inputs.</p>
+<h2>Deck schedule</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Floor</th>
+<th>Survey copies</th>
+<th>Pattern</th>
+<th>Stair apron X/Z</th>
+<th style="text-align: right;">Targets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y53</td>
+<td>orbit-y53</td>
+<td>Cyan rings</td>
+<td>218 / 282</td>
+<td style="text-align: right;">2,674</td>
+</tr>
+<tr>
+<td>Y44</td>
+<td>orbit-y44</td>
+<td>Orange crosshatch</td>
+<td>218 / 281</td>
+<td style="text-align: right;">11,666</td>
+</tr>
+<tr>
+<td>Y35</td>
+<td>orbit-y35</td>
+<td>Gold freight lanes</td>
+<td>218 / 281</td>
+<td style="text-align: right;">25,202</td>
+</tr>
+<tr>
+<td>Y26</td>
+<td>orbit-y26-west, orbit-y26-east</td>
+<td>Lime garden arcs</td>
+<td>229 / 285</td>
+<td style="text-align: right;">43,704</td>
+</tr>
+<tr>
+<td>Y17</td>
+<td>orbit-y17-west, orbit-y17-east</td>
+<td>Blue diamond grid</td>
+<td>230 / 281</td>
+<td style="text-align: right;">59,715</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Reading the building sheets</h2>
+<p>Load one .pbs at a time in Project Bench in a test copy. The southwest and northeast directions are determined by the world axes, north is negative Z. Hull station coordinates are zone centers, not verified machine faces. Some need a doorway, equipment clearance or a change to a decorative block. The hull sketches use colored materials for tracks, tanks, power hardware, soil and water. An actual mod machine, live fluid, cable or power connection must be designed separately. The zone CSV includes both local markers and transformed world X/Z for the 16 assigned footprints. The routes CSV contains successive floor blocks, not movement commands.</p>
+<h2>01  Manta | Galacticraft</h2>
+<p>Unassigned · Floating. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-01-manta</code> · 8,362 model blocks · 6 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Inbound rocket crates</td>
+<td>-26 / -12</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Circuit fabricator</td>
+<td>-10 / -6</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>NASA workbench</td>
+<td>7 / 5</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Fuel and oxygen lockers</td>
+<td>26 / -12</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>ME interface × 1, Import bus × 2, Export bus × 1, Storage bus × 1, Terminal × 1</p>
+<p>Land cargo in a return chest. Interface the circuit fabricator through a recipe buffer. Export empty canisters to the east locker and collect filled stock separately.</p>
+<p><strong>Commissioning check</strong>  Keep the fuel line independent from item routing. Check one expedition kit before enabling restock.</p>
+<h2>02  Peregrine | Railcraft</h2>
+<p>Y17 B · local origin at X283 Y18 Z295 · 0° counterclockwise. The path ends at X283 Z269 after 113 steps. The proposed entry is X283 Z270. 92 of 3447 footprint columns contain a non-air block above the deck. 563 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-02-peregrine</code> · 8,865 model blocks · 6 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Inbound siding</td>
+<td>-30 / -11</td>
+<td>253 / 284</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Unloader buffer</td>
+<td>-13 / -5</td>
+<td>270 / 290</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Route desk</td>
+<td>10 / 5</td>
+<td>293 / 300</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Outbound loader</td>
+<td>31 / 11</td>
+<td>314 / 306</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 2, Export bus × 1, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Import the unloading chest and rejects separately. Feed the dispatch chest through a filtered export bus. Use a storage bus for freight held locally.</p>
+<p><strong>Commissioning check</strong>  Keep the middle track open. Stop loading when the receiving chest fills and test with one cart.</p>
+<h2>03  Nautilus | Applied Energistics 2</h2>
+<p>Unassigned · Floating. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-03-nautilus</code> · 9,195 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Pattern library</td>
+<td>0 / -26</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Assembler bank</td>
+<td>-26 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Drive vault</td>
+<td>0 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Remote terminal</td>
+<td>26 / 0</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>ME interface × 3, Terminal × 1, Level emitter × 1, ME drive × 2</p>
+<p>Allow three interfaces, a terminal, a stock signal and two ME drives on one branch. Keep the drive wall and crafting area physically separate.</p>
+<p><strong>Commissioning check</strong>  Reserve one channel for expansion. Confirm the drives mount before loading cells. Additional CPUs need a new channel budget.</p>
+<h2>04  Longbow | CC: Tweaked + Plethora</h2>
+<p>Y17 B · local origin at X232 Y18 Z361 · 0° counterclockwise. The path ends at X218 Z325 after 64 steps. The proposed entry is X218 Z326. 31 of 2299 footprint columns contain a non-air block above the deck. 325 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-04-longbow</code> · 6,842 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Kit buffer</td>
+<td>-14 / 17</td>
+<td>218 / 378</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Ten west docks</td>
+<td>-14 / -12</td>
+<td>218 / 349</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Ten east docks</td>
+<td>14 / -12</td>
+<td>246 / 349</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Unload sorter</td>
+<td>14 / 17</td>
+<td>246 / 378</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 2, Export bus × 2, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Two export buses stage fuel and building blocks into separate shared chests. Local pipes feed the twenty bays. Import returns and exceptions separately.</p>
+<p><strong>Commissioning check</strong>  Keep the existing dock untouched. Test one bay and an aborted return before enabling a second lane.</p>
+<h2>05  Eden Lantern | Botania</h2>
+<p>Unassigned · Floating. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-05-eden-lantern</code> · 16,495 model blocks · 4 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Petal stores</td>
+<td>-12 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Apothecary bench</td>
+<td>0 / -11</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Mana pool court</td>
+<td>12 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Flower returns</td>
+<td>0 / 12</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 1, Export bus × 1, Storage bus × 1, Terminal × 1</p>
+<p>Use a storage bus on the petal wall and export ingredients into a manual staging chest. Import only picked-up outputs.</p>
+<p><strong>Commissioning check</strong>  Leave the garden center clear for spreaders. Keep loose ingredients away from the collection area.</p>
+<h2>06  Sunken Orchard | Pamâ€™s HarvestCraft</h2>
+<p>Unassigned · Inset. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-06-sunken-orchard</code> · 12,351 model blocks · 6 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Sapling bank</td>
+<td>-24 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Fruit harvest</td>
+<td>-8 / -6</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Seed selection</td>
+<td>9 / -6</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Produce cooler</td>
+<td>24 / 0</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 2, Export bus × 1, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Split fruit and seed returns. Keep planting stock in a storage-bus chest and export reserve saplings to the west counter.</p>
+<p><strong>Commissioning check</strong>  Use a local overflow bin for excess fruit. Inspect the deck below before recessing the tree beds.</p>
+<h2>07  Trillium | Industrial Foregoing</h2>
+<p>Y26 A · local origin at X163 Y27 Z210 · 0° counterclockwise. The path ends at X163 Z245 after 128 steps. The proposed entry is X163 Z244. 162 of 2204 footprint columns contain a non-air block above the deck. 211 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-07-trillium</code> · 6,218 model blocks · 6 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Plant sower</td>
+<td>0 / 19</td>
+<td>163 / 229</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Plant gatherer</td>
+<td>-16 / -9</td>
+<td>147 / 201</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Sorted harvest</td>
+<td>0 / 0</td>
+<td>163 / 210</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Tree fluid extractor</td>
+<td>16 / -9</td>
+<td>179 / 201</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 2, Export bus × 2, Storage bus × 1, Terminal × 1</p>
+<p>Export saplings and seed stock separately. Import logs and food from two buffers. Move latex locally to a tank, outside the item branch.</p>
+<p><strong>Commissioning check</strong>  Set working areas to their own courts first. Keep the middle walkway outside the harvest area.</p>
+<h2>08  Tidal Lens | Growthcraft + Animania</h2>
+<p>Unassigned · Inset. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-08-tidal-lens</code> · 12,619 model blocks · 5 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Vineyard</td>
+<td>-25 / -4</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Press and barrels</td>
+<td>-14 / 6</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Bottling counter</td>
+<td>0 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Feed stores</td>
+<td>23 / 1</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 1, Export bus × 2, Storage bus × 1, Terminal × 1</p>
+<p>Export bottles and feed on different filters. Import sealed produce at the crossing and expose a local ingredients chest.</p>
+<p><strong>Commissioning check</strong>  Keep the fermentation fluids in the west wing and leave an animal gate clear on the east.</p>
+<h2>09  Heat Harrier | Thermal Expansion</h2>
+<p>Y44 A · local origin at X188 Y45 Z279 · 90° counterclockwise. The path ends at X210 Z279 after 10 steps. The proposed entry is X209 Z279. 78 of 2421 footprint columns contain a non-air block above the deck. 307 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-09-heat-harrier</code> · 8,966 model blocks · 8 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Ore buffer</td>
+<td>-26 / -12</td>
+<td>176 / 305</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Pulverizer row</td>
+<td>-6 / -12</td>
+<td>176 / 285</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Furnace row</td>
+<td>6 / 12</td>
+<td>200 / 273</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Ingot and dust split</td>
+<td>26 / 12</td>
+<td>200 / 253</td>
+</tr>
+</tbody>
+</table></div>
+<p>ME interface × 2, Import bus × 2, Export bus × 1, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Use a dedicated interface for each processing row. Route primary dust to furnaces or the dust return. Give secondary products their own import chest. Stock fuel or flux separately.</p>
+<p><strong>Commissioning check</strong>  Lock each recipe to one destination. Test a secondary drop and a full output chest before adding parallel machines.</p>
+<h2>10  Violet Ray | Ender IO</h2>
+<p>Y26 A · local origin at X280 Y27 Z316 · 0° counterclockwise. The path ends at X279 Z285 after 100 steps. The proposed entry is X280 Z285. 570 of 3602 footprint columns contain a non-air block above the deck. 490 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-10-violet-ray</code> · 9,406 model blocks · 8 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Grinding media</td>
+<td>-26 / -12</td>
+<td>254 / 304</td>
+</tr>
+<tr>
+<td>B</td>
+<td>SAG mill bank</td>
+<td>-8 / -4</td>
+<td>272 / 312</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Alloy smelters</td>
+<td>8 / -4</td>
+<td>288 / 312</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Alloy returns</td>
+<td>26 / -12</td>
+<td>306 / 304</td>
+</tr>
+</tbody>
+</table></div>
+<p>ME interface × 2, Import bus × 2, Export bus × 1, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Use one interface per process and feed grinding media through a filtered export. Keep alloy inputs in one batch chest. Return grinding byproducts independently.</p>
+<p><strong>Commissioning check</strong>  Use different conduit channels for inputs and outputs. Prove a mixed-metal recipe before enabling another.</p>
+<h2>11  Stillwater | BuildCraft</h2>
+<p>Unassigned · Tall bay. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-11-stillwater</code> · 12,193 model blocks · 4 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Crude tanks</td>
+<td>-22 / -17</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Heat exchange</td>
+<td>-10 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Distiller bench</td>
+<td>12 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Fuel dispatch</td>
+<td>22 / 17</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 1, Export bus × 1, Storage bus × 1, Terminal × 1</p>
+<p>Keep bulk oil in dedicated pipes. Use ME for a container filler, empty-container export, filled-container import and local spare parts.</p>
+<p><strong>Commissioning check</strong>  Label every tank by fluid and temperature. Confirm output capacity before starting a distillation cycle.</p>
+<h2>12  Crucible | Tinkersâ€™ Construct</h2>
+<p>Unassigned · Inset. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-12-crucible</code> · 8,026 model blocks · 6 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Ore staging</td>
+<td>-20 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Alloy selection</td>
+<td>0 / -20</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Casting tables</td>
+<td>20 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Smeltery pit</td>
+<td>0 / 0</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 1, Export bus × 2, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Export ore and cast supplies to different staging chests. Import cooled products. Use local handling for molten material and keep molds in a storage chest.</p>
+<p><strong>Commissioning check</strong>  Run one metal at a time until drainage and alloy recipes are verified. Do not dig through the deck without clearance.</p>
+<h2>13  Helios | Extreme Reactors</h2>
+<p>Unassigned · Tall bay. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-13-helios</code> · 7,590 model blocks · 5 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>West turbine</td>
+<td>-26 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Reactor fuel port</td>
+<td>-8 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Waste port</td>
+<td>8 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>East turbine</td>
+<td>26 / 0</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 1, Export bus × 1, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Feed a capped fuel chest. Import spent material from a separate buffer. Reserve a storage bus for spares and an emitter for low stock.</p>
+<p><strong>Commissioning check</strong>  Use independent reactor controls. The ME signal is inventory advice only. Size the steam loop and turbines separately.</p>
+<h2>14  Ion Keel | IC2 Classic</h2>
+<p>Y17 A · local origin at X110 Y18 Z245 · 0° counterclockwise. The path ends at X147 Z245 after 187 steps. The proposed entry is X146 Z245. 40 of 2763 footprint columns contain a non-air block above the deck. 349 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-14-ion-keel</code> · 9,124 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Macerators</td>
+<td>-24 / -12</td>
+<td>86 / 233</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Electric furnaces</td>
+<td>-8 / 12</td>
+<td>102 / 257</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Compressors</td>
+<td>8 / -12</td>
+<td>118 / 233</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Transformer service</td>
+<td>24 / 12</td>
+<td>134 / 257</td>
+</tr>
+</tbody>
+</table></div>
+<p>ME interface × 3, Import bus × 2, Export bus × 1, Terminal × 1</p>
+<p>Assign one interface per processing family. Import primary output and exceptions. Supply auxiliary materials through the remaining export bus.</p>
+<p><strong>Commissioning check</strong>  Keep EU wiring separate from ME and FE. Verify transformer direction and voltage for each machine.</p>
+<h2>15  Event Horizon | Draconic Evolution</h2>
+<p>Unassigned · Floating. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-15-event-horizon</code> · 11,133 model blocks · 3 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Core parts</td>
+<td>0 / -29</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>West service pod</td>
+<td>-29 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>East service pod</td>
+<td>29 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Control station</td>
+<td>0 / 29</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 1, Storage bus × 1, Terminal × 1</p>
+<p>Present a storage chest for tier kits. Import returned components at the service hatch. Keep energy transfer hardware independent of the item bus.</p>
+<p><strong>Commissioning check</strong>  Verify stabilizer spacing and the full core envelope for the selected tier before finalizing the ring.</p>
+<h2>16  Dynamo Reef | Extra Utilities 2</h2>
+<p>Y17 A · local origin at X321 Y18 Z226 · 0° counterclockwise. The path ends at X287 Z231 after 107 steps. The proposed entry is X288 Z231. 57 of 2937 footprint columns contain a non-air block above the deck. 413 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-16-dynamo-reef</code> · 8,985 model blocks · 6 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Fuel sorting</td>
+<td>-24 / 0</td>
+<td>297 / 226</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Generator bank A</td>
+<td>0 / -24</td>
+<td>321 / 202</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Generator bank B</td>
+<td>24 / 0</td>
+<td>345 / 226</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Maintenance</td>
+<td>0 / 24</td>
+<td>321 / 250</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 1, Export bus × 2, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Split fuel feeds by generator family and use a shared byproduct import. Reserve the service chest for parts. Monitor the local fuel threshold.</p>
+<p><strong>Commissioning check</strong>  Keep generator outputs on their own power line. Do not connect the two fuel loops together.</p>
+<h2>17  Switchyard | Railcraft + Thermal Dynamics</h2>
+<p>Y35 A · local origin at X223 Y36 Z213 · 0° counterclockwise. The path ends at X179 Z213 after 119 steps. The proposed entry is X179 Z213. 55 of 3751 footprint columns contain a non-air block above the deck. 565 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-17-switchyard</code> · 10,063 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Bulk arrival</td>
+<td>-31 / -17</td>
+<td>192 / 196</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Buffer and filter</td>
+<td>-14 / -8</td>
+<td>209 / 205</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Parcel sorting</td>
+<td>13 / 8</td>
+<td>236 / 221</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Outbound freight</td>
+<td>31 / 17</td>
+<td>254 / 230</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 2, Export bus × 2, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Use separate import lanes for bulk and parcel traffic. Two export buses fill dispatch buffers. The local overflow rack stays visible through one storage bus.</p>
+<p><strong>Commissioning check</strong>  Filter itemducts before connecting loaders. Saturate one return lane and check the second still clears.</p>
+<h2>18  Fold Gate | EnderStorage</h2>
+<p>Unassigned · Floating. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-18-fold-gate</code> · 6,001 model blocks · 5 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Inbound colors</td>
+<td>-31 / -10</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Quarantine</td>
+<td>-13 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Packing bench</td>
+<td>13 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Outbound colors</td>
+<td>31 / 10</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 2, Export bus × 1, Storage bus × 1, Terminal × 1</p>
+<p>Use distinct EnderStorage color sets. Import arrivals and cleared returns, expose quarantine through a storage bus and export supplies to the outgoing buffer.</p>
+<p><strong>Commissioning check</strong>  Test two chests with a single named item. Never import from and export to the same linked inventory.</p>
+<h2>19  Stack Array | YABBA + Iron Chests</h2>
+<p>Y35 A · local origin at X171 Y36 Z299 · 0° counterclockwise. The path ends at X198 Z323 after 68 steps. The proposed entry is X198 Z322. 71 of 3073 footprint columns contain a non-air block above the deck. 165 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-19-stack-array</code> · 12,148 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Stone barrel bank</td>
+<td>-27 / 0</td>
+<td>144 / 299</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Metal bank</td>
+<td>-9 / 0</td>
+<td>162 / 299</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Wood bank</td>
+<td>9 / 0</td>
+<td>180 / 299</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Overflow chests</td>
+<td>27 / 0</td>
+<td>198 / 299</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 1, Storage bus × 4, Terminal × 1, Level emitter × 1</p>
+<p>Dedicate four storage buses to four actual inventory endpoints. Import the exception box. Favor bulk storage over drives for matched resources.</p>
+<p><strong>Commissioning check</strong>  A row of separate barrels needs aggregation or more buses. Check access to every inventory before assigning priorities.</p>
+<h2>20  Signal Crown | ProjectRed + WR-CBE</h2>
+<p>Unassigned · Floating. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-20-signal-crown</code> · 6,353 model blocks · 5 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Signal cable bench</td>
+<td>0 / 26</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Logic assembly</td>
+<td>-23 / -13</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Frequency desk</td>
+<td>0 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Lamp returns</td>
+<td>23 / -13</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>ME interface × 1, Import bus × 1, Export bus × 1, Storage bus × 1, Terminal × 1</p>
+<p>Route component kits to one interface buffer. Export wire stock, expose spare gates and import completed assemblies.</p>
+<p><strong>Commissioning check</strong>  Use a frequency register. Test a lamp first and keep remote outputs isolated from active machinery.</p>
+<h2>21  Prism Lab | Alchemistry</h2>
+<p>Y35 A · local origin at X264 Y36 Z288 · 0° counterclockwise. The path ends at X231 Z288 after 30 steps. The proposed entry is X232 Z288. 302 of 2749 footprint columns contain a non-air block above the deck. 331 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-21-prism-lab</code> · 6,960 model blocks · 8 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Dissolver feed</td>
+<td>-24 / 0</td>
+<td>240 / 288</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Element storage</td>
+<td>-10 / -20</td>
+<td>254 / 268</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Combiner bench</td>
+<td>12 / -20</td>
+<td>276 / 268</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Product return</td>
+<td>24 / 0</td>
+<td>288 / 288</td>
+</tr>
+</tbody>
+</table></div>
+<p>ME interface × 2, Import bus × 2, Storage bus × 2, Terminal × 1, Level emitter × 1</p>
+<p>Fit separate interfaces for decomposition and recombination. Expose two element buffers to storage buses and return surplus to the second import.</p>
+<p><strong>Commissioning check</strong>  Verify the recipe in pack JEI. Test a full element output before enabling automatic decomposition.</p>
+<h2>22  Echo Vault | Deep Mob Learning</h2>
+<p>Unassigned · Inset. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-22-echo-vault</code> · 10,124 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Polymer feed</td>
+<td>-20 / 6</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Simulation chambers</td>
+<td>-12 / -17</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Pristine matter sort</td>
+<td>12 / -17</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Loot fabricators</td>
+<td>20 / 6</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 2, Export bus × 2, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Export polymer and model supplies separately. Send pristine matter through a local sorter. Import ordinary byproducts and selected loot separately.</p>
+<p><strong>Commissioning check</strong>  Keep models in their chambers during normal operation. Cap outputs before connecting bulk storage.</p>
+<h2>23  Atlas Loom | Extended Crafting + Avaritia</h2>
+<p>Unassigned · Tall bay. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-23-atlas-loom</code> · 10,218 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Ingredient staging</td>
+<td>-19 / 19</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Package queue</td>
+<td>-19 / -19</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Crafting floor</td>
+<td>0 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Finished output</td>
+<td>19 / 19</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>ME interface × 2, Import bus × 1, Export bus × 1, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Separate ordinary inputs from packaged jobs with two interface buffers. Keep one storage-bus chest for manual exceptions and import completed items.</p>
+<p><strong>Commissioning check</strong>  Check the selected recipe size and table tier. Start with a single package and disable unattended retries.</p>
+<h2>24  Night Ferry | Dimensional Doors + Twilight Forest</h2>
+<p>Unassigned · Floating. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-24-night-ferry</code> · 7,464 model blocks · 5 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Door arrival</td>
+<td>-23 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Return lockers</td>
+<td>-9 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Travel kits</td>
+<td>9 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Forest arrival</td>
+<td>23 / 0</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 1, Export bus × 1, Storage bus × 2, Terminal × 1</p>
+<p>Expose two isolated locker banks and export kit supplies to the central counter. Import only the designated dump chest.</p>
+<p><strong>Commissioning check</strong>  Keep both portal approaches free. Verify destinations manually and leave active portal blocks out of the schematic.</p>
+<h2>25  Glasswing | Galacticraft + EnderStorage</h2>
+<p>Y17 A · local origin at X155 Y18 Z369 · 0° counterclockwise. The path ends at X180 Z337 after 142 steps. The proposed entry is X180 Z338. 58 of 3870 footprint columns contain a non-air block above the deck. 725 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-25-glasswing</code> · 11,204 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Inbound color chest</td>
+<td>-25 / -13</td>
+<td>130 / 356</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Ore processing buffer</td>
+<td>-25 / 12</td>
+<td>130 / 381</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Mission control</td>
+<td>0 / 5</td>
+<td>155 / 374</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Kit assembly</td>
+<td>25 / 12</td>
+<td>180 / 381</td>
+</tr>
+</tbody>
+</table></div>
+<p>ME interface × 1, Import bus × 2, Export bus × 1, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Import remote cargo and sorted leftovers separately. Stage kits at an interface and export empty containers. The control desk reads the reserve locker.</p>
+<p><strong>Commissioning check</strong>  Check both EnderStorage colors against existing links. Keep launch infrastructure on the surface.</p>
+<h2>26  Calyx | Botania + HarvestCraft</h2>
+<p>Y26 A · local origin at X273 Y27 Z204 · 0° counterclockwise. The path ends at X235 Z204 after 147 steps. The proposed entry is X235 Z204. 560 of 2615 footprint columns contain a non-air block above the deck. 237 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-26-calyx</code> · 7,914 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Seed library</td>
+<td>-22 / 1</td>
+<td>251 / 205</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Plant nursery</td>
+<td>-5 / -11</td>
+<td>268 / 193</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Petal station</td>
+<td>6 / 8</td>
+<td>279 / 212</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Harvest storage</td>
+<td>22 / 0</td>
+<td>295 / 204</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 1, Export bus × 2, Storage bus × 2, Terminal × 1, Level emitter × 1</p>
+<p>Expose seeds and petals through separate storage buses. Export supplies to each working bed and import finished produce.</p>
+<p><strong>Commissioning check</strong>  Protect the center walkway from collection devices. Reserve seed stock before harvesting.</p>
+<h2>27  Parallax | Railcraft + BuildCraft</h2>
+<p>Y17 A · local origin at X177 Y18 Z204 · 90° counterclockwise. The path ends at X197 Z204 after 136 steps. The proposed entry is X196 Z204. 50 of 4151 footprint columns contain a non-air block above the deck. 701 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-27-parallax</code> · 10,686 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Inbound track</td>
+<td>-31 / -12</td>
+<td>165 / 235</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Unloading annex</td>
+<td>-11 / -24</td>
+<td>153 / 215</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Tank cart siding</td>
+<td>12 / 12</td>
+<td>189 / 192</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Dispatch room</td>
+<td>30 / 23</td>
+<td>200 / 174</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 2, Export bus × 2, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Use imports for solid cargo and filled canisters. Export dispatch stock and empty containers. Keep transfer tanks on local fluid pipes.</p>
+<p><strong>Commissioning check</strong>  Separate freight from passenger access. Test tank capacity and the stop signal with one cart.</p>
+<h2>28  Meridian | AE2 + ProjectRed</h2>
+<p>Y53 A · local origin at X204 Y54 Z278 · 90° counterclockwise. The path ends at X213 Z278 after 9 steps. The proposed entry is X212 Z278. 254 of 425 footprint columns contain a non-air block above the deck. 6 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-28-meridian</code> · 2,029 model blocks · 5 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>West service rack</td>
+<td>-13 / 0</td>
+<td>204 / 291</td>
+</tr>
+<tr>
+<td>B</td>
+<td>ME terminal</td>
+<td>-4 / 0</td>
+<td>204 / 282</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Signal desk</td>
+<td>4 / 0</td>
+<td>204 / 274</td>
+</tr>
+<tr>
+<td>D</td>
+<td>East service rack</td>
+<td>13 / 0</td>
+<td>204 / 265</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 1, Storage bus × 2, Terminal × 1, Level emitter × 1</p>
+<p>Two storage buses expose maintenance lockers. One import clears the return box and one emitter operates a stock indicator. Reserve one terminal.</p>
+<p><strong>Commissioning check</strong>  This is a remote desk. Do not join a second controller or connect back into the existing trunk at two points.</p>
+<h2>29  Hammerhead | Modular Machinery</h2>
+<p>Unassigned · Tall bay. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-29-hammerhead</code> · 15,799 model blocks · 8 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Prototype cell</td>
+<td>-31 / -14</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Input hatches</td>
+<td>-8 / -14</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Output hatches</td>
+<td>8 / -14</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Service depot</td>
+<td>0 / 25</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>ME interface × 2, Import bus × 2, Export bus × 1, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Use one interface per machine recipe group. Stage consumables by export and return products and failed jobs to separate chests.</p>
+<p><strong>Commissioning check</strong>  Validate every hatch and the multiblock orientation against the actual recipe before sealing the service wall.</p>
+<h2>30  Horizon | Industrial Foregoing</h2>
+<p>Y26 A · local origin at X165 Y27 Z330 · 0° counterclockwise. The path ends at X203 Z324 after 83 steps. The proposed entry is X202 Z324. 512 of 2809 footprint columns contain a non-air block above the deck. 239 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-30-horizon</code> · 8,515 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>West crop court</td>
+<td>-20 / 6</td>
+<td>145 / 336</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Seed sorter</td>
+<td>0 / -19</td>
+<td>165 / 311</td>
+</tr>
+<tr>
+<td>C</td>
+<td>East crop court</td>
+<td>20 / -6</td>
+<td>185 / 324</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Packing room</td>
+<td>0 / 20</td>
+<td>165 / 350</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 2, Export bus × 2, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Supply each planter with a filtered export. Import food and excess seeds separately. Use one storage bus on the shared packing chest.</p>
+<p><strong>Commissioning check</strong>  Test harvest bounds on a single row. Keep the local seed buffer above the minimum before enabling overflow.</p>
+<h2>31  Tessera | PackagedAuto + Extended Crafting</h2>
+<p>Y17 B · local origin at X298 Y18 Z359 · 0° counterclockwise. The path ends at X280 Z327 after 152 steps. The proposed entry is X280 Z328. 37 of 2953 footprint columns contain a non-air block above the deck. 777 floor positions under the footprint are omitted.</p>
+<p>Survey <code>ow-31-tessera</code> · 8,226 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Pattern archive</td>
+<td>-18 / -18</td>
+<td>280 / 341</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Packager</td>
+<td>18 / -18</td>
+<td>316 / 341</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Package crafter</td>
+<td>18 / 18</td>
+<td>316 / 377</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Returns and rework</td>
+<td>-18 / 18</td>
+<td>280 / 377</td>
+</tr>
+</tbody>
+</table></div>
+<p>ME interface × 2, Import bus × 2, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Provide separate interface buffers for simple and packaged jobs. Send completed items and rejects to different imports. Retain an accessible rework box.</p>
+<p><strong>Commissioning check</strong>  Test with one cheap recipe. Confirm any directly networked packaging devices have their own channels before expanding.</p>
+<h2>32  Aurora | Galacticraft + Botania</h2>
+<p>Unassigned · Floating. Inspect at a new anchor in a test world only.</p>
+<p>Survey <code>ow-32-aurora</code> · 17,371 model blocks · 7 of 8 channels.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Equipment</th>
+<th>Local X/Z</th>
+<th>Proposed world X/Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Leaf harvest</td>
+<td>-27 / -15</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Docking terminal</td>
+<td>0 / 0</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Oxygen supplies</td>
+<td>27 / -15</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Food garden</td>
+<td>0 / 31</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import bus × 2, Export bus × 2, Storage bus × 1, Terminal × 1, Level emitter × 1</p>
+<p>Export saplings and empty canisters to separate buffers. Import food and harvested leaves. Keep oxygen transfer in local pipes, outside the ME item branch.</p>
+<p><strong>Commissioning check</strong>  Mock up one pod and verify oxygen equipment clearance and power. The glass shell is decorative until seal testing.</p>
+<h2>Design references</h2>
+<p>The paired bays of <a href="https://www.planetminecraft.com/project/spaceport-v10/">Lorenncz’s Spaceport</a> informed Glasswing. <a href="https://grimshaw.global/projects/culture-and-exhibition/the-eden-project-the-biomes/">Grimshaw’s Eden Project biomes</a> informed the linked glass roofs of Calyx. <a href="https://dev.calatrava.com/projects/guillemins-tgv-railway-station-liege.html">Liège-Guillemins station</a> informed the transverse arches over Parallax. All models were generated for this cavern.</p>
+<p>Channel planning uses the <a href="https://appliedenergistics.org/ae2-site-archive/Channels/index.html">AE2 channel guide</a> and the installed pack configuration. The separate processing return in Heat Harrier follows <a href="https://teamcofh.com/docs/1.12/thermal-expansion/pulverizer/">Team CoFH’s 1.12 pulverizer documentation</a>.</p></body></html>

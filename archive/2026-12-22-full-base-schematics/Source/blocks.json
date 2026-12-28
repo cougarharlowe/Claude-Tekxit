@@ -1,0 +1,16 @@
+{
+  "minecraft:concrete": 251,
+  "minecraft:dirt": 3,
+  "minecraft:glowstone": 89,
+  "minecraft:iron_bars": 101,
+  "minecraft:leaves": 18,
+  "minecraft:log": 17,
+  "minecraft:planks": 5,
+  "minecraft:sea_lantern": 169,
+  "minecraft:stained_glass": 95,
+  "minecraft:stone": 1,
+  "minecraft:stone_slab": 44,
+  "minecraft:structure_void": 217,
+  "quark:basalt": 1188,
+  "quark:marble": 1193
+}
