@@ -1,0 +1,207 @@
+AE2|Annihilation Core|X|1 nether quartz + 1 fluix dust + 1 logic processor makes 2|processors
+AE2|Formation Core|X|1 certus quartz + 1 fluix dust + 1 logic processor makes 2|processors
+AE2|ME Interface|H|4 iron + 2 glass + 1 annihilation core + 1 formation core. Your grid still needs 347|processors
+AE2|Molecular Assembler|H|4 iron + 2 quartz glass + 1 annihilation core + 1 formation core + 1 industrial machine chassis|processors, industrial machine chassis
+AE2|Blank Pattern|M|2 quartz glass + 3 glowstone dust + 1 certus + 3 iron|
+AE2|Dense Covered Cable|M|4 covered cable|
+AE2|Dense Smart Cable|M|1 dense covered cable + 1 redstone + 1 glowstone dust|
+AE2|Certus Quartz Seed|M|1 sand + 1 certus quartz dust makes 2|
+AE2|Nether Quartz Seed|L|1 sand + 1 nether quartz dust makes 2|
+AE2|Fluix Seed|M|1 sand + 1 fluix dust makes 2|
+AE2|Basic Card|M|2 gold + 3 iron + 1 redstone + 1 calculation processor makes 2|processors
+AE2|Advanced Card|M|2 diamond + 3 iron + 1 redstone + 1 calculation processor makes 2|processors
+AE2|Acceleration Card|M|1 advanced card + 1 fluix crystal|processors
+AE2|Capacity Card|M|1 basic card + 1 certus quartz|processors
+AE2|Crafting Card|L|1 basic card + 1 crafting table. For auto-stock|processors
+AE2|Redstone Card|L|1 basic card + 1 redstone torch|processors
+AE2|Fuzzy Card|L|1 advanced card + 1 wool|processors
+AE2|Inverter Card|L|1 advanced card + 1 redstone torch|processors
+AE2|Memory Card|M|2 iron + 2 gold + 1 calculation processor + 1 redstone|processors
+AE2|ME P2P Tunnel|M|3 iron + 1 engineering processor + 3 fluix crystal|processors
+AE2|Storage Bus|M|1 sticky piston + 1 ME interface + 1 piston|processors
+AE2|Import Bus|M|2 iron + 1 annihilation core + 1 sticky piston|processors
+AE2|Export Bus|M|2 iron + 1 formation core + 1 piston|processors
+AE2|ME OreDict Storage Bus|L|1 storage bus + 1 book|processors
+AE2|Level Emitter|L|1 redstone torch + 1 calculation processor|processors
+AE2|Toggle Bus|L|2 redstone + 2 glass cable + 1 lever|
+AE2|Annihilation Plane|L|3 fluix crystal + 2 iron + 1 annihilation core|processors
+AE2|Formation Plane|L|3 fluix crystal + 2 iron + 1 formation core|processors
+AE2|Fluid Interface|L|4 iron + 2 lapis + 1 annihilation core + 1 formation core|processors
+AE2|Fluid Storage Bus|L|1 sticky piston + 1 fluid interface + 1 piston + 1 lapis|processors
+AE2|Fluid Import Bus|L|2 lapis + 2 iron + 1 annihilation core + 1 sticky piston|processors
+AE2|Fluid Export Bus|L|2 lapis + 2 iron + 1 formation core + 1 piston|processors
+AE2|Energy Cell|M|4 certus quartz + 4 fluix dust + 1 quartz glass|
+AE2|Dense Energy Cell|L|8 energy cell + 1 calculation processor|processors
+AE2|Energy Acceptor|L|4 iron + 4 quartz glass + 1 fluix crystal|
+AE2|Crafting Unit|M|4 iron + 2 calculation processor + 2 glass cable + 1 logic processor|processors
+AE2|Co-Processing Unit|M|1 crafting unit + 1 engineering processor|processors
+AE2|1k Storage Component|M|4 redstone + 4 certus quartz + 1 logic processor|processors
+AE2|4k Storage Component|M|4 redstone + 3 1k component + 1 calculation processor + 1 quartz glass|processors
+AE2|16k Storage Component|L|4 glowstone dust + 3 4k component + 1 calculation processor + 1 quartz glass|processors
+AE2|64k Storage Component|L|4 glowstone dust + 3 16k component + 1 calculation processor + 1 quartz glass|processors
+AE2|1k Crafting Storage|L|1 crafting unit + 1 1k component|processors
+AE2|4k Crafting Storage|M|1 crafting unit + 1 4k component. For the small CPUs|processors
+AE2|16k Crafting Storage|L|1 crafting unit + 1 16k component|processors
+AE2|64k Crafting Storage|L|1 crafting unit + 1 64k component. For the big CPUs|processors
+AE2|ME Storage Housing|L|3 redstone + 3 iron + 2 quartz glass|
+AE2|1k Storage Cell|L|1 housing + 1 1k component|processors
+AE2|4k Storage Cell|L|1 housing + 1 4k component|processors
+AE2|16k Storage Cell|L|1 housing + 1 16k component|processors
+AE2|64k Storage Cell|L|1 housing + 1 64k component|processors
+AE2|1k Fluid Storage Component|L|4 lapis + 4 certus quartz + 1 logic processor|processors
+AE2|4k Fluid Storage Component|L|4 lapis + 3 1k fluid component + 1 calculation processor + 1 quartz glass|processors
+AE2|16k Fluid Storage Component|L|4 lapis + 3 4k fluid component + 1 calculation processor + 1 quartz glass|processors
+AE2|64k Fluid Storage Component|L|4 lapis + 3 16k fluid component + 1 calculation processor + 1 quartz glass|processors
+AE2|1k Fluid Storage Cell|L|1 housing + 1 1k fluid component|processors
+AE2|4k Fluid Storage Cell|L|1 housing + 1 4k fluid component|processors
+AE2|16k Fluid Storage Cell|L|1 housing + 1 16k fluid component|processors
+AE2|64k Fluid Storage Cell|L|1 housing + 1 64k fluid component|processors
+AE2|ME Drive|L|4 iron + 2 engineering processor + 2 glass cable|processors
+AE2|ME Controller|L|3 fluix crystal + 2 smooth sky stone + 2 electrum plate + 1 engineering processor + 1 machine frame|processors, machine frame
+AE2|ME Chest|L|2 glass + 2 glass cable + 2 iron + 1 ME terminal + 1 fluix crystal|processors
+AE2|ME IO Port|L|3 glass + 2 ME drive + 2 iron + 1 glass cable + 1 logic processor|processors
+AE2|Cell Workbench|L|5 iron + 2 wool + 1 calculation processor + 1 chest|processors
+AE2|Illuminated Panel|M|3 quartz glass + 2 glowstone dust + 1 iron + 1 redstone makes 3|
+AE2|ME Terminal|L|1 illuminated panel + 1 formation core + 1 annihilation core + 1 logic processor|processors
+AE2|ME Crafting Terminal|L|1 ME terminal + 1 crafting table + 1 calculation processor|processors
+AE2|ME Pattern Terminal|L|1 crafting terminal + 1 engineering processor|processors
+AE2|ME Interface Terminal|M|1 illuminated panel + 1 engineering processor + 1 ME interface. Shows every pattern in all 384 interfaces|processors
+AE2|ME Fluid Terminal|L|1 ME terminal + 1 lapis + 1 logic processor|processors
+AE2|Wireless Receiver|L|1 fluix pearl + 3 iron + 1 quartz fiber|
+AE2|Wireless Booster|L|3 iron + 1 fluix dust + 1 certus quartz + 1 ender pearl dust makes 2|
+AE2|Wireless Access Point|L|1 wireless receiver + 1 calculation processor + 1 glass cable|processors
+AE2|Wireless Terminal|L|1 wireless receiver + 1 ME terminal + 1 dense energy cell|processors
+AE2|Wireless Crafting Terminal|L|1 wireless receiver + 1 crafting terminal + 1 dense energy cell|processors
+AE2|Wireless Pattern Terminal|L|1 wireless receiver + 1 pattern terminal + 1 dense energy cell|processors
+AE2|Wireless Interface Terminal|L|1 wireless receiver + 1 interface terminal + 1 dense energy cell|processors
+AE2|Wireless Connector (AE2 Stuff)|M|4 fluix crystal + 2 engineering processor + 2 iron + 1 wireless receiver|processors
+AE2|ME Security Terminal|L|4 iron + 2 glass cable + 1 ME chest + 1 16k component + 1 engineering processor|processors
+AE2|View Cell|L|3 redstone + 3 iron + 2 quartz glass + 1 certus quartz|
+AE2|Portable Cell|L|1 ME chest + 1 1k component + 1 energy cell|processors
+AE2|Charger|L|5 iron + 2 fluix crystal|
+AE2|Inscriber|M|5 iron + 2 sticky piston + 1 fluix crystal. A second processor line|
+AE2|Crystal Growth Accelerator|M|4 iron + 2 glass cable + 2 quartz glass + 1 fluix block|
+AE2|Fluix Block|L|8 pure fluix crystal|
+AE2|Fluix Pearl|L|4 fluix dust + 4 fluix crystal + 1 ender pearl|
+AE2|Certus Quartz Block|L|8 pure certus quartz|
+AE2|Certus Quartz Pillar|L|2 certus quartz block makes 2|
+AE2|Chiseled Certus Quartz Block|L|2 certus quartz block makes 2|
+AE2|Vibrant Quartz Glass|L|1 quartz glass + 2 glowstone dust|
+AE2|Sky Stone Brick|L|1 smooth sky stone. Smelt sky stone for it|
+AE2|Sky Stone Small Brick|L|1 sky stone brick|
+AE2|Sky Stone Chest|L|8 sky stone|
+AE2|Wooden Gear|L|4 stick in a diamond|
+CC|Networking Cable|M|4 stone + 1 redstone makes 6|
+CC|Wired Modem|M|8 stone + 1 redstone|
+CC|Wired Modem, full block|L|1 wired modem|
+CC|Wireless Modem|M|8 stone + 1 ender pearl. For turtles|
+CC|Ender Modem|L|8 gold + 1 eye of ender|
+CC|Computer|L|7 stone + 1 redstone + 1 glass pane|
+CC|Advanced Computer|L|7 gold + 1 redstone + 1 glass pane|
+CC|Disk Drive|L|7 stone + 2 redstone|
+CC|Monitor|L|8 stone + 1 glass pane|
+CC|Advanced Monitor|M|8 gold + 1 glass pane makes 4|
+CC|Speaker|L|7 stone + 1 note block + 1 redstone|
+CC|Pocket Computer|L|7 stone + 1 golden apple + 1 glass pane|
+CC|Advanced Pocket Computer|L|7 gold + 1 golden apple + 1 glass pane|
+CC|Manipulator|L|3 iron + 2 glass + 2 redstone + 1 gold + 1 wired modem|
+CC|Keyboard|L|5 stone + 1 wireless modem + 1 iron|
+EC|Black Iron Ingot|M|1 iron + 1 black dye|
+EC|Black Iron Slate|M|2 black iron|
+EC|Black Iron Frame|L|4 black iron + 4 glass + 1 black iron slate|
+EC|Block of Black Iron|L|9 black iron|
+EC|Luminessence|M|2 glowstone dust + 1 redstone + 1 gunpowder makes 2|
+EC|Ender Ingot|L|1 iron + 1 ender pearl|
+EC|Basic Component|M|2 iron + 1 black iron slate + 1 luminessence|
+EC|Advanced Component|M|2 gold + 1 black iron slate + 1 luminessence|
+EC|Elite Component|M|2 diamond + 1 black iron slate + 1 luminessence|
+EC|Ultimate Component|L|2 emerald + 1 black iron slate + 1 luminessence|
+EC|Crystaltine Component|L|2 crystaltine + 1 black iron slate + 1 luminessence|crystaltine
+EC|Basic Catalyst|L|4 basic component + 1 black iron|
+EC|Advanced Catalyst|L|4 advanced component + 1 black iron|
+EC|Elite Catalyst|M|4 elite component + 1 black iron|
+EC|Ultimate Catalyst|L|4 ultimate component + 1 black iron|
+EC|Crystaltine Catalyst|L|4 crystaltine component + 1 black iron|crystaltine
+EC|Basic Crafting Table|L|4 basic component + 2 crafting table + 1 basic catalyst + 1 block of iron + 1 black iron slate|
+EC|Advanced Crafting Table|L|4 advanced component + 2 basic table + 1 advanced catalyst + 1 block of gold + 1 black iron slate|
+EC|Elite Crafting Table|L|4 elite component + 2 advanced table + 1 elite catalyst + 1 block of diamond + 1 black iron slate|
+EC|Ultimate Crafting Table|L|4 quantum circuit + 2 elite table + 1 ultimate catalyst + 1 ultimate component + 1 black iron slate|quantum circuits
+EC|Pedestal|L|4 black iron + 1 block of black iron makes 2|
+EC|Crafting Core|L|2 black iron + 2 elite component + 1 elite catalyst + 1 frame + 1 engineering processor + 1 slate + 1 advanced circuit|processors, steel
+EC|Quantum Compressor|L|4 black iron + 2 elite catalyst + 1 elite component + 1 frame + 1 slate|
+EC|Ender Crafter|L|5 ender ingot + 3 eye of ender + 1 crafting table|
+EC|Automation Interface|L|4 black iron + 2 crystaltine component + 1 elite catalyst + 1 frame + 1 slate|crystaltine
+EC|Package Component|M|4 gold + 4 planks + 1 eye of ender|
+EC|ME Package Component|M|4 iron + 2 quartz glass + 1 package component + 1 annihilation core + 1 formation core|processors
+EC|Packager|L|4 iron + 2 redstone + 1 ME package component + 1 crafting table + 1 piston|processors
+EC|Unpackager|L|4 iron + 2 redstone + 1 ME package component + 1 chest + 1 hopper|processors
+EC|Packager Extension|L|4 iron + 2 glowstone dust + 1 ME package component + 1 crafting table + 1 piston|processors
+EC|Package Recipe Encoder|L|4 iron + 2 crafting table + 1 package component + 1 glowstone + 1 comparator|
+EC|Package Recipe Holder|L|3 redstone + 2 glass + 2 iron + 1 glowstone + 1 package component makes 2|
+EC|Extreme Crafter|L|4 crystal matrix + 2 redstone + 1 ME package component + 1 extreme table + 1 hopper|processors
+EC|Advanced Crafter (packaged)|L|4 advanced component + 2 slate + 1 automation interface + 1 advanced table + 1 ME package component|processors, crystaltine
+EC|Elite Crafter (packaged)|L|4 elite component + 2 slate + 1 automation interface + 1 elite table + 1 ME package component|processors, crystaltine
+EC|Ultimate Crafter (packaged)|L|4 ultimate component + 2 slate + 1 automation interface + 1 ultimate table + 1 ME package component|processors, crystaltine, quantum circuits
+EC|Combination Crafter|L|2 crystaltine component + 2 ender star + 2 crystaltine catalyst + 1 automation interface + 1 crafting core + 1 ME package component|processors, crystaltine, steel, ender stars
+MM|Modularium|M|3 iron + 3 redstone + 2 gold + 1 glowstone dust makes 5|
+MM|Machine Casing|M|4 modularium + 1 block of redstone makes 2|
+MM|Firebox Casing|L|4 redstone + 2 machine casing + 1 flint + 1 iron makes 2|
+MM|Reinforced Machine Casing|L|4 obsidian + 4 machine casing makes 4|
+MM|Machine Controller|M|2 block of redstone + 2 gold + 1 engineering processor + 1 diamond + 1 advanced circuit + 1 machine casing + 1 industrial machine chassis|processors, steel, industrial machine chassis
+MM|Tiny Item Input|L|1 hopper + 1 machine casing + 1 chest|
+MM|Tiny Item Output|L|1 chest + 1 machine casing + 1 hopper|
+MM|Tiny Fluid Input Hatch|L|1 hopper + 1 machine casing + 1 bucket|
+MM|Tiny Fluid Output Hatch|L|1 bucket + 1 machine casing + 1 hopper|
+MM|Tiny Energy Input Hatch|L|3 redstone + 2 repeater + 1 machine casing + 1 block of redstone|
+MM|Tiny Energy Output Hatch|L|3 redstone + 2 repeater + 1 block of redstone + 1 machine casing|
+MM|Air Separation Plant Controller|L|2 aluminium + 2 fused quartz + 2 reinforced stone + 1 oxygen vent + 1 machine controller + 1 machine frame|processors, steel, machine frame, compressed metals
+MM|Bio Reactor Controller|L|2 terrasteel + 2 livingrock brick + 2 polymer clay + 1 mana pearl + 1 machine controller + 1 presser|processors, steel, Botania parts
+MM|Chemical Power Plant Controller|L|2 signalum + 2 lumium + 2 graphite block + 1 compression dynamo + 1 machine controller + 1 turbine controller|processors, steel, lumium
+MM|Chemical Reactor Controller|L|2 electrical steel + 2 quartz glass + 2 invar + 1 calculation processor + 1 machine controller + 1 machine frame|processors, steel, machine frame, electrical steel
+MM|Cleanroom Controller|L|2 fused quartz + 2 aluminium + 2 steel plate + 1 pulsating iron block + 1 machine controller + 1 machine frame|processors, steel, machine frame, pulsating iron
+MM|Cryogenic Liquefier Controller|L|2 constantan + 2 hardened glass + 2 graphite block + 1 cryotheum dust + 1 machine controller + 1 machine frame|processors, steel, machine frame, constantan
+MM|Cryogenic Mixer Controller|L|2 cyanite + 2 draconium + 1 cryotheum dust + 1 graphite block + 1 machine controller + 1 reactor chamber + 1 hardened glass|processors, steel, dense plates, draconium
+MM|Distillation Tower Controller|L|4 steel + 2 hardened glass + 1 fractionating still + 1 machine controller + 1 machine frame|processors, steel, machine frame, constantan
+MM|Electrolytic Cell Controller|L|2 lead + 2 reinforced glass + 2 compressed aluminium + 1 electrolyzer + 1 machine controller + 1 machine frame|processors, steel, machine frame, compressed metals
+MM|Hyperalloy Foundry Controller|L|2 dark steel + 2 compressed desh + 1 engineering processor + 1 machine frame + 1 machine controller + 1 advanced machine block + 1 hardened glass|processors, steel, machine frame, compressed metals
+MM|Launch Station Controller|L|2 heavy-duty plate + 2 aluminium wire + 1 fuel loader + 1 machine frame + 1 machine controller + 1 advanced machine block + 1 basic wafer|processors, steel, machine frame, compressed metals
+MM|Ore Leacher Controller|L|2 seared bricks + 2 hardened steel glass + 2 lead + 1 macerator + 1 machine controller + 1 machine frame|processors, steel, machine frame, seared bricks
+ER|Reactor Casing Core|M|4 iron + 2 graphite + 2 gold + 1 redstone|
+ER|Reactor Casing|M|4 iron + 4 graphite + 1 casing core makes 4|
+ER|Reactor Controller|L|4 reactor casing + 2 uranium + 1 comparator + 1 machine frame + 1 redstone|machine frame
+ER|Reactor Control Rod|L|4 reactor casing + 2 graphite + 1 piston + 1 redstone + 1 uranium|
+ER|Reactor Fuel Rod|M|4 iron + 2 graphite + 2 glass + 1 uranium|
+ER|Reactor Glass|L|1 reactor casing + 2 glass|
+ER|Reactor Access Port|L|4 reactor casing + 2 iron + 1 hopper + 1 chest + 1 piston|
+ER|Reactor Coolant Port|L|4 reactor casing + 2 iron + 1 hopper + 1 bucket + 1 piston|
+ER|Reactor RF Power Tap|L|4 reactor casing + 4 redstone + 1 block of redstone|
+ER|Reactor Computer Port|L|4 reactor casing + 2 gold + 1 networking cable + 1 computer + 1 wired modem|
+ER|Reactor Redstone Port|L|4 reactor casing + 4 redstone + 1 gold|
+ER|Turbine Housing Core|M|4 iron + 2 graphite + 2 gold + 1 comparator|
+ER|Turbine Housing|M|4 iron + 4 graphite + 1 housing core makes 4|
+ER|Turbine Controller|L|4 turbine housing + 2 blutonium + 1 engineering processor + 1 diamond + 1 redstone|processors
+ER|Turbine Rotor Shaft|M|4 iron + 1 cyanite|
+ER|Turbine Rotor Blade|M|2 iron + 1 cyanite|
+ER|Turbine Rotor Bearing|L|4 turbine housing + 3 diamond + 2 rotor shaft|
+ER|Turbine Glass|L|1 turbine housing + 2 glass|
+ER|Turbine RF Power Tap|L|4 turbine housing + 4 redstone + 1 block of redstone|
+ER|Turbine Fluid Port|L|4 turbine housing + 2 iron + 1 hopper + 1 bucket + 1 piston|
+ER|Turbine Computer Port|L|4 turbine housing + 2 gold + 1 networking cable + 1 computer + 1 wired modem|
+ER|Graphite Block|L|9 graphite|
+ER|Blutonium Ingot|L|8 cyanite|
+ER|Blutonium Block|L|9 blutonium|
+ER|Cyanite Block|L|9 cyanite|
+ER|Ludicrite Block|L|9 ludicrite. The best turbine coil|ludicrite
+TE|Signalum-Plated Itemduct|L|3 itemduct + 1 signalum + 1 electrum makes 3|
+TE|Signalum Fluxduct|L|3 redstone energy fluxduct + 3 redstone + 1 signalum makes 3|
+TE|Hardened Retriever|L|2 iron nugget + 2 invar + 1 glass + 1 eye of ender makes 2|
+TE|Reinforced Filter|L|2 iron nugget + 2 electrum + 1 glass + 1 paper makes 2|
+TE|Reinforced Retriever|L|2 iron nugget + 2 electrum + 1 glass + 1 eye of ender makes 2|
+TE|Signalum Filter|L|2 iron nugget + 2 signalum + 1 glass + 1 paper makes 2|
+TE|Signalum Retriever|L|2 iron nugget + 2 signalum + 1 glass + 1 eye of ender makes 2|
+TE|Viaduct|L|4 bronze + 4 fused quartz makes 4|
+TE|Long Range Viaduct|L|4 lead + 4 fused quartz makes 8|
+TE|Structuralduct|L|2 iron nugget + 1 lead makes 6|
+MM|Small Item Input|L|3 modularium + 2 chest + 1 hopper + 1 tiny item input|
+MM|Small Item Output|L|3 modularium + 2 chest + 1 hopper + 1 tiny item output|
+EC|Block of Luminessence|L|9 luminessence|

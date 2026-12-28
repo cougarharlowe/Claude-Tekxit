@@ -1,0 +1,2684 @@
+[
+ {
+  "name": "ql_hyperalloy",
+  "machine": "hyperalloy_foundry",
+  "ticks": 200,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 167,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "enderio:item_alloy_ingot",
+    "meta": 8,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "galacticraftplanets:item_basic_mars",
+    "meta": 2,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "tconstruct:ingots",
+    "meta": 2,
+    "n": 1
+   },
+   {
+    "kind": "ore",
+    "id": "ingotIridium",
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "alchemistry:element",
+    "meta": 74,
+    "n": 4
+   },
+   {
+    "kind": "fluid",
+    "id": "cryotheum",
+    "n": 250
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:hyperalloy_ingot",
+    "meta": 0,
+    "n": 2
+   }
+  ],
+  "rf_in": 2000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_living_matrix",
+  "machine": "bio_reactor",
+  "ticks": 200,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "botania:manaresource",
+    "meta": 4,
+    "n": 1
+   },
+   {
+    "kind": "ore",
+    "id": "pristineMatter",
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "harvestcraft:southernstylebreakfastitem",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:ammonium_nitrate",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "water",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:living_matrix",
+    "meta": 0,
+    "n": 1
+   }
+  ],
+  "rf_in": 1000,
+  "rf_out": 0,
+  "mana": 20000
+ },
+ {
+  "name": "ql_stabilised_coolant",
+  "machine": "cryogenic_mixer",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "cryotheum",
+    "n": 1000
+   },
+   {
+    "kind": "fluid",
+    "id": "liquid_helium",
+    "n": 1000
+   },
+   {
+    "kind": "item",
+    "id": "bigreactors:ingotcyanite",
+    "meta": 0,
+    "n": 2
+   },
+   {
+    "kind": "item",
+    "id": "draconicevolution:draconium_dust",
+    "meta": 0,
+    "n": 1
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "stabilised_coolant",
+    "n": 1000
+   }
+  ],
+  "rf_in": 1000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_star_core",
+  "machine": "star_forge",
+  "ticks": 10000,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_power",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_logic",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_industry",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_fission",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_space",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_life",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_adventure",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_chaos",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_matter",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "avaritia:resource",
+    "meta": 6,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:stellar_circuit",
+    "meta": 0,
+    "n": 4
+   },
+   {
+    "kind": "fluid",
+    "id": "stabilised_coolant",
+    "n": 16000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_core",
+    "meta": 0,
+    "n": 1
+   }
+  ],
+  "rf_in": 100000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_electrolysis_water",
+  "machine": "electrolytic_cell",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "water",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "hydrogen",
+    "n": 1000
+   },
+   {
+    "kind": "fluid",
+    "id": "oxygen",
+    "n": 500
+   }
+  ],
+  "rf_in": 2000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_electrolysis_brine",
+  "machine": "electrolytic_cell",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "brine",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "chlorine",
+    "n": 500
+   },
+   {
+    "kind": "fluid",
+    "id": "sodium_hydroxide",
+    "n": 500
+   },
+   {
+    "kind": "fluid",
+    "id": "hydrogen",
+    "n": 500
+   }
+  ],
+  "rf_in": 2000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_air_separation",
+  "machine": "air_separation_plant",
+  "ticks": 200,
+  "inp": [],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "nitrogen",
+    "n": 1000
+   },
+   {
+    "kind": "fluid",
+    "id": "oxygen",
+    "n": 300
+   },
+   {
+    "kind": "fluid",
+    "id": "argon",
+    "n": 50
+   },
+   {
+    "kind": "fluid",
+    "id": "helium",
+    "n": 10
+   }
+  ],
+  "rf_in": 4000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_distill_oil",
+  "machine": "distillation_tower",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "oil",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "methane",
+    "n": 400
+   },
+   {
+    "kind": "fluid",
+    "id": "ethylene",
+    "n": 300
+   },
+   {
+    "kind": "fluid",
+    "id": "oil_residue",
+    "n": 200
+   },
+   {
+    "kind": "fluid",
+    "id": "helium",
+    "n": 20
+   }
+  ],
+  "rf_in": 2000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_distill_crude",
+  "machine": "distillation_tower",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "crude_oil",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "methane",
+    "n": 400
+   },
+   {
+    "kind": "fluid",
+    "id": "ethylene",
+    "n": 300
+   },
+   {
+    "kind": "fluid",
+    "id": "helium",
+    "n": 20
+   }
+  ],
+  "rf_in": 2000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_brine",
+  "machine": "chemical_reactor",
+  "ticks": 40,
+  "inp": [
+   {
+    "kind": "ore",
+    "id": "dustSalt",
+    "n": 4
+   },
+   {
+    "kind": "fluid",
+    "id": "water",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "brine",
+    "n": 1000
+   }
+  ],
+  "rf_in": 500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_sulfur_dioxide",
+  "machine": "chemical_reactor",
+  "ticks": 60,
+  "inp": [
+   {
+    "kind": "ore",
+    "id": "dustSulfur",
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "oxygen",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "sulfur_dioxide",
+    "n": 1000
+   }
+  ],
+  "rf_in": 1000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_sulfuric_acid",
+  "machine": "chemical_reactor",
+  "ticks": 60,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "sulfur_dioxide",
+    "n": 1000
+   },
+   {
+    "kind": "fluid",
+    "id": "water",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "sulphuricacid",
+    "n": 1000
+   }
+  ],
+  "rf_in": 1000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_hydrochloric_acid",
+  "machine": "chemical_reactor",
+  "ticks": 60,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "hydrogen",
+    "n": 500
+   },
+   {
+    "kind": "fluid",
+    "id": "chlorine",
+    "n": 500
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "hydrochloric_acid",
+    "n": 1000
+   }
+  ],
+  "rf_in": 1000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_ammonia",
+  "machine": "chemical_reactor",
+  "ticks": 80,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "nitrogen",
+    "n": 500
+   },
+   {
+    "kind": "fluid",
+    "id": "hydrogen",
+    "n": 1500
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "ammonia",
+    "n": 1000
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_nitric_acid",
+  "machine": "chemical_reactor",
+  "ticks": 80,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "ammonia",
+    "n": 1000
+   },
+   {
+    "kind": "fluid",
+    "id": "oxygen",
+    "n": 2000
+   },
+   {
+    "kind": "fluid",
+    "id": "water",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "nitric_acid",
+    "n": 1000
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_aqua_regia",
+  "machine": "chemical_reactor",
+  "ticks": 60,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "nitric_acid",
+    "n": 250
+   },
+   {
+    "kind": "fluid",
+    "id": "hydrochloric_acid",
+    "n": 750
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "aqua_regia",
+    "n": 1000
+   }
+  ],
+  "rf_in": 1000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_polyethylene",
+  "machine": "chemical_reactor",
+  "ticks": 80,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "ethylene",
+    "n": 1000
+   },
+   {
+    "kind": "fluid",
+    "id": "oxygen",
+    "n": 100
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "molten_polyethylene",
+    "n": 1000
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_polyethylene_sheet",
+  "machine": "chemical_reactor",
+  "ticks": 20,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "molten_polyethylene",
+    "n": 144
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:polyethylene_sheet",
+    "meta": 0,
+    "n": 1
+   }
+  ],
+  "rf_in": 500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_trichlorosilane",
+  "machine": "chemical_reactor",
+  "ticks": 80,
+  "inp": [
+   {
+    "kind": "ore",
+    "id": "itemSilicon",
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "hydrochloric_acid",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "trichlorosilane",
+    "n": 1000
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_ammonium_nitrate",
+  "machine": "chemical_reactor",
+  "ticks": 80,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "ammonia",
+    "n": 1000
+   },
+   {
+    "kind": "fluid",
+    "id": "nitric_acid",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:ammonium_nitrate",
+    "meta": 0,
+    "n": 4
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_liquefy_nitrogen",
+  "machine": "cryogenic_liquefier",
+  "ticks": 60,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "nitrogen",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "liquidnitrogen",
+    "n": 1000
+   }
+  ],
+  "rf_in": 3000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_liquefy_oxygen",
+  "machine": "cryogenic_liquefier",
+  "ticks": 60,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "oxygen",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "liquidoxygen",
+    "n": 1000
+   }
+  ],
+  "rf_in": 3000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_liquefy_hydrogen",
+  "machine": "cryogenic_liquefier",
+  "ticks": 80,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "hydrogen",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "liquid_hydrogen",
+    "n": 1000
+   }
+  ],
+  "rf_in": 4000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_liquefy_helium",
+  "machine": "cryogenic_liquefier",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "helium",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "liquid_helium",
+    "n": 1000
+   }
+  ],
+  "rf_in": 6000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_cryogenic_rocket_fuel",
+  "machine": "cryogenic_liquefier",
+  "ticks": 60,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "liquid_hydrogen",
+    "n": 500
+   },
+   {
+    "kind": "fluid",
+    "id": "liquidoxygen",
+    "n": 500
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "cryogenic_rocket_fuel",
+    "n": 1000
+   }
+  ],
+  "rf_in": 3000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_superconducting_wire",
+  "machine": "cryogenic_liquefier",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:hyperalloy_ingot",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "liquid_helium",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:superconducting_wire",
+    "meta": 0,
+    "n": 8
+   }
+  ],
+  "rf_in": 5000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_leach_0",
+  "machine": "ore_leacher",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "minecraft:iron_ore",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "sulphuricacid",
+    "n": 250
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 0,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:platinum_group_sludge",
+    "meta": 0,
+    "n": 1,
+    "chance": 0.25
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_leach_1",
+  "machine": "ore_leacher",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "minecraft:gold_ore",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "sulphuricacid",
+    "n": 250
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 1,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:platinum_group_sludge",
+    "meta": 0,
+    "n": 1,
+    "chance": 0.25
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_leach_2",
+  "machine": "ore_leacher",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "sulphuricacid",
+    "n": 250
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 64,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:platinum_group_sludge",
+    "meta": 0,
+    "n": 1,
+    "chance": 0.25
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_leach_3",
+  "machine": "ore_leacher",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 1,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "sulphuricacid",
+    "n": 250
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 65,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:platinum_group_sludge",
+    "meta": 0,
+    "n": 1,
+    "chance": 0.25
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_leach_4",
+  "machine": "ore_leacher",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 2,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "sulphuricacid",
+    "n": 250
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 66,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:platinum_group_sludge",
+    "meta": 0,
+    "n": 1,
+    "chance": 0.25
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_leach_5",
+  "machine": "ore_leacher",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 3,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "sulphuricacid",
+    "n": 250
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 67,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:platinum_group_sludge",
+    "meta": 0,
+    "n": 1,
+    "chance": 0.25
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_leach_6",
+  "machine": "ore_leacher",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 4,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "sulphuricacid",
+    "n": 250
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 68,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:platinum_group_sludge",
+    "meta": 0,
+    "n": 1,
+    "chance": 0.25
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_leach_7",
+  "machine": "ore_leacher",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 5,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "sulphuricacid",
+    "n": 250
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 69,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:platinum_group_sludge",
+    "meta": 0,
+    "n": 1,
+    "chance": 0.25
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_leach_8",
+  "machine": "ore_leacher",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 6,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "sulphuricacid",
+    "n": 250
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 70,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:platinum_group_sludge",
+    "meta": 0,
+    "n": 1,
+    "chance": 0.25
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_leach_9",
+  "machine": "ore_leacher",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 7,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "sulphuricacid",
+    "n": 250
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 71,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:platinum_group_sludge",
+    "meta": 0,
+    "n": 1,
+    "chance": 0.25
+   }
+  ],
+  "rf_in": 1500,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_refine_sludge",
+  "machine": "ore_leacher",
+  "ticks": 200,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:platinum_group_sludge",
+    "meta": 0,
+    "n": 4
+   },
+   {
+    "kind": "fluid",
+    "id": "aqua_regia",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 134,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 135,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "dungeontactics:osmium_dust",
+    "meta": 0,
+    "n": 1,
+    "chance": 0.5
+   }
+  ],
+  "rf_in": 3000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_miner_t1",
+  "machine": "launch_station",
+  "ticks": 200,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:micro_miner_t1",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "fuel",
+    "n": 1000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "minecraft:iron_ore",
+    "meta": 0,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 0,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 1,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:gold_ore",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 3,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:coal",
+    "meta": 0,
+    "n": 32
+   }
+  ],
+  "rf_in": 2000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_miner_t2",
+  "machine": "launch_station",
+  "ticks": 300,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:micro_miner_t2",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "fuel",
+    "n": 2000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "bigreactors:oreyellorite",
+    "meta": 0,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "ic2:blockmetal",
+    "meta": 2,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 6,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 2,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 5,
+    "n": 16
+   }
+  ],
+  "rf_in": 4000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_miner_t3",
+  "machine": "launch_station",
+  "ticks": 400,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:micro_miner_t3",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "cryogenic_rocket_fuel",
+    "n": 3000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:ore",
+    "meta": 7,
+    "n": 8
+   },
+   {
+    "kind": "item",
+    "id": "appliedenergistics2:material",
+    "meta": 0,
+    "n": 64
+   },
+   {
+    "kind": "item",
+    "id": "appliedenergistics2:sky_stone_block",
+    "meta": 0,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:quartz_ore",
+    "meta": 0,
+    "n": 32
+   }
+  ],
+  "rf_in": 8000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_miner_t4",
+  "machine": "launch_station",
+  "ticks": 500,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:micro_miner_t4",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "cryogenic_rocket_fuel",
+    "n": 4000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "draconicevolution:draconium_ore",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "galacticraftcore:meteoric_iron_raw",
+    "meta": 0,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "galacticraftplanets:item_basic_mars",
+    "meta": 0,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "galacticraftplanets:item_basic_asteroids",
+    "meta": 4,
+    "n": 32
+   }
+  ],
+  "rf_in": 16000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_miner_t5",
+  "machine": "launch_station",
+  "ticks": 600,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:micro_miner_t5",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "cryogenic_rocket_fuel",
+    "n": 5000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "twilightforest:carminite",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "twilightforest:knightmetal_ingot",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "aether_legacy:zanite_gemstone",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "aether_legacy:ambrosium_shard",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "atum:dusty_bone",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "netherex:orange_salamander_hide",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "dimdoors:world_thread",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:ghast_tear",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:shulker_shell",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "galacticraftcore:item_basic_moon",
+    "meta": 0,
+    "n": 16
+   }
+  ],
+  "rf_in": 32000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_miner_t6",
+  "machine": "launch_station",
+  "ticks": 800,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:micro_miner_t6",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "cryogenic_rocket_fuel",
+    "n": 6000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "draconicevolution:chaos_shard",
+    "meta": 2,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 135,
+    "n": 8
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 134,
+    "n": 8
+   },
+   {
+    "kind": "item",
+    "id": "dungeontactics:osmium_dust",
+    "meta": 0,
+    "n": 8
+   },
+   {
+    "kind": "item",
+    "id": "dungeontactics:tungsten_dust",
+    "meta": 0,
+    "n": 8
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:nether_star",
+    "meta": 0,
+    "n": 1
+   }
+  ],
+  "rf_in": 50000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_al_stellar",
+  "machine": "assembly_line",
+  "ticks": 500,
+  "rf_in": 10000,
+  "rf_out": 0,
+  "mana": 0,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:quantum_circuit",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:quantum_circuit",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:dimensional_shard",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:nether_star",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "avaritia:resource",
+    "meta": 4,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:superconducting_wire",
+    "meta": 0,
+    "n": 8
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:processor_chip",
+    "meta": 0,
+    "n": 4
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:stellar_circuit",
+    "meta": 0,
+    "n": 1
+   }
+  ]
+ },
+ {
+  "name": "ql_al_frag_power",
+  "machine": "assembly_line",
+  "ticks": 2500,
+  "rf_in": 10000,
+  "rf_out": 0,
+  "mana": 0,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "draconicevolution:energy_storage_core",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "bigreactors:blockludicrite",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "thermalexpansion:cell",
+    "meta": 0,
+    "n": 1,
+    "tag": "{Level: 4b}"
+   },
+   {
+    "kind": "item",
+    "id": "ic2:itembatlamacrystal",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "draconicevolution:draconic_core",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:hyperalloy_ingot",
+    "meta": 0,
+    "n": 4
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_power",
+    "meta": 0,
+    "n": 1
+   }
+  ]
+ },
+ {
+  "name": "ql_al_frag_logic",
+  "machine": "assembly_line",
+  "ticks": 2500,
+  "rf_in": 10000,
+  "rf_out": 0,
+  "mana": 0,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "appliedenergistics2:storage_cell_64k",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "appliedenergistics2:material",
+    "meta": 48,
+    "n": 2
+   },
+   {
+    "kind": "item",
+    "id": "enderio:item_material",
+    "meta": 41,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "computercraft:computer",
+    "meta": 16384,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:quantum_circuit",
+    "meta": 0,
+    "n": 4
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_logic",
+    "meta": 0,
+    "n": 1
+   }
+  ]
+ },
+ {
+  "name": "ql_al_frag_industry",
+  "machine": "assembly_line",
+  "ticks": 2500,
+  "rf_in": 10000,
+  "rf_out": 0,
+  "mana": 0,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "extendedcrafting:singularity_ultimate",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:upgrade",
+    "meta": 3,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "enderio:item_material",
+    "meta": 66,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "ic2:blockmachinemv",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "industrialforegoing:laser_lens",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "extrautils2:quarryproxy",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:hyperalloy_ingot",
+    "meta": 0,
+    "n": 2
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_industry",
+    "meta": 0,
+    "n": 1
+   }
+  ]
+ },
+ {
+  "name": "ql_al_frag_fission",
+  "machine": "assembly_line",
+  "ticks": 2500,
+  "rf_in": 10000,
+  "rf_out": 0,
+  "mana": 0,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "bigreactors:blockblutonium",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "bigreactors:blockludicrite",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "ic2:itemreactorrods",
+    "meta": 14,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "ic2:itemheatstorage",
+    "meta": 2,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:hyperalloy_ingot",
+    "meta": 0,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "forge:bucketfilled",
+    "meta": 0,
+    "n": 1,
+    "tag": "{FluidName: \"stabilised_coolant\", Amount: 1000}"
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_fission",
+    "meta": 0,
+    "n": 1
+   }
+  ]
+ },
+ {
+  "name": "ql_al_frag_space",
+  "machine": "assembly_line",
+  "ticks": 2500,
+  "rf_in": 10000,
+  "rf_out": 0,
+  "mana": 0,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "galacticraftplanets:item_basic_asteroids",
+    "meta": 5,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "galacticraftplanets:item_basic_mars",
+    "meta": 5,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "galacticraftplanets:item_basic_asteroids",
+    "meta": 6,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "ic2:itemmisc",
+    "meta": 258,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "galacticraftplanets:astro_miner",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:quantum_circuit",
+    "meta": 0,
+    "n": 4
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_space",
+    "meta": 0,
+    "n": 1
+   }
+  ]
+ },
+ {
+  "name": "ql_al_frag_life",
+  "machine": "assembly_line",
+  "ticks": 2500,
+  "rf_in": 10000,
+  "rf_out": 0,
+  "mana": 0,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "botania:manaresource",
+    "meta": 5,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "botania:storage",
+    "meta": 1,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "harvestcraft:southernstylebreakfastitem",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "animania:holstein_cheese_wheel",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "botania:manatablet",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:living_matrix",
+    "meta": 0,
+    "n": 4
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_life",
+    "meta": 0,
+    "n": 1
+   }
+  ]
+ },
+ {
+  "name": "ql_al_frag_adventure",
+  "machine": "assembly_line",
+  "ticks": 2500,
+  "rf_in": 10000,
+  "rf_out": 0,
+  "mana": 0,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:dimensional_shard",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "twilightforest:trophy",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "twilightforest:trophy",
+    "meta": 1,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "twilightforest:trophy",
+    "meta": 2,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "twilightforest:trophy",
+    "meta": 3,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "twilightforest:trophy",
+    "meta": 4,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "twilightforest:trophy",
+    "meta": 5,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "twilightforest:trophy",
+    "meta": 6,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:nether_star",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "cqrepoured:king_crown",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:dimensional_shard",
+    "meta": 0,
+    "n": 4
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_adventure",
+    "meta": 0,
+    "n": 1
+   }
+  ]
+ },
+ {
+  "name": "ql_al_frag_chaos",
+  "machine": "assembly_line",
+  "ticks": 2500,
+  "rf_in": 10000,
+  "rf_out": 0,
+  "mana": 0,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "draconicevolution:chaotic_core",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "avaritia:resource",
+    "meta": 4,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "deepmoblearning:pristine_matter_wither",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "deepmoblearning:pristine_matter_dragon",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "draconicevolution:dragon_heart",
+    "meta": 0,
+    "n": 1
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_chaos",
+    "meta": 0,
+    "n": 1
+   }
+  ]
+ },
+ {
+  "name": "ql_al_frag_matter",
+  "machine": "assembly_line",
+  "ticks": 2500,
+  "rf_in": 10000,
+  "rf_out": 0,
+  "mana": 0,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:storage",
+    "meta": 7,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:storage",
+    "meta": 6,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "ic2:itemmisc",
+    "meta": 258,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "ic2:blockmetal",
+    "meta": 10,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "alchemistry:element",
+    "meta": 76,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "alchemistry:element",
+    "meta": 74,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "alchemistry:element",
+    "meta": 77,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "alchemistry:element",
+    "meta": 78,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:stellar_circuit",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:hyperalloy_ingot",
+    "meta": 0,
+    "n": 2
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:star_fragment_matter",
+    "meta": 0,
+    "n": 1
+   }
+  ]
+ },
+ {
+  "name": "ql_cr_doped_wafer",
+  "machine": "cleanroom",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "nitrogen",
+    "n": 100
+   },
+   {
+    "kind": "fluid",
+    "id": "trichlorosilane",
+    "n": 1000
+   },
+   {
+    "kind": "item",
+    "id": "galacticraftcore:basic_item",
+    "meta": 2,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "alchemistry:element",
+    "meta": 15,
+    "n": 2
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:doped_wafer",
+    "meta": 0,
+    "n": 2
+   }
+  ],
+  "rf_in": 2000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_cr_doped_wafer_argon",
+  "machine": "cleanroom",
+  "ticks": 100,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "argon",
+    "n": 25
+   },
+   {
+    "kind": "fluid",
+    "id": "trichlorosilane",
+    "n": 1000
+   },
+   {
+    "kind": "item",
+    "id": "galacticraftcore:basic_item",
+    "meta": 2,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "alchemistry:element",
+    "meta": 15,
+    "n": 2
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:doped_wafer",
+    "meta": 0,
+    "n": 2
+   }
+  ],
+  "rf_in": 2000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_cr_engrave_logic",
+  "machine": "cleanroom",
+  "ticks": 120,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "nitrogen",
+    "n": 50
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:doped_wafer",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "industrialforegoing:laser_lens",
+    "meta": 14,
+    "n": 1,
+    "chance": 0.0
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:logic_chip",
+    "meta": 0,
+    "n": 2
+   }
+  ],
+  "rf_in": 4000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_cr_engrave_memory",
+  "machine": "cleanroom",
+  "ticks": 120,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "nitrogen",
+    "n": 50
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:doped_wafer",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "industrialforegoing:laser_lens",
+    "meta": 11,
+    "n": 1,
+    "chance": 0.0
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:memory_chip",
+    "meta": 0,
+    "n": 2
+   }
+  ],
+  "rf_in": 4000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_cr_engrave_processor",
+  "machine": "cleanroom",
+  "ticks": 120,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "nitrogen",
+    "n": 50
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:doped_wafer",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "industrialforegoing:laser_lens",
+    "meta": 4,
+    "n": 1,
+    "chance": 0.0
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:processor_chip",
+    "meta": 0,
+    "n": 1
+   }
+  ],
+  "rf_in": 4000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_cr_integrated_circuit",
+  "machine": "cleanroom",
+  "ticks": 160,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "nitrogen",
+    "n": 100
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:logic_chip",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:memory_chip",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "ic2:itemmisc",
+    "meta": 452,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "contenttweaker:polyethylene_sheet",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "enderio:item_material",
+    "meta": 14,
+    "n": 1
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:integrated_circuit",
+    "meta": 0,
+    "n": 2
+   }
+  ],
+  "rf_in": 3000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_pp_hydrolox",
+  "machine": "chemical_power_plant",
+  "ticks": 30,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "liquid_hydrogen",
+    "n": 1000
+   },
+   {
+    "kind": "fluid",
+    "id": "liquidoxygen",
+    "n": 500
+   }
+  ],
+  "out": [
+   {
+    "kind": "fluid",
+    "id": "water",
+    "n": 1000
+   }
+  ],
+  "rf_in": 0,
+  "rf_out": 30000,
+  "mana": 0
+ },
+ {
+  "name": "ql_pp_cryofuel",
+  "machine": "chemical_power_plant",
+  "ticks": 45,
+  "inp": [
+   {
+    "kind": "fluid",
+    "id": "cryogenic_rocket_fuel",
+    "n": 1000
+   }
+  ],
+  "out": [],
+  "rf_in": 0,
+  "rf_out": 20000,
+  "mana": 0
+ },
+ {
+  "name": "ql_miner_t7",
+  "machine": "launch_station",
+  "ticks": 900,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:micro_miner_t7",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "cryogenic_rocket_fuel",
+    "n": 7000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 135,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "thermalfoundation:material",
+    "meta": 134,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "dungeontactics:osmium_dust",
+    "meta": 0,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "dungeontactics:tungsten_dust",
+    "meta": 0,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:nether_star",
+    "meta": 0,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "draconicevolution:chaos_shard",
+    "meta": 2,
+    "n": 8
+   }
+  ],
+  "rf_in": 64000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_miner_t8",
+  "machine": "launch_station",
+  "ticks": 1000,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:micro_miner_t8",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "cryogenic_rocket_fuel",
+    "n": 8000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "draconicevolution:draconium_ingot",
+    "meta": 0,
+    "n": 64
+   },
+   {
+    "kind": "item",
+    "id": "draconicevolution:draconic_ingot",
+    "meta": 0,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "avaritia:resource",
+    "meta": 2,
+    "n": 64
+   },
+   {
+    "kind": "item",
+    "id": "avaritia:resource",
+    "meta": 1,
+    "n": 8
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:nether_star",
+    "meta": 0,
+    "n": 8
+   }
+  ],
+  "rf_in": 80000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_miner_t9",
+  "machine": "launch_station",
+  "ticks": 1100,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:micro_miner_t9",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "cryogenic_rocket_fuel",
+    "n": 9000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "avaritia:resource",
+    "meta": 4,
+    "n": 8
+   },
+   {
+    "kind": "item",
+    "id": "draconicevolution:chaos_shard",
+    "meta": 0,
+    "n": 4
+   },
+   {
+    "kind": "item",
+    "id": "draconicevolution:dragon_heart",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:nether_star",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "extendedcrafting:material",
+    "meta": 32,
+    "n": 16
+   }
+  ],
+  "rf_in": 100000,
+  "rf_out": 0,
+  "mana": 0
+ },
+ {
+  "name": "ql_miner_t10",
+  "machine": "launch_station",
+  "ticks": 1200,
+  "inp": [
+   {
+    "kind": "item",
+    "id": "contenttweaker:micro_miner_t10",
+    "meta": 0,
+    "n": 1
+   },
+   {
+    "kind": "fluid",
+    "id": "cryogenic_rocket_fuel",
+    "n": 10000
+   }
+  ],
+  "out": [
+   {
+    "kind": "item",
+    "id": "avaritia:resource",
+    "meta": 4,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "draconicevolution:chaos_shard",
+    "meta": 0,
+    "n": 16
+   },
+   {
+    "kind": "item",
+    "id": "minecraft:nether_star",
+    "meta": 0,
+    "n": 32
+   },
+   {
+    "kind": "item",
+    "id": "extendedcrafting:material",
+    "meta": 24,
+    "n": 64
+   },
+   {
+    "kind": "item",
+    "id": "draconicevolution:dragon_heart",
+    "meta": 0,
+    "n": 4
+   }
+  ],
+  "rf_in": 120000,
+  "rf_out": 0,
+  "mana": 0
+ }
+]

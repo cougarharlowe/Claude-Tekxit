@@ -1,0 +1,3832 @@
+{
+ "recipes": [
+  {
+   "recipe": "ql_air_separation",
+   "machine": "air_separation_plant",
+   "pos": [
+    28,
+    100,
+    -49
+   ],
+   "ok": false,
+   "secs": null,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@1",
+    "modularmachinery:blockfluidoutputhatch@0",
+    "modularmachinery:blockfluidoutputhatch@0"
+   ],
+   "left_in_inputs": null,
+   "states": [
+    [
+     5,
+     "modularmachinery:air_separation_plant",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.output.space"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "nitrogen",
+      1000
+     ],
+     "got": [
+      "nitrogen",
+      0
+     ],
+     "ok": false
+    },
+    {
+     "want": [
+      "oxygen",
+      300
+     ],
+     "got": [
+      "oxygen",
+      0
+     ],
+     "ok": false
+    },
+    {
+     "want": [
+      "argon",
+      50
+     ],
+     "got": [
+      "argon",
+      0
+     ],
+     "ok": false
+    },
+    {
+     "want": [
+      "helium",
+      10
+     ],
+     "got": [
+      "helium",
+      0
+     ],
+     "ok": false
+    }
+   ],
+   "fill": null,
+   "raw_controller": "The data tag did not change: {machine:\"modularmachinery:air_separation_plant\",rotation:2b,x:28,casingColor:13691128,id:\"minecraft:tilemachinecontroller\",z:-49,y:100,items:{inSlots:[I;],outSlots:[I;],miscSlots:[I;0],inventoryArray:[{holderId:0,holderEmpty:1b}],sides:[I;0,1,2,3,4,5]},parentMachine:\"modularmachinery:air_separation_plant\",statusTag:{type:2b,message:\"craftcheck.failure.fluid.output.space\"}}",
+   "raw_hatches": {
+    "(27, 100, -48)": "The data tag did not change: {x:27,ForgeCaps:{\"ic2:capproviders\":{Data:[{ic2.core.platform.capabilities.energy.SinkLimiterHandler:{},IC2ProviderSide:6}]}},casingColor:13691128,id:\"minecraft:tileenergyinputhatch\",z:-48,y:100,hatchSize:4,energy:32768L}",
+    "(27, 101, -48)": "The data tag did not change: {size:2,x:27,casingColor:13691128,input:0b,id:\"minecraft:tilefluidoutputhatch\",z:-48,y:101,tank:{Empty:\"\"}}",
+    "(28, 99, -48)": "The data tag did not change: {size:1,x:28,casingColor:13691128,input:0b,id:\"minecraft:tilefluidoutputhatch\",z:-48,y:99,tank:{Empty:\"\"}}",
+    "(28, 100, -47)": "The data tag did not change: {size:0,x:28,casingColor:13691128,input:0b,id:\"minecraft:tilefluidoutputhatch\",z:-47,y:100,tank:{Empty:\"\"}}",
+    "(28, 101, -49)": "The data tag did not change: {size:0,x:28,casingColor:13691128,input:0b,id:\"minecraft:tilefluidoutputhatch\",z:-49,y:101,tank:{Empty:\"\"}}"
+   }
+  },
+  {
+   "recipe": "ql_al_frag_adventure",
+   "machine": "assembly_line",
+   "pos": [
+    14,
+    100,
+    21
+   ],
+   "ok": true,
+   "secs": 123,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:assembly_line",
+     "CRAFTING",
+     ""
+    ],
+    [
+     123,
+     "modularmachinery:assembly_line",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:star_fragment_adventure:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:star_fragment_adventure:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_al_frag_chaos",
+   "machine": "assembly_line",
+   "pos": [
+    28,
+    100,
+    21
+   ],
+   "ok": true,
+   "secs": 123,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:assembly_line",
+     "CRAFTING",
+     ""
+    ],
+    [
+     123,
+     "modularmachinery:assembly_line",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:star_fragment_chaos:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:star_fragment_chaos:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_al_frag_fission",
+   "machine": "assembly_line",
+   "pos": [
+    -28,
+    100,
+    21
+   ],
+   "ok": true,
+   "secs": 123,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:assembly_line",
+     "CRAFTING",
+     ""
+    ],
+    [
+     123,
+     "modularmachinery:assembly_line",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:star_fragment_fission:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:star_fragment_fission:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_al_frag_industry",
+   "machine": "assembly_line",
+   "pos": [
+    -42,
+    100,
+    21
+   ],
+   "ok": true,
+   "secs": 123,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:assembly_line",
+     "CRAFTING",
+     ""
+    ],
+    [
+     123,
+     "modularmachinery:assembly_line",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:star_fragment_industry:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:star_fragment_industry:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_al_frag_life",
+   "machine": "assembly_line",
+   "pos": [
+    0,
+    100,
+    21
+   ],
+   "ok": true,
+   "secs": 123,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:assembly_line",
+     "CRAFTING",
+     ""
+    ],
+    [
+     123,
+     "modularmachinery:assembly_line",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:star_fragment_life:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:star_fragment_life:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_al_frag_logic",
+   "machine": "assembly_line",
+   "pos": [
+    -56,
+    100,
+    21
+   ],
+   "ok": true,
+   "secs": 123,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:assembly_line",
+     "CRAFTING",
+     ""
+    ],
+    [
+     123,
+     "modularmachinery:assembly_line",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:star_fragment_logic:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:star_fragment_logic:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_al_frag_matter",
+   "machine": "assembly_line",
+   "pos": [
+    42,
+    100,
+    21
+   ],
+   "ok": true,
+   "secs": 123,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:assembly_line",
+     "CRAFTING",
+     ""
+    ],
+    [
+     123,
+     "modularmachinery:assembly_line",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:star_fragment_matter:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:star_fragment_matter:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_al_frag_power",
+   "machine": "assembly_line",
+   "pos": [
+    56,
+    100,
+    7
+   ],
+   "ok": true,
+   "secs": 123,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:assembly_line",
+     "CRAFTING",
+     ""
+    ],
+    [
+     123,
+     "modularmachinery:assembly_line",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:star_fragment_power:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:star_fragment_power:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_al_frag_space",
+   "machine": "assembly_line",
+   "pos": [
+    -14,
+    100,
+    21
+   ],
+   "ok": true,
+   "secs": 123,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:assembly_line",
+     "CRAFTING",
+     ""
+    ],
+    [
+     123,
+     "modularmachinery:assembly_line",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:star_fragment_space:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:star_fragment_space:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_al_stellar",
+   "machine": "assembly_line",
+   "pos": [
+    42,
+    100,
+    7
+   ],
+   "ok": true,
+   "secs": 23,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:assembly_line",
+     "CRAFTING",
+     ""
+    ],
+    [
+     23,
+     "modularmachinery:assembly_line",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:stellar_circuit:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:stellar_circuit:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_ammonia",
+   "machine": "chemical_reactor",
+   "pos": [
+    0,
+    100,
+    -35
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidinputhatch@3",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:chemical_reactor",
+     "NO_RECIPE",
+     "component.missing.modularmachinery.item.output"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "ammonia",
+      1000
+     ],
+     "got": [
+      "ammonia",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_ammonium_nitrate",
+   "machine": "chemical_reactor",
+   "pos": [
+    -42,
+    100,
+    -21
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:chemical_reactor",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:ammonium_nitrate:0",
+      4
+     ],
+     "got": [
+      "contenttweaker:ammonium_nitrate:0",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_aqua_regia",
+   "machine": "chemical_reactor",
+   "pos": [
+    28,
+    100,
+    -35
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:chemical_reactor",
+     "NO_RECIPE",
+     "component.missing.modularmachinery.item.output"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "aqua_regia",
+      1000
+     ],
+     "got": [
+      "aqua_regia",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_brine",
+   "machine": "chemical_reactor",
+   "pos": [
+    -56,
+    100,
+    -35
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@1",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockinputbus@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:chemical_reactor",
+     "NO_RECIPE",
+     "component.missing.modularmachinery.item.output"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "brine",
+      1000
+     ],
+     "got": [
+      "brine",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_cr_doped_wafer",
+   "machine": "cleanroom",
+   "pos": [
+    56,
+    100,
+    21
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@0",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:cleanroom",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:doped_wafer:0",
+      2
+     ],
+     "got": [
+      "contenttweaker:doped_wafer:0",
+      2
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_cr_doped_wafer_argon",
+   "machine": "cleanroom",
+   "pos": [
+    -56,
+    100,
+    35
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@0",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:cleanroom",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:doped_wafer:0",
+      2
+     ],
+     "got": [
+      "contenttweaker:doped_wafer:0",
+      2
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_cr_engrave_logic",
+   "machine": "cleanroom",
+   "pos": [
+    -42,
+    100,
+    35
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@0",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {
+    "industrialforegoing:laser_lens:14": 1
+   },
+   "states": [
+    [
+     5,
+     "modularmachinery:cleanroom",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:logic_chip:0",
+      2
+     ],
+     "got": [
+      "contenttweaker:logic_chip:0",
+      2
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_cr_engrave_memory",
+   "machine": "cleanroom",
+   "pos": [
+    -28,
+    100,
+    35
+   ],
+   "ok": true,
+   "secs": 12,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@0",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {
+    "industrialforegoing:laser_lens:11": 1
+   },
+   "states": [
+    [
+     5,
+     "modularmachinery:cleanroom",
+     "CRAFTING",
+     ""
+    ],
+    [
+     12,
+     "modularmachinery:cleanroom",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:memory_chip:0",
+      2
+     ],
+     "got": [
+      "contenttweaker:memory_chip:0",
+      2
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_cr_engrave_processor",
+   "machine": "cleanroom",
+   "pos": [
+    -14,
+    100,
+    35
+   ],
+   "ok": true,
+   "secs": 12,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@0",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {
+    "industrialforegoing:laser_lens:4": 1
+   },
+   "states": [
+    [
+     5,
+     "modularmachinery:cleanroom",
+     "CRAFTING",
+     ""
+    ],
+    [
+     12,
+     "modularmachinery:cleanroom",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:processor_chip:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:processor_chip:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_cr_integrated_circuit",
+   "machine": "cleanroom",
+   "pos": [
+    0,
+    100,
+    35
+   ],
+   "ok": true,
+   "secs": 12,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@0",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:cleanroom",
+     "CRAFTING",
+     ""
+    ],
+    [
+     12,
+     "modularmachinery:cleanroom",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:integrated_circuit:0",
+      2
+     ],
+     "got": [
+      "contenttweaker:integrated_circuit:0",
+      2
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_cryogenic_rocket_fuel",
+   "machine": "cryogenic_liquefier",
+   "pos": [
+    28,
+    100,
+    -21
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:cryogenic_liquefier",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.output.space"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "cryogenic_rocket_fuel",
+      1000
+     ],
+     "got": [
+      "cryogenic_rocket_fuel",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_distill_crude",
+   "machine": "distillation_tower",
+   "pos": [
+    56,
+    100,
+    -49
+   ],
+   "ok": false,
+   "secs": null,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@1",
+    "modularmachinery:blockfluidoutputhatch@1",
+    "modularmachinery:blockfluidoutputhatch@0"
+   ],
+   "left_in_inputs": null,
+   "states": [
+    [
+     5,
+     "modularmachinery:distillation_tower",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.output.space"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "methane",
+      400
+     ],
+     "got": [
+      "methane",
+      0
+     ],
+     "ok": false
+    },
+    {
+     "want": [
+      "ethylene",
+      300
+     ],
+     "got": [
+      "ethylene",
+      0
+     ],
+     "ok": false
+    },
+    {
+     "want": [
+      "helium",
+      20
+     ],
+     "got": [
+      "helium",
+      0
+     ],
+     "ok": false
+    }
+   ],
+   "fill": null,
+   "raw_controller": "The data tag did not change: {machine:\"modularmachinery:distillation_tower\",rotation:2b,x:56,casingColor:9075290,id:\"minecraft:tilemachinecontroller\",z:-49,y:100,items:{inSlots:[I;],outSlots:[I;],miscSlots:[I;0],inventoryArray:[{holderId:0,holderEmpty:1b}],sides:[I;0,1,2,3,4,5]},parentMachine:\"modularmachinery:distillation_tower\",statusTag:{type:2b,message:\"craftcheck.failure.fluid.output.space\"}}",
+   "raw_hatches": {
+    "(55, 100, -48)": "The data tag did not change: {x:55,ForgeCaps:{\"ic2:capproviders\":{Data:[{ic2.core.platform.capabilities.energy.SinkLimiterHandler:{},IC2ProviderSide:6}]}},casingColor:9075290,id:\"minecraft:tileenergyinputhatch\",z:-48,y:100,hatchSize:3,energy:16384L}",
+    "(55, 101, -48)": "The data tag did not change: {input:1b,x:55,casingColor:9075290,groupId:0,id:\"minecraft:tilefluidinputhatch\",z:-48,y:101,isGroupInput:0b,tank:{FluidName:\"crude_oil\",Amount:1000},size:2}",
+    "(55, 102, -48)": "The data tag did not change: {size:1,x:55,casingColor:9075290,input:0b,id:\"minecraft:tilefluidoutputhatch\",z:-48,y:102,tank:{Empty:\"\"}}",
+    "(55, 103, -48)": "The data tag did not change: {size:1,x:55,casingColor:9075290,input:0b,id:\"minecraft:tilefluidoutputhatch\",z:-48,y:103,tank:{Empty:\"\"}}",
+    "(55, 104, -48)": "The data tag did not change: {size:0,x:55,casingColor:9075290,input:0b,id:\"minecraft:tilefluidoutputhatch\",z:-48,y:104,tank:{Empty:\"\"}}"
+   }
+  },
+  {
+   "recipe": "ql_distill_oil",
+   "machine": "distillation_tower",
+   "pos": [
+    42,
+    100,
+    -49
+   ],
+   "ok": false,
+   "secs": null,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@1",
+    "modularmachinery:blockfluidoutputhatch@1",
+    "modularmachinery:blockfluidoutputhatch@1",
+    "modularmachinery:blockfluidoutputhatch@0"
+   ],
+   "left_in_inputs": null,
+   "states": [
+    [
+     5,
+     "modularmachinery:distillation_tower",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.output.space"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "methane",
+      400
+     ],
+     "got": [
+      "methane",
+      0
+     ],
+     "ok": false
+    },
+    {
+     "want": [
+      "ethylene",
+      300
+     ],
+     "got": [
+      "ethylene",
+      0
+     ],
+     "ok": false
+    },
+    {
+     "want": [
+      "oil_residue",
+      200
+     ],
+     "got": [
+      "oil_residue",
+      0
+     ],
+     "ok": false
+    },
+    {
+     "want": [
+      "helium",
+      20
+     ],
+     "got": [
+      "helium",
+      0
+     ],
+     "ok": false
+    }
+   ],
+   "fill": null,
+   "raw_controller": "The data tag did not change: {machine:\"modularmachinery:distillation_tower\",rotation:2b,x:42,casingColor:9075290,id:\"minecraft:tilemachinecontroller\",z:-49,y:100,items:{inSlots:[I;],outSlots:[I;],miscSlots:[I;0],inventoryArray:[{holderId:0,holderEmpty:1b}],sides:[I;0,1,2,3,4,5]},parentMachine:\"modularmachinery:distillation_tower\",statusTag:{type:2b,message:\"craftcheck.failure.fluid.output.space\"}}",
+   "raw_hatches": {
+    "(41, 100, -48)": "The data tag did not change: {x:41,ForgeCaps:{\"ic2:capproviders\":{Data:[{ic2.core.platform.capabilities.energy.SinkLimiterHandler:{},IC2ProviderSide:6}]}},casingColor:9075290,id:\"minecraft:tileenergyinputhatch\",z:-48,y:100,hatchSize:3,energy:16384L}",
+    "(41, 101, -48)": "The data tag did not change: {input:1b,x:41,casingColor:9075290,groupId:0,id:\"minecraft:tilefluidinputhatch\",z:-48,y:101,isGroupInput:0b,tank:{FluidName:\"oil\",Amount:1000},size:2}",
+    "(41, 102, -48)": "The data tag did not change: {size:1,x:41,casingColor:9075290,input:0b,id:\"minecraft:tilefluidoutputhatch\",z:-48,y:102,tank:{Empty:\"\"}}",
+    "(41, 103, -48)": "The data tag did not change: {size:1,x:41,casingColor:9075290,input:0b,id:\"minecraft:tilefluidoutputhatch\",z:-48,y:103,tank:{Empty:\"\"}}",
+    "(41, 104, -48)": "The data tag did not change: {size:1,x:41,casingColor:9075290,input:0b,id:\"minecraft:tilefluidoutputhatch\",z:-48,y:104,tank:{Empty:\"\"}}",
+    "(42, 99, -48)": "The data tag did not change: {size:0,x:42,casingColor:9075290,input:0b,id:\"minecraft:tilefluidoutputhatch\",z:-48,y:99,tank:{Empty:\"\"}}"
+   }
+  },
+  {
+   "recipe": "ql_electrolysis_brine",
+   "machine": "electrolytic_cell",
+   "pos": [
+    14,
+    100,
+    -49
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:electrolytic_cell",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "chlorine",
+      500
+     ],
+     "got": [
+      "chlorine",
+      500
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "sodium_hydroxide",
+      500
+     ],
+     "got": [
+      "sodium_hydroxide",
+      500
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "hydrogen",
+      500
+     ],
+     "got": [
+      "hydrogen",
+      500
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_electrolysis_water",
+   "machine": "electrolytic_cell",
+   "pos": [
+    0,
+    100,
+    -49
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:electrolytic_cell",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.output.space"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "hydrogen",
+      1000
+     ],
+     "got": [
+      "hydrogen",
+      1000
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "oxygen",
+      500
+     ],
+     "got": [
+      "oxygen",
+      500
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_hydrochloric_acid",
+   "machine": "chemical_reactor",
+   "pos": [
+    -14,
+    100,
+    -35
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:chemical_reactor",
+     "NO_RECIPE",
+     "component.missing.modularmachinery.item.output"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "hydrochloric_acid",
+      1000
+     ],
+     "got": [
+      "hydrochloric_acid",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_hyperalloy",
+   "machine": "hyperalloy_foundry",
+   "pos": [
+    -56,
+    100,
+    -49
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:hyperalloy_foundry",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:hyperalloy_ingot:0",
+      2
+     ],
+     "got": [
+      "contenttweaker:hyperalloy_ingot:0",
+      2
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_leach_0",
+   "machine": "ore_leacher",
+   "pos": [
+    56,
+    100,
+    -21
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:ore_leacher",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:0",
+      4
+     ],
+     "got": [
+      "thermalfoundation:material:0",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "chance": 0.25,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_leach_1",
+   "machine": "ore_leacher",
+   "pos": [
+    -56,
+    100,
+    -7
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:ore_leacher",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:1",
+      4
+     ],
+     "got": [
+      "thermalfoundation:material:1",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "chance": 0.25,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_leach_2",
+   "machine": "ore_leacher",
+   "pos": [
+    -42,
+    100,
+    -7
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:ore_leacher",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:64",
+      4
+     ],
+     "got": [
+      "thermalfoundation:material:64",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:platinum_group_sludge:0",
+      0
+     ],
+     "chance": 0.25,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_leach_3",
+   "machine": "ore_leacher",
+   "pos": [
+    -28,
+    100,
+    -7
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:ore_leacher",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:65",
+      4
+     ],
+     "got": [
+      "thermalfoundation:material:65",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:platinum_group_sludge:0",
+      0
+     ],
+     "chance": 0.25,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_leach_4",
+   "machine": "ore_leacher",
+   "pos": [
+    -14,
+    100,
+    -7
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:ore_leacher",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:66",
+      4
+     ],
+     "got": [
+      "thermalfoundation:material:66",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:platinum_group_sludge:0",
+      0
+     ],
+     "chance": 0.25,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_leach_5",
+   "machine": "ore_leacher",
+   "pos": [
+    0,
+    100,
+    -7
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:ore_leacher",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:67",
+      4
+     ],
+     "got": [
+      "thermalfoundation:material:67",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:platinum_group_sludge:0",
+      0
+     ],
+     "chance": 0.25,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_leach_6",
+   "machine": "ore_leacher",
+   "pos": [
+    14,
+    100,
+    -7
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:ore_leacher",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:68",
+      4
+     ],
+     "got": [
+      "thermalfoundation:material:68",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:platinum_group_sludge:0",
+      0
+     ],
+     "chance": 0.25,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_leach_7",
+   "machine": "ore_leacher",
+   "pos": [
+    28,
+    100,
+    -7
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:ore_leacher",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:69",
+      4
+     ],
+     "got": [
+      "thermalfoundation:material:69",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "chance": 0.25,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_leach_8",
+   "machine": "ore_leacher",
+   "pos": [
+    42,
+    100,
+    -7
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:ore_leacher",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:70",
+      4
+     ],
+     "got": [
+      "thermalfoundation:material:70",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:platinum_group_sludge:0",
+      0
+     ],
+     "chance": 0.25,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_leach_9",
+   "machine": "ore_leacher",
+   "pos": [
+    56,
+    100,
+    -7
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:ore_leacher",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:71",
+      4
+     ],
+     "got": [
+      "thermalfoundation:material:71",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:platinum_group_sludge:0",
+      1
+     ],
+     "chance": 0.25,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_liquefy_helium",
+   "machine": "cryogenic_liquefier",
+   "pos": [
+    14,
+    100,
+    -21
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:cryogenic_liquefier",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.output.space"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "liquid_helium",
+      1000
+     ],
+     "got": [
+      "liquid_helium",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_liquefy_hydrogen",
+   "machine": "cryogenic_liquefier",
+   "pos": [
+    0,
+    100,
+    -21
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:cryogenic_liquefier",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.output.space"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "liquid_hydrogen",
+      1000
+     ],
+     "got": [
+      "liquid_hydrogen",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_liquefy_nitrogen",
+   "machine": "cryogenic_liquefier",
+   "pos": [
+    -28,
+    100,
+    -21
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:cryogenic_liquefier",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.output.space"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "liquidnitrogen",
+      1000
+     ],
+     "got": [
+      "liquidnitrogen",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_liquefy_oxygen",
+   "machine": "cryogenic_liquefier",
+   "pos": [
+    -14,
+    100,
+    -21
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:cryogenic_liquefier",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.output.space"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "liquidoxygen",
+      1000
+     ],
+     "got": [
+      "liquidoxygen",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_living_matrix",
+   "machine": "bio_reactor",
+   "pos": [
+    -42,
+    100,
+    -49
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockmanaproviderinput@0",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:bio_reactor",
+     "NO_RECIPE",
+     "error.modularmachinery.requirement.mana.less"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:living_matrix:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:living_matrix:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_miner_t1",
+   "machine": "launch_station",
+   "pos": [
+    -42,
+    100,
+    7
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:launch_station",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "minecraft:iron_ore:0",
+      32
+     ],
+     "got": [
+      "minecraft:iron_ore:0",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "thermalfoundation:ore:0",
+      32
+     ],
+     "got": [
+      "thermalfoundation:ore:0",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "thermalfoundation:ore:1",
+      32
+     ],
+     "got": [
+      "thermalfoundation:ore:1",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "minecraft:gold_ore:0",
+      16
+     ],
+     "got": [
+      "minecraft:gold_ore:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "thermalfoundation:ore:3",
+      16
+     ],
+     "got": [
+      "thermalfoundation:ore:3",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "minecraft:coal:0",
+      32
+     ],
+     "got": [
+      "minecraft:coal:0",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_miner_t10",
+   "machine": "launch_station",
+   "pos": [
+    -42,
+    100,
+    49
+   ],
+   "ok": true,
+   "secs": 66,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@6",
+    "modularmachinery:blockfluidinputhatch@6",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:launch_station",
+     "CRAFTING",
+     ""
+    ],
+    [
+     66,
+     "modularmachinery:launch_station",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "avaritia:resource:4",
+      32
+     ],
+     "got": [
+      "avaritia:resource:4",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "draconicevolution:chaos_shard:0",
+      16
+     ],
+     "got": [
+      "draconicevolution:chaos_shard:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "minecraft:nether_star:0",
+      32
+     ],
+     "got": [
+      "minecraft:nether_star:0",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "extendedcrafting:material:24",
+      64
+     ],
+     "got": [
+      "extendedcrafting:material:24",
+      64
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "draconicevolution:dragon_heart:0",
+      4
+     ],
+     "got": [
+      "draconicevolution:dragon_heart:0",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_miner_t2",
+   "machine": "launch_station",
+   "pos": [
+    -28,
+    100,
+    7
+   ],
+   "ok": true,
+   "secs": 12,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@3",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:launch_station",
+     "CRAFTING",
+     ""
+    ],
+    [
+     12,
+     "modularmachinery:launch_station",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "bigreactors:oreyellorite:0",
+      32
+     ],
+     "got": [
+      "bigreactors:oreyellorite:0",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "ic2:blockmetal:2",
+      32
+     ],
+     "got": [
+      "ic2:blockmetal:2",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "thermalfoundation:ore:6",
+      16
+     ],
+     "got": [
+      "thermalfoundation:ore:6",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "thermalfoundation:ore:2",
+      16
+     ],
+     "got": [
+      "thermalfoundation:ore:2",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "thermalfoundation:ore:5",
+      16
+     ],
+     "got": [
+      "thermalfoundation:ore:5",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_miner_t3",
+   "machine": "launch_station",
+   "pos": [
+    -14,
+    100,
+    7
+   ],
+   "ok": true,
+   "secs": 12,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@4",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:launch_station",
+     "CRAFTING",
+     ""
+    ],
+    [
+     12,
+     "modularmachinery:launch_station",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:ore:7",
+      8
+     ],
+     "got": [
+      "thermalfoundation:ore:7",
+      8
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "appliedenergistics2:material:0",
+      64
+     ],
+     "got": [
+      "appliedenergistics2:material:0",
+      64
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "appliedenergistics2:sky_stone_block:0",
+      32
+     ],
+     "got": [
+      "appliedenergistics2:sky_stone_block:0",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "minecraft:quartz_ore:0",
+      32
+     ],
+     "got": [
+      "minecraft:quartz_ore:0",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_miner_t4",
+   "machine": "launch_station",
+   "pos": [
+    0,
+    100,
+    7
+   ],
+   "ok": true,
+   "secs": 17,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockfluidinputhatch@4",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:launch_station",
+     "CRAFTING",
+     ""
+    ],
+    [
+     17,
+     "modularmachinery:launch_station",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "draconicevolution:draconium_ore:0",
+      16
+     ],
+     "got": [
+      "draconicevolution:draconium_ore:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "galacticraftcore:meteoric_iron_raw:0",
+      32
+     ],
+     "got": [
+      "galacticraftcore:meteoric_iron_raw:0",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "galacticraftplanets:item_basic_mars:0",
+      32
+     ],
+     "got": [
+      "galacticraftplanets:item_basic_mars:0",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "galacticraftplanets:item_basic_asteroids:4",
+      32
+     ],
+     "got": [
+      "galacticraftplanets:item_basic_asteroids:4",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_miner_t5",
+   "machine": "launch_station",
+   "pos": [
+    14,
+    100,
+    7
+   ],
+   "ok": true,
+   "secs": 23,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@5",
+    "modularmachinery:blockfluidinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:launch_station",
+     "CRAFTING",
+     ""
+    ],
+    [
+     23,
+     "modularmachinery:launch_station",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "twilightforest:carminite:0",
+      16
+     ],
+     "got": [
+      "twilightforest:carminite:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "twilightforest:knightmetal_ingot:0",
+      16
+     ],
+     "got": [
+      "twilightforest:knightmetal_ingot:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "aether_legacy:zanite_gemstone:0",
+      16
+     ],
+     "got": [
+      "aether_legacy:zanite_gemstone:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "aether_legacy:ambrosium_shard:0",
+      16
+     ],
+     "got": [
+      "aether_legacy:ambrosium_shard:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "atum:dusty_bone:0",
+      16
+     ],
+     "got": [
+      "atum:dusty_bone:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "netherex:orange_salamander_hide:0",
+      16
+     ],
+     "got": [
+      "netherex:orange_salamander_hide:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "dimdoors:world_thread:0",
+      16
+     ],
+     "got": [
+      "dimdoors:world_thread:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "minecraft:ghast_tear:0",
+      16
+     ],
+     "got": [
+      "minecraft:ghast_tear:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "minecraft:shulker_shell:0",
+      16
+     ],
+     "got": [
+      "minecraft:shulker_shell:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "galacticraftcore:item_basic_moon:0",
+      16
+     ],
+     "got": [
+      "galacticraftcore:item_basic_moon:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_miner_t6",
+   "machine": "launch_station",
+   "pos": [
+    28,
+    100,
+    7
+   ],
+   "ok": true,
+   "secs": 33,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@6",
+    "modularmachinery:blockfluidinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:launch_station",
+     "CRAFTING",
+     ""
+    ],
+    [
+     33,
+     "modularmachinery:launch_station",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "draconicevolution:chaos_shard:2",
+      4
+     ],
+     "got": [
+      "draconicevolution:chaos_shard:2",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "thermalfoundation:material:135",
+      8
+     ],
+     "got": [
+      "thermalfoundation:material:135",
+      8
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "thermalfoundation:material:134",
+      8
+     ],
+     "got": [
+      "thermalfoundation:material:134",
+      8
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "dungeontactics:osmium_dust:0",
+      8
+     ],
+     "got": [
+      "dungeontactics:osmium_dust:0",
+      8
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "dungeontactics:tungsten_dust:0",
+      8
+     ],
+     "got": [
+      "dungeontactics:tungsten_dust:0",
+      8
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "minecraft:nether_star:0",
+      1
+     ],
+     "got": [
+      "minecraft:nether_star:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_miner_t7",
+   "machine": "launch_station",
+   "pos": [
+    42,
+    100,
+    35
+   ],
+   "ok": true,
+   "secs": 49,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@6",
+    "modularmachinery:blockfluidinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:launch_station",
+     "CRAFTING",
+     ""
+    ],
+    [
+     49,
+     "modularmachinery:launch_station",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:135",
+      32
+     ],
+     "got": [
+      "thermalfoundation:material:135",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "thermalfoundation:material:134",
+      32
+     ],
+     "got": [
+      "thermalfoundation:material:134",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "dungeontactics:osmium_dust:0",
+      32
+     ],
+     "got": [
+      "dungeontactics:osmium_dust:0",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "dungeontactics:tungsten_dust:0",
+      32
+     ],
+     "got": [
+      "dungeontactics:tungsten_dust:0",
+      32
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "minecraft:nether_star:0",
+      4
+     ],
+     "got": [
+      "minecraft:nether_star:0",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "draconicevolution:chaos_shard:2",
+      8
+     ],
+     "got": [
+      "draconicevolution:chaos_shard:2",
+      8
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_miner_t8",
+   "machine": "launch_station",
+   "pos": [
+    56,
+    100,
+    35
+   ],
+   "ok": true,
+   "secs": 55,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@6",
+    "modularmachinery:blockfluidinputhatch@5",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:launch_station",
+     "CRAFTING",
+     ""
+    ],
+    [
+     55,
+     "modularmachinery:launch_station",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "draconicevolution:draconium_ingot:0",
+      64
+     ],
+     "got": [
+      "draconicevolution:draconium_ingot:0",
+      64
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "draconicevolution:draconic_ingot:0",
+      4
+     ],
+     "got": [
+      "draconicevolution:draconic_ingot:0",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "avaritia:resource:2",
+      64
+     ],
+     "got": [
+      "avaritia:resource:2",
+      64
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "avaritia:resource:1",
+      8
+     ],
+     "got": [
+      "avaritia:resource:1",
+      8
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "minecraft:nether_star:0",
+      8
+     ],
+     "got": [
+      "minecraft:nether_star:0",
+      8
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_miner_t9",
+   "machine": "launch_station",
+   "pos": [
+    -56,
+    100,
+    49
+   ],
+   "ok": true,
+   "secs": 60,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@6",
+    "modularmachinery:blockfluidinputhatch@6",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:launch_station",
+     "CRAFTING",
+     ""
+    ],
+    [
+     60,
+     "modularmachinery:launch_station",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "avaritia:resource:4",
+      8
+     ],
+     "got": [
+      "avaritia:resource:4",
+      8
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "draconicevolution:chaos_shard:0",
+      4
+     ],
+     "got": [
+      "draconicevolution:chaos_shard:0",
+      4
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "draconicevolution:dragon_heart:0",
+      1
+     ],
+     "got": [
+      "draconicevolution:dragon_heart:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "minecraft:nether_star:0",
+      16
+     ],
+     "got": [
+      "minecraft:nether_star:0",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "extendedcrafting:material:32",
+      16
+     ],
+     "got": [
+      "extendedcrafting:material:32",
+      16
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_nitric_acid",
+   "machine": "chemical_reactor",
+   "pos": [
+    14,
+    100,
+    -35
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:chemical_reactor",
+     "NO_RECIPE",
+     "component.missing.modularmachinery.item.output"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "nitric_acid",
+      1000
+     ],
+     "got": [
+      "nitric_acid",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_polyethylene",
+   "machine": "chemical_reactor",
+   "pos": [
+    42,
+    100,
+    -35
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidinputhatch@0",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:chemical_reactor",
+     "NO_RECIPE",
+     "component.missing.modularmachinery.item.output"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "molten_polyethylene",
+      1000
+     ],
+     "got": [
+      "molten_polyethylene",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_polyethylene_sheet",
+   "machine": "chemical_reactor",
+   "pos": [
+    56,
+    100,
+    -35
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@1",
+    "modularmachinery:blockfluidinputhatch@1",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:chemical_reactor",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:polyethylene_sheet:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:polyethylene_sheet:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_pp_cryofuel",
+   "machine": "chemical_power_plant",
+   "pos": [
+    28,
+    100,
+    35
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyoutputhatch@7",
+    "modularmachinery:blockfluidinputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:chemical_power_plant",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "RF",
+      900000
+     ],
+     "got": [
+      "RF",
+      900000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_pp_hydrolox",
+   "machine": "chemical_power_plant",
+   "pos": [
+    14,
+    100,
+    35
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyoutputhatch@7",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:chemical_power_plant",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "RF",
+      900000
+     ],
+     "got": [
+      "RF",
+      900000
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "water",
+      1000
+     ],
+     "got": [
+      "water",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_refine_sludge",
+   "machine": "ore_leacher",
+   "pos": [
+    -56,
+    100,
+    7
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:ore_leacher",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "thermalfoundation:material:134",
+      1
+     ],
+     "got": [
+      "thermalfoundation:material:134",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "thermalfoundation:material:135",
+      1
+     ],
+     "got": [
+      "thermalfoundation:material:135",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    },
+    {
+     "want": [
+      "dungeontactics:osmium_dust:0",
+      1
+     ],
+     "got": [
+      "dungeontactics:osmium_dust:0",
+      1
+     ],
+     "chance": 0.5,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_stabilised_coolant",
+   "machine": "cryogenic_mixer",
+   "pos": [
+    -28,
+    100,
+    -49
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockinputbus@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:cryogenic_mixer",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.output.space"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "stabilised_coolant",
+      1000
+     ],
+     "got": [
+      "stabilised_coolant",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_star_core",
+   "machine": "star_forge",
+   "pos": [
+    -14,
+    100,
+    -49
+   ],
+   "ok": true,
+   "secs": 495,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@6",
+    "modularmachinery:blockfluidinputhatch@6",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:star_forge",
+     "CRAFTING",
+     ""
+    ],
+    [
+     495,
+     "modularmachinery:star_forge",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:star_core:0",
+      1
+     ],
+     "got": [
+      "contenttweaker:star_core:0",
+      1
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_sulfur_dioxide",
+   "machine": "chemical_reactor",
+   "pos": [
+    -42,
+    100,
+    -35
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockinputbus@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:chemical_reactor",
+     "NO_RECIPE",
+     "component.missing.modularmachinery.item.output"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "sulfur_dioxide",
+      1000
+     ],
+     "got": [
+      "sulfur_dioxide",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_sulfuric_acid",
+   "machine": "chemical_reactor",
+   "pos": [
+    -28,
+    100,
+    -35
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:chemical_reactor",
+     "NO_RECIPE",
+     "component.missing.modularmachinery.item.output"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "sulphuricacid",
+      1000
+     ],
+     "got": [
+      "sulphuricacid",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_superconducting_wire",
+   "machine": "cryogenic_liquefier",
+   "pos": [
+    42,
+    100,
+    -21
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockinputbus@2",
+    "modularmachinery:blockoutputbus@4"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:cryogenic_liquefier",
+     "NO_RECIPE",
+     "craftcheck.failure.item.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "contenttweaker:superconducting_wire:0",
+      8
+     ],
+     "got": [
+      "contenttweaker:superconducting_wire:0",
+      8
+     ],
+     "chance": null,
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_trichlorosilane",
+   "machine": "chemical_reactor",
+   "pos": [
+    -56,
+    100,
+    -21
+   ],
+   "ok": true,
+   "secs": 6,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockinputbus@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     6,
+     "modularmachinery:chemical_reactor",
+     "NO_RECIPE",
+     "component.missing.modularmachinery.item.output"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "trichlorosilane",
+      1000
+     ],
+     "got": [
+      "trichlorosilane",
+      1000
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  }
+ ],
+ "setblock_problems": []
+}

@@ -1,0 +1,4 @@
+# floor 1 deck y=53: what the version 7 lists had on the same cells (take these cells out of the old lists)
+quark:basalt:1 2: 257/267-268
+chisel:marble1:2 1: 257/269
+chisel:marble:11 1: 256/268

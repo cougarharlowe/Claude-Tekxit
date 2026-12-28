@@ -1,0 +1,1052 @@
+plan,part,block,meta,name,count
+gb01-star-basilica,building,quark:marble,1,Polished marble,9953
+gb01-star-basilica,building,quark:basalt,1,Polished basalt,3231
+gb01-star-basilica,building,minecraft:stained_glass,3,Light blue glass,2374
+gb01-star-basilica,building,minecraft:concrete,11,Blue concrete,1436
+gb01-star-basilica,building,minecraft:gold_block,0,Block of gold,752
+gb01-star-basilica,building,quark:stone_marble_slab,0,Marble slab,403
+gb01-star-basilica,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,301
+gb01-star-basilica,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),300
+gb01-star-basilica,building,minecraft:quartz_block,2,Quartz pillar,291
+gb01-star-basilica,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,239
+gb01-star-basilica,building,aether_legacy:crystal_leaves,0,Crystal tree leaves,239
+gb01-star-basilica,building,minecraft:lapis_block,0,Lapis block,192
+gb01-star-basilica,building,minecraft:water,0,Water (by bucket),174
+gb01-star-basilica,building,botania:altgrass,2,Vivid grass,169
+gb01-star-basilica,building,minecraft:stained_glass,11,Blue glass,168
+gb01-star-basilica,building,quark:marble_wall,0,Marble wall post,158
+gb01-star-basilica,building,quark:stone_marble_stairs,6,Marble stairs,144
+gb01-star-basilica,building,tconstruct:slime_leaves,5,Purple slime leaves,118
+gb01-star-basilica,building,quark:stone_marble_stairs,4,Marble stairs,113
+gb01-star-basilica,building,quark:stone_marble_stairs,5,Marble stairs,113
+gb01-star-basilica,building,quark:stone_marble_stairs,7,Marble stairs,112
+gb01-star-basilica,building,quark:stone_marble_stairs,3,Marble stairs,70
+gb01-star-basilica,building,quark:stone_marble_stairs,2,Marble stairs,70
+gb01-star-basilica,building,nyx:chiseled_star_block,0,Chiseled star block,68
+gb01-star-basilica,building,quark:stone_marble_stairs,1,Marble stairs,42
+gb01-star-basilica,building,quark:stone_marble_stairs,0,Marble stairs,42
+gb01-star-basilica,building,minecraft:tallgrass,2,Fern,31
+gb01-star-basilica,building,minecraft:stone,6,Polished andesite,27
+gb01-star-basilica,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,27
+gb01-star-basilica,building,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,26
+gb01-star-basilica,building,natura:overworld_logs,1,Silverbell log,24
+gb01-star-basilica,building,botania:flower,0,White mystical flower,23
+gb01-star-basilica,building,minecraft:tallgrass,1,Tall grass,22
+gb01-star-basilica,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,22
+gb01-star-basilica,building,minecraft:stained_glass,10,Purple glass,21
+gb01-star-basilica,building,botania:shinyflower,3,Glimmering light blue flower,20
+gb01-star-basilica,building,quark:basalt_wall,0,Basalt wall post,18
+gb01-star-basilica,building,botania:shinyflower,10,Glimmering purple flower,17
+gb01-star-basilica,building,minecraft:leaves,4,Oak leaves (placed),16
+gb01-star-basilica,building,nyx:star_block,0,Fallen star block,15
+gb01-star-basilica,building,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,13
+gb01-star-basilica,building,enderio:block_enlightened_fused_glass,13,Green enlightened glass,13
+gb01-star-basilica,building,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,10
+gb01-star-basilica,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,10
+gb01-star-basilica,building,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,9
+gb01-star-basilica,building,minecraft:concrete,3,Light blue concrete,8
+gb01-star-basilica,building,minecraft:glowstone,0,Glowstone,1
+gb01-star-basilica,machines,draconicevolution:draconium_block,0,Draconium block,60
+gb01-star-basilica,machines,appliedenergistics2:quartz_glass,0,Quartz glass,48
+gb01-star-basilica,machines,enderio:block_alloy,8,End steel block,25
+gb01-star-basilica,machines,thermalfoundation:storage_alloy,7,Block of enderium,24
+gb01-star-basilica,machines,galacticraftcore:basic_block_core,3,Tin decoration block,24
+gb01-star-basilica,machines,ic2:blockutility,5,Reinforced clear glass,24
+gb01-star-basilica,machines,avaritia:block_resource,0,Neutronium block,8
+gb01-star-basilica,machines,modularmachinery:blockinputbus,4,Big item input bus,1
+gb01-star-basilica,machines,modularmachinery:blockenergyinputhatch,6,Ludicrous energy input hatch,1
+gb01-star-basilica,machines,modularmachinery:blockfluidinputhatch,6,Ludicrous fluid input hatch,1
+gb01-star-basilica,machines,modularmachinery:blockoutputbus,0,Tiny item output bus,1
+gb01-star-basilica,machines,modularmachinery:star_forge_controller,1,Star Forge controller,1
+gb01-star-basilica,machines,computercraft:computer,13,Control computer (advanced),1
+gb02-dragon-keep,building,quark:marble,1,Polished marble,2597
+gb02-dragon-keep,building,draconicevolution:draconium_block,0,Draconium block,2527
+gb02-dragon-keep,building,quark:basalt,1,Polished basalt,2314
+gb02-dragon-keep,building,draconicevolution:infused_obsidian,0,Draconium infused obsidian,2284
+gb02-dragon-keep,building,cqrepoured:purpur_scale,0,Purpur scales,1175
+gb02-dragon-keep,building,cqrepoured:endstone_scale,0,End stone scales,1068
+gb02-dragon-keep,building,minecraft:obsidian,0,Obsidian,814
+gb02-dragon-keep,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,804
+gb02-dragon-keep,building,minecraft:gold_block,0,Block of gold,612
+gb02-dragon-keep,building,minecraft:stained_glass,10,Purple glass,517
+gb02-dragon-keep,building,draconicevolution:draconic_block,0,Awakened draconium block,507
+gb02-dragon-keep,building,minecraft:nether_brick,0,Nether brick,337
+gb02-dragon-keep,building,minecraft:stained_glass,1,Orange glass,308
+gb02-dragon-keep,building,minecraft:stained_glass,2,Magenta glass,278
+gb02-dragon-keep,building,quark:stone_basalt_slab,0,Basalt slab,215
+gb02-dragon-keep,building,minecraft:bone_block,0,Bone block,198
+gb02-dragon-keep,building,minecraft:quartz_block,2,Quartz pillar,197
+gb02-dragon-keep,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,143
+gb02-dragon-keep,building,minecraft:dirt,2,Podzol,96
+gb02-dragon-keep,building,minecraft:glowstone,0,Glowstone,94
+gb02-dragon-keep,building,minecraft:stained_glass,14,Red glass,87
+gb02-dragon-keep,building,enderio:block_enlightened_fused_glass,2,Magenta enlightened glass,86
+gb02-dragon-keep,building,quark:stone_basalt_stairs,7,Basalt stairs,58
+gb02-dragon-keep,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,57
+gb02-dragon-keep,building,quark:stone_basalt_stairs,5,Basalt stairs,53
+gb02-dragon-keep,building,quark:stone_basalt_stairs,4,Basalt stairs,49
+gb02-dragon-keep,building,traverse:orange_autumnal_leaves,0,Orange autumn leaves,49
+gb02-dragon-keep,building,quark:basalt_wall,0,Basalt wall post,48
+gb02-dragon-keep,building,traverse:red_autumnal_leaves,0,Red autumn leaves,44
+gb02-dragon-keep,building,minecraft:magma,0,Magma block,41
+gb02-dragon-keep,building,quark:stone_marble_slab,8,Marble slab,41
+gb02-dragon-keep,building,quark:stone_marble_slab,0,Marble slab,37
+gb02-dragon-keep,building,minecraft:nether_wart_block,0,Nether wart block,37
+gb02-dragon-keep,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),32
+gb02-dragon-keep,building,quark:marble_wall,0,Marble wall post,31
+gb02-dragon-keep,building,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,30
+gb02-dragon-keep,building,quark:stone_marble_stairs,5,Marble stairs,27
+gb02-dragon-keep,building,quark:stone_marble_stairs,2,Marble stairs,21
+gb02-dragon-keep,building,quark:stone_marble_stairs,6,Marble stairs,19
+gb02-dragon-keep,building,quark:stone_marble_stairs,7,Marble stairs,16
+gb02-dragon-keep,building,enderio:block_alloy,6,Dark steel block,12
+gb02-dragon-keep,building,minecraft:tallgrass,2,Fern,11
+gb02-dragon-keep,building,minecraft:log2,1,Dark oak log,10
+gb02-dragon-keep,building,minecraft:stone,6,Polished andesite,9
+gb02-dragon-keep,building,minecraft:nether_brick_fence,0,Nether brick fence,8
+gb02-dragon-keep,building,dungeontactics:brazier,0,Brazier,8
+gb02-dragon-keep,building,botania:shinyflower,1,Glimmering orange flower,6
+gb02-dragon-keep,building,botania:shinyflower,14,Glimmering red flower,6
+gb02-dragon-keep,building,botania:flower,14,Red mystical flower,5
+gb02-dragon-keep,building,quark:stone_basalt_stairs,6,Basalt stairs,2
+gb02-dragon-keep,machines,draconicevolution:reactor_component,0,Reactor stabilizer,4
+gb02-dragon-keep,machines,draconicevolution:reactor_core,0,Reactor core,1
+gb02-dragon-keep,machines,draconicevolution:reactor_component,1,Reactor energy injector,1
+gb02-dragon-keep,machines,computercraft:computer,10,Control computer (advanced),1
+gb03-crystal-palace,building,quark:marble,1,Polished marble,5506
+gb03-crystal-palace,building,chisel:glass,8,Shale glass,2551
+gb03-crystal-palace,building,quark:basalt,1,Polished basalt,2280
+gb03-crystal-palace,building,minecraft:glass,0,Glass,1459
+gb03-crystal-palace,building,minecraft:stained_glass,3,Light blue glass,1350
+gb03-crystal-palace,building,minecraft:leaves,4,Oak leaves (placed),768
+gb03-crystal-palace,building,minecraft:stained_glass,11,Blue glass,734
+gb03-crystal-palace,building,minecraft:concrete,0,White concrete,463
+gb03-crystal-palace,building,natura:overworld_leaves,5,Silverbell leaves,452
+gb03-crystal-palace,building,minecraft:grass,0,Grass,449
+gb03-crystal-palace,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),411
+gb03-crystal-palace,building,minecraft:quartz_block,2,Quartz pillar,392
+gb03-crystal-palace,building,minecraft:water,0,Water (by bucket),242
+gb03-crystal-palace,building,cfm:hedge_dark_oak,0,Hedge,196
+gb03-crystal-palace,building,minecraft:prismarine,1,Prismarine bricks,172
+gb03-crystal-palace,building,quark:marble_wall,0,Marble wall post,167
+gb03-crystal-palace,building,minecraft:planks,2,Birch planks,135
+gb03-crystal-palace,building,minecraft:concrete,8,Light gray concrete,117
+gb03-crystal-palace,building,minecraft:stained_glass,4,Yellow glass,84
+gb03-crystal-palace,building,minecraft:iron_block,0,Block of iron,84
+gb03-crystal-palace,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,79
+gb03-crystal-palace,building,enderio:block_alloy,6,Dark steel block,66
+gb03-crystal-palace,building,minecraft:concrete,4,Yellow concrete,57
+gb03-crystal-palace,building,minecraft:log,0,Oak log,56
+gb03-crystal-palace,building,minecraft:concrete,3,Light blue concrete,50
+gb03-crystal-palace,building,minecraft:concrete,1,Orange concrete,50
+gb03-crystal-palace,building,minecraft:stone,6,Polished andesite,45
+gb03-crystal-palace,building,minecraft:tallgrass,1,Tall grass,39
+gb03-crystal-palace,building,minecraft:tallgrass,2,Fern,38
+gb03-crystal-palace,building,botania:shinyflower,0,Glimmering white flower,36
+gb03-crystal-palace,building,minecraft:stained_glass,0,White glass,35
+gb03-crystal-palace,building,quark:stone_marble_stairs,1,Marble stairs,33
+gb03-crystal-palace,building,natura:overworld_logs,1,Silverbell log,32
+gb03-crystal-palace,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,30
+gb03-crystal-palace,building,galacticraftcore:basic_block_core,13,Silicon block,30
+gb03-crystal-palace,building,botania:flower,0,White mystical flower,30
+gb03-crystal-palace,building,botania:flower,4,Yellow mystical flower,27
+gb03-crystal-palace,building,industrialforegoing:conveyor,0,Conveyor belt,26
+gb03-crystal-palace,building,minecraft:concrete,15,Black concrete,24
+gb03-crystal-palace,building,quark:grate,0,Grate,24
+gb03-crystal-palace,building,quark:stone_marble_stairs,7,Marble stairs,23
+gb03-crystal-palace,building,quark:stone_marble_stairs,6,Marble stairs,23
+gb03-crystal-palace,building,quark:stone_marble_stairs,5,Marble stairs,22
+gb03-crystal-palace,building,minecraft:stained_glass_pane,0,White glass pane,21
+gb03-crystal-palace,building,quark:stone_marble_stairs,4,Marble stairs,20
+gb03-crystal-palace,building,minecraft:stained_glass,5,Lime glass,20
+gb03-crystal-palace,building,botania:shinyflower,3,Glimmering light blue flower,19
+gb03-crystal-palace,building,quark:basalt_wall,0,Basalt wall post,18
+gb03-crystal-palace,building,quark:stone_marble_stairs,0,Marble stairs,18
+gb03-crystal-palace,building,quark:stone_marble_stairs,3,Marble stairs,18
+gb03-crystal-palace,building,quark:stone_marble_stairs,2,Marble stairs,18
+gb03-crystal-palace,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,15
+gb03-crystal-palace,building,minecraft:concrete,10,Purple concrete,12
+gb03-crystal-palace,building,minecraft:concrete,6,Pink concrete,10
+gb03-crystal-palace,building,quark:stone_marble_slab,0,Marble slab,10
+gb03-crystal-palace,building,minecraft:concrete,5,Lime concrete,9
+gb03-crystal-palace,building,minecraft:concrete,11,Blue concrete,9
+gb03-crystal-palace,building,minecraft:concrete,9,Cyan concrete,6
+gb03-crystal-palace,building,minecraft:iron_bars,0,Iron bars,6
+gb03-crystal-palace,building,minecraft:quartz_block,0,Block of quartz,6
+gb03-crystal-palace,building,minecraft:concrete,2,Magenta concrete,5
+gb03-crystal-palace,building,minecraft:leaves,6,Birch leaves (placed),5
+gb03-crystal-palace,building,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,4
+gb03-crystal-palace,building,minecraft:concrete,14,Red concrete,4
+gb03-crystal-palace,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,4
+gb03-crystal-palace,building,minecraft:carpet,8,Light gray carpet,3
+gb03-crystal-palace,building,appliedenergistics2:smooth_sky_stone_block,0,Sky stone,3
+gb03-crystal-palace,building,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,2
+gb03-crystal-palace,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,2
+gb03-crystal-palace,building,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,2
+gb03-crystal-palace,building,minecraft:concrete,13,Green concrete,2
+gb03-crystal-palace,building,enderio:block_enlightened_fused_glass,13,Green enlightened glass,2
+gb03-crystal-palace,building,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,2
+gb03-crystal-palace,building,cfm:park_bench_dark_oak,2,Park bench,2
+gb03-crystal-palace,building,minecraft:stained_glass_pane,14,Red glass pane,2
+gb03-crystal-palace,building,minecraft:stained_glass_pane,4,Yellow glass pane,2
+gb03-crystal-palace,building,minecraft:stained_glass_pane,11,Blue glass pane,2
+gb03-crystal-palace,building,minecraft:hopper,0,Hopper,1
+gb03-crystal-palace,building,thermalfoundation:storage_alloy,3,Block of bronze,1
+gb03-crystal-palace,machines,thermalfoundation:storage,4,Block of aluminum,40
+gb03-crystal-palace,machines,thermalfoundation:storage_alloy,0,Block of steel,36
+gb03-crystal-palace,machines,enderio:block_fused_quartz,0,Fused quartz,19
+gb03-crystal-palace,machines,ic2:blockutility,2,Reinforced stone,14
+gb03-crystal-palace,machines,thermalfoundation:glass,3,Hardened glass,13
+gb03-crystal-palace,machines,enderio:block_alloy,5,Pulsating iron block,9
+gb03-crystal-palace,machines,draconicevolution:draconium_block,0,Draconium block,8
+gb03-crystal-palace,machines,thermalfoundation:storage_alloy,2,Block of invar,7
+gb03-crystal-palace,machines,modularmachinery:blockoutputbus,0,Tiny item output bus,2
+gb03-crystal-palace,machines,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,2
+gb03-crystal-palace,machines,modularmachinery:blockinputbus,4,Big item input bus,1
+gb03-crystal-palace,machines,modularmachinery:blockenergyinputhatch,5,Huge energy input hatch,1
+gb03-crystal-palace,machines,modularmachinery:assembly_line_controller,1,Assembly Line controller,1
+gb03-crystal-palace,machines,modularmachinery:blockinputbus,2,Normal item input bus,1
+gb03-crystal-palace,machines,modularmachinery:blockenergyinputhatch,4,Big energy input hatch,1
+gb03-crystal-palace,machines,modularmachinery:cleanroom_controller,1,Cleanroom controller,1
+gb03-crystal-palace,machines,computercraft:computer,10,Control computer (advanced),1
+gb03-crystal-palace,machines,computercraft:computer,13,Control computer (advanced),1
+gb04-fire-ziggurat,building,quark:basalt,1,Polished basalt,7488
+gb04-fire-ziggurat,building,quark:marble,1,Polished marble,2915
+gb04-fire-ziggurat,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,1438
+gb04-fire-ziggurat,building,minecraft:nether_brick,0,Nether brick,1048
+gb04-fire-ziggurat,building,aether_legacy:aether_leaves,1,Golden oak leaves,1045
+gb04-fire-ziggurat,building,minecraft:gold_block,0,Block of gold,776
+gb04-fire-ziggurat,building,traverse:red_autumnal_leaves,0,Red autumn leaves,727
+gb04-fire-ziggurat,building,traverse:orange_autumnal_leaves,0,Orange autumn leaves,614
+gb04-fire-ziggurat,building,minecraft:grass,0,Grass,568
+gb04-fire-ziggurat,building,thermalfoundation:storage_alloy,3,Block of bronze,418
+gb04-fire-ziggurat,building,minecraft:red_nether_brick,0,Red nether brick,407
+gb04-fire-ziggurat,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,335
+gb04-fire-ziggurat,building,quark:basalt_wall,0,Basalt wall post,317
+gb04-fire-ziggurat,building,bigreactors:blockgraphite,0,Graphite block,246
+gb04-fire-ziggurat,building,minecraft:glowstone,0,Glowstone,231
+gb04-fire-ziggurat,building,quark:stone_marble_stairs,3,Marble stairs,193
+gb04-fire-ziggurat,building,minecraft:log2,1,Dark oak log,176
+gb04-fire-ziggurat,building,thermalfoundation:storage,0,Block of copper,120
+gb04-fire-ziggurat,building,minecraft:stained_glass,1,Orange glass,111
+gb04-fire-ziggurat,building,minecraft:tallgrass,2,Fern,103
+gb04-fire-ziggurat,building,quark:stone_marble_stairs,6,Marble stairs,99
+gb04-fire-ziggurat,building,quark:stone_marble_stairs,7,Marble stairs,87
+gb04-fire-ziggurat,building,minecraft:magma,0,Magma block,80
+gb04-fire-ziggurat,building,quark:stone_marble_stairs,5,Marble stairs,70
+gb04-fire-ziggurat,building,quark:stone_marble_stairs,4,Marble stairs,67
+gb04-fire-ziggurat,building,minecraft:nether_brick_stairs,6,Nether brick stairs,66
+gb04-fire-ziggurat,building,enderio:block_alloy,6,Dark steel block,58
+gb04-fire-ziggurat,building,botania:shinyflower,1,Glimmering orange flower,57
+gb04-fire-ziggurat,building,minecraft:nether_brick_stairs,2,Nether brick stairs,48
+gb04-fire-ziggurat,building,botania:flower,1,Orange mystical flower,47
+gb04-fire-ziggurat,building,minecraft:tallgrass,1,Tall grass,45
+gb04-fire-ziggurat,building,botania:flower,14,Red mystical flower,45
+gb04-fire-ziggurat,building,minecraft:nether_brick_stairs,5,Nether brick stairs,44
+gb04-fire-ziggurat,building,minecraft:nether_brick_stairs,4,Nether brick stairs,44
+gb04-fire-ziggurat,building,botania:shinyflower,14,Glimmering red flower,44
+gb04-fire-ziggurat,building,minecraft:nether_brick_stairs,1,Nether brick stairs,38
+gb04-fire-ziggurat,building,minecraft:nether_brick_stairs,0,Nether brick stairs,38
+gb04-fire-ziggurat,building,minecraft:nether_brick_stairs,7,Nether brick stairs,36
+gb04-fire-ziggurat,building,minecraft:nether_brick_stairs,3,Nether brick stairs,31
+gb04-fire-ziggurat,building,minecraft:stained_glass,4,Yellow glass,23
+gb04-fire-ziggurat,building,quark:stone_marble_slab,0,Marble slab,20
+gb04-fire-ziggurat,building,dungeontactics:brazier,0,Brazier,18
+gb04-fire-ziggurat,building,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,16
+gb04-fire-ziggurat,building,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,16
+gb04-fire-ziggurat,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,16
+gb04-fire-ziggurat,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,16
+gb04-fire-ziggurat,building,tconstruct:metal,2,Block of manyullyn,11
+gb04-fire-ziggurat,building,thermalfoundation:storage,7,Block of iridium,11
+gb04-fire-ziggurat,building,thermalfoundation:storage_alloy,0,Block of steel,11
+gb04-fire-ziggurat,building,thermalfoundation:storage_alloy,7,Block of enderium,11
+gb04-fire-ziggurat,building,enderio:block_alloy,8,End steel block,11
+gb04-fire-ziggurat,building,minecraft:stained_glass,14,Red glass,10
+gb04-fire-ziggurat,building,quark:stone_marble_stairs,0,Marble stairs,9
+gb04-fire-ziggurat,building,quark:stone_marble_stairs,1,Marble stairs,9
+gb04-fire-ziggurat,building,minecraft:stone,6,Polished andesite,9
+gb04-fire-ziggurat,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),4
+gb04-fire-ziggurat,building,minecraft:anvil,3,Anvil,2
+gb04-fire-ziggurat,machines,enderio:block_alloy,6,Dark steel block,40
+gb04-fire-ziggurat,machines,thermalfoundation:glass,3,Hardened glass,20
+gb04-fire-ziggurat,machines,galacticraftcore:basic_block_core,3,Tin decoration block,9
+gb04-fire-ziggurat,machines,ic2:blockutility,2,Reinforced stone,8
+gb04-fire-ziggurat,machines,modularmachinery:blockinputbus,2,Normal item input bus,1
+gb04-fire-ziggurat,machines,modularmachinery:blockenergyinputhatch,3,Reinforced energy input hatch,1
+gb04-fire-ziggurat,machines,modularmachinery:blockfluidinputhatch,1,Small fluid input hatch,1
+gb04-fire-ziggurat,machines,modularmachinery:blockoutputbus,0,Tiny item output bus,1
+gb04-fire-ziggurat,machines,modularmachinery:hyperalloy_foundry_controller,0,Hyperalloy Foundry controller,1
+gb04-fire-ziggurat,machines,computercraft:computer,11,Control computer (advanced),1
+gb05-snowflake-palace,building,quark:marble,1,Polished marble,2682
+gb05-snowflake-palace,building,minecraft:stained_glass,3,Light blue glass,2300
+gb05-snowflake-palace,building,quark:basalt,1,Polished basalt,1853
+gb05-snowflake-palace,building,minecraft:packed_ice,0,Packed ice,1385
+gb05-snowflake-palace,building,quark:snow_bricks,0,Snow bricks,1005
+gb05-snowflake-palace,building,minecraft:snow,0,Snow,644
+gb05-snowflake-palace,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,632
+gb05-snowflake-palace,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,587
+gb05-snowflake-palace,building,natura:overworld_leaves,5,Silverbell leaves,335
+gb05-snowflake-palace,building,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,242
+gb05-snowflake-palace,building,aether_legacy:crystal_leaves,0,Crystal tree leaves,242
+gb05-snowflake-palace,building,minecraft:stained_glass,10,Purple glass,231
+gb05-snowflake-palace,building,quark:crystal,0,White cave crystal,231
+gb05-snowflake-palace,building,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,222
+gb05-snowflake-palace,building,minecraft:stained_glass,5,Lime glass,208
+gb05-snowflake-palace,building,quark:crystal,5,Blue cave crystal,178
+gb05-snowflake-palace,building,quark:crystal,7,Violet cave crystal,175
+gb05-snowflake-palace,building,thermalfoundation:storage,2,Block of silver,158
+gb05-snowflake-palace,building,minecraft:stained_glass,9,Cyan glass,146
+gb05-snowflake-palace,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),141
+gb05-snowflake-palace,building,minecraft:stained_glass_pane,3,Light blue glass pane,108
+gb05-snowflake-palace,building,minecraft:concrete,0,White concrete,99
+gb05-snowflake-palace,building,minecraft:stained_glass,2,Magenta glass,84
+gb05-snowflake-palace,building,quark:marble_wall,0,Marble wall post,68
+gb05-snowflake-palace,building,natura:overworld_logs,1,Silverbell log,50
+gb05-snowflake-palace,building,minecraft:quartz_block,2,Quartz pillar,40
+gb05-snowflake-palace,building,minecraft:concrete,11,Blue concrete,38
+gb05-snowflake-palace,building,minecraft:stained_glass,0,White glass,38
+gb05-snowflake-palace,building,thermalfoundation:storage,4,Block of aluminum,33
+gb05-snowflake-palace,building,minecraft:snow_layer,0,Snow layer,32
+gb05-snowflake-palace,building,minecraft:glass,0,Glass,32
+gb05-snowflake-palace,building,thermalfoundation:storage,0,Block of copper,30
+gb05-snowflake-palace,building,quark:snow_bricks_stairs,2,Snow brick stairs,29
+gb05-snowflake-palace,building,quark:snow_bricks_stairs,3,Snow brick stairs,29
+gb05-snowflake-palace,building,minecraft:snow_layer,1,Snow layer,28
+gb05-snowflake-palace,building,enderio:block_alloy,6,Dark steel block,26
+gb05-snowflake-palace,building,quark:snow_bricks_stairs,0,Snow brick stairs,23
+gb05-snowflake-palace,building,quark:snow_bricks_stairs,1,Snow brick stairs,23
+gb05-snowflake-palace,building,minecraft:iron_block,0,Block of iron,20
+gb05-snowflake-palace,building,minecraft:stone,6,Polished andesite,18
+gb05-snowflake-palace,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,17
+gb05-snowflake-palace,building,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,15
+gb05-snowflake-palace,building,quark:crystal,6,Indigo cave crystal,11
+gb05-snowflake-palace,building,quark:stone_marble_stairs,5,Marble stairs,8
+gb05-snowflake-palace,building,quark:stone_marble_stairs,4,Marble stairs,8
+gb05-snowflake-palace,building,quark:stone_marble_stairs,3,Marble stairs,8
+gb05-snowflake-palace,building,quark:stone_marble_stairs,7,Marble stairs,8
+gb05-snowflake-palace,building,quark:stone_marble_stairs,2,Marble stairs,8
+gb05-snowflake-palace,building,quark:stone_marble_stairs,6,Marble stairs,8
+gb05-snowflake-palace,building,quark:stone_marble_stairs,1,Marble stairs,7
+gb05-snowflake-palace,building,quark:stone_marble_stairs,0,Marble stairs,7
+gb05-snowflake-palace,building,quark:stone_marble_slab,0,Marble slab,6
+gb05-snowflake-palace,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,4
+gb05-snowflake-palace,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,4
+gb05-snowflake-palace,building,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,4
+gb05-snowflake-palace,machines,bigreactors:blockgraphite,0,Graphite block,20
+gb05-snowflake-palace,machines,thermalfoundation:storage_alloy,4,Block of constantan,20
+gb05-snowflake-palace,machines,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,4
+gb05-snowflake-palace,machines,modularmachinery:blockfluidoutputhatch,2,Normal fluid output hatch,2
+gb05-snowflake-palace,machines,modularmachinery:blockenergyinputhatch,3,Reinforced energy input hatch,1
+gb05-snowflake-palace,machines,modularmachinery:blockinputbus,1,Small item input bus,1
+gb05-snowflake-palace,machines,modularmachinery:cryogenic_mixer_controller,0,Cryogenic Mixer controller,1
+gb05-snowflake-palace,machines,modularmachinery:blockenergyinputhatch,4,Big energy input hatch,1
+gb05-snowflake-palace,machines,modularmachinery:blockinputbus,0,Tiny item input bus,1
+gb05-snowflake-palace,machines,modularmachinery:cryogenic_liquefier_controller,0,Cryogenic Liquefier controller,1
+gb05-snowflake-palace,machines,computercraft:computer,13,Control computer (advanced),1
+gb05-snowflake-palace,machines,computercraft:computer,12,Control computer (advanced),1
+gb06-palm-house,building,quark:marble,1,Polished marble,2671
+gb06-palm-house,building,quark:basalt,1,Polished basalt,1954
+gb06-palm-house,building,chisel:glass,8,Shale glass,1202
+gb06-palm-house,building,minecraft:leaves,4,Oak leaves (placed),914
+gb06-palm-house,building,minecraft:stained_glass,5,Lime glass,574
+gb06-palm-house,building,minecraft:log,0,Oak log,422
+gb06-palm-house,building,botania:altgrass,2,Vivid grass,316
+gb06-palm-house,building,minecraft:grass,0,Grass,270
+gb06-palm-house,building,minecraft:stained_glass,13,Green glass,228
+gb06-palm-house,building,minecraft:leaves,6,Birch leaves (placed),227
+gb06-palm-house,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),189
+gb06-palm-house,building,quark:marble_wall,0,Marble wall post,147
+gb06-palm-house,building,aether_legacy:aether_leaves,1,Golden oak leaves,136
+gb06-palm-house,building,minecraft:water,0,Water (by bucket),128
+gb06-palm-house,building,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,105
+gb06-palm-house,building,minecraft:prismarine,1,Prismarine bricks,98
+gb06-palm-house,building,cfm:hedge_dark_oak,0,Hedge,78
+gb06-palm-house,building,minecraft:tallgrass,2,Fern,59
+gb06-palm-house,building,minecraft:mossy_cobblestone,0,Mossy cobblestone,54
+gb06-palm-house,building,botania:flower,6,Pink mystical flower,47
+gb06-palm-house,building,botania:livingrock,1,Livingrock brick,42
+gb06-palm-house,building,botania:shinyflower,10,Glimmering purple flower,35
+gb06-palm-house,building,botania:flower,0,White mystical flower,34
+gb06-palm-house,building,botania:shinyflower,9,Glimmering cyan flower,30
+gb06-palm-house,building,botania:shinyflower,0,Glimmering white flower,28
+gb06-palm-house,building,botania:flower,4,Yellow mystical flower,28
+gb06-palm-house,building,quark:stone_marble_stairs,2,Marble stairs,28
+gb06-palm-house,building,botania:mushroom,5,Lime shimmering mushroom,27
+gb06-palm-house,building,botania:shinyflower,14,Glimmering red flower,25
+gb06-palm-house,building,minecraft:tallgrass,1,Tall grass,25
+gb06-palm-house,building,botania:flower,14,Red mystical flower,23
+gb06-palm-house,building,minecraft:stained_glass,3,Light blue glass,22
+gb06-palm-house,building,botania:shinyflower,4,Glimmering yellow flower,20
+gb06-palm-house,building,botania:flower,1,Orange mystical flower,17
+gb06-palm-house,building,quark:stone_marble_stairs,1,Marble stairs,17
+gb06-palm-house,building,botania:shinyflower,5,Glimmering lime flower,16
+gb06-palm-house,building,quark:stone_marble_stairs,0,Marble stairs,16
+gb06-palm-house,building,minecraft:stained_glass,4,Yellow glass,12
+gb06-palm-house,building,quark:stone_marble_slab,0,Marble slab,10
+gb06-palm-house,building,minecraft:glowstone,0,Glowstone,10
+gb06-palm-house,building,minecraft:stone,6,Polished andesite,9
+gb06-palm-house,building,minecraft:waterlily,0,Lily pad,8
+gb06-palm-house,building,quark:stone_marble_stairs,3,Marble stairs,8
+gb06-palm-house,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,6
+gb06-palm-house,building,botania:flower,5,Lime mystical flower,5
+gb06-palm-house,building,minecraft:hay_block,0,Hay bale,4
+gb06-palm-house,building,minecraft:stained_glass_pane,5,Lime glass pane,4
+gb06-palm-house,building,botania:pool,0,Mana pool,4
+gb06-palm-house,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,2
+gb06-palm-house,building,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,2
+gb06-palm-house,building,minecraft:dirt,2,Podzol,2
+gb06-palm-house,machines,botania:livingwood,1,Livingwood planks,20
+gb06-palm-house,machines,modularmachinery:blockinputbus,1,Small item input bus,1
+gb06-palm-house,machines,modularmachinery:blockenergyinputhatch,3,Reinforced energy input hatch,1
+gb06-palm-house,machines,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,1
+gb06-palm-house,machines,modularmachinery:blockmanaproviderinput,0,Mana input,1
+gb06-palm-house,machines,modularmachinery:blockoutputbus,0,Tiny item output bus,1
+gb06-palm-house,machines,modularmachinery:bio_reactor_controller,0,Bio-Reactor controller,1
+gb06-palm-house,machines,computercraft:computer,10,Control computer (advanced),1
+gb07-water-palace,building,quark:marble,1,Polished marble,4190
+gb07-water-palace,building,quark:basalt,1,Polished basalt,1433
+gb07-water-palace,building,minecraft:prismarine,1,Prismarine bricks,1285
+gb07-water-palace,building,minecraft:water,0,Water (by bucket),1010
+gb07-water-palace,building,minecraft:gold_block,0,Block of gold,624
+gb07-water-palace,building,minecraft:quartz_block,2,Quartz pillar,432
+gb07-water-palace,building,minecraft:stained_glass,3,Light blue glass,386
+gb07-water-palace,building,minecraft:grass,0,Grass,310
+gb07-water-palace,building,natura:overworld_leaves,5,Silverbell leaves,306
+gb07-water-palace,building,minecraft:stained_glass,14,Red glass,168
+gb07-water-palace,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),155
+gb07-water-palace,building,minecraft:leaves,4,Oak leaves (placed),152
+gb07-water-palace,building,aether_legacy:crystal_leaves,0,Crystal tree leaves,151
+gb07-water-palace,building,natura:overworld_leaves2,7,Sakura leaves,151
+gb07-water-palace,building,minecraft:stained_glass,6,Pink glass,128
+gb07-water-palace,building,minecraft:stained_glass,9,Cyan glass,116
+gb07-water-palace,building,minecraft:concrete,9,Cyan concrete,113
+gb07-water-palace,building,quark:marble_wall,0,Marble wall post,108
+gb07-water-palace,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,88
+gb07-water-palace,building,quark:stone_marble_stairs,6,Marble stairs,78
+gb07-water-palace,building,quark:stone_marble_stairs,7,Marble stairs,78
+gb07-water-palace,building,quark:stone_marble_stairs,4,Marble stairs,74
+gb07-water-palace,building,quark:stone_marble_stairs,5,Marble stairs,74
+gb07-water-palace,building,cfm:hedge_dark_oak,0,Hedge,72
+gb07-water-palace,building,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,65
+gb07-water-palace,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,62
+gb07-water-palace,building,minecraft:tallgrass,2,Fern,53
+gb07-water-palace,building,enderio:block_alloy,6,Dark steel block,48
+gb07-water-palace,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,46
+gb07-water-palace,building,botania:flower,0,White mystical flower,42
+gb07-water-palace,building,botania:shinyflower,3,Glimmering light blue flower,32
+gb07-water-palace,building,natura:overworld_logs,1,Silverbell log,30
+gb07-water-palace,building,botania:flower,9,Cyan mystical flower,27
+gb07-water-palace,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,26
+gb07-water-palace,building,botania:flower,6,Pink mystical flower,23
+gb07-water-palace,building,quark:stone_marble_stairs,1,Marble stairs,16
+gb07-water-palace,building,quark:stone_marble_stairs,0,Marble stairs,16
+gb07-water-palace,building,quark:stone_marble_stairs,3,Marble stairs,16
+gb07-water-palace,building,quark:stone_marble_stairs,2,Marble stairs,16
+gb07-water-palace,building,minecraft:tallgrass,1,Tall grass,15
+gb07-water-palace,building,quark:stone_marble_slab,0,Marble slab,12
+gb07-water-palace,building,minecraft:waterlily,0,Lily pad,12
+gb07-water-palace,building,minecraft:glowstone,0,Glowstone,10
+gb07-water-palace,building,natura:overworld_logs2,3,Sakura log,10
+gb07-water-palace,building,minecraft:stone,6,Polished andesite,9
+gb07-water-palace,building,minecraft:leaves,6,Birch leaves (placed),6
+gb07-water-palace,machines,thermalfoundation:storage,3,Block of lead,20
+gb07-water-palace,machines,modularmachinery:blockfluidoutputhatch,2,Normal fluid output hatch,3
+gb07-water-palace,machines,modularmachinery:blockenergyinputhatch,3,Reinforced energy input hatch,1
+gb07-water-palace,machines,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,1
+gb07-water-palace,machines,modularmachinery:electrolytic_cell_controller,0,Electrolytic Cell controller,1
+gb07-water-palace,machines,computercraft:computer,13,Control computer (advanced),1
+gb08-engine-house,building,quark:marble,1,Polished marble,3477
+gb08-engine-house,building,quark:basalt,1,Polished basalt,3164
+gb08-engine-house,building,minecraft:gold_block,0,Block of gold,1595
+gb08-engine-house,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,1424
+gb08-engine-house,building,thermalfoundation:storage_alloy,3,Block of bronze,1011
+gb08-engine-house,building,thermalfoundation:storage,0,Block of copper,887
+gb08-engine-house,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,865
+gb08-engine-house,building,minecraft:stained_glass,1,Orange glass,611
+gb08-engine-house,building,thermalfoundation:storage,4,Block of aluminum,436
+gb08-engine-house,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,370
+gb08-engine-house,building,minecraft:nether_brick,0,Nether brick,333
+gb08-engine-house,building,minecraft:quartz_block,2,Quartz pillar,332
+gb08-engine-house,building,thermalfoundation:storage_alloy,0,Block of steel,288
+gb08-engine-house,building,minecraft:concrete,0,White concrete,258
+gb08-engine-house,building,minecraft:stained_glass,14,Red glass,227
+gb08-engine-house,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,176
+gb08-engine-house,building,minecraft:stained_glass,3,Light blue glass,150
+gb08-engine-house,building,quark:basalt_wall,0,Basalt wall post,138
+gb08-engine-house,building,minecraft:glowstone,0,Glowstone,97
+gb08-engine-house,building,quark:stone_marble_stairs,3,Marble stairs,66
+gb08-engine-house,building,minecraft:grass,0,Grass,58
+gb08-engine-house,building,quark:stone_marble_stairs,4,Marble stairs,48
+gb08-engine-house,building,cfm:hedge_dark_oak,0,Hedge,48
+gb08-engine-house,building,minecraft:concrete,14,Red concrete,48
+gb08-engine-house,building,quark:stone_marble_stairs,6,Marble stairs,47
+gb08-engine-house,building,quark:stone_marble_stairs,5,Marble stairs,44
+gb08-engine-house,building,quark:stone_marble_stairs,7,Marble stairs,43
+gb08-engine-house,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),35
+gb08-engine-house,building,quark:stone_marble_stairs,1,Marble stairs,29
+gb08-engine-house,building,quark:stone_marble_stairs,0,Marble stairs,29
+gb08-engine-house,building,quark:stone_marble_stairs,2,Marble stairs,27
+gb08-engine-house,building,quark:stone_marble_slab,0,Marble slab,14
+gb08-engine-house,building,minecraft:stone,6,Polished andesite,9
+gb08-engine-house,building,minecraft:tallgrass,2,Fern,6
+gb08-engine-house,building,minecraft:magma,0,Magma block,4
+gb08-engine-house,building,dungeontactics:brazier,0,Brazier,4
+gb08-engine-house,building,botania:shinyflower,1,Glimmering orange flower,3
+gb08-engine-house,building,botania:flower,14,Red mystical flower,1
+gb08-engine-house,machines,thermalfoundation:storage_alloy,5,Block of signalum,32
+gb08-engine-house,machines,thermalfoundation:glass_alloy,0,Hardened steel glass,20
+gb08-engine-house,machines,bigreactors:blockgraphite,0,Graphite block,9
+gb08-engine-house,machines,thermalfoundation:storage_alloy,6,Block of lumium,8
+gb08-engine-house,machines,ic2:blockutility,2,Reinforced stone,8
+gb08-engine-house,machines,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,2
+gb08-engine-house,machines,modularmachinery:blockenergyoutputhatch,7,Ultimate energy output hatch,1
+gb08-engine-house,machines,modularmachinery:blockfluidoutputhatch,2,Normal fluid output hatch,1
+gb08-engine-house,machines,modularmachinery:chemical_power_plant_controller,0,Chemical Power Plant controller,1
+gb08-engine-house,machines,computercraft:computer,11,Control computer (advanced),1
+gb09-palace-of-winds,building,quark:marble,1,Polished marble,3274
+gb09-palace-of-winds,building,minecraft:stained_hardened_clay,6,Pink terracotta,2877
+gb09-palace-of-winds,building,quark:basalt,1,Polished basalt,2737
+gb09-palace-of-winds,building,minecraft:gold_block,0,Block of gold,404
+gb09-palace-of-winds,building,minecraft:stained_glass,11,Blue glass,294
+gb09-palace-of-winds,building,quark:marble_wall,0,Marble wall post,286
+gb09-palace-of-winds,building,minecraft:stained_glass,3,Light blue glass,263
+gb09-palace-of-winds,building,minecraft:water,0,Water (by bucket),246
+gb09-palace-of-winds,building,minecraft:prismarine,1,Prismarine bricks,238
+gb09-palace-of-winds,building,minecraft:stained_glass,2,Magenta glass,229
+gb09-palace-of-winds,building,minecraft:quartz_block,2,Quartz pillar,226
+gb09-palace-of-winds,building,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,221
+gb09-palace-of-winds,building,quark:stone_marble_stairs,6,Marble stairs,170
+gb09-palace-of-winds,building,quark:stone_marble_stairs,7,Marble stairs,146
+gb09-palace-of-winds,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,143
+gb09-palace-of-winds,building,enderio:block_enlightened_fused_glass,2,Magenta enlightened glass,117
+gb09-palace-of-winds,building,quark:stone_marble_stairs,3,Marble stairs,115
+gb09-palace-of-winds,building,quark:stone_marble_stairs,0,Marble stairs,112
+gb09-palace-of-winds,building,quark:stone_marble_stairs,1,Marble stairs,112
+gb09-palace-of-winds,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),111
+gb09-palace-of-winds,building,quark:stone_marble_stairs,4,Marble stairs,101
+gb09-palace-of-winds,building,quark:stone_marble_stairs,5,Marble stairs,101
+gb09-palace-of-winds,building,quark:stone_marble_slab,8,Marble slab,98
+gb09-palace-of-winds,building,minecraft:concrete,6,Pink concrete,72
+gb09-palace-of-winds,building,minecraft:stained_glass,6,Pink glass,68
+gb09-palace-of-winds,building,minecraft:glowstone,0,Glowstone,50
+gb09-palace-of-winds,building,minecraft:grass,0,Grass,42
+gb09-palace-of-winds,building,enderio:block_enlightened_fused_glass,6,Pink enlightened glass,38
+gb09-palace-of-winds,building,quark:stone_marble_stairs,2,Marble stairs,26
+gb09-palace-of-winds,building,minecraft:stained_hardened_clay,0,White terracotta,25
+gb09-palace-of-winds,building,botania:flower,9,Cyan mystical flower,12
+gb09-palace-of-winds,building,botania:flower,6,Pink mystical flower,10
+gb09-palace-of-winds,building,botania:shinyflower,10,Glimmering purple flower,10
+gb09-palace-of-winds,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,9
+gb09-palace-of-winds,building,minecraft:stone,6,Polished andesite,9
+gb09-palace-of-winds,building,minecraft:tallgrass,2,Fern,8
+gb09-palace-of-winds,building,quark:stone_marble_slab,0,Marble slab,8
+gb09-palace-of-winds,machines,thermalfoundation:storage,4,Block of aluminum,24
+gb09-palace-of-winds,machines,modularmachinery:blockfluidoutputhatch,2,Normal fluid output hatch,4
+gb09-palace-of-winds,machines,enderio:block_fused_quartz,0,Fused quartz,3
+gb09-palace-of-winds,machines,modularmachinery:blockenergyinputhatch,4,Big energy input hatch,1
+gb09-palace-of-winds,machines,ic2:blockutility,2,Reinforced stone,1
+gb09-palace-of-winds,machines,modularmachinery:air_separation_plant_controller,0,Air Separation Plant controller,1
+gb09-palace-of-winds,machines,computercraft:computer,11,Control computer (advanced),1
+gb10-alchemists-palace,building,quark:marble,1,Polished marble,4206
+gb10-alchemists-palace,building,quark:basalt,1,Polished basalt,2521
+gb10-alchemists-palace,building,thermalfoundation:storage,0,Block of copper,1477
+gb10-alchemists-palace,building,minecraft:gold_block,0,Block of gold,1092
+gb10-alchemists-palace,building,minecraft:stained_glass,10,Purple glass,737
+gb10-alchemists-palace,building,minecraft:glass,0,Glass,506
+gb10-alchemists-palace,building,minecraft:quartz_block,0,Block of quartz,476
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,392
+gb10-alchemists-palace,building,minecraft:quartz_block,2,Quartz pillar,382
+gb10-alchemists-palace,building,thermalfoundation:storage_alloy,3,Block of bronze,372
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,288
+gb10-alchemists-palace,building,minecraft:stained_glass,4,Yellow glass,236
+gb10-alchemists-palace,building,minecraft:stained_glass,14,Red glass,195
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,157
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,2,Magenta enlightened glass,155
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,153
+gb10-alchemists-palace,building,quark:marble_wall,0,Marble wall post,139
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,135
+gb10-alchemists-palace,building,minecraft:stained_glass,11,Blue glass,132
+gb10-alchemists-palace,building,minecraft:stained_glass,13,Green glass,131
+gb10-alchemists-palace,building,minecraft:water,0,Water (by bucket),122
+gb10-alchemists-palace,building,minecraft:stained_glass,1,Orange glass,119
+gb10-alchemists-palace,building,quark:stone_marble_stairs,7,Marble stairs,111
+gb10-alchemists-palace,building,netherex:amethyst_block,0,Amethyst block,110
+gb10-alchemists-palace,building,quark:stone_marble_stairs,6,Marble stairs,109
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,13,Green enlightened glass,108
+gb10-alchemists-palace,building,quark:stone_marble_slab,8,Marble slab,107
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,103
+gb10-alchemists-palace,building,minecraft:grass,0,Grass,102
+gb10-alchemists-palace,building,natura:overworld_leaves2,7,Sakura leaves,79
+gb10-alchemists-palace,building,aether_legacy:crystal_leaves,0,Crystal tree leaves,78
+gb10-alchemists-palace,building,minecraft:prismarine,1,Prismarine bricks,76
+gb10-alchemists-palace,building,minecraft:stained_glass,0,White glass,75
+gb10-alchemists-palace,building,minecraft:planks,5,Dark oak planks,72
+gb10-alchemists-palace,building,minecraft:stained_glass,2,Magenta glass,66
+gb10-alchemists-palace,building,quark:stone_marble_stairs,4,Marble stairs,63
+gb10-alchemists-palace,building,quark:stone_marble_stairs,5,Marble stairs,63
+gb10-alchemists-palace,building,cfm:hedge_dark_oak,0,Hedge,62
+gb10-alchemists-palace,building,minecraft:glowstone,0,Glowstone,58
+gb10-alchemists-palace,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),34
+gb10-alchemists-palace,building,quark:stone_marble_stairs,3,Marble stairs,33
+gb10-alchemists-palace,building,quark:stone_marble_stairs,2,Marble stairs,27
+gb10-alchemists-palace,building,quark:stone_marble_stairs,0,Marble stairs,23
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,12,Brown enlightened glass,21
+gb10-alchemists-palace,building,quark:stone_marble_stairs,1,Marble stairs,20
+gb10-alchemists-palace,building,minecraft:stone,6,Polished andesite,18
+gb10-alchemists-palace,building,quark:basalt_wall,0,Basalt wall post,18
+gb10-alchemists-palace,building,natura:overworld_logs2,3,Sakura log,16
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,15
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,14
+gb10-alchemists-palace,building,botania:shinyflower,10,Glimmering purple flower,12
+gb10-alchemists-palace,building,botania:flower,10,Purple mystical flower,10
+gb10-alchemists-palace,building,minecraft:tallgrass,2,Fern,8
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,6,Pink enlightened glass,7
+gb10-alchemists-palace,building,minecraft:stained_glass,5,Lime glass,7
+gb10-alchemists-palace,building,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,6
+gb10-alchemists-palace,building,minecraft:stained_glass,12,Brown glass,6
+gb10-alchemists-palace,building,minecraft:stained_glass,3,Light blue glass,6
+gb10-alchemists-palace,building,botania:flower,6,Pink mystical flower,6
+gb10-alchemists-palace,building,quark:stone_marble_slab,0,Marble slab,6
+gb10-alchemists-palace,building,minecraft:stained_glass,9,Cyan glass,4
+gb10-alchemists-palace,building,minecraft:stained_glass,6,Pink glass,3
+gb10-alchemists-palace,machines,thermalfoundation:storage_alloy,0,Block of steel,36
+gb10-alchemists-palace,machines,enderio:block_alloy,0,Electrical steel block,20
+gb10-alchemists-palace,machines,thermalfoundation:glass,3,Hardened glass,14
+gb10-alchemists-palace,machines,modularmachinery:blockfluidoutputhatch,1,Small fluid output hatch,4
+gb10-alchemists-palace,machines,modularmachinery:blockfluidinputhatch,3,Reinforced fluid input hatch,2
+gb10-alchemists-palace,machines,modularmachinery:blockenergyinputhatch,3,Reinforced energy input hatch,2
+gb10-alchemists-palace,machines,computercraft:computer,11,Control computer (advanced),2
+gb10-alchemists-palace,machines,modularmachinery:blockfluidoutputhatch,2,Normal fluid output hatch,1
+gb10-alchemists-palace,machines,modularmachinery:blockinputbus,0,Tiny item input bus,1
+gb10-alchemists-palace,machines,modularmachinery:chemical_reactor_controller,0,Chemical Reactor controller,1
+gb10-alchemists-palace,machines,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,1
+gb10-alchemists-palace,machines,galacticraftcore:basic_block_core,3,Tin decoration block,1
+gb10-alchemists-palace,machines,modularmachinery:distillation_tower_controller,0,Distillation Tower controller,1
+gb11-prism-baths,building,quark:marble,1,Polished marble,7379
+gb11-prism-baths,building,quark:basalt,1,Polished basalt,2235
+gb11-prism-baths,building,minecraft:quartz_block,0,Block of quartz,1098
+gb11-prism-baths,building,minecraft:quartz_block,2,Quartz pillar,815
+gb11-prism-baths,building,minecraft:gold_block,0,Block of gold,521
+gb11-prism-baths,building,minecraft:water,0,Water (by bucket),211
+gb11-prism-baths,building,minecraft:stained_glass,5,Lime glass,207
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,206
+gb11-prism-baths,building,minecraft:stained_glass,1,Orange glass,196
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,189
+gb11-prism-baths,building,minecraft:glass,0,Glass,175
+gb11-prism-baths,building,minecraft:stained_glass,14,Red glass,174
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,153
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,152
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,143
+gb11-prism-baths,building,quark:stone_marble_stairs,7,Marble stairs,142
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,134
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,126
+gb11-prism-baths,building,quark:stone_marble_stairs,5,Marble stairs,123
+gb11-prism-baths,building,quark:stone_marble_stairs,4,Marble stairs,122
+gb11-prism-baths,building,quark:stone_marble_stairs,6,Marble stairs,120
+gb11-prism-baths,building,minecraft:stained_glass,0,White glass,117
+gb11-prism-baths,building,minecraft:stained_glass,10,Purple glass,115
+gb11-prism-baths,building,minecraft:stained_glass,4,Yellow glass,113
+gb11-prism-baths,building,minecraft:stained_glass,11,Blue glass,112
+gb11-prism-baths,building,minecraft:stained_glass,3,Light blue glass,106
+gb11-prism-baths,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),100
+gb11-prism-baths,building,minecraft:grass,0,Grass,98
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,87
+gb11-prism-baths,building,quark:marble_wall,0,Marble wall post,80
+gb11-prism-baths,building,thermalfoundation:storage_alloy,3,Block of bronze,32
+gb11-prism-baths,building,cfm:hedge_dark_oak,0,Hedge,28
+gb11-prism-baths,building,quark:stone_marble_stairs,0,Marble stairs,22
+gb11-prism-baths,building,minecraft:stone,6,Polished andesite,18
+gb11-prism-baths,building,minecraft:glowstone,0,Glowstone,16
+gb11-prism-baths,building,appliedenergistics2:quartz_vibrant_glass,0,Vibrant quartz glass,10
+gb11-prism-baths,building,botania:shinyflower,3,Glimmering light blue flower,10
+gb11-prism-baths,building,minecraft:obsidian,0,Obsidian,8
+gb11-prism-baths,building,botania:flower,14,Red mystical flower,6
+gb11-prism-baths,building,botania:shinyflower,1,Glimmering orange flower,6
+gb11-prism-baths,building,botania:flower,4,Yellow mystical flower,6
+gb11-prism-baths,building,botania:shinyflower,5,Glimmering lime flower,6
+gb11-prism-baths,building,botania:flower,9,Cyan mystical flower,6
+gb11-prism-baths,building,botania:flower,10,Purple mystical flower,6
+gb11-prism-baths,building,minecraft:concrete,7,Gray concrete,4
+gb11-prism-baths,building,minecraft:concrete,12,Brown concrete,4
+gb11-prism-baths,building,botania:shinyflower,14,Glimmering red flower,4
+gb11-prism-baths,building,botania:flower,1,Orange mystical flower,4
+gb11-prism-baths,building,botania:shinyflower,4,Glimmering yellow flower,4
+gb11-prism-baths,building,botania:flower,5,Lime mystical flower,4
+gb11-prism-baths,building,botania:shinyflower,9,Glimmering cyan flower,4
+gb11-prism-baths,building,botania:shinyflower,10,Glimmering purple flower,4
+gb11-prism-baths,building,quark:stone_marble_slab,0,Marble slab,4
+gb11-prism-baths,building,minecraft:concrete,15,Black concrete,3
+gb11-prism-baths,building,minecraft:concrete,0,White concrete,3
+gb11-prism-baths,building,minecraft:concrete,1,Orange concrete,3
+gb11-prism-baths,building,minecraft:concrete,5,Lime concrete,3
+gb11-prism-baths,building,minecraft:concrete,9,Cyan concrete,3
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,8,Light gray enlightened glass,2
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,6,Pink enlightened glass,2
+gb11-prism-baths,building,minecraft:concrete,2,Magenta concrete,2
+gb11-prism-baths,building,minecraft:concrete,11,Blue concrete,2
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,13,Green enlightened glass,2
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,2,Magenta enlightened glass,1
+gb11-prism-baths,building,minecraft:concrete,10,Purple concrete,1
+gb11-prism-baths,building,minecraft:concrete,13,Green concrete,1
+gb11-prism-baths,building,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,1
+gb11-prism-baths,building,minecraft:end_rod,1,End rod,1
+gb11-prism-baths,machines,tconstruct:seared,3,Seared bricks,20
+gb11-prism-baths,machines,industrialforegoing:laser_drill,0,Laser drill,4
+gb11-prism-baths,machines,computercraft:computer,11,Control computer (advanced),2
+gb11-prism-baths,machines,industrialforegoing:laser_base,0,Laser base,1
+gb11-prism-baths,machines,modularmachinery:blockinputbus,0,Tiny item input bus,1
+gb11-prism-baths,machines,modularmachinery:blockenergyinputhatch,4,Big energy input hatch,1
+gb11-prism-baths,machines,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,1
+gb11-prism-baths,machines,ic2:blockutility,2,Reinforced stone,1
+gb11-prism-baths,machines,modularmachinery:blockoutputbus,1,Small item output bus,1
+gb11-prism-baths,machines,modularmachinery:ore_leacher_controller,0,Ore Leacher controller,1
+gb12-sail-port,building,quark:basalt,1,Polished basalt,4290
+gb12-sail-port,building,quark:marble,1,Polished marble,3491
+gb12-sail-port,building,minecraft:planks,2,Birch planks,1246
+gb12-sail-port,building,minecraft:water,0,Water (by bucket),1048
+gb12-sail-port,building,minecraft:prismarine,1,Prismarine bricks,1010
+gb12-sail-port,building,thermalfoundation:storage,2,Block of silver,966
+gb12-sail-port,building,minecraft:stained_glass,1,Orange glass,673
+gb12-sail-port,building,thermalfoundation:storage_alloy,3,Block of bronze,642
+gb12-sail-port,building,minecraft:gold_block,0,Block of gold,484
+gb12-sail-port,building,minecraft:stained_glass,4,Yellow glass,360
+gb12-sail-port,building,minecraft:stone,6,Polished andesite,261
+gb12-sail-port,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,218
+gb12-sail-port,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),216
+gb12-sail-port,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,162
+gb12-sail-port,building,quark:marble_wall,0,Marble wall post,162
+gb12-sail-port,building,natura:overworld_leaves2,7,Sakura leaves,150
+gb12-sail-port,building,enderio:block_alloy,6,Dark steel block,119
+gb12-sail-port,building,minecraft:glowstone,0,Glowstone,95
+gb12-sail-port,building,minecraft:grass,0,Grass,90
+gb12-sail-port,building,quark:snow_bricks,0,Snow bricks,88
+gb12-sail-port,building,minecraft:concrete,14,Red concrete,83
+gb12-sail-port,building,aether_legacy:crystal_leaves,0,Crystal tree leaves,82
+gb12-sail-port,building,minecraft:stained_glass,3,Light blue glass,73
+gb12-sail-port,building,quark:iron_plate,0,Iron plate,50
+gb12-sail-port,building,minecraft:planks,5,Dark oak planks,48
+gb12-sail-port,building,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,46
+gb12-sail-port,building,minecraft:concrete,0,White concrete,45
+gb12-sail-port,building,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,30
+gb12-sail-port,building,minecraft:concrete,1,Orange concrete,24
+gb12-sail-port,building,natura:overworld_logs2,3,Sakura log,24
+gb12-sail-port,building,minecraft:planks,1,Spruce planks,22
+gb12-sail-port,building,botania:flower,9,Cyan mystical flower,21
+gb12-sail-port,building,minecraft:tallgrass,2,Fern,20
+gb12-sail-port,building,cfm:hedge_dark_oak,0,Hedge,20
+gb12-sail-port,building,minecraft:concrete,4,Yellow concrete,17
+gb12-sail-port,building,minecraft:concrete,15,Black concrete,16
+gb12-sail-port,building,minecraft:lapis_block,0,Lapis block,16
+gb12-sail-port,building,botania:flower,0,White mystical flower,13
+gb12-sail-port,building,quark:stone_marble_stairs,2,Marble stairs,12
+gb12-sail-port,building,quark:stone_marble_stairs,3,Marble stairs,12
+gb12-sail-port,building,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,12
+gb12-sail-port,building,botania:shinyflower,3,Glimmering light blue flower,10
+gb12-sail-port,building,quark:stone_marble_slab,0,Marble slab,6
+gb12-sail-port,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,5
+gb12-sail-port,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,3
+gb12-sail-port,machines,galacticraftcore:basic_block_core,3,Tin decoration block,36
+gb12-sail-port,machines,thermalfoundation:glass,3,Hardened glass,9
+gb12-sail-port,machines,thermalfoundation:storage,4,Block of aluminum,9
+gb12-sail-port,machines,ic2:blockutility,2,Reinforced stone,7
+gb12-sail-port,machines,modularmachinery:blockinputbus,0,Tiny item input bus,1
+gb12-sail-port,machines,modularmachinery:blockfluidinputhatch,6,Ludicrous fluid input hatch,1
+gb12-sail-port,machines,modularmachinery:blockenergyinputhatch,6,Ludicrous energy input hatch,1
+gb12-sail-port,machines,modularmachinery:blockoutputbus,4,Big item output bus,1
+gb12-sail-port,machines,modularmachinery:launch_station_controller,0,Micro Miner Launch Station controller,1
+gb12-sail-port,machines,computercraft:computer,11,Control computer (advanced),1
+gb13-sun-colosseum,building,quark:marble,1,Polished marble,8797
+gb13-sun-colosseum,building,quark:basalt,1,Polished basalt,3832
+gb13-sun-colosseum,building,minecraft:quartz_block,0,Block of quartz,1121
+gb13-sun-colosseum,building,minecraft:gold_block,0,Block of gold,883
+gb13-sun-colosseum,building,minecraft:quartz_block,2,Quartz pillar,580
+gb13-sun-colosseum,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,450
+gb13-sun-colosseum,building,quark:marble_wall,0,Marble wall post,344
+gb13-sun-colosseum,building,minecraft:stained_glass,1,Orange glass,284
+gb13-sun-colosseum,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),184
+gb13-sun-colosseum,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,167
+gb13-sun-colosseum,building,minecraft:stained_glass,4,Yellow glass,167
+gb13-sun-colosseum,building,minecraft:quartz_stairs,2,Quartz stairs,157
+gb13-sun-colosseum,building,minecraft:quartz_stairs,3,Quartz stairs,150
+gb13-sun-colosseum,building,minecraft:quartz_stairs,1,Quartz stairs,146
+gb13-sun-colosseum,building,minecraft:quartz_stairs,0,Quartz stairs,146
+gb13-sun-colosseum,building,aether_legacy:aether_leaves,1,Golden oak leaves,136
+gb13-sun-colosseum,building,quark:stone_marble_stairs,6,Marble stairs,124
+gb13-sun-colosseum,building,quark:stone_marble_stairs,3,Marble stairs,122
+gb13-sun-colosseum,building,minecraft:stained_glass,14,Red glass,121
+gb13-sun-colosseum,building,minecraft:glowstone,0,Glowstone,114
+gb13-sun-colosseum,building,quark:stone_marble_stairs,4,Marble stairs,101
+gb13-sun-colosseum,building,quark:stone_marble_stairs,5,Marble stairs,101
+gb13-sun-colosseum,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,83
+gb13-sun-colosseum,building,minecraft:concrete,14,Red concrete,69
+gb13-sun-colosseum,building,minecraft:concrete,15,Black concrete,61
+gb13-sun-colosseum,building,thermalfoundation:storage,0,Block of copper,58
+gb13-sun-colosseum,building,minecraft:grass,0,Grass,50
+gb13-sun-colosseum,building,quark:stone_marble_stairs,7,Marble stairs,47
+gb13-sun-colosseum,building,minecraft:stone,6,Polished andesite,35
+gb13-sun-colosseum,building,quark:stone_marble_stairs,1,Marble stairs,20
+gb13-sun-colosseum,building,quark:stone_marble_stairs,2,Marble stairs,20
+gb13-sun-colosseum,building,quark:stone_marble_stairs,0,Marble stairs,20
+gb13-sun-colosseum,building,quark:stone_marble_slab,0,Marble slab,20
+gb13-sun-colosseum,building,minecraft:stained_glass,0,White glass,18
+gb13-sun-colosseum,building,minecraft:nether_brick,0,Nether brick,16
+gb13-sun-colosseum,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,16
+gb13-sun-colosseum,building,botania:shinyflower,4,Glimmering yellow flower,13
+gb13-sun-colosseum,building,botania:flower,1,Orange mystical flower,11
+gb13-sun-colosseum,building,botania:shinyflower,1,Glimmering orange flower,10
+gb13-sun-colosseum,building,minecraft:log2,1,Dark oak log,10
+gb13-sun-colosseum,building,minecraft:tallgrass,2,Fern,9
+gb13-sun-colosseum,building,botania:altgrass,2,Vivid grass,8
+gb13-sun-colosseum,building,botania:flower,4,Yellow mystical flower,8
+gb13-sun-colosseum,building,minecraft:magma,0,Magma block,4
+gb13-sun-colosseum,building,dungeontactics:brazier,0,Brazier,4
+gb13-sun-colosseum,building,botania:flower,14,Red mystical flower,2
+gb13-sun-colosseum,building,botania:shinyflower,14,Glimmering red flower,1
+gb13-sun-colosseum,machines,draconicevolution:draconic_block,0,Awakened draconium block,672
+gb13-sun-colosseum,machines,draconicevolution:draconium_block,0,Draconium block,492
+gb13-sun-colosseum,machines,draconicevolution:particle_generator,2,Core stabilizer,36
+gb13-sun-colosseum,machines,draconicevolution:energy_pylon,0,Energy pylon,4
+gb13-sun-colosseum,machines,minecraft:glass,0,Glass on the pylon,4
+gb13-sun-colosseum,machines,draconicevolution:energy_storage_core,0,Energy core,1
+gb13-sun-colosseum,machines,computercraft:computer,13,Control computer (advanced),1
+gb14-ring-temple,building,quark:basalt,1,Polished basalt,4563
+gb14-ring-temple,building,quark:marble,1,Polished marble,2714
+gb14-ring-temple,building,minecraft:gold_block,0,Block of gold,1986
+gb14-ring-temple,building,minecraft:concrete,14,Red concrete,1572
+gb14-ring-temple,building,draconicevolution:draconium_block,0,Draconium block,1116
+gb14-ring-temple,building,cqrepoured:purpur_scale,0,Purpur scales,942
+gb14-ring-temple,building,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,476
+gb14-ring-temple,building,minecraft:grass,0,Grass,440
+gb14-ring-temple,building,enderio:block_enlightened_fused_glass,2,Magenta enlightened glass,429
+gb14-ring-temple,building,quark:marble_wall,0,Marble wall post,423
+gb14-ring-temple,building,minecraft:stained_glass,10,Purple glass,313
+gb14-ring-temple,building,natura:overworld_leaves2,7,Sakura leaves,310
+gb14-ring-temple,building,minecraft:lapis_block,0,Lapis block,235
+gb14-ring-temple,building,minecraft:prismarine,1,Prismarine bricks,228
+gb14-ring-temple,building,minecraft:planks,1,Spruce planks,164
+gb14-ring-temple,building,draconicevolution:infused_obsidian,0,Draconium infused obsidian,139
+gb14-ring-temple,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),132
+gb14-ring-temple,building,botania:shinyflower,10,Glimmering purple flower,123
+gb14-ring-temple,building,minecraft:tallgrass,2,Fern,110
+gb14-ring-temple,building,botania:flower,10,Purple mystical flower,101
+gb14-ring-temple,building,botania:flower,6,Pink mystical flower,98
+gb14-ring-temple,building,quark:stone_marble_stairs,3,Marble stairs,88
+gb14-ring-temple,building,quark:stone_marble_stairs,2,Marble stairs,34
+gb14-ring-temple,building,quark:stone_marble_stairs,0,Marble stairs,30
+gb14-ring-temple,building,quark:stone_marble_stairs,1,Marble stairs,30
+gb14-ring-temple,building,minecraft:dirt,2,Podzol,20
+gb14-ring-temple,building,cfm:hedge_dark_oak,0,Hedge,20
+gb14-ring-temple,building,natura:overworld_logs2,3,Sakura log,20
+gb14-ring-temple,building,thermalfoundation:storage_alloy,3,Block of bronze,20
+gb14-ring-temple,building,quark:stone_basalt_slab,0,Basalt slab,12
+gb14-ring-temple,building,quark:basalt_wall,0,Basalt wall post,12
+gb14-ring-temple,building,minecraft:stone,6,Polished andesite,9
+gb14-ring-temple,building,quark:stone_marble_stairs,4,Marble stairs,8
+gb14-ring-temple,building,quark:stone_marble_stairs,7,Marble stairs,8
+gb14-ring-temple,building,quark:stone_marble_stairs,6,Marble stairs,8
+gb14-ring-temple,building,quark:stone_marble_stairs,5,Marble stairs,8
+gb14-ring-temple,building,dungeontactics:brazier,0,Brazier,6
+gb14-ring-temple,building,minecraft:obsidian,0,Obsidian,5
+gb14-ring-temple,building,tconstruct:slime_leaves,5,Purple slime leaves,4
+gb14-ring-temple,building,quark:stone_marble_slab,0,Marble slab,4
+gb14-ring-temple,building,minecraft:glowstone,0,Glowstone,2
+gb14-ring-temple,building,cfm:park_bench_dark_oak,2,Park bench,2
+gb14-ring-temple,building,minecraft:magma,0,Magma block,2
+gb14-ring-temple,machines,draconicevolution:crafting_injector,0,Fusion crafting injector,20
+gb14-ring-temple,machines,draconicevolution:fusion_crafting_core,0,Fusion crafting core,1
+gb14-ring-temple,machines,computercraft:computer,10,Control computer (advanced),1
+gb15-atom-house,building,quark:marble,1,Polished marble,3125
+gb15-atom-house,building,quark:basalt,1,Polished basalt,2530
+gb15-atom-house,building,minecraft:iron_block,0,Block of iron,1186
+gb15-atom-house,building,thermalfoundation:storage,2,Block of silver,890
+gb15-atom-house,building,minecraft:gold_block,0,Block of gold,442
+gb15-atom-house,building,minecraft:stained_glass,3,Light blue glass,357
+gb15-atom-house,building,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,322
+gb15-atom-house,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,315
+gb15-atom-house,building,minecraft:grass,0,Grass,200
+gb15-atom-house,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,164
+gb15-atom-house,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,148
+gb15-atom-house,building,minecraft:water,0,Water (by bucket),112
+gb15-atom-house,building,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,108
+gb15-atom-house,building,quark:marble_wall,0,Marble wall post,95
+gb15-atom-house,building,enderio:block_enlightened_fused_glass,6,Pink enlightened glass,91
+gb15-atom-house,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,90
+gb15-atom-house,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,90
+gb15-atom-house,building,minecraft:glass,0,Glass,90
+gb15-atom-house,building,enderio:block_enlightened_fused_glass,2,Magenta enlightened glass,87
+gb15-atom-house,building,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,79
+gb15-atom-house,building,minecraft:stained_glass,5,Lime glass,70
+gb15-atom-house,building,minecraft:stained_glass,1,Orange glass,70
+gb15-atom-house,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),63
+gb15-atom-house,building,quark:stone_marble_stairs,3,Marble stairs,62
+gb15-atom-house,building,minecraft:stained_glass,0,White glass,52
+gb15-atom-house,building,botania:flower,0,White mystical flower,50
+gb15-atom-house,building,minecraft:tallgrass,2,Fern,42
+gb15-atom-house,building,minecraft:ladder,3,Ladder,29
+gb15-atom-house,building,botania:shinyflower,5,Glimmering lime flower,26
+gb15-atom-house,building,botania:shinyflower,1,Glimmering orange flower,26
+gb15-atom-house,building,botania:flower,1,Orange mystical flower,24
+gb15-atom-house,building,botania:flower,5,Lime mystical flower,18
+gb15-atom-house,building,minecraft:concrete,4,Yellow concrete,17
+gb15-atom-house,building,minecraft:concrete,8,Light gray concrete,16
+gb15-atom-house,building,quark:stone_marble_slab,0,Marble slab,16
+gb15-atom-house,building,minecraft:concrete,14,Red concrete,14
+gb15-atom-house,building,minecraft:stained_glass_pane,5,Lime glass pane,14
+gb15-atom-house,building,minecraft:stained_glass_pane,1,Orange glass pane,14
+gb15-atom-house,building,minecraft:concrete,6,Pink concrete,13
+gb15-atom-house,building,minecraft:concrete,10,Purple concrete,13
+gb15-atom-house,building,minecraft:stone,6,Polished andesite,9
+gb15-atom-house,building,minecraft:concrete,13,Green concrete,8
+gb15-atom-house,building,minecraft:concrete,0,White concrete,8
+gb15-atom-house,building,minecraft:concrete,9,Cyan concrete,7
+gb15-atom-house,building,cfm:hedge_dark_oak,0,Hedge,7
+gb15-atom-house,building,minecraft:concrete,1,Orange concrete,6
+gb15-atom-house,building,cfm:park_bench_dark_oak,0,Park bench,6
+gb15-atom-house,building,cfm:park_bench_dark_oak,2,Park bench,6
+gb15-atom-house,building,minecraft:concrete,2,Magenta concrete,5
+gb15-atom-house,building,botania:flower,9,Cyan mystical flower,4
+gb15-atom-house,building,thermalfoundation:storage,0,Block of copper,3
+gb15-atom-house,building,minecraft:tallgrass,1,Tall grass,3
+gb15-atom-house,building,tconstruct:metal,0,Block of cobalt,2
+gb15-atom-house,building,thermalfoundation:storage,7,Block of iridium,2
+gb15-atom-house,building,thermalfoundation:storage,5,Block of nickel,2
+gb15-atom-house,building,thermalfoundation:storage,4,Block of aluminum,2
+gb15-atom-house,building,minecraft:coal_block,0,Block of coal,2
+gb15-atom-house,building,thermalfoundation:storage,3,Block of lead,2
+gb15-atom-house,building,alchemistry:helium_light,0,Helium light,2
+gb15-atom-house,building,alchemistry:neon_light,0,Neon light,2
+gb15-atom-house,building,alchemistry:argon_light,0,Argon light,2
+gb15-atom-house,building,alchemistry:krypton_light,0,Krypton light,2
+gb15-atom-house,building,bigreactors:blockyellorium,0,Yellorium block,1
+gb15-atom-house,building,thermalfoundation:storage,6,Block of platinum,1
+gb15-atom-house,building,galacticraftcore:basic_block_core,13,Silicon block,1
+gb15-atom-house,building,thermalfoundation:storage,1,Block of tin,1
+gb15-atom-house,building,minecraft:concrete,11,Blue concrete,1
+gb15-atom-house,building,minecraft:concrete,3,Light blue concrete,1
+gb15-atom-house,building,minecraft:concrete,5,Lime concrete,1
+gb15-atom-house,building,alchemistry:xenon_light,0,Xenon light,1
+gb15-atom-house,building,nyx:chiseled_star_block,0,Chiseled star block,1
+gb15-atom-house,machines,alchemistry:fission_casing,0,Fission chamber casing,98
+gb15-atom-house,machines,alchemistry:fusion_casing,0,Fusion chamber casing,98
+gb15-atom-house,machines,alchemistry:fission_core,0,Fission core,3
+gb15-atom-house,machines,alchemistry:fusion_core,0,Fusion core,3
+gb15-atom-house,machines,alchemistry:fission_controller,0,Fission controller,1
+gb15-atom-house,machines,alchemistry:fusion_controller,0,Fusion controller,1
+gb15-atom-house,machines,computercraft:computer,10,Control computer (advanced),1
+gb16-star-observatory,building,quark:marble,1,Polished marble,3243
+gb16-star-observatory,building,quark:basalt,1,Polished basalt,3082
+gb16-star-observatory,building,minecraft:gold_block,0,Block of gold,837
+gb16-star-observatory,building,minecraft:quartz_block,0,Block of quartz,819
+gb16-star-observatory,building,minecraft:concrete,11,Blue concrete,625
+gb16-star-observatory,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,622
+gb16-star-observatory,building,minecraft:grass,0,Grass,444
+gb16-star-observatory,building,thermalfoundation:storage,0,Block of copper,373
+gb16-star-observatory,building,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,316
+gb16-star-observatory,building,minecraft:lapis_block,0,Lapis block,294
+gb16-star-observatory,building,minecraft:stained_glass,11,Blue glass,278
+gb16-star-observatory,building,thermalfoundation:storage,2,Block of silver,211
+gb16-star-observatory,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,200
+gb16-star-observatory,building,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,178
+gb16-star-observatory,building,minecraft:stone,6,Polished andesite,165
+gb16-star-observatory,building,quark:marble_wall,0,Marble wall post,143
+gb16-star-observatory,building,minecraft:tallgrass,1,Tall grass,131
+gb16-star-observatory,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,119
+gb16-star-observatory,building,minecraft:quartz_block,2,Quartz pillar,112
+gb16-star-observatory,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),88
+gb16-star-observatory,building,minecraft:concrete,3,Light blue concrete,85
+gb16-star-observatory,building,thermalfoundation:storage_alloy,3,Block of bronze,76
+gb16-star-observatory,building,minecraft:tallgrass,2,Fern,75
+gb16-star-observatory,building,minecraft:stone,0,Stone,74
+gb16-star-observatory,building,botania:flower,4,Yellow mystical flower,59
+gb16-star-observatory,building,botania:shinyflower,3,Glimmering light blue flower,57
+gb16-star-observatory,building,botania:flower,0,White mystical flower,54
+gb16-star-observatory,building,minecraft:stained_hardened_clay,0,White terracotta,53
+gb16-star-observatory,building,enderio:block_alloy,8,End steel block,52
+gb16-star-observatory,building,quark:stone_marble_stairs,0,Marble stairs,45
+gb16-star-observatory,building,quark:stone_marble_stairs,1,Marble stairs,45
+gb16-star-observatory,building,quark:stone_marble_stairs,3,Marble stairs,44
+gb16-star-observatory,building,minecraft:concrete,1,Orange concrete,43
+gb16-star-observatory,building,appliedenergistics2:smooth_sky_stone_block,0,Sky stone,28
+gb16-star-observatory,building,enderio:block_alloy,6,Dark steel block,24
+gb16-star-observatory,building,minecraft:prismarine,1,Prismarine bricks,20
+gb16-star-observatory,building,quark:stone_marble_stairs,7,Marble stairs,16
+gb16-star-observatory,building,minecraft:concrete,13,Green concrete,16
+gb16-star-observatory,building,enderio:block_enlightened_fused_glass,14,Red enlightened glass,15
+gb16-star-observatory,building,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,14
+gb16-star-observatory,building,quark:stone_marble_stairs,5,Marble stairs,12
+gb16-star-observatory,building,quark:stone_marble_stairs,4,Marble stairs,12
+gb16-star-observatory,building,quark:stone_marble_stairs,2,Marble stairs,12
+gb16-star-observatory,building,quark:stone_marble_stairs,6,Marble stairs,12
+gb16-star-observatory,building,nyx:star_block,0,Fallen star block,10
+gb16-star-observatory,building,minecraft:red_sandstone,2,Smooth red sandstone,10
+gb16-star-observatory,building,minecraft:stained_hardened_clay,12,Brown terracotta,9
+gb16-star-observatory,building,enderio:block_enlightened_fused_glass,8,Light gray enlightened glass,5
+gb16-star-observatory,building,minecraft:glowstone,0,Glowstone,4
+gb16-star-observatory,building,cfm:park_bench_dark_oak,3,Park bench,3
+gb16-star-observatory,building,cfm:park_bench_dark_oak,1,Park bench,2
+gb16-star-observatory,building,cfm:park_bench_dark_oak,0,Park bench,2
+gb16-star-observatory,building,cfm:park_bench_dark_oak,2,Park bench,2
+gb16-star-observatory,building,minecraft:concrete,8,Light gray concrete,1
+gb16-star-observatory,building,minecraft:concrete,14,Red concrete,1
+gb16-star-observatory,machines,extendedcrafting:pedestal,0,Pedestal,19
+gb16-star-observatory,machines,extendedcrafting:crafting_core,0,Crafting core,1
+gb16-star-observatory,machines,extendedcrafting:table_ultimate,0,Ultimate table,1
+gb16-star-observatory,machines,computercraft:computer,13,Control computer (advanced),1
+gb17-quantum-cube,building,quark:basalt,1,Polished basalt,5441
+gb17-quantum-cube,building,quark:marble,1,Polished marble,3794
+gb17-quantum-cube,building,minecraft:gold_block,0,Block of gold,1834
+gb17-quantum-cube,building,minecraft:stained_glass,15,Black glass,930
+gb17-quantum-cube,building,draconicevolution:infused_obsidian,0,Draconium infused obsidian,850
+gb17-quantum-cube,building,minecraft:concrete,15,Black concrete,847
+gb17-quantum-cube,building,enderio:block_enlightened_fused_glass,2,Magenta enlightened glass,744
+gb17-quantum-cube,building,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,656
+gb17-quantum-cube,building,minecraft:glass,0,Glass,470
+gb17-quantum-cube,building,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,447
+gb17-quantum-cube,building,thermalfoundation:storage_alloy,1,Block of electrum,396
+gb17-quantum-cube,building,minecraft:grass,0,Grass,340
+gb17-quantum-cube,building,minecraft:stained_glass,11,Blue glass,283
+gb17-quantum-cube,building,minecraft:stained_glass,10,Purple glass,239
+gb17-quantum-cube,building,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,167
+gb17-quantum-cube,building,minecraft:stained_glass,2,Magenta glass,162
+gb17-quantum-cube,building,natura:overworld_leaves2,7,Sakura leaves,155
+gb17-quantum-cube,building,thermalfoundation:storage,0,Block of copper,150
+gb17-quantum-cube,building,quark:stone_marble_stairs,3,Marble stairs,131
+gb17-quantum-cube,building,quark:stone_marble_slab,0,Marble slab,125
+gb17-quantum-cube,building,quark:marble_wall,0,Marble wall post,112
+gb17-quantum-cube,building,cfm:hedge_dark_oak,0,Hedge,84
+gb17-quantum-cube,building,minecraft:sea_lantern,0,Sea lantern (painted glowstone),69
+gb17-quantum-cube,building,nyx:star_block,0,Fallen star block,51
+gb17-quantum-cube,building,botania:flower,6,Pink mystical flower,50
+gb17-quantum-cube,building,minecraft:tallgrass,2,Fern,49
+gb17-quantum-cube,building,botania:shinyflower,10,Glimmering purple flower,44
+gb17-quantum-cube,building,botania:flower,10,Purple mystical flower,43
+gb17-quantum-cube,building,enderio:block_enlightened_fused_glass,0,White enlightened glass,40
+gb17-quantum-cube,building,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,40
+gb17-quantum-cube,building,natura:overworld_logs2,3,Sakura log,40
+gb17-quantum-cube,building,minecraft:tallgrass,1,Tall grass,31
+gb17-quantum-cube,building,botania:flower,0,White mystical flower,31
+gb17-quantum-cube,building,minecraft:end_rod,1,End rod,24
+gb17-quantum-cube,building,thermalfoundation:ore,0,Copper ore,24
+gb17-quantum-cube,building,minecraft:stone,6,Polished andesite,18
+gb17-quantum-cube,building,cfm:park_bench_dark_oak,0,Park bench,16
+gb17-quantum-cube,building,minecraft:gold_ore,0,Gold ore,13
+gb17-quantum-cube,building,minecraft:iron_bars,0,Iron bars,12
+gb17-quantum-cube,building,minecraft:lapis_ore,0,Lapis ore,9
+gb17-quantum-cube,building,thermalfoundation:ore,6,Platinum ore,9
+gb17-quantum-cube,building,cfm:park_bench_dark_oak,2,Park bench,8
+gb17-quantum-cube,building,minecraft:emerald_block,0,Block of emerald,8
+gb17-quantum-cube,building,minecraft:redstone_block,0,Redstone block,8
+gb17-quantum-cube,building,minecraft:iron_ore,0,Iron ore,7
+gb17-quantum-cube,building,thermalfoundation:ore,2,Silver ore,7
+gb17-quantum-cube,building,thermalfoundation:ore,3,Lead ore,7
+gb17-quantum-cube,building,thermalfoundation:ore,7,Iridium ore,6
+gb17-quantum-cube,building,thermalfoundation:ore,1,Tin ore,5
+gb17-quantum-cube,building,thermalfoundation:ore,4,Aluminum ore,5
+gb17-quantum-cube,building,thermalfoundation:ore,5,Nickel ore,5
+gb17-quantum-cube,building,cfm:park_bench_dark_oak,3,Park bench,3
+gb17-quantum-cube,building,cfm:park_bench_dark_oak,1,Park bench,3
+gb17-quantum-cube,machines,appliedenergistics2:quantum_ring,0,Quantum ring,8
+gb17-quantum-cube,machines,extrautils2:quarryproxy,0,Quantum Quarry actuator,6
+gb17-quantum-cube,machines,computercraft:computer,10,Control computer (advanced),2
+gb17-quantum-cube,machines,extrautils2:quarry,0,Quantum Quarry,1
+gb17-quantum-cube,machines,appliedenergistics2:quantum_link,0,Quantum link chamber,1

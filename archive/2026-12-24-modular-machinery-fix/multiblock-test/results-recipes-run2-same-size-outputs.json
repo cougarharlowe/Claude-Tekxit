@@ -1,0 +1,310 @@
+{
+ "recipes": [
+  {
+   "recipe": "ql_air_separation",
+   "machine": "air_separation_plant",
+   "pos": [
+    7,
+    200,
+    -7
+   ],
+   "ok": true,
+   "secs": 11,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@4",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:air_separation_plant",
+     "CRAFTING",
+     ""
+    ],
+    [
+     10,
+     "modularmachinery:air_separation_plant",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.output.space"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "nitrogen",
+      1000
+     ],
+     "got": [
+      "nitrogen",
+      1000
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "oxygen",
+      300
+     ],
+     "got": [
+      "oxygen",
+      300
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "argon",
+      50
+     ],
+     "got": [
+      "argon",
+      50
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "helium",
+      10
+     ],
+     "got": [
+      "helium",
+      10
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_distill_crude",
+   "machine": "distillation_tower",
+   "pos": [
+    7,
+    200,
+    7
+   ],
+   "ok": true,
+   "secs": 11,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@1",
+    "modularmachinery:blockfluidoutputhatch@1",
+    "modularmachinery:blockfluidoutputhatch@1"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:distillation_tower",
+     "CRAFTING",
+     ""
+    ],
+    [
+     10,
+     "modularmachinery:distillation_tower",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "methane",
+      400
+     ],
+     "got": [
+      "methane",
+      400
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "ethylene",
+      300
+     ],
+     "got": [
+      "ethylene",
+      300
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "helium",
+      20
+     ],
+     "got": [
+      "helium",
+      20
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_distill_oil",
+   "machine": "distillation_tower",
+   "pos": [
+    -7,
+    200,
+    7
+   ],
+   "ok": true,
+   "secs": 11,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@1",
+    "modularmachinery:blockfluidoutputhatch@1",
+    "modularmachinery:blockfluidoutputhatch@1",
+    "modularmachinery:blockfluidoutputhatch@1"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:distillation_tower",
+     "CRAFTING",
+     ""
+    ],
+    [
+     10,
+     "modularmachinery:distillation_tower",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "methane",
+      400
+     ],
+     "got": [
+      "methane",
+      400
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "ethylene",
+      300
+     ],
+     "got": [
+      "ethylene",
+      300
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "oil_residue",
+      200
+     ],
+     "got": [
+      "oil_residue",
+      200
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "helium",
+      20
+     ],
+     "got": [
+      "helium",
+      20
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  },
+  {
+   "recipe": "ql_electrolysis_brine",
+   "machine": "electrolytic_cell",
+   "pos": [
+    -7,
+    200,
+    -7
+   ],
+   "ok": true,
+   "secs": 5,
+   "error": null,
+   "hatches": [
+    "modularmachinery:blockenergyinputhatch@3",
+    "modularmachinery:blockfluidinputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2",
+    "modularmachinery:blockfluidoutputhatch@2"
+   ],
+   "left_in_inputs": {},
+   "states": [
+    [
+     5,
+     "modularmachinery:electrolytic_cell",
+     "NO_RECIPE",
+     "craftcheck.failure.fluid.input"
+    ]
+   ],
+   "check": [
+    {
+     "want": [
+      "chlorine",
+      500
+     ],
+     "got": [
+      "chlorine",
+      500
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "sodium_hydroxide",
+      500
+     ],
+     "got": [
+      "sodium_hydroxide",
+      500
+     ],
+     "ok": true
+    },
+    {
+     "want": [
+      "hydrogen",
+      500
+     ],
+     "got": [
+      "hydrogen",
+      500
+     ],
+     "ok": true
+    }
+   ],
+   "fill": null,
+   "raw_controller": null,
+   "raw_hatches": null
+  }
+ ],
+ "setblock_problems": []
+}

@@ -1,0 +1,4350 @@
+floor,x,y,z,main run (2 wide) or spur (1 wide),rooms served,work
+1,202,52,263,spur,1,open air
+1,202,52,264,spur,1,open air
+1,202,52,265,spur,1,open air
+1,202,52,266,spur,1,open air
+1,202,52,267,spur,1,open air
+1,202,52,268,spur,1,open air
+1,202,52,269,spur,1,open air
+1,202,52,270,spur,1,open air
+1,202,52,271,spur,1,open air
+1,202,52,272,spur,1,open air
+1,202,52,273,spur,1,open air
+1,202,52,274,spur,1,open air
+1,202,52,275,spur,1,open air
+1,233,52,275,spur,1,open air
+1,234,52,275,spur,1,open air
+1,235,52,275,spur,1,open air
+1,236,52,275,spur,1,open air
+1,237,52,275,spur,1,open air
+1,238,52,275,spur,1,open air
+1,239,52,275,spur,1,open air
+1,240,52,275,spur,1,open air
+1,241,52,275,spur,1,open air
+1,242,52,275,spur,1,open air
+1,243,52,275,spur,1,open air
+1,244,52,275,spur,1,open air
+1,245,52,275,spur,1,open air
+1,202,52,276,spur,1,open air
+1,231,52,276,spur,1,open air
+1,232,52,276,spur,1,open air
+1,233,52,276,spur,1,open air
+1,245,52,276,spur,1,open air
+1,246,52,276,spur,1,open air
+1,247,52,276,spur,1,open air
+1,248,52,276,spur,1,open air
+1,249,52,276,spur,1,open air
+1,250,52,276,spur,1,open air
+1,202,52,277,spur,1,open air
+1,230,52,277,spur,1,open air
+1,231,52,277,spur,1,open air
+1,250,52,277,spur,1,open air
+1,202,52,278,spur,1,open air
+1,229,52,278,spur,1,open air
+1,230,52,278,spur,1,open air
+1,250,52,278,spur,1,open air
+1,202,52,279,spur,1,open air
+1,229,52,279,spur,1,open air
+1,250,52,279,spur,1,open air
+1,251,52,279,spur,1,open air
+1,202,52,280,spur,1,open air
+1,203,52,280,spur,1,open air
+1,208,52,280,spur,1,open air
+1,227,52,280,spur,1,open air
+1,228,52,280,spur,1,open air
+1,229,52,280,spur,1,open air
+1,251,52,280,spur,1,open air
+1,208,52,281,spur,1,open air
+1,226,52,281,spur,1,open air
+1,227,52,281,spur,1,open air
+1,251,52,281,spur,1,open air
+1,252,52,281,spur,1,open air
+1,208,52,282,spur,1,open air
+1,226,52,282,spur,1,open air
+1,252,52,282,spur,1,open air
+1,253,52,282,spur,1,open air
+1,208,52,283,spur,1,open air
+1,226,52,283,spur,1,open air
+1,253,52,283,spur,1,open air
+1,208,52,284,spur,1,open air
+1,253,52,284,spur,1,open air
+1,254,52,284,spur,1,open air
+1,208,52,285,spur,1,open air
+1,208,52,286,spur,1,open air
+1,208,52,287,spur,1,open air
+1,208,52,288,spur,1,open air
+1,208,52,289,spur,1,open air
+1,208,52,290,spur,1,open air
+1,208,52,291,spur,1,open air
+1,209,52,291,spur,1,open air
+1,210,52,291,spur,1,open air
+1,211,52,291,spur,1,open air
+1,212,52,291,spur,1,open air
+1,213,52,291,spur,1,open air
+1,214,52,291,spur,1,open air
+1,215,52,291,spur,1,open air
+1,216,52,291,spur,1,open air
+1,217,52,291,spur,1,open air
+1,218,52,291,spur,1,open air
+1,219,52,291,spur,1,open air
+1,220,52,291,spur,1,open air
+1,221,52,291,spur,1,open air
+1,222,52,291,spur,1,open air
+1,226,52,291,main run,2,open air
+1,227,52,291,main run,2,open air
+1,227,52,292,main run,2,open air
+1,228,52,292,main run,2,open air
+1,228,52,293,main run,2,open air
+1,228,52,294,main run,2,open air
+1,228,52,295,main run,2,open air
+1,228,52,296,main run,2,open air
+1,228,52,297,main run,2,open air
+1,228,52,298,main run,2,open air
+1,228,52,299,main run,2,open air
+1,228,52,300,main run,2,open air
+1,228,52,301,main run,2,open air
+1,228,52,302,main run,2,open air
+1,228,52,303,main run,2,open air
+1,229,52,303,main run,2,open air
+1,230,52,303,main run,2,open air
+1,231,52,303,main run,2,open air
+1,232,52,303,main run,2,open air
+1,233,52,303,main run,2,open air
+1,234,52,303,main run,2,open air
+1,235,52,303,main run,2,open air
+1,236,52,303,main run,2,open air
+1,237,52,303,main run,2,open air
+1,238,52,303,main run,2,open air
+1,239,52,303,main run,2,open air
+1,240,52,319,main run,2,open air
+1,203,51,280,spur,1,open air
+1,204,51,280,spur,1,open air
+1,205,51,280,spur,1,open air
+1,206,51,280,spur,1,open air
+1,207,51,280,spur,1,open air
+1,208,51,280,spur,1,open air
+1,225,51,283,spur,1,open air
+1,226,51,283,spur,1,open air
+1,225,51,284,spur,1,open air
+1,225,51,285,spur,1,open air
+1,225,51,286,spur,1,open air
+1,225,51,287,spur,1,open air
+1,225,51,288,spur,1,open air
+1,225,51,289,spur,1,open air
+1,225,51,290,spur,1,open air
+1,222,51,291,spur,1,open air
+1,223,51,291,spur,1,open air
+1,224,51,291,spur,1,open air
+1,225,51,291,main run,2,open air
+1,226,51,291,main run,2,open air
+1,239,51,303,main run,2,open air
+1,239,51,304,main run,2,open air
+1,240,51,304,main run,2,open air
+1,240,51,305,main run,2,open air
+1,240,51,306,main run,2,open air
+1,240,51,307,main run,2,open air
+1,240,51,308,main run,2,open air
+1,240,51,309,main run,2,open air
+1,240,51,310,main run,2,open air
+1,240,51,311,main run,2,open air
+1,240,51,312,main run,2,open air
+1,240,51,313,main run,2,open air
+1,240,51,314,main run,2,open air
+1,240,51,315,main run,2,open air
+1,240,51,316,main run,2,open air
+1,240,51,317,main run,2,open air
+1,240,51,318,main run,2,open air
+1,240,51,319,main run,2,open air
+2,170,43,245,spur,1,open air
+2,170,43,246,spur,1,open air
+2,170,43,247,spur,1,open air
+2,170,43,248,spur,1,open air
+2,170,43,249,spur,1,open air
+2,170,43,250,spur,1,open air
+2,170,43,251,spur,1,open air
+2,170,43,252,spur,1,open air
+2,170,43,253,spur,1,open air
+2,170,43,254,spur,1,open air
+2,170,43,255,spur,1,open air
+2,170,43,256,spur,1,open air
+2,170,43,257,spur,1,open air
+2,170,43,258,spur,1,open air
+2,170,43,259,spur,1,open air
+2,170,43,260,spur,1,open air
+2,170,43,261,spur,1,open air
+2,170,43,262,spur,1,open air
+2,170,43,263,spur,1,open air
+2,170,43,264,spur,1,open air
+2,170,43,265,spur,1,open air
+2,170,43,266,spur,1,open air
+2,170,43,267,spur,1,open air
+2,170,43,268,spur,1,open air
+2,170,43,269,spur,1,open air
+2,170,43,270,spur,1,open air
+2,170,43,271,spur,1,open air
+2,170,43,272,spur,1,open air
+2,170,43,273,spur,1,open air
+2,170,43,274,spur,1,open air
+2,170,43,275,spur,1,open air
+2,170,43,276,spur,1,open air
+2,170,43,277,spur,1,open air
+2,170,43,278,spur,1,open air
+2,170,43,279,spur,1,open air
+2,171,43,279,spur,1,open air
+2,172,43,279,spur,1,open air
+2,173,43,279,spur,1,open air
+2,174,43,279,spur,1,open air
+2,175,43,279,spur,1,open air
+2,176,43,279,spur,1,open air
+2,177,43,279,spur,1,open air
+2,178,43,279,spur,1,open air
+2,179,43,279,spur,1,open air
+2,180,43,279,spur,1,open air
+2,181,43,279,spur,1,open air
+2,182,43,279,spur,1,open air
+2,183,43,279,spur,1,open air
+2,184,43,279,spur,1,open air
+2,185,43,279,spur,1,open air
+2,185,43,280,spur,1,open air
+2,185,43,281,spur,1,open air
+2,185,43,282,spur,1,open air
+2,186,43,282,spur,1,open air
+2,187,43,282,spur,1,open air
+2,188,43,282,spur,1,open air
+2,189,43,282,spur,1,open air
+2,190,43,282,spur,1,open air
+2,191,43,282,spur,1,open air
+2,192,43,282,spur,1,open air
+2,192,43,283,spur,1,open air
+2,192,43,284,spur,1,open air
+2,192,43,285,spur,1,open air
+2,192,43,286,spur,1,open air
+2,192,43,287,spur,1,open air
+2,192,43,288,spur,1,open air
+2,192,43,289,spur,1,open air
+2,192,43,290,spur,1,open air
+2,192,43,291,spur,1,open air
+2,192,43,292,spur,1,open air
+2,192,43,293,spur,1,open air
+2,192,43,294,spur,1,open air
+2,192,43,295,spur,1,open air
+2,192,43,296,spur,1,open air
+2,192,43,297,spur,1,open air
+2,192,43,298,spur,1,open air
+2,192,43,299,spur,1,open air
+2,192,43,300,spur,1,open air
+2,193,43,300,spur,1,open air
+2,194,43,300,spur,1,open air
+2,195,43,300,spur,1,open air
+2,196,43,300,spur,1,open air
+2,197,43,300,spur,1,open air
+2,198,43,300,spur,1,open air
+2,199,43,300,spur,1,open air
+2,200,43,300,spur,1,open air
+2,201,43,300,spur,1,open air
+2,206,43,300,spur,1,open air
+2,206,43,301,spur,1,open air
+2,206,43,302,spur,1,open air
+2,206,43,303,spur,1,open air
+2,207,43,303,spur,1,open air
+2,207,43,304,spur,1,open air
+2,208,43,304,spur,1,open air
+2,209,43,304,spur,1,open air
+2,210,43,304,spur,1,open air
+2,210,43,305,spur,1,open air
+2,211,43,305,spur,1,open air
+2,212,43,305,spur,1,open air
+2,213,43,305,spur,1,open air
+2,214,43,305,spur,1,open air
+2,214,43,306,spur,1,open air
+2,215,43,306,spur,1,open air
+2,216,43,306,spur,1,open air
+2,216,43,307,spur,1,open air
+2,216,43,308,spur,1,open air
+2,216,43,309,spur,1,open air
+2,216,43,310,spur,1,open air
+2,216,43,311,spur,1,open air
+2,217,43,311,spur,1,open air
+2,218,43,311,spur,1,open air
+2,219,43,311,spur,1,open air
+2,219,43,312,spur,1,open air
+2,220,43,312,spur,1,open air
+2,220,43,313,spur,1,open air
+2,221,43,313,spur,1,open air
+2,222,43,313,spur,1,open air
+2,223,43,313,spur,1,open air
+2,224,43,313,spur,1,open air
+2,225,43,313,spur,1,open air
+2,226,43,313,spur,1,dig rock
+2,227,43,313,spur,1,dig rock
+2,228,43,313,spur,1,dig rock
+2,229,43,313,spur,1,dig rock
+2,230,43,313,spur,1,dig rock
+2,231,43,313,spur,1,dig rock
+2,232,43,313,spur,1,dig rock
+2,233,43,313,spur,1,dig rock
+2,234,43,313,spur,1,dig rock
+2,235,43,313,spur,1,dig rock
+2,236,43,313,spur,1,dig rock
+2,237,43,313,spur,1,dig rock
+2,238,43,313,spur,1,dig rock
+2,239,43,313,spur,1,open air
+2,240,43,313,spur,1,open air
+2,240,43,314,spur,1,open air
+2,252,43,314,spur,1,open air
+2,240,43,315,spur,1,open air
+2,252,43,315,spur,1,open air
+2,240,43,316,spur,1,open air
+2,252,43,316,spur,1,open air
+2,240,43,317,spur,1,open air
+2,252,43,317,spur,1,open air
+2,240,43,318,spur,1,open air
+2,252,43,318,spur,1,open air
+2,240,43,319,main run,2,open air
+2,241,43,319,spur,1,open air
+2,242,43,319,spur,1,open air
+2,243,43,319,spur,1,open air
+2,244,43,319,spur,1,open air
+2,245,43,319,spur,1,open air
+2,246,43,319,spur,1,open air
+2,247,43,319,spur,1,open air
+2,248,43,319,spur,1,open air
+2,249,43,319,spur,1,open air
+2,250,43,319,spur,1,open air
+2,251,43,319,spur,1,open air
+2,252,43,319,spur,1,open air
+2,201,42,300,spur,1,open air
+2,202,42,300,spur,1,open air
+2,203,42,300,spur,1,dig rock
+2,204,42,300,spur,1,open air
+2,205,42,300,spur,1,open air
+2,206,42,300,spur,1,open air
+3,271,34,197,spur,1,open air
+3,271,34,198,spur,1,open air
+3,271,34,199,spur,1,open air
+3,271,34,200,spur,1,open air
+3,271,34,201,spur,1,open air
+3,271,34,202,spur,1,open air
+3,271,34,203,spur,1,open air
+3,271,34,204,spur,1,open air
+3,271,34,205,spur,1,open air
+3,271,34,206,spur,1,open air
+3,271,34,207,spur,1,open air
+3,271,34,208,spur,1,open air
+3,271,34,209,spur,1,open air
+3,271,34,210,spur,1,open air
+3,271,34,211,spur,1,open air
+3,271,34,212,spur,1,open air
+3,271,34,213,spur,1,open air
+3,271,34,214,spur,1,open air
+3,271,34,215,spur,1,open air
+3,271,34,216,spur,1,open air
+3,271,34,217,spur,1,open air
+3,271,34,218,spur,1,open air
+3,271,34,219,spur,1,open air
+3,271,34,220,spur,1,open air
+3,271,34,221,spur,1,open air
+3,271,34,222,spur,1,open air
+3,269,34,223,spur,1,open air
+3,270,34,223,spur,1,open air
+3,271,34,223,spur,1,open air
+3,160,34,226,spur,1,open air
+3,160,34,227,spur,1,open air
+3,160,34,244,spur,1,open air
+3,160,34,245,spur,1,open air
+3,160,34,246,spur,1,open air
+3,160,34,247,spur,1,open air
+3,145,34,248,spur,1,open air
+3,160,34,248,spur,1,open air
+3,145,34,249,spur,1,open air
+3,160,34,249,spur,1,open air
+3,145,34,250,spur,1,open air
+3,160,34,250,spur,1,open air
+3,145,34,251,spur,1,open air
+3,146,34,251,spur,1,open air
+3,147,34,251,spur,1,open air
+3,148,34,251,spur,1,open air
+3,160,34,251,spur,1,open air
+3,148,34,252,spur,1,open air
+3,160,34,252,spur,1,open air
+3,148,34,253,spur,1,open air
+3,160,34,253,spur,1,open air
+3,148,34,254,spur,1,open air
+3,160,34,254,spur,1,open air
+3,148,34,255,spur,1,open air
+3,159,34,255,spur,1,open air
+3,160,34,255,spur,1,open air
+3,148,34,256,spur,1,open air
+3,158,34,256,spur,1,open air
+3,159,34,256,spur,1,open air
+3,148,34,257,spur,1,open air
+3,149,34,257,spur,1,open air
+3,150,34,257,spur,1,open air
+3,151,34,257,spur,1,open air
+3,152,34,257,spur,1,open air
+3,153,34,257,spur,1,open air
+3,154,34,257,spur,1,open air
+3,155,34,257,spur,1,open air
+3,156,34,257,main run,2,open air
+3,157,34,257,spur,1,open air
+3,158,34,257,spur,1,open air
+3,157,34,272,main run,2,open air
+3,269,34,272,spur,1,open air
+3,157,34,273,main run,2,open air
+3,269,34,273,spur,1,open air
+3,157,34,274,main run,2,open air
+3,269,34,274,spur,1,open air
+3,157,34,275,main run,2,open air
+3,269,34,275,spur,1,open air
+3,157,34,276,main run,2,open air
+3,269,34,276,spur,1,open air
+3,157,34,277,main run,2,open air
+3,269,34,277,spur,1,open air
+3,157,34,278,main run,2,open air
+3,269,34,278,spur,1,open air
+3,157,34,279,main run,2,open air
+3,269,34,279,spur,1,open air
+3,157,34,280,main run,2,open air
+3,269,34,280,spur,1,open air
+3,157,34,281,main run,2,open air
+3,269,34,281,spur,1,open air
+3,157,34,282,main run,2,open air
+3,269,34,282,spur,1,open air
+3,157,34,283,main run,2,open air
+3,269,34,283,spur,1,open air
+3,157,34,284,main run,2,open air
+3,269,34,284,spur,1,open air
+3,157,34,285,main run,2,open air
+3,269,34,285,spur,1,open air
+3,157,34,286,main run,2,open air
+3,158,34,286,main run,2,open air
+3,159,34,286,main run,2,open air
+3,269,34,286,spur,1,open air
+3,269,34,287,spur,1,open air
+3,269,34,288,spur,1,open air
+3,269,34,289,spur,1,open air
+3,159,34,290,main run,2,open air
+3,269,34,290,spur,1,open air
+3,159,34,291,main run,2,open air
+3,269,34,291,spur,1,open air
+3,159,34,292,main run,2,open air
+3,269,34,292,spur,1,open air
+3,159,34,293,main run,2,open air
+3,269,34,293,spur,1,open air
+3,159,34,294,main run,2,open air
+3,269,34,294,spur,1,open air
+3,159,34,295,main run,2,open air
+3,269,34,295,spur,1,open air
+3,159,34,296,main run,2,open air
+3,269,34,296,spur,1,open air
+3,159,34,297,main run,2,open air
+3,269,34,297,spur,1,open air
+3,159,34,298,main run,2,open air
+3,269,34,298,spur,1,open air
+3,155,34,299,spur,1,open air
+3,156,34,299,spur,1,open air
+3,157,34,299,spur,1,open air
+3,158,34,299,spur,1,open air
+3,159,34,299,main run,3,open air
+3,269,34,299,spur,1,open air
+3,159,34,300,main run,3,open air
+3,269,34,300,spur,1,open air
+3,281,34,300,spur,1,open air
+3,159,34,301,main run,3,open air
+3,269,34,301,spur,1,open air
+3,281,34,301,spur,1,open air
+3,159,34,302,main run,3,open air
+3,269,34,302,spur,1,open air
+3,281,34,302,spur,1,open air
+3,159,34,303,main run,3,open air
+3,269,34,303,spur,1,open air
+3,281,34,303,spur,1,open air
+3,159,34,304,main run,3,open air
+3,160,34,304,main run,3,open air
+3,161,34,304,main run,3,open air
+3,162,34,304,main run,3,open air
+3,163,34,304,main run,3,open air
+3,164,34,304,main run,3,open air
+3,165,34,304,main run,3,open air
+3,166,34,304,main run,3,open air
+3,167,34,304,main run,3,open air
+3,168,34,304,main run,3,open air
+3,169,34,304,main run,3,open air
+3,170,34,304,main run,3,open air
+3,171,34,304,main run,3,open air
+3,172,34,304,main run,3,open air
+3,173,34,304,main run,3,open air
+3,174,34,304,main run,3,open air
+3,175,34,304,main run,3,open air
+3,176,34,304,main run,3,open air
+3,177,34,304,main run,3,open air
+3,178,34,304,main run,3,open air
+3,179,34,304,main run,3,open air
+3,180,34,304,main run,3,open air
+3,181,34,304,main run,3,open air
+3,182,34,304,main run,3,open air
+3,183,34,304,main run,3,open air
+3,184,34,304,main run,3,open air
+3,185,34,304,main run,3,open air
+3,186,34,304,main run,3,open air
+3,187,34,304,main run,3,open air
+3,188,34,304,main run,3,open air
+3,269,34,304,spur,1,open air
+3,281,34,304,spur,1,open air
+3,188,34,305,main run,3,open air
+3,189,34,305,main run,3,open air
+3,190,34,305,main run,3,open air
+3,191,34,305,main run,3,open air
+3,192,34,305,main run,3,open air
+3,193,34,305,main run,3,open air
+3,194,34,305,main run,3,open air
+3,195,34,305,main run,3,open air
+3,196,34,305,main run,3,open air
+3,197,34,305,main run,3,open air
+3,198,34,305,main run,3,open air
+3,269,34,305,spur,1,open air
+3,281,34,305,spur,1,open air
+3,244,34,306,main run,2,open air
+3,245,34,306,main run,2,open air
+3,246,34,306,main run,2,open air
+3,247,34,306,main run,2,open air
+3,248,34,306,main run,2,open air
+3,249,34,306,main run,2,open air
+3,250,34,306,main run,2,open air
+3,251,34,306,main run,2,open air
+3,252,34,306,main run,2,open air
+3,253,34,306,main run,2,open air
+3,254,34,306,main run,2,open air
+3,255,34,306,main run,2,open air
+3,256,34,306,main run,2,open air
+3,257,34,306,main run,2,open air
+3,258,34,306,main run,2,open air
+3,259,34,306,main run,2,open air
+3,260,34,306,main run,2,open air
+3,261,34,306,main run,2,open air
+3,262,34,306,main run,2,open air
+3,263,34,306,main run,2,open air
+3,264,34,306,main run,2,open air
+3,265,34,306,main run,2,open air
+3,266,34,306,main run,2,open air
+3,267,34,306,main run,2,open air
+3,268,34,306,main run,2,open air
+3,269,34,306,main run,2,open air
+3,270,34,306,spur,1,open air
+3,271,34,306,spur,1,open air
+3,272,34,306,spur,1,open air
+3,273,34,306,spur,1,open air
+3,274,34,306,spur,1,open air
+3,275,34,306,spur,1,open air
+3,276,34,306,spur,1,open air
+3,277,34,306,spur,1,open air
+3,278,34,306,spur,1,open air
+3,279,34,306,spur,1,open air
+3,280,34,306,spur,1,open air
+3,281,34,306,spur,1,open air
+3,269,33,223,spur,1,open air
+3,269,33,224,spur,1,open air
+3,269,33,225,spur,1,open air
+3,269,33,226,spur,1,open air
+3,160,33,227,spur,1,open air
+3,269,33,227,spur,1,open air
+3,160,33,228,spur,1,open air
+3,269,33,228,spur,1,open air
+3,160,33,229,spur,1,open air
+3,269,33,229,spur,1,open air
+3,160,33,230,spur,1,open air
+3,269,33,230,spur,1,open air
+3,160,33,231,spur,1,open air
+3,269,33,231,spur,1,open air
+3,160,33,232,spur,1,open air
+3,269,33,232,spur,1,open air
+3,160,33,233,spur,1,open air
+3,269,33,233,spur,1,open air
+3,160,33,234,spur,1,open air
+3,269,33,234,spur,1,open air
+3,160,33,235,spur,1,open air
+3,269,33,235,spur,1,open air
+3,160,33,236,spur,1,open air
+3,269,33,236,spur,1,open air
+3,160,33,237,spur,1,open air
+3,269,33,237,spur,1,open air
+3,160,33,238,spur,1,open air
+3,269,33,238,spur,1,open air
+3,160,33,239,spur,1,open air
+3,269,33,239,spur,1,open air
+3,160,33,240,spur,1,open air
+3,269,33,240,spur,1,open air
+3,160,33,241,spur,1,open air
+3,269,33,241,spur,1,open air
+3,160,33,242,spur,1,open air
+3,269,33,242,spur,1,open air
+3,160,33,243,spur,1,open air
+3,269,33,243,spur,1,open air
+3,160,33,244,spur,1,open air
+3,269,33,244,spur,1,open air
+3,269,33,245,spur,1,open air
+3,269,33,246,spur,1,open air
+3,269,33,247,spur,1,open air
+3,269,33,248,spur,1,open air
+3,269,33,249,spur,1,open air
+3,269,33,250,spur,1,open air
+3,269,33,251,spur,1,open air
+3,269,33,252,spur,1,open air
+3,269,33,253,spur,1,open air
+3,269,33,254,spur,1,open air
+3,269,33,255,spur,1,open air
+3,269,33,256,spur,1,open air
+3,156,33,257,main run,2,open air
+3,269,33,257,spur,1,open air
+3,156,33,258,main run,2,open air
+3,269,33,258,spur,1,open air
+3,156,33,259,main run,2,open air
+3,269,33,259,spur,1,open air
+3,156,33,260,main run,2,open air
+3,269,33,260,spur,1,open air
+3,156,33,261,main run,2,open air
+3,269,33,261,spur,1,open air
+3,156,33,262,main run,2,open air
+3,269,33,262,spur,1,open air
+3,156,33,263,main run,2,open air
+3,269,33,263,spur,1,open air
+3,156,33,264,main run,2,open air
+3,269,33,264,spur,1,open air
+3,156,33,265,main run,2,open air
+3,269,33,265,spur,1,open air
+3,156,33,266,main run,2,open air
+3,269,33,266,spur,1,open air
+3,156,33,267,main run,2,open air
+3,269,33,267,spur,1,open air
+3,156,33,268,main run,2,open air
+3,269,33,268,spur,1,open air
+3,156,33,269,main run,2,open air
+3,269,33,269,spur,1,open air
+3,156,33,270,main run,2,open air
+3,157,33,270,main run,2,open air
+3,269,33,270,spur,1,open air
+3,157,33,271,main run,2,open air
+3,269,33,271,spur,1,open air
+3,157,33,272,main run,2,open air
+3,269,33,272,spur,1,open air
+3,159,33,286,main run,2,open air
+3,159,33,287,main run,2,open air
+3,159,33,288,main run,2,open air
+3,159,33,289,main run,2,open air
+3,159,33,290,main run,2,open air
+3,198,33,305,main run,3,open air
+3,199,33,305,main run,3,open air
+3,200,33,305,main run,3,open air
+3,201,33,305,main run,3,open air
+3,202,33,305,main run,3,open air
+3,203,33,305,main run,3,open air
+3,204,33,305,main run,3,open air
+3,205,33,305,main run,3,open air
+3,206,33,305,main run,3,open air
+3,207,33,305,main run,3,open air
+3,208,33,305,main run,3,open air
+3,209,33,305,main run,3,open air
+3,210,33,305,main run,3,open air
+3,211,33,305,main run,3,open air
+3,212,33,305,main run,3,open air
+3,213,33,305,main run,3,open air
+3,214,33,305,main run,3,open air
+3,215,33,305,main run,3,open air
+3,215,33,306,main run,3,open air
+3,216,33,306,main run,3,open air
+3,217,33,306,main run,3,open air
+3,218,33,306,main run,3,open air
+3,219,33,306,main run,3,open air
+3,220,33,306,main run,3,open air
+3,221,33,306,main run,3,open air
+3,222,33,306,main run,3,open air
+3,223,33,306,main run,3,open air
+3,224,33,306,main run,3,open air
+3,225,33,306,main run,3,open air
+3,226,33,306,main run,3,open air
+3,227,33,306,main run,3,open air
+3,228,33,306,main run,3,open air
+3,229,33,306,main run,3,open air
+3,230,33,306,main run,3,open air
+3,231,33,306,main run,3,open air
+3,232,33,306,main run,3,open air
+3,233,33,306,main run,3,open air
+3,234,33,306,main run,3,open air
+3,235,33,306,main run,3,open air
+3,236,33,306,main run,3,open air
+3,237,33,306,main run,3,open air
+3,238,33,306,main run,3,open air
+3,239,33,306,main run,3,open air
+3,240,33,306,main run,3,open air
+3,241,33,306,main run,5,open air
+3,242,33,306,main run,2,open air
+3,243,33,306,main run,2,open air
+3,244,33,306,main run,2,open air
+3,241,33,307,main run,5,open air
+3,241,33,308,main run,5,open air
+3,241,33,309,main run,5,open air
+3,241,33,310,main run,5,open air
+3,241,33,311,main run,5,open air
+3,241,33,312,main run,5,open air
+3,241,33,313,main run,5,open air
+3,241,33,314,main run,5,open air
+3,241,33,315,main run,5,open air
+3,241,33,316,main run,5,open air
+3,241,33,317,main run,5,open air
+4,183,25,172,spur,1,open air
+4,182,25,173,spur,1,open air
+4,183,25,173,spur,1,open air
+4,158,25,178,main run,2,open air
+4,159,25,178,spur,1,open air
+4,160,25,178,spur,1,open air
+4,161,25,178,spur,1,open air
+4,162,25,178,spur,1,open air
+4,163,25,178,spur,1,open air
+4,164,25,178,spur,1,open air
+4,165,25,178,spur,1,open air
+4,166,25,178,spur,1,open air
+4,158,25,179,main run,2,open air
+4,158,25,180,main run,2,open air
+4,158,25,181,main run,2,open air
+4,158,25,182,main run,2,open air
+4,158,25,183,main run,2,open air
+4,158,25,184,main run,2,open air
+4,158,25,185,main run,2,open air
+4,158,25,186,main run,2,open air
+4,158,25,187,main run,2,open air
+4,158,25,188,main run,2,open air
+4,158,25,189,main run,2,open air
+4,158,25,190,main run,2,open air
+4,158,25,191,main run,2,open air
+4,158,25,192,main run,2,open air
+4,158,25,193,main run,2,open air
+4,158,25,194,main run,2,open air
+4,158,25,195,main run,2,open air
+4,158,25,196,main run,2,open air
+4,158,25,197,main run,2,open air
+4,158,25,198,main run,2,open air
+4,158,25,199,main run,2,open air
+4,158,25,200,main run,2,open air
+4,158,25,201,main run,2,open air
+4,158,25,202,main run,2,open air
+4,158,25,203,main run,2,open air
+4,158,25,204,main run,2,open air
+4,158,25,205,main run,2,open air
+4,158,25,206,main run,2,open air
+4,158,25,207,main run,2,open air
+4,158,25,208,main run,2,open air
+4,158,25,209,main run,2,open air
+4,320,25,209,spur,1,open air
+4,158,25,210,main run,2,open air
+4,320,25,210,spur,1,open air
+4,158,25,211,main run,2,open air
+4,320,25,211,spur,1,open air
+4,158,25,212,main run,2,open air
+4,320,25,212,spur,1,open air
+4,158,25,213,main run,2,open air
+4,320,25,213,spur,1,open air
+4,158,25,214,main run,2,open air
+4,320,25,214,spur,1,open air
+4,158,25,215,main run,2,open air
+4,320,25,215,spur,1,open air
+4,158,25,216,main run,2,open air
+4,159,25,216,main run,2,open air
+4,160,25,216,main run,2,open air
+4,161,25,216,main run,2,open air
+4,320,25,216,spur,1,open air
+4,161,25,217,main run,2,open air
+4,161,25,218,main run,2,open air
+4,161,25,219,main run,2,open air
+4,161,25,220,main run,2,open air
+4,161,25,221,main run,2,open air
+4,161,25,222,main run,2,open air
+4,162,25,222,main run,2,open air
+4,163,25,222,main run,2,open air
+4,163,25,223,main run,2,open air
+4,163,25,224,main run,2,open air
+4,163,25,225,main run,2,open air
+4,163,25,226,main run,2,open air
+4,163,25,227,main run,2,open air
+4,163,25,228,main run,2,open air
+4,163,25,229,main run,2,open air
+4,323,25,251,spur,1,open air
+4,323,25,252,spur,1,open air
+4,323,25,253,spur,1,open air
+4,323,25,254,spur,1,open air
+4,323,25,255,spur,1,open air
+4,323,25,256,spur,1,open air
+4,323,25,257,spur,1,open air
+4,323,25,258,spur,1,open air
+4,323,25,259,spur,1,open air
+4,323,25,260,spur,1,open air
+4,119,25,261,spur,1,open air
+4,163,25,261,main run,2,open air
+4,323,25,261,spur,1,open air
+4,119,25,262,spur,1,open air
+4,163,25,262,main run,2,open air
+4,323,25,262,spur,1,open air
+4,119,25,263,spur,1,open air
+4,163,25,263,main run,2,open air
+4,323,25,263,spur,1,open air
+4,119,25,264,spur,1,open air
+4,120,25,264,spur,1,open air
+4,163,25,264,main run,2,open air
+4,323,25,264,spur,1,open air
+4,328,25,264,spur,1,open air
+4,163,25,265,main run,2,open air
+4,323,25,265,spur,1,open air
+4,328,25,265,spur,1,open air
+4,163,25,266,main run,2,open air
+4,323,25,266,spur,1,open air
+4,328,25,266,spur,1,open air
+4,163,25,267,main run,2,open air
+4,323,25,267,spur,1,open air
+4,324,25,267,spur,1,open air
+4,328,25,267,spur,1,open air
+4,163,25,268,main run,2,open air
+4,324,25,268,spur,1,open air
+4,325,25,268,spur,1,open air
+4,328,25,268,spur,1,open air
+4,163,25,269,main run,2,open air
+4,325,25,269,main run,2,open air
+4,326,25,269,spur,1,open air
+4,327,25,269,spur,1,open air
+4,328,25,269,spur,1,open air
+4,163,25,270,main run,2,open air
+4,163,25,271,main run,2,open air
+4,163,25,272,main run,2,open air
+4,163,25,273,main run,2,open air
+4,163,25,274,main run,2,open air
+4,137,25,275,spur,1,open air
+4,146,25,275,spur,1,open air
+4,163,25,275,main run,2,open air
+4,280,25,275,spur,1,open air
+4,137,25,276,spur,1,open air
+4,138,25,276,spur,1,open air
+4,139,25,276,spur,1,open air
+4,140,25,276,spur,1,open air
+4,141,25,276,spur,1,open air
+4,142,25,276,spur,1,open air
+4,143,25,276,spur,1,open air
+4,144,25,276,spur,1,open air
+4,145,25,276,spur,1,open air
+4,146,25,276,main run,2,open air
+4,163,25,276,main run,2,open air
+4,280,25,276,spur,1,open air
+4,146,25,277,main run,2,open air
+4,163,25,277,main run,2,open air
+4,280,25,277,spur,1,open air
+4,312,25,277,main run,2,open air
+4,146,25,278,main run,2,open air
+4,163,25,278,main run,2,open air
+4,280,25,278,spur,1,open air
+4,312,25,278,main run,2,open air
+4,146,25,279,main run,2,open air
+4,163,25,279,main run,2,open air
+4,280,25,279,spur,1,open air
+4,312,25,279,main run,2,open air
+4,146,25,280,main run,2,open air
+4,163,25,280,main run,2,open air
+4,280,25,280,spur,1,open air
+4,312,25,280,main run,2,open air
+4,146,25,281,main run,2,open air
+4,163,25,281,main run,2,open air
+4,280,25,281,spur,1,open air
+4,312,25,281,main run,2,open air
+4,146,25,282,main run,2,open air
+4,163,25,282,main run,2,open air
+4,280,25,282,main run,3,open air
+4,281,25,282,main run,2,open air
+4,282,25,282,main run,2,open air
+4,283,25,282,main run,2,open air
+4,284,25,282,main run,2,open air
+4,285,25,282,main run,2,open air
+4,286,25,282,main run,2,open air
+4,287,25,282,main run,2,open air
+4,288,25,282,main run,2,open air
+4,289,25,282,main run,2,open air
+4,290,25,282,main run,2,open air
+4,291,25,282,main run,2,open air
+4,292,25,282,main run,2,open air
+4,293,25,282,main run,2,open air
+4,294,25,282,main run,2,open air
+4,295,25,282,main run,2,open air
+4,296,25,282,main run,2,open air
+4,297,25,282,main run,2,open air
+4,298,25,282,main run,2,open air
+4,299,25,282,main run,2,open air
+4,300,25,282,main run,2,open air
+4,301,25,282,main run,2,open air
+4,302,25,282,main run,2,open air
+4,303,25,282,main run,2,open air
+4,304,25,282,main run,2,open air
+4,305,25,282,main run,2,open air
+4,306,25,282,main run,2,open air
+4,307,25,282,main run,2,open air
+4,308,25,282,main run,2,open air
+4,309,25,282,main run,2,open air
+4,310,25,282,main run,2,open air
+4,311,25,282,main run,2,open air
+4,312,25,282,main run,2,open air
+4,146,25,283,main run,2,open air
+4,147,25,283,main run,2,open air
+4,148,25,283,main run,2,open air
+4,149,25,283,main run,2,open air
+4,150,25,283,main run,2,open air
+4,151,25,283,main run,2,open air
+4,152,25,283,main run,2,open air
+4,154,25,283,main run,2,open air
+4,155,25,283,main run,2,open air
+4,163,25,283,main run,2,open air
+4,280,25,283,main run,3,open air
+4,155,25,284,main run,2,open air
+4,163,25,284,main run,2,open air
+4,280,25,284,main run,3,open air
+4,155,25,285,main run,2,open air
+4,156,25,285,main run,2,open air
+4,157,25,285,main run,2,open air
+4,158,25,285,main run,2,open air
+4,159,25,285,main run,2,open air
+4,160,25,285,main run,2,open air
+4,161,25,285,main run,2,open air
+4,162,25,285,main run,2,open air
+4,163,25,285,main run,4,open air
+4,164,25,285,main run,4,open air
+4,165,25,285,main run,4,open air
+4,166,25,285,main run,4,open air
+4,167,25,285,main run,4,open air
+4,168,25,285,main run,4,open air
+4,169,25,285,main run,4,open air
+4,170,25,285,main run,4,open air
+4,171,25,285,main run,4,open air
+4,172,25,285,main run,4,open air
+4,173,25,285,main run,4,open air
+4,174,25,285,main run,4,open air
+4,175,25,285,main run,4,open air
+4,176,25,285,main run,5,open air
+4,279,25,285,main run,3,open air
+4,280,25,285,main run,3,open air
+4,176,25,286,main run,5,open air
+4,177,25,286,main run,5,open air
+4,178,25,286,main run,5,open air
+4,179,25,286,main run,5,open air
+4,180,25,286,main run,5,open air
+4,181,25,286,main run,5,open air
+4,277,25,286,main run,3,open air
+4,278,25,286,main run,3,open air
+4,279,25,286,main run,3,open air
+4,181,25,287,main run,5,open air
+4,274,25,287,main run,3,open air
+4,275,25,287,main run,3,open air
+4,276,25,287,main run,3,open air
+4,277,25,287,main run,3,open air
+4,181,25,288,main run,5,open air
+4,271,25,288,main run,3,open air
+4,272,25,288,main run,3,open air
+4,273,25,288,main run,3,open air
+4,274,25,288,main run,3,open air
+4,181,25,289,main run,5,open air
+4,268,25,289,main run,3,open air
+4,269,25,289,main run,3,open air
+4,270,25,289,main run,3,open air
+4,271,25,289,main run,3,open air
+4,181,25,290,main run,5,open air
+4,266,25,290,main run,3,open air
+4,267,25,290,main run,3,open air
+4,268,25,290,main run,3,open air
+4,181,25,291,main run,5,open air
+4,266,25,291,main run,3,open air
+4,181,25,292,main run,5,open air
+4,182,25,292,main run,5,open air
+4,183,25,292,main run,5,open air
+4,184,25,292,main run,5,open air
+4,185,25,292,main run,5,open air
+4,185,25,293,main run,5,open air
+4,186,25,293,main run,5,open air
+4,187,25,293,main run,5,open air
+4,188,25,293,main run,5,open air
+4,189,25,293,main run,5,open air
+4,190,25,293,main run,5,open air
+4,190,25,294,main run,5,open air
+4,191,25,294,main run,5,open air
+4,192,25,294,main run,5,open air
+4,192,25,295,main run,5,open air
+4,193,25,295,main run,5,open air
+4,262,25,295,main run,3,open air
+4,193,25,296,main run,5,open air
+4,194,25,296,main run,5,open air
+4,195,25,296,main run,5,open air
+4,196,25,296,main run,5,open air
+4,197,25,296,main run,5,open air
+4,198,25,296,main run,5,open air
+4,261,25,296,main run,4,open air
+4,262,25,296,main run,3,open air
+4,198,25,297,main run,5,open air
+4,199,25,297,main run,5,open air
+4,261,25,297,main run,4,open air
+4,199,25,298,main run,5,open air
+4,200,25,298,main run,5,open air
+4,260,25,298,main run,4,open air
+4,261,25,298,main run,4,open air
+4,200,25,299,main run,5,open air
+4,201,25,299,main run,5,open air
+4,259,25,299,main run,4,open air
+4,260,25,299,main run,4,open air
+4,201,25,300,main run,5,open air
+4,202,25,300,main run,5,open air
+4,258,25,300,main run,4,open air
+4,259,25,300,main run,4,open air
+4,202,25,301,main run,5,open air
+4,203,25,301,main run,5,open air
+4,257,25,301,main run,4,open air
+4,258,25,301,main run,4,open air
+4,203,25,302,main run,5,open air
+4,256,25,302,main run,4,open air
+4,257,25,302,main run,4,open air
+4,203,25,303,main run,5,open air
+4,255,25,303,main run,4,open air
+4,256,25,303,main run,4,open air
+4,203,25,304,main run,5,open air
+4,254,25,304,main run,4,open air
+4,255,25,304,main run,4,open air
+4,203,25,305,main run,5,open air
+4,253,25,305,main run,4,open air
+4,254,25,305,main run,4,open air
+4,203,25,306,main run,5,open air
+4,252,25,306,main run,4,open air
+4,253,25,306,main run,4,open air
+4,203,25,307,main run,5,open air
+4,251,25,307,main run,4,open air
+4,252,25,307,main run,4,open air
+4,203,25,308,main run,5,open air
+4,250,25,308,main run,4,open air
+4,251,25,308,main run,4,open air
+4,203,25,309,main run,5,open air
+4,250,25,309,main run,4,open air
+4,203,25,310,main run,5,open air
+4,250,25,310,main run,4,open air
+4,203,25,311,main run,5,open air
+4,250,25,311,main run,4,open air
+4,203,25,312,main run,5,open air
+4,250,25,312,main run,4,open air
+4,203,25,313,main run,5,open air
+4,250,25,313,main run,4,open air
+4,203,25,314,main run,5,open air
+4,250,25,314,main run,4,open air
+4,203,25,315,main run,5,open air
+4,250,25,315,main run,4,open air
+4,197,25,316,spur,1,open air
+4,203,25,316,main run,6,open air
+4,211,25,316,spur,1,open air
+4,250,25,316,main run,4,open air
+4,197,25,317,spur,1,open air
+4,203,25,317,main run,6,open air
+4,204,25,317,main run,6,open air
+4,205,25,317,main run,6,open air
+4,206,25,317,main run,6,open air
+4,207,25,317,main run,6,open air
+4,208,25,317,main run,6,open air
+4,209,25,317,main run,6,open air
+4,210,25,317,main run,6,open air
+4,211,25,317,main run,7,open air
+4,250,25,317,main run,4,open air
+4,196,25,318,spur,1,open air
+4,197,25,318,spur,1,open air
+4,211,25,318,main run,7,open air
+4,250,25,318,main run,4,open air
+4,211,25,319,main run,7,open air
+4,250,25,319,main run,4,open air
+4,211,25,320,main run,7,open air
+4,250,25,320,main run,4,open air
+4,211,25,321,main run,7,open air
+4,250,25,321,main run,4,open air
+4,211,25,322,main run,7,open air
+4,250,25,322,main run,4,open air
+4,211,25,323,main run,7,open air
+4,250,25,323,main run,4,open air
+4,211,25,324,main run,7,open air
+4,212,25,324,main run,7,open air
+4,213,25,324,main run,7,open air
+4,214,25,324,main run,7,open air
+4,215,25,324,main run,7,open air
+4,216,25,324,main run,7,open air
+4,217,25,324,main run,7,open air
+4,218,25,324,main run,7,open air
+4,219,25,324,main run,7,open air
+4,220,25,324,main run,7,open air
+4,221,25,324,main run,7,open air
+4,222,25,324,main run,7,open air
+4,226,25,324,main run,7,open air
+4,227,25,324,main run,7,open air
+4,228,25,324,main run,7,open air
+4,229,25,324,main run,7,open air
+4,230,25,324,main run,7,open air
+4,231,25,324,main run,7,open air
+4,232,25,324,main run,7,open air
+4,250,25,324,main run,4,open air
+4,232,25,325,main run,7,open air
+4,250,25,325,main run,4,open air
+4,232,25,326,main run,7,open air
+4,250,25,326,main run,4,open air
+4,232,25,327,main run,7,open air
+4,250,25,327,main run,4,open air
+4,232,25,328,main run,7,open air
+4,233,25,328,main run,7,open air
+4,234,25,328,main run,7,open air
+4,235,25,328,main run,7,open air
+4,236,25,328,main run,7,open air
+4,248,25,328,main run,4,open air
+4,249,25,328,main run,4,open air
+4,250,25,328,main run,4,open air
+4,236,25,329,main run,7,open air
+4,248,25,329,main run,4,open air
+4,236,25,330,main run,7,open air
+4,236,25,331,main run,7,open air
+4,236,25,332,main run,7,open air
+4,236,25,333,main run,7,open air
+4,236,25,334,main run,7,open air
+4,236,25,335,main run,7,open air
+4,237,25,335,main run,7,open air
+4,238,25,335,main run,7,open air
+4,238,25,336,main run,7,open air
+4,248,25,336,main run,4,open air
+4,238,25,337,main run,7,open air
+4,248,25,337,main run,4,open air
+4,238,25,338,main run,7,open air
+4,248,25,338,main run,4,open air
+4,238,25,339,main run,7,open air
+4,239,25,339,main run,7,open air
+4,240,25,339,main run,7,open air
+4,241,25,339,main run,7,open air
+4,242,25,339,main run,7,open air
+4,243,25,339,main run,7,open air
+4,244,25,339,main run,7,open air
+4,245,25,339,main run,7,open air
+4,246,25,339,main run,7,open air
+4,247,25,339,main run,13,open air
+4,248,25,339,main run,4,open air
+4,247,25,340,main run,2,open air
+4,247,25,341,main run,2,open air
+4,247,25,342,main run,2,open air
+4,247,25,343,main run,2,open air
+4,247,25,344,main run,2,open air
+4,247,25,345,main run,2,open air
+4,247,25,346,main run,2,open air
+4,247,25,347,main run,2,open air
+4,247,25,348,main run,2,open air
+4,242,25,349,main run,2,open air
+4,243,25,349,main run,2,open air
+4,244,25,349,main run,2,open air
+4,245,25,349,main run,2,open air
+4,246,25,349,main run,2,open air
+4,247,25,349,main run,2,open air
+4,242,25,350,main run,2,open air
+4,242,25,351,main run,2,open air
+4,238,25,352,spur,1,open air
+4,239,25,352,spur,1,open air
+4,240,25,352,spur,1,open air
+4,241,25,352,spur,1,open air
+4,242,25,352,main run,2,open air
+4,242,25,353,spur,1,open air
+4,242,25,354,spur,1,open air
+4,242,25,355,spur,1,open air
+4,242,25,356,spur,1,open air
+4,243,25,356,spur,1,open air
+4,242,25,360,spur,1,open air
+4,243,25,360,spur,1,open air
+4,242,25,361,spur,1,open air
+4,242,25,362,spur,1,open air
+4,242,25,363,spur,1,open air
+4,242,25,364,spur,1,open air
+4,235,25,365,spur,1,open air
+4,236,25,365,spur,1,open air
+4,237,25,365,spur,1,open air
+4,238,25,365,spur,1,open air
+4,239,25,365,spur,1,open air
+4,240,25,365,spur,1,open air
+4,241,25,365,spur,1,open air
+4,242,25,365,spur,1,open air
+4,235,25,371,spur,1,open air
+4,235,25,372,spur,1,open air
+4,235,25,373,spur,1,open air
+4,235,25,374,spur,1,open air
+4,235,25,375,spur,1,open air
+4,235,25,376,spur,1,open air
+4,235,25,377,spur,1,open air
+4,182,24,173,spur,1,open air
+4,182,24,174,spur,1,open air
+4,182,24,175,spur,1,open air
+4,182,24,176,spur,1,open air
+4,182,24,177,spur,1,open air
+4,166,24,178,spur,1,open air
+4,167,24,178,spur,1,open air
+4,168,24,178,spur,1,open air
+4,169,24,178,spur,1,open air
+4,170,24,178,spur,1,open air
+4,171,24,178,spur,1,open air
+4,172,24,178,spur,1,open air
+4,173,24,178,spur,1,open air
+4,174,24,178,spur,1,open air
+4,175,24,178,spur,1,open air
+4,176,24,178,spur,1,open air
+4,177,24,178,spur,1,open air
+4,178,24,178,spur,1,open air
+4,179,24,178,spur,1,open air
+4,180,24,178,spur,1,open air
+4,181,24,178,spur,1,open air
+4,182,24,178,spur,1,open air
+4,320,24,216,spur,1,open air
+4,320,24,217,spur,1,open air
+4,320,24,218,spur,1,open air
+4,320,24,219,spur,1,open air
+4,320,24,220,spur,1,open air
+4,320,24,221,spur,1,open air
+4,320,24,222,spur,1,open air
+4,320,24,223,spur,1,open air
+4,320,24,224,spur,1,open air
+4,320,24,225,spur,1,open air
+4,320,24,226,spur,1,open air
+4,320,24,227,spur,1,open air
+4,320,24,228,spur,1,open air
+4,163,24,229,main run,2,open air
+4,320,24,229,spur,1,open air
+4,163,24,230,main run,2,open air
+4,320,24,230,spur,1,open air
+4,163,24,231,main run,2,open air
+4,320,24,231,spur,1,open air
+4,163,24,232,main run,2,open air
+4,320,24,232,spur,1,open air
+4,163,24,233,main run,2,open air
+4,320,24,233,spur,1,open air
+4,163,24,234,main run,2,open air
+4,320,24,234,spur,1,open air
+4,163,24,235,main run,2,open air
+4,320,24,235,spur,1,open air
+4,163,24,236,main run,2,open air
+4,320,24,236,spur,1,open air
+4,163,24,237,main run,2,open air
+4,320,24,237,spur,1,open air
+4,163,24,238,main run,2,open air
+4,320,24,238,spur,1,open air
+4,163,24,239,main run,2,open air
+4,320,24,239,spur,1,open air
+4,163,24,240,main run,2,open air
+4,320,24,240,spur,1,open air
+4,163,24,241,main run,2,open air
+4,320,24,241,spur,1,open air
+4,163,24,242,main run,2,open air
+4,320,24,242,spur,1,open air
+4,163,24,243,main run,2,open air
+4,320,24,243,spur,1,open air
+4,163,24,244,main run,2,open air
+4,320,24,244,spur,1,open air
+4,163,24,245,main run,2,open air
+4,320,24,245,spur,1,open air
+4,163,24,246,main run,2,open air
+4,320,24,246,spur,1,open air
+4,163,24,247,main run,2,open air
+4,320,24,247,spur,1,open air
+4,163,24,248,main run,2,open air
+4,320,24,248,spur,1,open air
+4,163,24,249,main run,2,open air
+4,320,24,249,spur,1,open air
+4,163,24,250,main run,2,open air
+4,320,24,250,spur,1,open air
+4,163,24,251,main run,2,open air
+4,320,24,251,spur,1,open air
+4,321,24,251,spur,1,open air
+4,322,24,251,spur,1,open air
+4,323,24,251,spur,1,open air
+4,163,24,252,main run,2,open air
+4,163,24,253,main run,2,open air
+4,163,24,254,main run,2,open air
+4,163,24,255,main run,2,open air
+4,163,24,256,main run,2,open air
+4,163,24,257,main run,2,open air
+4,163,24,258,main run,2,open air
+4,163,24,259,main run,2,open air
+4,163,24,260,main run,2,open air
+4,163,24,261,main run,2,open air
+4,120,24,264,spur,1,open air
+4,120,24,265,spur,1,open air
+4,120,24,266,spur,1,open air
+4,120,24,267,spur,1,open air
+4,120,24,268,spur,1,open air
+4,120,24,269,spur,1,open air
+4,325,24,269,main run,2,open air
+4,120,24,270,spur,1,open air
+4,325,24,270,main run,2,open air
+4,120,24,271,spur,1,open air
+4,325,24,271,main run,2,open air
+4,120,24,272,spur,1,open air
+4,325,24,272,main run,2,open air
+4,120,24,273,spur,1,open air
+4,325,24,273,main run,2,open air
+4,120,24,274,spur,1,open air
+4,325,24,274,main run,2,open air
+4,120,24,275,spur,1,open air
+4,121,24,275,spur,1,open air
+4,122,24,275,spur,1,open air
+4,123,24,275,spur,1,open air
+4,124,24,275,spur,1,open air
+4,125,24,275,spur,1,open air
+4,126,24,275,spur,1,open air
+4,127,24,275,spur,1,open air
+4,128,24,275,spur,1,open air
+4,129,24,275,spur,1,open air
+4,130,24,275,spur,1,open air
+4,131,24,275,spur,1,open air
+4,132,24,275,spur,1,open air
+4,133,24,275,spur,1,open air
+4,134,24,275,spur,1,open air
+4,135,24,275,spur,1,open air
+4,136,24,275,spur,1,open air
+4,137,24,275,spur,1,open air
+4,325,24,275,main run,2,open air
+4,325,24,276,main run,2,open air
+4,312,24,277,main run,2,open air
+4,313,24,277,main run,2,open air
+4,314,24,277,main run,2,open air
+4,315,24,277,main run,2,open air
+4,316,24,277,main run,2,open air
+4,317,24,277,main run,2,open air
+4,318,24,277,main run,2,open air
+4,319,24,277,main run,2,open air
+4,320,24,277,main run,2,open air
+4,321,24,277,main run,2,open air
+4,322,24,277,main run,2,open air
+4,323,24,277,main run,2,open air
+4,324,24,277,main run,2,open air
+4,325,24,277,main run,2,open air
+4,152,24,283,main run,2,open air
+4,153,24,283,main run,2,open air
+4,154,24,283,main run,2,open air
+4,266,24,291,main run,3,open air
+4,266,24,292,main run,3,open air
+4,266,24,293,main run,3,open air
+4,266,24,294,main run,3,open air
+4,262,24,295,main run,3,open air
+4,263,24,295,main run,3,open air
+4,264,24,295,main run,3,open air
+4,265,24,295,main run,3,open air
+4,266,24,295,main run,3,open air
+4,197,24,316,spur,1,open air
+4,198,24,316,spur,1,open air
+4,199,24,316,spur,1,open air
+4,200,24,316,spur,1,open air
+4,201,24,316,spur,1,open air
+4,202,24,316,spur,1,open air
+4,203,24,316,spur,1,open air
+4,222,24,324,main run,7,open air
+4,223,24,324,main run,7,open air
+4,224,24,324,main run,7,open air
+4,225,24,324,main run,7,open air
+4,226,24,324,main run,7,open air
+4,248,24,329,main run,4,open air
+4,248,24,330,main run,4,open air
+4,248,24,331,main run,4,open air
+4,248,24,332,main run,4,open air
+4,248,24,333,main run,4,open air
+4,248,24,334,main run,4,open air
+4,248,24,335,main run,4,open air
+4,248,24,336,main run,4,open air
+4,243,24,356,spur,1,open air
+4,243,24,357,spur,1,open air
+4,243,24,358,spur,1,open air
+4,243,24,359,spur,1,open air
+4,243,24,360,spur,1,open air
+4,235,24,365,spur,1,open air
+4,235,24,366,spur,1,open air
+4,235,24,367,spur,1,open air
+4,235,24,368,spur,1,open air
+4,235,24,369,spur,1,open air
+4,235,24,370,spur,1,open air
+4,235,24,371,spur,1,open air
+5,220,15,92,spur,1,dig rock
+5,220,15,93,spur,1,dig rock
+5,220,15,94,spur,1,dig rock
+5,220,15,95,spur,1,dig rock
+5,220,15,96,spur,1,dig rock
+5,220,15,97,spur,1,dig rock
+5,220,15,98,spur,1,dig rock
+5,220,15,99,spur,1,dig rock
+5,220,15,100,spur,1,dig rock
+5,220,15,101,spur,1,dig rock
+5,220,15,102,spur,1,dig rock
+5,220,15,103,spur,1,dig rock
+5,220,15,104,spur,1,dig rock
+5,220,15,105,spur,1,dig rock
+5,220,15,106,spur,1,dig rock
+5,220,15,107,spur,1,dig rock
+5,220,15,108,spur,1,dig rock
+5,220,15,109,spur,1,dig rock
+5,220,15,110,spur,1,dig rock
+5,220,15,111,spur,1,dig rock
+5,220,15,112,spur,1,dig rock
+5,220,15,113,spur,1,dig rock
+5,220,15,114,spur,1,dig rock
+5,220,15,115,main run,2,dig rock
+5,221,15,115,spur,1,dig rock
+5,222,15,115,spur,1,dig rock
+5,223,15,115,spur,1,dig rock
+5,224,15,115,spur,1,dig rock
+5,225,15,115,spur,1,dig rock
+5,226,15,115,spur,1,dig rock
+5,227,15,115,spur,1,dig rock
+5,228,15,115,spur,1,dig rock
+5,229,15,115,spur,1,dig rock
+5,230,15,115,spur,1,dig rock
+5,231,15,115,spur,1,dig rock
+5,232,15,115,spur,1,dig rock
+5,233,15,115,spur,1,dig rock
+5,234,15,115,spur,1,dig rock
+5,235,15,115,spur,1,dig rock
+5,236,15,115,spur,1,dig rock
+5,237,15,115,spur,1,dig rock
+5,238,15,115,spur,1,dig rock
+5,239,15,115,spur,1,dig rock
+5,240,15,115,spur,1,dig rock
+5,241,15,115,spur,1,dig rock
+5,242,15,115,spur,1,dig rock
+5,243,15,115,spur,1,dig rock
+5,244,15,115,spur,1,dig rock
+5,245,15,115,spur,1,dig rock
+5,246,15,115,spur,1,dig rock
+5,247,15,115,spur,1,dig rock
+5,248,15,115,spur,1,dig rock
+5,249,15,115,spur,1,dig rock
+5,250,15,115,spur,1,dig rock
+5,251,15,115,spur,1,dig rock
+5,252,15,115,spur,1,dig rock
+5,253,15,115,spur,1,dig rock
+5,254,15,115,spur,1,dig rock
+5,255,15,115,spur,1,dig rock
+5,256,15,115,spur,1,dig rock
+5,257,15,115,spur,1,dig rock
+5,258,15,115,spur,1,dig rock
+5,259,15,115,spur,1,dig rock
+5,260,15,115,spur,1,dig rock
+5,261,15,115,spur,1,dig rock
+5,262,15,115,spur,1,dig rock
+5,263,15,115,spur,1,dig rock
+5,264,15,115,spur,1,dig rock
+5,265,15,115,spur,1,dig rock
+5,266,15,115,spur,1,dig rock
+5,267,15,115,spur,1,dig rock
+5,268,15,115,spur,1,dig rock
+5,269,15,115,spur,1,dig rock
+5,270,15,115,spur,1,dig rock
+5,271,15,115,spur,1,dig rock
+5,272,15,115,spur,1,dig rock
+5,273,15,115,spur,1,dig rock
+5,274,15,115,spur,1,dig rock
+5,275,15,115,spur,1,dig rock
+5,276,15,115,spur,1,dig rock
+5,277,15,115,spur,1,dig rock
+5,278,15,115,spur,1,dig rock
+5,279,15,115,spur,1,dig rock
+5,280,15,115,spur,1,dig rock
+5,281,15,115,spur,1,dig rock
+5,282,15,115,spur,1,dig rock
+5,283,15,115,spur,1,dig rock
+5,284,15,115,spur,1,dig rock
+5,285,15,115,spur,1,dig rock
+5,286,15,115,spur,1,dig rock
+5,287,15,115,spur,1,dig rock
+5,288,15,115,spur,1,dig rock
+5,289,15,115,spur,1,dig rock
+5,290,15,115,spur,1,dig rock
+5,291,15,115,spur,1,open air
+5,220,15,116,main run,2,dig rock
+5,220,15,117,main run,2,dig rock
+5,220,15,118,main run,2,dig rock
+5,220,15,119,main run,2,dig rock
+5,220,15,120,main run,2,dig rock
+5,220,15,121,main run,2,dig rock
+5,220,15,122,main run,2,dig rock
+5,220,15,123,main run,2,dig rock
+5,220,15,124,main run,2,dig rock
+5,220,15,125,main run,2,dig rock
+5,220,15,126,main run,2,dig rock
+5,220,15,127,main run,2,dig rock
+5,180,15,128,spur,1,dig rock
+5,220,15,128,main run,2,dig rock
+5,180,15,129,spur,1,dig rock
+5,220,15,129,main run,2,dig rock
+5,180,15,130,spur,1,dig rock
+5,220,15,130,main run,2,dig rock
+5,180,15,131,spur,1,dig rock
+5,181,15,131,spur,1,dig rock
+5,182,15,131,spur,1,dig rock
+5,183,15,131,spur,1,dig rock
+5,184,15,131,spur,1,dig rock
+5,185,15,131,spur,1,dig rock
+5,186,15,131,spur,1,dig rock
+5,187,15,131,spur,1,dig rock
+5,188,15,131,spur,1,dig rock
+5,189,15,131,spur,1,dig rock
+5,190,15,131,spur,1,dig rock
+5,191,15,131,spur,1,dig rock
+5,192,15,131,spur,1,dig rock
+5,193,15,131,spur,1,dig rock
+5,194,15,131,spur,1,dig rock
+5,195,15,131,spur,1,dig rock
+5,196,15,131,spur,1,dig rock
+5,197,15,131,spur,1,dig rock
+5,198,15,131,spur,1,dig rock
+5,199,15,131,spur,1,dig rock
+5,200,15,131,spur,1,dig rock
+5,201,15,131,spur,1,dig rock
+5,202,15,131,spur,1,dig rock
+5,203,15,131,spur,1,dig rock
+5,204,15,131,spur,1,dig rock
+5,205,15,131,spur,1,dig rock
+5,206,15,131,spur,1,dig rock
+5,207,15,131,spur,1,dig rock
+5,208,15,131,spur,1,dig rock
+5,209,15,131,spur,1,dig rock
+5,210,15,131,spur,1,dig rock
+5,211,15,131,spur,1,dig rock
+5,212,15,131,spur,1,dig rock
+5,213,15,131,spur,1,dig rock
+5,214,15,131,spur,1,dig rock
+5,215,15,131,spur,1,dig rock
+5,216,15,131,spur,1,dig rock
+5,217,15,131,spur,1,dig rock
+5,218,15,131,spur,1,dig rock
+5,219,15,131,spur,1,dig rock
+5,220,15,131,main run,3,dig rock
+5,220,15,132,main run,3,dig rock
+5,220,15,133,main run,3,dig rock
+5,220,15,134,main run,3,dig rock
+5,220,15,135,main run,3,dig rock
+5,220,15,136,main run,3,dig rock
+5,220,15,137,main run,3,dig rock
+5,220,15,138,main run,3,dig rock
+5,220,15,139,main run,3,dig rock
+5,220,15,140,main run,3,dig rock
+5,220,15,141,main run,3,dig rock
+5,220,15,142,main run,3,dig rock
+5,220,15,143,main run,3,dig rock
+5,220,15,144,main run,3,dig rock
+5,220,15,145,main run,3,dig rock
+5,220,15,146,main run,3,dig rock
+5,220,15,147,main run,3,dig rock
+5,220,15,148,main run,3,dig rock
+5,220,15,149,main run,3,dig rock
+5,220,15,150,main run,3,dig rock
+5,221,15,150,main run,3,dig rock
+5,221,15,151,main run,3,dig rock
+5,221,15,152,main run,3,dig rock
+5,221,15,153,main run,3,dig rock
+5,221,15,154,main run,3,dig rock
+5,221,15,155,main run,3,dig rock
+5,221,15,156,main run,3,dig rock
+5,221,15,157,main run,3,dig rock
+5,221,15,158,main run,3,dig rock
+5,221,15,159,main run,3,dig rock
+5,221,15,160,main run,3,dig rock
+5,221,15,161,main run,3,dig rock
+5,221,15,162,main run,3,dig rock
+5,221,15,163,main run,3,dig rock
+5,221,15,164,main run,3,dig rock
+5,221,15,165,main run,3,dig rock
+5,221,15,166,main run,3,dig rock
+5,221,15,167,main run,3,dig rock
+5,222,15,167,main run,3,dig rock
+5,223,15,167,main run,3,dig rock
+5,224,15,167,main run,3,dig rock
+5,225,15,167,main run,3,dig rock
+5,226,15,167,main run,3,dig rock
+5,227,15,167,main run,3,dig rock
+5,228,15,167,main run,3,dig rock
+5,229,15,167,main run,3,dig rock
+5,230,15,167,main run,3,dig rock
+5,231,15,167,main run,3,dig rock
+5,232,15,167,main run,3,dig rock
+5,233,15,167,main run,3,dig rock
+5,234,15,167,main run,3,dig rock
+5,235,15,167,main run,3,dig rock
+5,236,15,167,main run,3,dig rock
+5,237,15,167,main run,3,dig rock
+5,238,15,167,main run,3,dig rock
+5,239,15,167,main run,3,dig rock
+5,240,15,167,main run,3,dig rock
+5,241,15,167,main run,4,dig rock
+5,241,15,168,main run,4,dig rock
+5,241,15,169,main run,4,dig rock
+5,241,15,170,main run,4,dig rock
+5,241,15,171,main run,4,dig rock
+5,241,15,172,main run,4,dig rock
+5,241,15,173,main run,4,dig rock
+5,241,15,174,main run,4,dig rock
+5,241,15,175,main run,4,dig rock
+5,241,15,176,main run,4,dig rock
+5,241,15,177,main run,4,dig rock
+5,241,15,178,main run,4,dig rock
+5,241,15,179,main run,4,dig rock
+5,241,15,180,main run,4,dig rock
+5,343,15,180,spur,1,dig rock
+5,241,15,181,main run,4,dig rock
+5,343,15,181,spur,1,dig rock
+5,241,15,182,main run,4,dig rock
+5,343,15,182,spur,1,dig rock
+5,100,15,183,spur,1,dig rock
+5,241,15,183,main run,4,dig rock
+5,343,15,183,spur,1,dig rock
+5,100,15,184,spur,1,dig rock
+5,241,15,184,main run,4,dig rock
+5,343,15,184,spur,1,dig rock
+5,100,15,185,spur,1,dig rock
+5,241,15,185,main run,4,dig rock
+5,343,15,185,spur,1,dig rock
+5,100,15,186,spur,1,dig rock
+5,241,15,186,main run,4,dig rock
+5,343,15,186,spur,1,dig rock
+5,100,15,187,spur,1,dig rock
+5,241,15,187,main run,4,dig rock
+5,343,15,187,spur,1,dig rock
+5,100,15,188,spur,1,dig rock
+5,241,15,188,main run,4,dig rock
+5,343,15,188,spur,1,dig rock
+5,100,15,189,spur,1,dig rock
+5,241,15,189,main run,4,dig rock
+5,343,15,189,spur,1,dig rock
+5,100,15,190,spur,1,dig rock
+5,241,15,190,main run,4,dig rock
+5,343,15,190,spur,1,dig rock
+5,100,15,191,spur,1,dig rock
+5,241,15,191,main run,4,dig rock
+5,343,15,191,spur,1,dig rock
+5,100,15,192,spur,1,dig rock
+5,241,15,192,main run,4,dig rock
+5,343,15,192,spur,1,dig rock
+5,100,15,193,spur,1,dig rock
+5,241,15,193,main run,4,dig rock
+5,343,15,193,spur,1,dig rock
+5,100,15,194,spur,1,dig rock
+5,241,15,194,main run,4,dig rock
+5,343,15,194,spur,1,dig rock
+5,100,15,195,spur,1,dig rock
+5,241,15,195,main run,4,dig rock
+5,343,15,195,spur,1,dig rock
+5,100,15,196,spur,1,dig rock
+5,241,15,196,main run,4,dig rock
+5,343,15,196,spur,1,dig rock
+5,371,15,196,spur,1,dig rock
+5,100,15,197,spur,1,dig rock
+5,241,15,197,main run,4,dig rock
+5,343,15,197,spur,1,dig rock
+5,371,15,197,spur,1,dig rock
+5,100,15,198,spur,1,dig rock
+5,241,15,198,main run,4,dig rock
+5,343,15,198,spur,1,dig rock
+5,371,15,198,spur,1,dig rock
+5,100,15,199,spur,1,dig rock
+5,241,15,199,main run,4,dig rock
+5,343,15,199,spur,1,dig rock
+5,371,15,199,spur,1,dig rock
+5,100,15,200,spur,1,dig rock
+5,241,15,200,main run,4,dig rock
+5,343,15,200,spur,1,dig rock
+5,371,15,200,spur,1,dig rock
+5,100,15,201,spur,1,dig rock
+5,241,15,201,main run,4,dig rock
+5,343,15,201,spur,1,dig rock
+5,371,15,201,spur,1,dig rock
+5,100,15,202,spur,1,dig rock
+5,241,15,202,main run,4,dig rock
+5,343,15,202,spur,1,dig rock
+5,371,15,202,spur,1,dig rock
+5,100,15,203,spur,1,dig rock
+5,241,15,203,main run,4,dig rock
+5,343,15,203,spur,1,dig rock
+5,371,15,203,spur,1,dig rock
+5,100,15,204,spur,1,dig rock
+5,241,15,204,main run,4,dig rock
+5,343,15,204,spur,1,dig rock
+5,371,15,204,spur,1,dig rock
+5,100,15,205,spur,1,dig rock
+5,241,15,205,main run,4,dig rock
+5,343,15,205,spur,1,dig rock
+5,371,15,205,spur,1,dig rock
+5,100,15,206,spur,1,dig rock
+5,241,15,206,main run,4,dig rock
+5,343,15,206,spur,1,dig rock
+5,371,15,206,spur,1,dig rock
+5,100,15,207,spur,1,dig rock
+5,241,15,207,main run,4,dig rock
+5,343,15,207,spur,1,dig rock
+5,371,15,207,spur,1,dig rock
+5,100,15,208,spur,1,dig rock
+5,241,15,208,main run,4,dig rock
+5,343,15,208,spur,1,dig rock
+5,371,15,208,spur,1,dig rock
+5,100,15,209,spur,1,dig rock
+5,241,15,209,main run,4,dig rock
+5,343,15,209,spur,1,dig rock
+5,371,15,209,spur,1,dig rock
+5,100,15,210,spur,1,dig rock
+5,241,15,210,main run,4,dig rock
+5,343,15,210,spur,1,dig rock
+5,371,15,210,spur,1,dig rock
+5,100,15,211,spur,1,dig rock
+5,241,15,211,main run,4,dig rock
+5,343,15,211,spur,1,dig rock
+5,371,15,211,spur,1,dig rock
+5,100,15,212,spur,1,dig rock
+5,241,15,212,main run,4,dig rock
+5,343,15,212,spur,1,dig rock
+5,371,15,212,spur,1,dig rock
+5,100,15,213,spur,1,dig rock
+5,241,15,213,main run,4,dig rock
+5,343,15,213,spur,1,dig rock
+5,371,15,213,spur,1,dig rock
+5,100,15,214,spur,1,dig rock
+5,241,15,214,main run,4,dig rock
+5,343,15,214,spur,1,dig rock
+5,371,15,214,spur,1,dig rock
+5,100,15,215,spur,1,dig rock
+5,241,15,215,main run,4,dig rock
+5,343,15,215,spur,1,dig rock
+5,371,15,215,spur,1,dig rock
+5,100,15,216,spur,1,dig rock
+5,241,15,216,main run,4,dig rock
+5,343,15,216,spur,1,dig rock
+5,371,15,216,spur,1,dig rock
+5,100,15,217,spur,1,dig rock
+5,241,15,217,main run,4,dig rock
+5,343,15,217,spur,1,dig rock
+5,371,15,217,spur,1,dig rock
+5,100,15,218,spur,1,dig rock
+5,241,15,218,main run,4,dig rock
+5,343,15,218,spur,1,dig rock
+5,371,15,218,spur,1,dig rock
+5,100,15,219,spur,1,dig rock
+5,241,15,219,main run,4,dig rock
+5,343,15,219,spur,1,dig rock
+5,371,15,219,spur,1,dig rock
+5,100,15,220,spur,1,dig rock
+5,241,15,220,main run,4,dig rock
+5,343,15,220,spur,1,dig rock
+5,371,15,220,spur,1,dig rock
+5,100,15,221,spur,1,dig rock
+5,241,15,221,main run,4,dig rock
+5,343,15,221,spur,1,dig rock
+5,371,15,221,spur,1,dig rock
+5,100,15,222,spur,1,dig rock
+5,241,15,222,main run,4,dig rock
+5,343,15,222,spur,1,dig rock
+5,371,15,222,spur,1,dig rock
+5,100,15,223,spur,1,dig rock
+5,241,15,223,main run,4,dig rock
+5,343,15,223,spur,1,dig rock
+5,371,15,223,spur,1,dig rock
+5,100,15,224,spur,1,dig rock
+5,241,15,224,main run,4,dig rock
+5,343,15,224,spur,1,dig rock
+5,371,15,224,spur,1,dig rock
+5,100,15,225,spur,1,dig rock
+5,241,15,225,main run,4,dig rock
+5,334,15,225,spur,1,dig rock
+5,335,15,225,spur,1,dig rock
+5,336,15,225,spur,1,dig rock
+5,337,15,225,spur,1,dig rock
+5,338,15,225,spur,1,dig rock
+5,339,15,225,spur,1,dig rock
+5,340,15,225,spur,1,dig rock
+5,341,15,225,spur,1,dig rock
+5,342,15,225,spur,1,dig rock
+5,343,15,225,main run,2,dig rock
+5,344,15,225,main run,2,dig rock
+5,345,15,225,main run,2,dig rock
+5,346,15,225,main run,2,dig rock
+5,347,15,225,main run,2,dig rock
+5,348,15,225,main run,2,dig rock
+5,349,15,225,main run,2,dig rock
+5,350,15,225,main run,2,dig rock
+5,351,15,225,main run,2,dig rock
+5,352,15,225,main run,2,dig rock
+5,353,15,225,main run,2,dig rock
+5,354,15,225,main run,2,dig rock
+5,355,15,225,main run,2,dig rock
+5,356,15,225,main run,2,dig rock
+5,357,15,225,main run,2,dig rock
+5,358,15,225,main run,2,dig rock
+5,359,15,225,main run,2,dig rock
+5,360,15,225,main run,2,dig rock
+5,361,15,225,main run,2,dig rock
+5,362,15,225,main run,2,dig rock
+5,363,15,225,main run,2,dig rock
+5,364,15,225,main run,2,dig rock
+5,365,15,225,main run,2,dig rock
+5,366,15,225,main run,2,dig rock
+5,367,15,225,main run,2,dig rock
+5,368,15,225,main run,2,dig rock
+5,369,15,225,main run,2,dig rock
+5,370,15,225,main run,2,dig rock
+5,371,15,225,main run,3,dig rock
+5,100,15,226,spur,1,dig rock
+5,241,15,226,main run,4,dig rock
+5,304,15,226,spur,1,dig rock
+5,371,15,226,main run,3,dig rock
+5,100,15,227,spur,1,dig rock
+5,241,15,227,main run,4,dig rock
+5,304,15,227,spur,1,dig rock
+5,371,15,227,main run,3,dig rock
+5,100,15,228,spur,1,dig rock
+5,241,15,228,main run,4,dig rock
+5,304,15,228,spur,1,dig rock
+5,371,15,228,main run,3,dig rock
+5,100,15,229,spur,1,dig rock
+5,241,15,229,main run,4,dig rock
+5,304,15,229,spur,1,dig rock
+5,371,15,229,main run,3,dig rock
+5,372,15,229,main run,3,dig rock
+5,373,15,229,main run,3,dig rock
+5,374,15,229,main run,4,dig rock
+5,100,15,230,spur,1,dig rock
+5,241,15,230,main run,4,dig rock
+5,304,15,230,spur,1,dig rock
+5,374,15,230,main run,4,dig rock
+5,100,15,231,spur,1,dig rock
+5,241,15,231,main run,4,dig rock
+5,304,15,231,spur,1,dig rock
+5,374,15,231,main run,4,dig rock
+5,100,15,232,spur,1,dig rock
+5,241,15,232,main run,4,dig rock
+5,304,15,232,spur,1,dig rock
+5,374,15,232,main run,4,dig rock
+5,100,15,233,spur,1,dig rock
+5,241,15,233,main run,4,dig rock
+5,304,15,233,spur,1,dig rock
+5,374,15,233,main run,4,dig rock
+5,100,15,234,spur,1,dig rock
+5,241,15,234,main run,4,dig rock
+5,304,15,234,spur,1,dig rock
+5,374,15,234,main run,4,dig rock
+5,100,15,235,spur,1,dig rock
+5,241,15,235,main run,4,dig rock
+5,304,15,235,spur,1,dig rock
+5,374,15,235,main run,4,dig rock
+5,100,15,236,spur,1,dig rock
+5,101,15,236,spur,1,dig rock
+5,102,15,236,spur,1,dig rock
+5,103,15,236,spur,1,dig rock
+5,104,15,236,spur,1,dig rock
+5,105,15,236,spur,1,dig rock
+5,106,15,236,spur,1,dig rock
+5,107,15,236,spur,1,dig rock
+5,108,15,236,spur,1,dig rock
+5,109,15,236,spur,1,dig rock
+5,110,15,236,spur,1,dig rock
+5,111,15,236,spur,1,dig rock
+5,112,15,236,spur,1,dig rock
+5,113,15,236,spur,1,dig rock
+5,114,15,236,spur,1,dig rock
+5,115,15,236,spur,1,dig rock
+5,116,15,236,spur,1,dig rock
+5,117,15,236,spur,1,dig rock
+5,118,15,236,spur,1,dig rock
+5,119,15,236,spur,1,dig rock
+5,120,15,236,spur,1,dig rock
+5,121,15,236,spur,1,dig rock
+5,122,15,236,spur,1,dig rock
+5,123,15,236,spur,1,dig rock
+5,124,15,236,spur,1,dig rock
+5,125,15,236,spur,1,dig rock
+5,126,15,236,spur,1,dig rock
+5,127,15,236,spur,1,dig rock
+5,128,15,236,spur,1,dig rock
+5,129,15,236,spur,1,dig rock
+5,130,15,236,spur,1,dig rock
+5,131,15,236,spur,1,dig rock
+5,132,15,236,spur,1,dig rock
+5,133,15,236,spur,1,dig rock
+5,134,15,236,spur,1,dig rock
+5,135,15,236,spur,1,dig rock
+5,136,15,236,spur,1,dig rock
+5,137,15,236,spur,1,dig rock
+5,138,15,236,spur,1,dig rock
+5,139,15,236,spur,1,dig rock
+5,140,15,236,spur,1,dig rock
+5,141,15,236,spur,1,dig rock
+5,142,15,236,main run,2,dig rock
+5,241,15,236,main run,4,dig rock
+5,304,15,236,spur,1,dig rock
+5,374,15,236,main run,4,dig rock
+5,142,15,237,main run,2,dig rock
+5,241,15,237,main run,4,dig rock
+5,304,15,237,spur,1,dig rock
+5,374,15,237,main run,4,dig rock
+5,142,15,238,main run,2,dig rock
+5,241,15,238,main run,4,dig rock
+5,304,15,238,spur,1,dig rock
+5,374,15,238,main run,4,dig rock
+5,142,15,239,main run,2,dig rock
+5,241,15,239,main run,4,dig rock
+5,304,15,239,spur,1,dig rock
+5,374,15,239,main run,4,dig rock
+5,142,15,240,main run,2,dig rock
+5,241,15,240,main run,4,dig rock
+5,304,15,240,spur,1,dig rock
+5,374,15,240,main run,4,dig rock
+5,142,15,241,main run,2,dig rock
+5,241,15,241,main run,4,dig rock
+5,304,15,241,spur,1,dig rock
+5,374,15,241,main run,4,dig rock
+5,142,15,242,main run,2,dig rock
+5,241,15,242,main run,4,dig rock
+5,304,15,242,spur,1,dig rock
+5,374,15,242,main run,4,dig rock
+5,142,15,243,main run,2,dig rock
+5,241,15,243,main run,4,dig rock
+5,304,15,243,spur,1,dig rock
+5,374,15,243,main run,4,dig rock
+5,142,15,244,main run,2,dig rock
+5,241,15,244,main run,4,dig rock
+5,304,15,244,spur,1,dig rock
+5,374,15,244,main run,4,dig rock
+5,142,15,245,main run,2,dig rock
+5,241,15,245,main run,4,dig rock
+5,304,15,245,spur,1,dig rock
+5,374,15,245,main run,4,dig rock
+5,142,15,246,main run,2,dig rock
+5,241,15,246,main run,4,dig rock
+5,304,15,246,spur,1,dig rock
+5,374,15,246,main run,4,dig rock
+5,142,15,247,main run,2,dig rock
+5,241,15,247,main run,4,dig rock
+5,304,15,247,spur,1,dig rock
+5,374,15,247,main run,4,dig rock
+5,142,15,248,main run,2,dig rock
+5,241,15,248,main run,4,dig rock
+5,304,15,248,spur,1,dig rock
+5,374,15,248,main run,4,dig rock
+5,142,15,249,main run,2,dig rock
+5,241,15,249,main run,4,dig rock
+5,304,15,249,spur,1,dig rock
+5,374,15,249,main run,4,dig rock
+5,142,15,250,main run,2,dig rock
+5,241,15,250,main run,4,dig rock
+5,304,15,250,spur,1,dig rock
+5,374,15,250,main run,4,dig rock
+5,142,15,251,main run,2,dig rock
+5,241,15,251,main run,4,dig rock
+5,304,15,251,spur,1,dig rock
+5,371,15,251,main run,5,dig rock
+5,372,15,251,main run,4,dig rock
+5,373,15,251,main run,4,dig rock
+5,374,15,251,main run,4,dig rock
+5,142,15,252,main run,2,dig rock
+5,241,15,252,main run,4,dig rock
+5,304,15,252,spur,1,dig rock
+5,371,15,252,main run,5,dig rock
+5,142,15,253,main run,2,dig rock
+5,241,15,253,main run,4,dig rock
+5,304,15,253,spur,1,dig rock
+5,371,15,253,main run,5,dig rock
+5,72,15,254,spur,1,dig rock
+5,142,15,254,main run,2,dig rock
+5,241,15,254,main run,4,dig rock
+5,304,15,254,spur,1,dig rock
+5,371,15,254,main run,5,dig rock
+5,72,15,255,spur,1,dig rock
+5,142,15,255,main run,2,dig rock
+5,241,15,255,main run,4,dig rock
+5,304,15,255,spur,1,dig rock
+5,371,15,255,main run,5,dig rock
+5,72,15,256,spur,1,dig rock
+5,142,15,256,main run,2,dig rock
+5,241,15,256,main run,4,dig rock
+5,304,15,256,spur,1,dig rock
+5,371,15,256,main run,5,dig rock
+5,72,15,257,spur,1,dig rock
+5,142,15,257,main run,2,dig rock
+5,241,15,257,main run,4,dig rock
+5,304,15,257,spur,1,dig rock
+5,371,15,257,main run,5,dig rock
+5,72,15,258,spur,1,dig rock
+5,142,15,258,main run,2,dig rock
+5,241,15,258,main run,4,dig rock
+5,304,15,258,spur,1,dig rock
+5,371,15,258,main run,5,dig rock
+5,72,15,259,spur,1,dig rock
+5,142,15,259,main run,2,dig rock
+5,241,15,259,main run,4,dig rock
+5,304,15,259,spur,1,dig rock
+5,371,15,259,main run,5,dig rock
+5,72,15,260,spur,1,dig rock
+5,142,15,260,main run,2,dig rock
+5,241,15,260,main run,4,dig rock
+5,304,15,260,spur,1,dig rock
+5,371,15,260,main run,5,dig rock
+5,72,15,261,spur,1,dig rock
+5,142,15,261,main run,2,dig rock
+5,241,15,261,main run,4,dig rock
+5,304,15,261,spur,1,dig rock
+5,371,15,261,main run,5,dig rock
+5,72,15,262,spur,1,dig rock
+5,142,15,262,main run,2,dig rock
+5,241,15,262,main run,4,dig rock
+5,304,15,262,spur,1,dig rock
+5,371,15,262,main run,5,dig rock
+5,72,15,263,spur,1,dig rock
+5,142,15,263,main run,2,dig rock
+5,241,15,263,main run,4,dig rock
+5,304,15,263,spur,1,dig rock
+5,371,15,263,main run,5,dig rock
+5,72,15,264,spur,1,dig rock
+5,142,15,264,main run,2,dig rock
+5,241,15,264,main run,4,dig rock
+5,304,15,264,spur,1,dig rock
+5,371,15,264,main run,5,dig rock
+5,72,15,265,spur,1,dig rock
+5,142,15,265,main run,2,dig rock
+5,241,15,265,main run,4,dig rock
+5,304,15,265,spur,1,dig rock
+5,371,15,265,main run,5,dig rock
+5,72,15,266,spur,1,dig rock
+5,142,15,266,main run,2,dig rock
+5,241,15,266,main run,4,dig rock
+5,304,15,266,spur,1,dig rock
+5,371,15,266,main run,5,dig rock
+5,72,15,267,spur,1,dig rock
+5,142,15,267,main run,2,dig rock
+5,241,15,267,main run,4,dig rock
+5,304,15,267,spur,1,dig rock
+5,371,15,267,main run,5,dig rock
+5,72,15,268,spur,1,dig rock
+5,142,15,268,main run,2,dig rock
+5,240,15,268,main run,4,open air
+5,241,15,268,main run,4,open air
+5,304,15,268,spur,1,dig rock
+5,371,15,268,main run,5,dig rock
+5,72,15,269,spur,1,dig rock
+5,142,15,269,main run,2,dig rock
+5,240,15,269,main run,4,open air
+5,304,15,269,spur,1,dig rock
+5,371,15,269,main run,5,dig rock
+5,72,15,270,spur,1,dig rock
+5,142,15,270,main run,2,dig rock
+5,240,15,270,main run,4,open air
+5,304,15,270,spur,1,dig rock
+5,371,15,270,main run,5,dig rock
+5,72,15,271,spur,1,dig rock
+5,142,15,271,main run,2,dig rock
+5,240,15,271,main run,4,dig rock
+5,304,15,271,spur,1,dig rock
+5,371,15,271,main run,5,dig rock
+5,72,15,272,spur,1,dig rock
+5,142,15,272,main run,2,dig rock
+5,240,15,272,main run,4,dig rock
+5,304,15,272,spur,1,dig rock
+5,371,15,272,main run,5,dig rock
+5,72,15,273,spur,1,dig rock
+5,142,15,273,main run,2,dig rock
+5,240,15,273,main run,4,dig rock
+5,304,15,273,spur,1,dig rock
+5,371,15,273,main run,5,dig rock
+5,72,15,274,spur,1,dig rock
+5,142,15,274,main run,2,dig rock
+5,240,15,274,main run,4,dig rock
+5,304,15,274,spur,1,dig rock
+5,371,15,274,main run,5,dig rock
+5,72,15,275,spur,1,dig rock
+5,142,15,275,main run,2,dig rock
+5,240,15,275,main run,4,dig rock
+5,304,15,275,spur,1,dig rock
+5,371,15,275,main run,5,dig rock
+5,72,15,276,spur,1,dig rock
+5,142,15,276,main run,2,dig rock
+5,240,15,276,main run,4,dig rock
+5,302,15,276,spur,1,dig rock
+5,303,15,276,spur,1,dig rock
+5,304,15,276,spur,1,dig rock
+5,371,15,276,main run,5,dig rock
+5,72,15,277,spur,1,dig rock
+5,142,15,277,main run,2,dig rock
+5,240,15,277,main run,4,dig rock
+5,371,15,277,main run,5,dig rock
+5,72,15,278,spur,1,dig rock
+5,142,15,278,main run,2,dig rock
+5,240,15,278,main run,4,dig rock
+5,371,15,278,main run,5,dig rock
+5,72,15,279,spur,1,dig rock
+5,142,15,279,main run,2,dig rock
+5,240,15,279,main run,4,dig rock
+5,371,15,279,main run,5,dig rock
+5,72,15,280,spur,1,dig rock
+5,142,15,280,main run,2,dig rock
+5,240,15,280,main run,4,dig rock
+5,302,15,280,spur,1,dig rock
+5,371,15,280,main run,5,dig rock
+5,72,15,281,spur,1,dig rock
+5,142,15,281,main run,2,dig rock
+5,240,15,281,main run,4,dig rock
+5,302,15,281,spur,1,dig rock
+5,371,15,281,main run,5,dig rock
+5,72,15,282,spur,1,dig rock
+5,142,15,282,main run,2,dig rock
+5,240,15,282,main run,4,dig rock
+5,302,15,282,spur,1,dig rock
+5,371,15,282,main run,5,dig rock
+5,72,15,283,spur,1,dig rock
+5,142,15,283,main run,2,dig rock
+5,240,15,283,main run,4,dig rock
+5,302,15,283,spur,1,dig rock
+5,371,15,283,main run,5,dig rock
+5,72,15,284,spur,1,dig rock
+5,142,15,284,main run,2,dig rock
+5,240,15,284,main run,4,dig rock
+5,302,15,284,spur,1,dig rock
+5,371,15,284,main run,5,dig rock
+5,72,15,285,spur,1,dig rock
+5,142,15,285,main run,2,dig rock
+5,240,15,285,main run,4,dig rock
+5,302,15,285,spur,1,dig rock
+5,371,15,285,main run,5,dig rock
+5,72,15,286,spur,1,dig rock
+5,142,15,286,main run,2,dig rock
+5,240,15,286,main run,4,dig rock
+5,302,15,286,spur,1,dig rock
+5,371,15,286,main run,5,dig rock
+5,72,15,287,spur,1,dig rock
+5,142,15,287,main run,2,dig rock
+5,240,15,287,main run,4,dig rock
+5,302,15,287,spur,1,dig rock
+5,371,15,287,main run,5,dig rock
+5,72,15,288,spur,1,dig rock
+5,142,15,288,main run,2,dig rock
+5,240,15,288,main run,4,dig rock
+5,302,15,288,spur,1,dig rock
+5,371,15,288,main run,5,dig rock
+5,72,15,289,spur,1,dig rock
+5,142,15,289,main run,2,dig rock
+5,143,15,289,main run,2,dig rock
+5,240,15,289,main run,4,dig rock
+5,302,15,289,spur,1,dig rock
+5,371,15,289,main run,5,dig rock
+5,72,15,290,spur,1,dig rock
+5,143,15,290,main run,2,dig rock
+5,240,15,290,main run,4,dig rock
+5,302,15,290,spur,1,dig rock
+5,371,15,290,main run,5,dig rock
+5,72,15,291,spur,1,dig rock
+5,143,15,291,main run,2,dig rock
+5,240,15,291,main run,4,dig rock
+5,302,15,291,spur,1,dig rock
+5,371,15,291,main run,5,dig rock
+5,72,15,292,spur,1,dig rock
+5,143,15,292,main run,2,dig rock
+5,240,15,292,main run,4,dig rock
+5,302,15,292,spur,1,dig rock
+5,371,15,292,main run,5,dig rock
+5,72,15,293,spur,1,dig rock
+5,143,15,293,main run,2,dig rock
+5,240,15,293,main run,4,dig rock
+5,302,15,293,spur,1,dig rock
+5,371,15,293,main run,5,dig rock
+5,72,15,294,spur,1,dig rock
+5,143,15,294,main run,2,dig rock
+5,240,15,294,main run,4,dig rock
+5,302,15,294,spur,1,dig rock
+5,371,15,294,main run,5,dig rock
+5,72,15,295,spur,1,dig rock
+5,143,15,295,main run,2,dig rock
+5,240,15,295,main run,4,dig rock
+5,302,15,295,spur,1,dig rock
+5,371,15,295,main run,5,dig rock
+5,72,15,296,spur,1,dig rock
+5,143,15,296,main run,2,dig rock
+5,240,15,296,main run,4,dig rock
+5,302,15,296,spur,1,dig rock
+5,371,15,296,main run,5,dig rock
+5,372,15,296,main run,6,dig rock
+5,72,15,297,spur,1,dig rock
+5,143,15,297,main run,2,dig rock
+5,240,15,297,main run,4,dig rock
+5,302,15,297,spur,1,dig rock
+5,372,15,297,main run,6,dig rock
+5,72,15,298,spur,1,dig rock
+5,143,15,298,main run,2,dig rock
+5,240,15,298,main run,4,dig rock
+5,302,15,298,spur,1,dig rock
+5,372,15,298,main run,6,dig rock
+5,71,15,299,main run,2,dig rock
+5,72,15,299,spur,1,dig rock
+5,143,15,299,main run,2,dig rock
+5,240,15,299,main run,4,dig rock
+5,302,15,299,spur,1,dig rock
+5,372,15,299,main run,6,dig rock
+5,71,15,300,main run,2,dig rock
+5,143,15,300,main run,2,dig rock
+5,240,15,300,main run,4,dig rock
+5,241,15,300,main run,4,dig rock
+5,242,15,300,main run,4,dig rock
+5,302,15,300,spur,1,dig rock
+5,372,15,300,main run,6,dig rock
+5,71,15,301,main run,2,dig rock
+5,143,15,301,main run,2,dig rock
+5,242,15,301,main run,4,dig rock
+5,243,15,301,main run,4,dig rock
+5,302,15,301,spur,1,dig rock
+5,372,15,301,main run,6,dig rock
+5,71,15,302,main run,2,dig rock
+5,143,15,302,main run,2,dig rock
+5,243,15,302,main run,4,dig rock
+5,244,15,302,main run,4,dig rock
+5,302,15,302,spur,1,dig rock
+5,372,15,302,main run,6,dig rock
+5,71,15,303,main run,2,dig rock
+5,143,15,303,main run,2,dig rock
+5,244,15,303,main run,4,dig rock
+5,302,15,303,spur,1,dig rock
+5,372,15,303,main run,6,dig rock
+5,71,15,304,main run,2,dig rock
+5,143,15,304,main run,2,dig rock
+5,244,15,304,main run,4,open air
+5,302,15,304,spur,1,dig rock
+5,372,15,304,main run,6,dig rock
+5,71,15,305,main run,2,dig rock
+5,143,15,305,main run,2,dig rock
+5,244,15,305,main run,4,open air
+5,302,15,305,spur,1,dig rock
+5,372,15,305,main run,6,dig rock
+5,71,15,306,main run,2,dig rock
+5,143,15,306,main run,2,dig rock
+5,199,15,306,spur,1,dig rock
+5,244,15,306,main run,4,dig rock
+5,302,15,306,spur,1,dig rock
+5,372,15,306,main run,6,dig rock
+5,71,15,307,main run,2,dig rock
+5,143,15,307,main run,2,dig rock
+5,199,15,307,spur,1,dig rock
+5,244,15,307,main run,4,dig rock
+5,302,15,307,spur,1,dig rock
+5,372,15,307,main run,6,dig rock
+5,71,15,308,main run,2,dig rock
+5,143,15,308,main run,2,dig rock
+5,199,15,308,spur,1,dig rock
+5,244,15,308,main run,4,dig rock
+5,302,15,308,spur,1,dig rock
+5,372,15,308,main run,6,dig rock
+5,71,15,309,main run,2,dig rock
+5,72,15,309,main run,2,dig rock
+5,73,15,309,main run,2,dig rock
+5,74,15,309,main run,2,dig rock
+5,75,15,309,main run,2,dig rock
+5,76,15,309,main run,2,dig rock
+5,77,15,309,main run,2,dig rock
+5,78,15,309,main run,2,dig rock
+5,79,15,309,main run,2,dig rock
+5,80,15,309,main run,2,dig rock
+5,81,15,309,main run,2,dig rock
+5,82,15,309,main run,2,dig rock
+5,83,15,309,main run,2,dig rock
+5,84,15,309,main run,3,dig rock
+5,143,15,309,main run,2,dig rock
+5,199,15,309,spur,1,dig rock
+5,244,15,309,main run,4,dig rock
+5,302,15,309,spur,1,dig rock
+5,372,15,309,main run,6,dig rock
+5,84,15,310,main run,3,dig rock
+5,143,15,310,main run,2,dig rock
+5,199,15,310,spur,1,dig rock
+5,244,15,310,main run,4,dig rock
+5,260,15,310,spur,1,dig rock
+5,302,15,310,spur,1,dig rock
+5,372,15,310,main run,6,dig rock
+5,84,15,311,main run,3,dig rock
+5,143,15,311,main run,2,dig rock
+5,199,15,311,spur,1,dig rock
+5,200,15,311,spur,1,dig rock
+5,244,15,311,main run,4,dig rock
+5,260,15,311,spur,1,dig rock
+5,302,15,311,spur,1,dig rock
+5,372,15,311,main run,6,dig rock
+5,84,15,312,main run,3,dig rock
+5,143,15,312,main run,2,dig rock
+5,200,15,312,spur,1,dig rock
+5,201,15,312,spur,1,dig rock
+5,244,15,312,main run,4,dig rock
+5,260,15,312,spur,1,dig rock
+5,302,15,312,spur,1,dig rock
+5,372,15,312,main run,6,dig rock
+5,84,15,313,main run,3,dig rock
+5,143,15,313,main run,2,dig rock
+5,201,15,313,spur,1,dig rock
+5,244,15,313,main run,4,dig rock
+5,260,15,313,spur,1,dig rock
+5,302,15,313,spur,1,dig rock
+5,372,15,313,main run,6,dig rock
+5,84,15,314,main run,3,dig rock
+5,143,15,314,main run,2,dig rock
+5,201,15,314,spur,1,dig rock
+5,244,15,314,main run,4,dig rock
+5,260,15,314,spur,1,dig rock
+5,302,15,314,spur,1,dig rock
+5,372,15,314,main run,6,dig rock
+5,84,15,315,main run,3,dig rock
+5,85,15,315,main run,3,dig rock
+5,86,15,315,main run,3,dig rock
+5,87,15,315,main run,3,dig rock
+5,88,15,315,main run,4,dig rock
+5,89,15,315,main run,4,dig rock
+5,90,15,315,main run,4,dig rock
+5,91,15,315,main run,4,dig rock
+5,92,15,315,main run,4,dig rock
+5,93,15,315,main run,4,dig rock
+5,94,15,315,main run,4,dig rock
+5,95,15,315,main run,4,dig rock
+5,96,15,315,main run,4,dig rock
+5,97,15,315,main run,4,dig rock
+5,98,15,315,main run,4,dig rock
+5,99,15,315,main run,4,dig rock
+5,100,15,315,main run,4,dig rock
+5,101,15,315,main run,4,dig rock
+5,102,15,315,main run,4,dig rock
+5,103,15,315,main run,4,dig rock
+5,104,15,315,main run,4,dig rock
+5,105,15,315,main run,4,dig rock
+5,106,15,315,main run,4,dig rock
+5,107,15,315,main run,4,dig rock
+5,108,15,315,main run,4,dig rock
+5,109,15,315,main run,4,dig rock
+5,110,15,315,main run,4,dig rock
+5,111,15,315,main run,4,dig rock
+5,112,15,315,main run,4,dig rock
+5,113,15,315,main run,4,dig rock
+5,114,15,315,main run,4,dig rock
+5,115,15,315,main run,4,dig rock
+5,116,15,315,main run,4,dig rock
+5,117,15,315,main run,4,dig rock
+5,118,15,315,main run,4,dig rock
+5,119,15,315,main run,4,dig rock
+5,120,15,315,main run,4,dig rock
+5,121,15,315,main run,4,dig rock
+5,122,15,315,main run,4,dig rock
+5,123,15,315,main run,4,dig rock
+5,124,15,315,main run,4,dig rock
+5,125,15,315,main run,4,dig rock
+5,126,15,315,main run,4,dig rock
+5,127,15,315,main run,4,dig rock
+5,128,15,315,main run,4,dig rock
+5,129,15,315,main run,4,dig rock
+5,130,15,315,main run,4,dig rock
+5,131,15,315,main run,4,dig rock
+5,132,15,315,main run,4,dig rock
+5,133,15,315,main run,4,dig rock
+5,134,15,315,main run,4,dig rock
+5,135,15,315,main run,4,dig rock
+5,136,15,315,main run,4,dig rock
+5,137,15,315,main run,4,dig rock
+5,138,15,315,main run,4,dig rock
+5,139,15,315,main run,4,dig rock
+5,140,15,315,main run,4,dig rock
+5,141,15,315,main run,4,dig rock
+5,142,15,315,main run,4,dig rock
+5,143,15,315,main run,6,dig rock
+5,144,15,315,main run,6,dig rock
+5,145,15,315,main run,6,dig rock
+5,146,15,315,main run,6,dig rock
+5,147,15,315,main run,6,dig rock
+5,148,15,315,main run,6,dig rock
+5,149,15,315,main run,6,dig rock
+5,150,15,315,main run,6,dig rock
+5,151,15,315,main run,6,dig rock
+5,152,15,315,main run,6,dig rock
+5,153,15,315,main run,6,dig rock
+5,154,15,315,main run,6,dig rock
+5,155,15,315,main run,6,dig rock
+5,156,15,315,main run,6,dig rock
+5,157,15,315,main run,6,dig rock
+5,158,15,315,main run,6,dig rock
+5,159,15,315,main run,6,dig rock
+5,160,15,315,main run,6,dig rock
+5,161,15,315,main run,6,dig rock
+5,162,15,315,main run,6,dig rock
+5,163,15,315,main run,6,dig rock
+5,164,15,315,main run,6,dig rock
+5,165,15,315,main run,6,dig rock
+5,166,15,315,main run,6,dig rock
+5,167,15,315,main run,6,dig rock
+5,168,15,315,main run,6,dig rock
+5,169,15,315,main run,6,dig rock
+5,170,15,315,main run,6,dig rock
+5,171,15,315,main run,6,dig rock
+5,172,15,315,main run,6,dig rock
+5,173,15,315,main run,6,dig rock
+5,174,15,315,main run,6,dig rock
+5,175,15,315,main run,6,dig rock
+5,176,15,315,main run,6,dig rock
+5,177,15,315,main run,6,dig rock
+5,178,15,315,main run,6,dig rock
+5,179,15,315,main run,6,dig rock
+5,180,15,315,main run,6,dig rock
+5,181,15,315,main run,6,dig rock
+5,182,15,315,main run,6,dig rock
+5,183,15,315,main run,6,dig rock
+5,184,15,315,main run,6,dig rock
+5,185,15,315,main run,6,dig rock
+5,186,15,315,main run,6,dig rock
+5,187,15,315,main run,6,dig rock
+5,188,15,315,main run,6,dig rock
+5,189,15,315,main run,6,dig rock
+5,190,15,315,main run,6,dig rock
+5,191,15,315,main run,6,dig rock
+5,192,15,315,main run,6,dig rock
+5,193,15,315,main run,6,dig rock
+5,194,15,315,main run,6,dig rock
+5,195,15,315,main run,6,dig rock
+5,196,15,315,main run,6,dig rock
+5,197,15,315,main run,6,dig rock
+5,198,15,315,main run,6,dig rock
+5,199,15,315,main run,6,dig rock
+5,200,15,315,main run,6,dig rock
+5,201,15,315,main run,7,dig rock
+5,202,15,315,main run,8,dig rock
+5,244,15,315,main run,4,dig rock
+5,260,15,315,spur,1,dig rock
+5,302,15,315,spur,1,dig rock
+5,372,15,315,main run,6,dig rock
+5,88,15,316,spur,1,dig rock
+5,202,15,316,main run,8,dig rock
+5,244,15,316,main run,4,dig rock
+5,260,15,316,spur,1,dig rock
+5,302,15,316,spur,1,dig rock
+5,372,15,316,main run,6,dig rock
+5,88,15,317,spur,1,dig rock
+5,202,15,317,main run,8,dig rock
+5,244,15,317,main run,4,dig rock
+5,260,15,317,main run,3,dig rock
+5,261,15,317,main run,2,dig rock
+5,262,15,317,main run,2,dig rock
+5,263,15,317,main run,2,dig rock
+5,264,15,317,main run,2,dig rock
+5,265,15,317,main run,2,dig rock
+5,266,15,317,main run,2,dig rock
+5,267,15,317,main run,2,dig rock
+5,268,15,317,main run,2,dig rock
+5,269,15,317,main run,2,dig rock
+5,270,15,317,main run,2,dig rock
+5,271,15,317,main run,2,dig rock
+5,272,15,317,main run,2,dig rock
+5,273,15,317,main run,2,dig rock
+5,274,15,317,main run,2,dig rock
+5,275,15,317,main run,2,dig rock
+5,276,15,317,main run,2,dig rock
+5,277,15,317,main run,2,dig rock
+5,278,15,317,main run,2,dig rock
+5,279,15,317,main run,2,dig rock
+5,280,15,317,main run,2,dig rock
+5,281,15,317,main run,2,dig rock
+5,282,15,317,main run,2,dig rock
+5,283,15,317,main run,2,dig rock
+5,284,15,317,main run,2,dig rock
+5,285,15,317,main run,2,dig rock
+5,286,15,317,main run,2,dig rock
+5,287,15,317,main run,2,dig rock
+5,288,15,317,main run,2,dig rock
+5,289,15,317,main run,2,dig rock
+5,290,15,317,main run,2,dig rock
+5,291,15,317,main run,2,dig rock
+5,292,15,317,main run,2,dig rock
+5,293,15,317,main run,2,dig rock
+5,294,15,317,main run,2,dig rock
+5,295,15,317,main run,2,dig rock
+5,296,15,317,spur,1,dig rock
+5,297,15,317,spur,1,dig rock
+5,298,15,317,spur,1,dig rock
+5,299,15,317,spur,1,dig rock
+5,300,15,317,spur,1,dig rock
+5,301,15,317,spur,1,dig rock
+5,302,15,317,spur,1,dig rock
+5,372,15,317,main run,6,dig rock
+5,88,15,318,spur,1,dig rock
+5,202,15,318,main run,8,dig rock
+5,244,15,318,main run,4,dig rock
+5,260,15,318,main run,3,dig rock
+5,372,15,318,main run,6,dig rock
+5,88,15,319,spur,1,dig rock
+5,202,15,319,main run,8,dig rock
+5,244,15,319,main run,4,dig rock
+5,260,15,319,main run,3,dig rock
+5,372,15,319,main run,6,dig rock
+5,88,15,320,spur,1,dig rock
+5,202,15,320,main run,8,dig rock
+5,244,15,320,main run,4,dig rock
+5,260,15,320,main run,3,dig rock
+5,372,15,320,main run,6,dig rock
+5,88,15,321,spur,1,dig rock
+5,202,15,321,main run,8,dig rock
+5,244,15,321,main run,4,dig rock
+5,260,15,321,main run,3,dig rock
+5,372,15,321,main run,6,dig rock
+5,88,15,322,spur,1,dig rock
+5,202,15,322,main run,8,dig rock
+5,244,15,322,main run,4,dig rock
+5,260,15,322,main run,3,dig rock
+5,372,15,322,main run,6,dig rock
+5,88,15,323,spur,1,dig rock
+5,202,15,323,main run,8,dig rock
+5,244,15,323,main run,4,dig rock
+5,260,15,323,main run,3,dig rock
+5,372,15,323,main run,6,dig rock
+5,88,15,324,spur,1,dig rock
+5,202,15,324,main run,8,dig rock
+5,244,15,324,main run,4,dig rock
+5,260,15,324,main run,3,dig rock
+5,372,15,324,main run,6,dig rock
+5,88,15,325,spur,1,dig rock
+5,202,15,325,main run,8,dig rock
+5,244,15,325,main run,4,dig rock
+5,260,15,325,main run,3,dig rock
+5,372,15,325,main run,6,dig rock
+5,88,15,326,spur,1,dig rock
+5,202,15,326,main run,8,dig rock
+5,244,15,326,main run,4,dig rock
+5,260,15,326,main run,3,dig rock
+5,372,15,326,main run,6,dig rock
+5,88,15,327,spur,1,dig rock
+5,202,15,327,main run,8,dig rock
+5,244,15,327,main run,4,dig rock
+5,260,15,327,main run,3,dig rock
+5,372,15,327,main run,6,dig rock
+5,88,15,328,spur,1,dig rock
+5,202,15,328,main run,8,dig rock
+5,244,15,328,main run,4,dig rock
+5,260,15,328,main run,3,dig rock
+5,363,15,328,main run,6,dig rock
+5,364,15,328,main run,6,dig rock
+5,365,15,328,main run,6,dig rock
+5,366,15,328,main run,6,dig rock
+5,367,15,328,main run,6,open air
+5,368,15,328,main run,6,open air
+5,369,15,328,main run,6,open air
+5,370,15,328,main run,6,open air
+5,371,15,328,main run,6,open air
+5,372,15,328,main run,6,open air
+5,88,15,329,spur,1,dig rock
+5,202,15,329,main run,8,dig rock
+5,244,15,329,main run,4,dig rock
+5,260,15,329,main run,3,dig rock
+5,360,15,329,main run,6,dig rock
+5,361,15,329,main run,6,dig rock
+5,362,15,329,main run,6,dig rock
+5,363,15,329,main run,6,open air
+5,88,15,330,spur,1,dig rock
+5,202,15,330,main run,8,dig rock
+5,244,15,330,main run,4,dig rock
+5,260,15,330,main run,3,dig rock
+5,358,15,330,main run,6,dig rock
+5,359,15,330,main run,6,dig rock
+5,360,15,330,main run,6,open air
+5,88,15,331,spur,1,dig rock
+5,202,15,331,main run,8,dig rock
+5,244,15,331,main run,4,dig rock
+5,260,15,331,main run,3,dig rock
+5,357,15,331,main run,6,dig rock
+5,358,15,331,main run,6,open air
+5,88,15,332,spur,1,dig rock
+5,202,15,332,main run,8,dig rock
+5,203,15,332,main run,8,dig rock
+5,204,15,332,main run,8,dig rock
+5,205,15,332,main run,8,dig rock
+5,206,15,332,main run,8,dig rock
+5,207,15,332,main run,8,dig rock
+5,208,15,332,main run,8,dig rock
+5,209,15,332,main run,8,dig rock
+5,210,15,332,main run,8,dig rock
+5,211,15,332,main run,8,dig rock
+5,212,15,332,main run,8,dig rock
+5,213,15,332,main run,8,dig rock
+5,214,15,332,main run,8,dig rock
+5,215,15,332,main run,8,dig rock
+5,216,15,332,main run,8,dig rock
+5,217,15,332,main run,8,dig rock
+5,218,15,332,main run,8,dig rock
+5,219,15,332,main run,8,dig rock
+5,220,15,332,main run,8,dig rock
+5,221,15,332,main run,8,dig rock
+5,222,15,332,main run,8,dig rock
+5,223,15,332,main run,8,dig rock
+5,224,15,332,main run,8,dig rock
+5,225,15,332,main run,8,dig rock
+5,226,15,332,main run,8,dig rock
+5,227,15,332,main run,8,dig rock
+5,228,15,332,main run,8,dig rock
+5,229,15,332,main run,8,dig rock
+5,230,15,332,main run,8,dig rock
+5,231,15,332,main run,8,dig rock
+5,232,15,332,main run,8,dig rock
+5,244,15,332,main run,4,dig rock
+5,260,15,332,main run,3,dig rock
+5,356,15,332,main run,6,dig rock
+5,357,15,332,main run,6,open air
+5,88,15,333,spur,1,dig rock
+5,232,15,333,main run,8,dig rock
+5,233,15,333,main run,8,dig rock
+5,234,15,333,main run,8,dig rock
+5,235,15,333,main run,8,dig rock
+5,236,15,333,main run,8,dig rock
+5,237,15,333,main run,8,dig rock
+5,238,15,333,main run,8,dig rock
+5,239,15,333,main run,8,dig rock
+5,240,15,333,main run,8,dig rock
+5,241,15,333,main run,8,dig rock
+5,242,15,333,main run,8,dig rock
+5,243,15,333,main run,8,dig rock
+5,244,15,333,main run,13,dig rock
+5,260,15,333,main run,3,dig rock
+5,356,15,333,main run,6,dig rock
+5,88,15,334,spur,1,dig rock
+5,244,15,334,main run,13,dig rock
+5,260,15,334,main run,3,dig rock
+5,356,15,334,main run,6,dig rock
+5,88,15,335,spur,1,dig rock
+5,244,15,335,main run,13,dig rock
+5,260,15,335,main run,3,dig rock
+5,356,15,335,main run,6,dig rock
+5,88,15,336,spur,1,dig rock
+5,244,15,336,main run,13,dig rock
+5,248,15,336,main run,14,dig rock
+5,249,15,336,main run,14,dig rock
+5,250,15,336,main run,14,dig rock
+5,251,15,336,main run,14,dig rock
+5,252,15,336,main run,14,dig rock
+5,253,15,336,main run,14,dig rock
+5,254,15,336,main run,14,dig rock
+5,255,15,336,main run,14,dig rock
+5,256,15,336,main run,14,dig rock
+5,257,15,336,main run,14,dig rock
+5,258,15,336,main run,14,dig rock
+5,259,15,336,main run,14,dig rock
+5,260,15,336,main run,14,dig rock
+5,356,15,336,main run,6,dig rock
+5,88,15,337,spur,1,dig rock
+5,244,15,337,main run,13,dig rock
+5,248,15,337,main run,14,dig rock
+5,260,15,337,main run,11,dig rock
+5,261,15,337,main run,11,open air
+5,262,15,337,main run,11,open air
+5,263,15,337,main run,11,open air
+5,264,15,337,main run,11,dig rock
+5,356,15,337,main run,6,dig rock
+5,88,15,338,spur,1,dig rock
+5,244,15,338,main run,13,dig rock
+5,248,15,338,main run,14,dig rock
+5,264,15,338,main run,11,open air
+5,356,15,338,main run,6,dig rock
+5,88,15,339,spur,1,dig rock
+5,244,15,339,main run,13,dig rock
+5,245,15,339,main run,13,dig rock
+5,246,15,339,main run,13,dig rock
+5,247,15,339,main run,27,dig rock
+5,248,15,339,main run,14,dig rock
+5,264,15,339,main run,11,open air
+5,356,15,339,main run,6,dig rock
+5,88,15,340,spur,1,dig rock
+5,264,15,340,main run,11,dig rock
+5,356,15,340,main run,6,dig rock
+5,88,15,341,spur,1,dig rock
+5,264,15,341,main run,11,dig rock
+5,356,15,341,main run,6,dig rock
+5,88,15,342,spur,1,dig rock
+5,264,15,342,main run,11,dig rock
+5,356,15,342,main run,6,dig rock
+5,88,15,343,spur,1,dig rock
+5,264,15,343,main run,11,dig rock
+5,356,15,343,main run,6,dig rock
+5,264,15,344,main run,11,dig rock
+5,265,15,344,main run,7,dig rock
+5,266,15,344,main run,7,dig rock
+5,267,15,344,main run,7,dig rock
+5,268,15,344,main run,7,dig rock
+5,269,15,344,main run,7,dig rock
+5,270,15,344,main run,7,dig rock
+5,271,15,344,main run,7,dig rock
+5,272,15,344,main run,7,dig rock
+5,273,15,344,main run,7,dig rock
+5,274,15,344,main run,7,dig rock
+5,275,15,344,main run,7,dig rock
+5,276,15,344,main run,7,dig rock
+5,277,15,344,main run,7,dig rock
+5,278,15,344,main run,7,dig rock
+5,279,15,344,main run,7,dig rock
+5,280,15,344,main run,7,dig rock
+5,281,15,344,main run,7,dig rock
+5,282,15,344,main run,7,dig rock
+5,283,15,344,main run,7,dig rock
+5,284,15,344,main run,7,dig rock
+5,285,15,344,main run,7,dig rock
+5,286,15,344,main run,7,dig rock
+5,287,15,344,main run,7,dig rock
+5,288,15,344,main run,7,dig rock
+5,289,15,344,main run,7,dig rock
+5,290,15,344,main run,7,dig rock
+5,291,15,344,main run,7,dig rock
+5,292,15,344,main run,7,dig rock
+5,293,15,344,main run,7,dig rock
+5,294,15,344,main run,7,dig rock
+5,295,15,344,main run,7,dig rock
+5,296,15,344,main run,7,dig rock
+5,297,15,344,main run,7,dig rock
+5,298,15,344,main run,7,dig rock
+5,299,15,344,main run,7,dig rock
+5,300,15,344,main run,7,dig rock
+5,301,15,344,main run,7,dig rock
+5,302,15,344,main run,7,dig rock
+5,303,15,344,main run,7,dig rock
+5,304,15,344,main run,7,dig rock
+5,305,15,344,main run,7,dig rock
+5,306,15,344,main run,7,dig rock
+5,307,15,344,main run,7,dig rock
+5,308,15,344,main run,7,dig rock
+5,309,15,344,main run,7,dig rock
+5,310,15,344,main run,7,dig rock
+5,311,15,344,main run,7,dig rock
+5,312,15,344,main run,7,dig rock
+5,313,15,344,main run,7,dig rock
+5,314,15,344,main run,7,dig rock
+5,315,15,344,main run,7,dig rock
+5,316,15,344,main run,7,dig rock
+5,317,15,344,main run,7,dig rock
+5,318,15,344,main run,7,dig rock
+5,319,15,344,main run,7,dig rock
+5,320,15,344,main run,7,dig rock
+5,321,15,344,main run,7,dig rock
+5,322,15,344,main run,7,dig rock
+5,323,15,344,main run,7,dig rock
+5,324,15,344,main run,7,dig rock
+5,325,15,344,main run,7,dig rock
+5,326,15,344,main run,7,dig rock
+5,327,15,344,main run,7,dig rock
+5,328,15,344,main run,7,dig rock
+5,329,15,344,main run,7,dig rock
+5,330,15,344,main run,7,dig rock
+5,331,15,344,main run,7,dig rock
+5,332,15,344,main run,7,dig rock
+5,333,15,344,main run,7,dig rock
+5,334,15,344,main run,7,dig rock
+5,335,15,344,main run,7,dig rock
+5,336,15,344,main run,7,dig rock
+5,337,15,344,main run,7,dig rock
+5,338,15,344,main run,7,dig rock
+5,339,15,344,main run,7,dig rock
+5,340,15,344,main run,7,dig rock
+5,341,15,344,main run,7,dig rock
+5,342,15,344,main run,7,dig rock
+5,343,15,344,main run,7,dig rock
+5,344,15,344,main run,7,dig rock
+5,345,15,344,main run,7,dig rock
+5,346,15,344,main run,7,dig rock
+5,347,15,344,main run,7,dig rock
+5,348,15,344,main run,7,dig rock
+5,349,15,344,main run,7,dig rock
+5,350,15,344,main run,7,dig rock
+5,351,15,344,main run,7,dig rock
+5,352,15,344,main run,7,dig rock
+5,353,15,344,main run,6,dig rock
+5,354,15,344,main run,6,dig rock
+5,355,15,344,main run,6,dig rock
+5,356,15,344,main run,6,dig rock
+5,264,15,345,main run,4,dig rock
+5,264,15,346,main run,4,dig rock
+5,264,15,347,main run,4,dig rock
+5,264,15,348,main run,4,dig rock
+5,264,15,349,main run,4,dig rock
+5,264,15,350,main run,4,dig rock
+5,264,15,351,main run,4,dig rock
+5,264,15,352,main run,4,dig rock
+5,264,15,353,main run,4,dig rock
+5,264,15,354,main run,4,dig rock
+5,264,15,355,main run,4,dig rock
+5,264,15,356,main run,4,dig rock
+5,264,15,357,main run,4,dig rock
+5,264,15,358,main run,4,dig rock
+5,264,15,359,main run,4,dig rock
+5,264,15,360,main run,4,dig rock
+5,264,15,361,main run,4,dig rock
+5,264,15,362,main run,4,dig rock
+5,264,15,363,main run,4,dig rock
+5,264,15,364,main run,4,dig rock
+5,264,15,365,main run,4,dig rock
+5,264,15,366,main run,4,dig rock
+5,264,15,367,main run,4,dig rock
+5,264,15,368,main run,4,dig rock
+5,264,15,369,main run,4,dig rock
+5,264,15,370,main run,4,dig rock
+5,264,15,371,main run,4,dig rock
+5,264,15,372,main run,4,dig rock
+5,265,15,372,main run,4,dig rock
+5,266,15,372,main run,4,dig rock
+5,266,15,373,main run,4,dig rock
+5,267,15,373,main run,4,dig rock
+5,267,15,374,main run,4,dig rock
+5,268,15,374,main run,4,dig rock
+5,268,15,375,main run,4,dig rock
+5,269,15,375,main run,4,dig rock
+5,269,15,376,main run,4,dig rock
+5,270,15,376,main run,4,dig rock
+5,270,15,377,main run,4,dig rock
+5,270,15,378,main run,4,dig rock
+5,271,15,378,main run,4,dig rock
+5,271,15,379,main run,4,dig rock
+5,271,15,380,main run,4,dig rock
+5,271,15,381,main run,4,dig rock
+5,271,15,382,main run,4,dig rock
+5,271,15,383,main run,4,dig rock
+5,271,15,384,main run,4,dig rock
+5,271,15,385,main run,4,dig rock
+5,271,15,386,main run,4,dig rock
+5,271,15,387,main run,4,dig rock
+5,271,15,388,main run,4,dig rock
+5,271,15,389,main run,4,dig rock
+5,271,15,390,main run,4,dig rock
+5,271,15,391,main run,4,dig rock
+5,271,15,392,main run,4,dig rock
+5,271,15,393,main run,4,dig rock
+5,271,15,394,main run,4,dig rock
+5,271,15,395,main run,4,dig rock
+5,271,15,396,main run,4,dig rock
+5,271,15,397,main run,4,dig rock
+5,271,15,398,main run,4,dig rock
+5,271,15,399,main run,4,dig rock
+5,271,15,400,main run,4,dig rock
+5,271,15,401,main run,4,dig rock
+5,271,15,402,main run,4,dig rock
+5,174,15,403,spur,1,dig rock
+5,175,15,403,spur,1,dig rock
+5,176,15,403,spur,1,dig rock
+5,177,15,403,spur,1,dig rock
+5,178,15,403,spur,1,dig rock
+5,271,15,403,main run,4,dig rock
+5,153,15,404,spur,1,dig rock
+5,154,15,404,spur,1,dig rock
+5,155,15,404,spur,1,dig rock
+5,156,15,404,spur,1,dig rock
+5,157,15,404,spur,1,dig rock
+5,158,15,404,spur,1,dig rock
+5,159,15,404,spur,1,dig rock
+5,160,15,404,spur,1,dig rock
+5,161,15,404,spur,1,dig rock
+5,162,15,404,spur,1,dig rock
+5,163,15,404,spur,1,dig rock
+5,164,15,404,spur,1,dig rock
+5,165,15,404,spur,1,dig rock
+5,166,15,404,spur,1,dig rock
+5,167,15,404,spur,1,dig rock
+5,168,15,404,spur,1,dig rock
+5,169,15,404,spur,1,dig rock
+5,170,15,404,spur,1,dig rock
+5,171,15,404,spur,1,dig rock
+5,172,15,404,spur,1,dig rock
+5,173,15,404,spur,1,dig rock
+5,174,15,404,spur,1,dig rock
+5,178,15,404,spur,1,dig rock
+5,179,15,404,spur,1,dig rock
+5,180,15,404,spur,1,dig rock
+5,271,15,404,main run,4,dig rock
+5,180,15,405,spur,1,dig rock
+5,181,15,405,spur,1,dig rock
+5,271,15,405,main run,4,dig rock
+5,181,15,406,spur,1,dig rock
+5,271,15,406,main run,4,dig rock
+5,272,15,406,spur,1,dig rock
+5,273,15,406,spur,1,dig rock
+5,274,15,406,spur,1,dig rock
+5,275,15,406,spur,1,dig rock
+5,276,15,406,spur,1,dig rock
+5,277,15,406,spur,1,dig rock
+5,278,15,406,spur,1,dig rock
+5,279,15,406,spur,1,dig rock
+5,280,15,406,spur,1,dig rock
+5,281,15,406,spur,1,dig rock
+5,282,15,406,spur,1,dig rock
+5,283,15,406,spur,1,dig rock
+5,284,15,406,spur,1,dig rock
+5,285,15,406,spur,1,dig rock
+5,286,15,406,spur,1,dig rock
+5,287,15,406,spur,1,dig rock
+5,288,15,406,spur,1,dig rock
+5,289,15,406,spur,1,dig rock
+5,290,15,406,spur,1,dig rock
+5,291,15,406,spur,1,dig rock
+5,292,15,406,spur,1,dig rock
+5,293,15,406,spur,1,dig rock
+5,294,15,406,spur,1,dig rock
+5,181,15,407,spur,1,dig rock
+5,182,15,407,spur,1,dig rock
+5,271,15,407,main run,3,dig rock
+5,182,15,408,spur,1,dig rock
+5,271,15,408,main run,3,dig rock
+5,182,15,409,spur,1,dig rock
+5,271,15,409,main run,3,dig rock
+5,182,15,410,spur,1,dig rock
+5,271,15,410,main run,3,dig rock
+5,182,15,411,spur,1,dig rock
+5,271,15,411,main run,3,dig rock
+5,182,15,412,spur,1,dig rock
+5,271,15,412,main run,3,dig rock
+5,182,15,413,spur,1,dig rock
+5,183,15,413,spur,1,dig rock
+5,184,15,413,spur,1,dig rock
+5,185,15,413,spur,1,dig rock
+5,186,15,413,spur,1,dig rock
+5,187,15,413,spur,1,dig rock
+5,188,15,413,spur,1,dig rock
+5,189,15,413,spur,1,dig rock
+5,190,15,413,spur,1,dig rock
+5,191,15,413,spur,1,dig rock
+5,192,15,413,spur,1,dig rock
+5,193,15,413,spur,1,dig rock
+5,194,15,413,spur,1,dig rock
+5,195,15,413,spur,1,dig rock
+5,196,15,413,spur,1,dig rock
+5,197,15,413,spur,1,dig rock
+5,198,15,413,spur,1,dig rock
+5,199,15,413,spur,1,dig rock
+5,200,15,413,spur,1,dig rock
+5,201,15,413,spur,1,dig rock
+5,202,15,413,spur,1,dig rock
+5,203,15,413,spur,1,dig rock
+5,204,15,413,spur,1,dig rock
+5,205,15,413,spur,1,dig rock
+5,206,15,413,spur,1,dig rock
+5,207,15,413,spur,1,dig rock
+5,208,15,413,spur,1,dig rock
+5,209,15,413,spur,1,dig rock
+5,210,15,413,spur,1,dig rock
+5,211,15,413,spur,1,dig rock
+5,212,15,413,spur,1,dig rock
+5,213,15,413,spur,1,dig rock
+5,214,15,413,spur,1,dig rock
+5,215,15,413,spur,1,dig rock
+5,216,15,413,spur,1,dig rock
+5,217,15,413,spur,1,dig rock
+5,218,15,413,spur,1,dig rock
+5,219,15,413,spur,1,dig rock
+5,220,15,413,main run,2,dig rock
+5,221,15,413,main run,2,dig rock
+5,222,15,413,main run,2,dig rock
+5,223,15,413,main run,2,dig rock
+5,224,15,413,main run,2,dig rock
+5,225,15,413,main run,2,dig rock
+5,226,15,413,main run,2,dig rock
+5,227,15,413,main run,2,dig rock
+5,228,15,413,main run,2,dig rock
+5,229,15,413,main run,2,dig rock
+5,230,15,413,main run,2,dig rock
+5,231,15,413,main run,2,dig rock
+5,232,15,413,main run,2,dig rock
+5,233,15,413,main run,2,dig rock
+5,234,15,413,main run,2,dig rock
+5,235,15,413,main run,2,dig rock
+5,236,15,413,main run,2,dig rock
+5,237,15,413,main run,2,dig rock
+5,238,15,413,main run,2,dig rock
+5,239,15,413,main run,2,dig rock
+5,240,15,413,main run,2,dig rock
+5,241,15,413,main run,2,dig rock
+5,242,15,413,main run,2,dig rock
+5,243,15,413,main run,2,dig rock
+5,244,15,413,main run,2,dig rock
+5,245,15,413,main run,2,dig rock
+5,246,15,413,main run,2,dig rock
+5,247,15,413,main run,2,dig rock
+5,248,15,413,main run,2,dig rock
+5,249,15,413,main run,2,dig rock
+5,250,15,413,main run,2,dig rock
+5,251,15,413,main run,2,dig rock
+5,252,15,413,main run,2,dig rock
+5,253,15,413,main run,2,dig rock
+5,254,15,413,main run,2,dig rock
+5,255,15,413,main run,2,dig rock
+5,256,15,413,main run,2,dig rock
+5,257,15,413,main run,2,dig rock
+5,258,15,413,main run,2,dig rock
+5,259,15,413,main run,2,dig rock
+5,260,15,413,main run,2,dig rock
+5,261,15,413,main run,2,dig rock
+5,262,15,413,main run,2,dig rock
+5,263,15,413,main run,2,dig rock
+5,264,15,413,main run,2,dig rock
+5,265,15,413,main run,2,dig rock
+5,266,15,413,main run,2,dig rock
+5,267,15,413,main run,2,dig rock
+5,268,15,413,main run,2,dig rock
+5,269,15,413,main run,2,dig rock
+5,270,15,413,main run,2,dig rock
+5,271,15,413,main run,3,dig rock
+5,220,15,414,spur,1,dig rock
+5,271,15,414,spur,1,dig rock
+5,220,15,415,spur,1,dig rock
+5,270,15,415,spur,1,dig rock
+5,271,15,415,spur,1,dig rock
+5,217,15,416,spur,1,dig rock
+5,218,15,416,spur,1,dig rock
+5,219,15,416,spur,1,dig rock
+5,220,15,416,spur,1,dig rock
+5,217,15,417,spur,1,dig rock
+5,217,15,418,spur,1,dig rock
+5,217,15,419,spur,1,dig rock
+5,217,15,420,spur,1,dig rock
+5,217,15,421,spur,1,dig rock
+5,217,15,422,spur,1,dig rock
+5,217,15,423,spur,1,dig rock
+5,217,15,424,spur,1,dig rock
+5,217,15,425,spur,1,dig rock
+5,217,15,426,spur,1,dig rock
+5,206,15,427,spur,1,dig rock
+5,207,15,427,spur,1,dig rock
+5,208,15,427,spur,1,dig rock
+5,209,15,427,spur,1,dig rock
+5,210,15,427,spur,1,dig rock
+5,211,15,427,spur,1,dig rock
+5,212,15,427,spur,1,dig rock
+5,213,15,427,spur,1,dig rock
+5,214,15,427,spur,1,dig rock
+5,215,15,427,spur,1,dig rock
+5,216,15,427,spur,1,dig rock
+5,217,15,427,spur,1,dig rock
+5,302,14,276,spur,1,dig rock
+5,302,14,277,spur,1,open air
+5,302,14,278,spur,1,open air
+5,302,14,279,spur,1,open air
+5,302,14,280,spur,1,dig rock
+sky walk,264,34,156,spur,1,open air
+sky walk,264,34,157,spur,1,open air
+sky walk,264,34,158,spur,1,open air
+sky walk,265,34,158,spur,1,open air
+sky walk,266,34,158,spur,1,open air
+sky walk,267,34,158,spur,1,open air
+sky walk,245,34,213,spur,1,open air
+sky walk,245,34,214,spur,1,open air
+sky walk,245,34,215,spur,1,open air
+sky walk,245,34,216,spur,1,open air
+sky walk,245,34,217,spur,1,open air
+sky walk,245,34,218,spur,1,open air
+sky walk,245,34,219,spur,1,open air
+sky walk,245,34,220,spur,1,open air
+sky walk,245,34,221,spur,1,open air
+sky walk,245,34,222,spur,1,open air
+sky walk,245,34,223,spur,1,open air
+sky walk,245,34,224,spur,1,open air
+sky walk,245,34,225,spur,1,open air
+sky walk,245,34,226,spur,1,open air
+sky walk,245,34,227,spur,1,open air
+sky walk,245,34,228,spur,1,open air
+sky walk,245,34,229,spur,1,open air
+sky walk,245,34,230,spur,1,open air
+sky walk,245,34,231,spur,1,open air
+sky walk,245,34,232,spur,1,open air
+sky walk,245,34,233,spur,1,open air
+sky walk,245,34,234,spur,1,open air
+sky walk,84,34,249,spur,1,open air
+sky walk,85,34,249,spur,1,open air
+sky walk,86,34,249,spur,1,open air
+sky walk,245,34,291,spur,1,open air
+sky walk,245,34,292,spur,1,open air
+sky walk,245,34,293,spur,1,open air
+sky walk,245,34,294,spur,1,open air
+sky walk,307,34,294,spur,1,open air
+sky walk,308,34,294,spur,1,open air
+sky walk,309,34,294,spur,1,open air
+sky walk,310,34,294,spur,1,open air
+sky walk,311,34,294,spur,1,open air
+sky walk,245,34,295,spur,1,open air
+sky walk,245,34,296,spur,1,open air
+sky walk,302,34,296,spur,1,open air
+sky walk,245,34,297,spur,1,open air
+sky walk,302,34,297,spur,1,open air
+sky walk,245,34,298,spur,1,open air
+sky walk,302,34,298,spur,1,open air
+sky walk,245,34,299,spur,1,open air
+sky walk,302,34,299,spur,1,open air
+sky walk,245,34,300,spur,1,open air
+sky walk,302,34,300,spur,1,open air
+sky walk,311,34,300,spur,1,open air
+sky walk,245,34,301,spur,1,open air
+sky walk,302,34,301,spur,1,open air
+sky walk,311,34,301,spur,1,open air
+sky walk,245,34,302,spur,1,open air
+sky walk,302,34,302,spur,1,open air
+sky walk,311,34,302,spur,1,open air
+sky walk,245,34,303,spur,1,open air
+sky walk,302,34,303,spur,1,open air
+sky walk,311,34,303,spur,1,open air
+sky walk,245,34,304,spur,1,open air
+sky walk,301,34,304,spur,1,open air
+sky walk,302,34,304,spur,1,open air
+sky walk,311,34,304,spur,1,open air
+sky walk,245,34,305,spur,1,open air
+sky walk,300,34,305,spur,1,open air
+sky walk,301,34,305,spur,1,open air
+sky walk,311,34,305,spur,1,open air
+sky walk,244,34,306,main run,2,open air
+sky walk,245,34,306,main run,2,open air
+sky walk,246,34,306,spur,1,open air
+sky walk,247,34,306,spur,1,open air
+sky walk,248,34,306,spur,1,open air
+sky walk,249,34,306,spur,1,open air
+sky walk,250,34,306,spur,1,open air
+sky walk,251,34,306,spur,1,open air
+sky walk,252,34,306,spur,1,open air
+sky walk,253,34,306,spur,1,open air
+sky walk,254,34,306,spur,1,open air
+sky walk,255,34,306,spur,1,open air
+sky walk,256,34,306,spur,1,open air
+sky walk,257,34,306,spur,1,open air
+sky walk,258,34,306,spur,1,open air
+sky walk,259,34,306,spur,1,open air
+sky walk,260,34,306,spur,1,open air
+sky walk,261,34,306,spur,1,open air
+sky walk,262,34,306,spur,1,open air
+sky walk,263,34,306,spur,1,open air
+sky walk,264,34,306,spur,1,open air
+sky walk,265,34,306,spur,1,open air
+sky walk,266,34,306,spur,1,open air
+sky walk,267,34,306,spur,1,open air
+sky walk,268,34,306,spur,1,open air
+sky walk,269,34,306,spur,1,open air
+sky walk,270,34,306,spur,1,open air
+sky walk,271,34,306,spur,1,open air
+sky walk,272,34,306,spur,1,open air
+sky walk,273,34,306,spur,1,open air
+sky walk,274,34,306,spur,1,open air
+sky walk,275,34,306,spur,1,open air
+sky walk,276,34,306,spur,1,open air
+sky walk,277,34,306,spur,1,open air
+sky walk,278,34,306,spur,1,open air
+sky walk,279,34,306,spur,1,open air
+sky walk,280,34,306,spur,1,open air
+sky walk,281,34,306,spur,1,open air
+sky walk,282,34,306,spur,1,open air
+sky walk,283,34,306,spur,1,open air
+sky walk,284,34,306,spur,1,open air
+sky walk,285,34,306,spur,1,open air
+sky walk,286,34,306,spur,1,open air
+sky walk,287,34,306,spur,1,open air
+sky walk,288,34,306,spur,1,open air
+sky walk,289,34,306,spur,1,open air
+sky walk,290,34,306,spur,1,open air
+sky walk,291,34,306,spur,1,open air
+sky walk,292,34,306,spur,1,open air
+sky walk,293,34,306,spur,1,open air
+sky walk,294,34,306,spur,1,open air
+sky walk,295,34,306,spur,1,open air
+sky walk,296,34,306,spur,1,open air
+sky walk,297,34,306,spur,1,open air
+sky walk,298,34,306,spur,1,open air
+sky walk,299,34,306,spur,1,open air
+sky walk,300,34,306,spur,1,open air
+sky walk,311,34,306,spur,1,open air
+sky walk,311,34,307,spur,1,open air
+sky walk,311,34,308,spur,1,open air
+sky walk,311,34,309,spur,1,open air
+sky walk,324,34,309,spur,1,open air
+sky walk,311,34,310,spur,1,open air
+sky walk,324,34,310,spur,1,open air
+sky walk,311,34,311,spur,1,open air
+sky walk,324,34,311,spur,1,open air
+sky walk,105,34,312,spur,1,open air
+sky walk,311,34,312,spur,1,open air
+sky walk,312,34,312,spur,1,open air
+sky walk,313,34,312,spur,1,open air
+sky walk,314,34,312,spur,1,open air
+sky walk,315,34,312,spur,1,open air
+sky walk,316,34,312,spur,1,open air
+sky walk,317,34,312,spur,1,open air
+sky walk,318,34,312,spur,1,open air
+sky walk,319,34,312,spur,1,open air
+sky walk,320,34,312,spur,1,open air
+sky walk,321,34,312,spur,1,open air
+sky walk,322,34,312,spur,1,open air
+sky walk,323,34,312,spur,1,open air
+sky walk,324,34,312,spur,1,open air
+sky walk,105,34,313,spur,1,open air
+sky walk,105,34,314,spur,1,open air
+sky walk,105,34,315,spur,1,open air
+sky walk,105,34,316,spur,1,open air
+sky walk,105,34,317,spur,1,open air
+sky walk,105,34,318,spur,1,open air
+sky walk,105,34,319,spur,1,open air
+sky walk,106,34,319,spur,1,open air
+sky walk,107,34,319,spur,1,open air
+sky walk,108,34,319,spur,1,open air
+sky walk,108,34,320,spur,1,open air
+sky walk,150,34,320,main run,2,open air
+sky walk,151,34,320,main run,2,open air
+sky walk,152,34,320,main run,2,open air
+sky walk,153,34,320,main run,2,open air
+sky walk,154,34,320,main run,2,open air
+sky walk,155,34,320,main run,2,open air
+sky walk,156,34,320,main run,2,open air
+sky walk,157,34,320,main run,2,open air
+sky walk,158,34,320,main run,2,open air
+sky walk,159,34,320,main run,2,open air
+sky walk,160,34,320,main run,2,open air
+sky walk,161,34,320,main run,2,open air
+sky walk,162,34,320,main run,2,open air
+sky walk,163,34,320,main run,2,open air
+sky walk,164,34,320,main run,2,open air
+sky walk,165,34,320,main run,2,open air
+sky walk,166,34,320,main run,2,open air
+sky walk,167,34,320,main run,2,open air
+sky walk,168,34,320,main run,2,open air
+sky walk,169,34,320,main run,2,open air
+sky walk,170,34,320,main run,2,open air
+sky walk,171,34,320,main run,2,open air
+sky walk,172,34,320,main run,2,open air
+sky walk,173,34,320,main run,2,open air
+sky walk,174,34,320,main run,2,open air
+sky walk,175,34,320,main run,2,open air
+sky walk,176,34,320,main run,2,open air
+sky walk,177,34,320,main run,2,open air
+sky walk,178,34,320,main run,2,open air
+sky walk,179,34,320,main run,2,open air
+sky walk,180,34,320,main run,2,open air
+sky walk,181,34,320,main run,2,open air
+sky walk,182,34,320,main run,2,open air
+sky walk,183,34,320,main run,2,open air
+sky walk,184,34,320,main run,2,open air
+sky walk,185,34,320,main run,2,open air
+sky walk,186,34,320,main run,2,open air
+sky walk,187,34,320,main run,2,open air
+sky walk,188,34,320,main run,2,open air
+sky walk,189,34,320,main run,2,open air
+sky walk,190,34,320,main run,2,open air
+sky walk,191,34,320,main run,2,open air
+sky walk,192,34,320,main run,2,open air
+sky walk,193,34,320,main run,2,open air
+sky walk,194,34,320,main run,2,open air
+sky walk,195,34,320,main run,2,open air
+sky walk,196,34,320,main run,2,open air
+sky walk,197,34,320,main run,2,open air
+sky walk,198,34,320,main run,2,open air
+sky walk,108,34,321,spur,1,open air
+sky walk,109,34,321,spur,1,open air
+sky walk,110,34,321,spur,1,open air
+sky walk,111,34,321,spur,1,open air
+sky walk,112,34,321,main run,2,open air
+sky walk,113,34,321,main run,2,open air
+sky walk,114,34,321,main run,2,open air
+sky walk,115,34,321,main run,2,open air
+sky walk,116,34,321,main run,2,open air
+sky walk,117,34,321,main run,2,open air
+sky walk,118,34,321,main run,2,open air
+sky walk,119,34,321,main run,2,open air
+sky walk,120,34,321,main run,2,open air
+sky walk,121,34,321,main run,2,open air
+sky walk,122,34,321,main run,2,open air
+sky walk,123,34,321,main run,2,open air
+sky walk,124,34,321,main run,2,open air
+sky walk,125,34,321,main run,2,open air
+sky walk,126,34,321,main run,2,open air
+sky walk,127,34,321,main run,2,open air
+sky walk,128,34,321,main run,2,open air
+sky walk,129,34,321,main run,2,open air
+sky walk,130,34,321,main run,2,open air
+sky walk,131,34,321,main run,2,open air
+sky walk,132,34,321,main run,2,open air
+sky walk,133,34,321,main run,2,open air
+sky walk,242,34,347,main run,2,open air
+sky walk,242,34,348,main run,2,open air
+sky walk,242,34,349,main run,2,open air
+sky walk,242,34,350,main run,2,open air
+sky walk,242,34,351,main run,2,open air
+sky walk,242,34,352,main run,2,open air
+sky walk,242,34,353,main run,2,open air
+sky walk,242,34,354,main run,2,open air
+sky walk,242,34,355,main run,2,open air
+sky walk,242,34,356,main run,2,open air
+sky walk,242,34,357,main run,2,open air
+sky walk,242,34,358,main run,2,open air
+sky walk,241,34,359,main run,2,open air
+sky walk,242,34,359,main run,2,open air
+sky walk,241,34,360,main run,2,open air
+sky walk,179,34,361,spur,1,open air
+sky walk,180,34,361,spur,1,open air
+sky walk,181,34,361,spur,1,open air
+sky walk,182,34,361,spur,1,open air
+sky walk,183,34,361,spur,1,open air
+sky walk,184,34,361,spur,1,open air
+sky walk,185,34,361,spur,1,open air
+sky walk,186,34,361,spur,1,open air
+sky walk,187,34,361,spur,1,open air
+sky walk,188,34,361,spur,1,open air
+sky walk,189,34,361,spur,1,open air
+sky walk,190,34,361,spur,1,open air
+sky walk,191,34,361,spur,1,open air
+sky walk,192,34,361,spur,1,open air
+sky walk,193,34,361,spur,1,open air
+sky walk,194,34,361,spur,1,open air
+sky walk,195,34,361,spur,1,open air
+sky walk,196,34,361,spur,1,open air
+sky walk,197,34,361,spur,1,open air
+sky walk,198,34,361,spur,1,open air
+sky walk,199,34,361,spur,1,open air
+sky walk,200,34,361,spur,1,open air
+sky walk,201,34,361,spur,1,open air
+sky walk,202,34,361,spur,1,open air
+sky walk,203,34,361,spur,1,open air
+sky walk,204,34,361,spur,1,open air
+sky walk,205,34,361,spur,1,open air
+sky walk,206,34,361,spur,1,open air
+sky walk,207,34,361,spur,1,open air
+sky walk,241,34,361,main run,2,open air
+sky walk,207,34,362,spur,1,open air
+sky walk,240,34,362,main run,2,open air
+sky walk,241,34,362,main run,2,open air
+sky walk,207,34,363,spur,1,open air
+sky walk,240,34,363,main run,2,open air
+sky walk,207,34,364,spur,1,open air
+sky walk,240,34,364,main run,2,open air
+sky walk,207,34,365,spur,1,open air
+sky walk,240,34,365,main run,2,open air
+sky walk,207,34,366,spur,1,open air
+sky walk,240,34,366,main run,2,open air
+sky walk,207,34,367,spur,1,open air
+sky walk,240,34,367,main run,2,open air
+sky walk,207,34,368,spur,1,open air
+sky walk,235,34,368,main run,2,open air
+sky walk,236,34,368,main run,2,open air
+sky walk,237,34,368,main run,2,open air
+sky walk,238,34,368,main run,2,open air
+sky walk,239,34,368,main run,2,open air
+sky walk,240,34,368,main run,2,open air
+sky walk,207,34,369,spur,1,open air
+sky walk,208,34,369,spur,1,open air
+sky walk,209,34,369,spur,1,open air
+sky walk,210,34,369,spur,1,open air
+sky walk,211,34,369,spur,1,open air
+sky walk,212,34,369,spur,1,open air
+sky walk,213,34,369,spur,1,open air
+sky walk,214,34,369,spur,1,open air
+sky walk,215,34,369,spur,1,open air
+sky walk,216,34,369,spur,1,open air
+sky walk,217,34,369,spur,1,open air
+sky walk,218,34,369,spur,1,open air
+sky walk,219,34,369,spur,1,open air
+sky walk,220,34,369,spur,1,open air
+sky walk,221,34,369,spur,1,open air
+sky walk,222,34,369,spur,1,open air
+sky walk,223,34,369,spur,1,open air
+sky walk,224,34,369,spur,1,open air
+sky walk,225,34,369,spur,1,open air
+sky walk,226,34,369,spur,1,open air
+sky walk,227,34,369,spur,1,open air
+sky walk,228,34,369,spur,1,open air
+sky walk,229,34,369,spur,1,open air
+sky walk,230,34,369,spur,1,open air
+sky walk,231,34,369,spur,1,open air
+sky walk,232,34,369,main run,2,open air
+sky walk,233,34,369,main run,2,open air
+sky walk,234,34,369,main run,2,open air
+sky walk,235,34,369,main run,2,open air
+sky walk,176,34,370,spur,1,open air
+sky walk,176,34,371,spur,1,open air
+sky walk,176,34,372,spur,1,open air
+sky walk,176,34,373,spur,1,open air
+sky walk,176,34,374,spur,1,open air
+sky walk,176,34,375,spur,1,open air
+sky walk,176,34,376,spur,1,open air
+sky walk,166,34,377,spur,1,open air
+sky walk,167,34,377,spur,1,open air
+sky walk,168,34,377,spur,1,open air
+sky walk,169,34,377,spur,1,open air
+sky walk,170,34,377,spur,1,open air
+sky walk,171,34,377,spur,1,open air
+sky walk,172,34,377,spur,1,open air
+sky walk,173,34,377,spur,1,open air
+sky walk,174,34,377,spur,1,open air
+sky walk,175,34,377,spur,1,open air
+sky walk,176,34,377,spur,1,open air
+sky walk,166,34,378,spur,1,open air
+sky walk,166,34,379,spur,1,open air
+sky walk,166,34,380,spur,1,open air
+sky walk,166,34,381,spur,1,open air
+sky walk,166,34,382,spur,1,open air
+sky walk,166,34,383,spur,1,open air
+sky walk,166,34,384,spur,1,open air
+sky walk,166,34,385,spur,1,open air
+sky walk,166,34,386,spur,1,open air
+sky walk,166,34,387,spur,1,open air
+sky walk,166,34,388,spur,1,open air
+sky walk,166,34,389,spur,1,open air
+sky walk,166,34,390,spur,1,open air
+sky walk,166,34,391,spur,1,open air
+sky walk,166,34,392,spur,1,open air
+sky walk,166,34,393,spur,1,open air
+sky walk,166,34,394,spur,1,open air
+sky walk,166,34,395,spur,1,open air
+sky walk,166,34,396,spur,1,open air
+sky walk,165,34,397,spur,1,open air
+sky walk,166,34,397,spur,1,open air
+sky walk,232,34,401,spur,1,open air
+sky walk,229,34,402,spur,1,open air
+sky walk,230,34,402,spur,1,open air
+sky walk,231,34,402,spur,1,open air
+sky walk,232,34,402,spur,1,open air
+sky walk,267,33,158,spur,1,open air
+sky walk,268,33,158,spur,1,open air
+sky walk,268,33,159,spur,1,open air
+sky walk,268,33,160,spur,1,open air
+sky walk,268,33,161,spur,1,open air
+sky walk,268,33,162,spur,1,open air
+sky walk,266,33,163,spur,1,open air
+sky walk,267,33,163,spur,1,open air
+sky walk,268,33,163,spur,1,open air
+sky walk,266,33,164,spur,1,open air
+sky walk,266,33,165,spur,1,open air
+sky walk,265,33,166,spur,1,open air
+sky walk,266,33,166,spur,1,open air
+sky walk,264,33,167,spur,1,open air
+sky walk,265,33,167,spur,1,open air
+sky walk,263,33,168,spur,1,open air
+sky walk,264,33,168,spur,1,open air
+sky walk,251,33,169,spur,1,open air
+sky walk,252,33,169,spur,1,open air
+sky walk,253,33,169,spur,1,open air
+sky walk,254,33,169,spur,1,open air
+sky walk,255,33,169,spur,1,open air
+sky walk,256,33,169,spur,1,open air
+sky walk,257,33,169,spur,1,open air
+sky walk,258,33,169,spur,1,open air
+sky walk,259,33,169,spur,1,open air
+sky walk,260,33,169,spur,1,open air
+sky walk,261,33,169,spur,1,open air
+sky walk,262,33,169,spur,1,open air
+sky walk,263,33,169,spur,1,open air
+sky walk,250,33,170,spur,1,open air
+sky walk,251,33,170,spur,1,open air
+sky walk,249,33,171,spur,1,open air
+sky walk,250,33,171,spur,1,open air
+sky walk,247,33,172,spur,1,open air
+sky walk,248,33,172,spur,1,open air
+sky walk,249,33,172,spur,1,open air
+sky walk,245,33,173,spur,1,open air
+sky walk,246,33,173,spur,1,open air
+sky walk,247,33,173,spur,1,open air
+sky walk,245,33,174,spur,1,open air
+sky walk,245,33,175,spur,1,open air
+sky walk,245,33,176,spur,1,open air
+sky walk,245,33,177,spur,1,open air
+sky walk,245,33,178,spur,1,open air
+sky walk,245,33,179,spur,1,open air
+sky walk,245,33,180,spur,1,open air
+sky walk,245,33,181,spur,1,open air
+sky walk,245,33,182,spur,1,open air
+sky walk,245,33,183,spur,1,open air
+sky walk,245,33,184,spur,1,open air
+sky walk,245,33,185,spur,1,open air
+sky walk,245,33,186,spur,1,open air
+sky walk,245,33,187,spur,1,open air
+sky walk,245,33,188,spur,1,open air
+sky walk,245,33,189,spur,1,open air
+sky walk,245,33,190,spur,1,open air
+sky walk,245,33,191,spur,1,open air
+sky walk,245,33,192,spur,1,open air
+sky walk,245,33,193,spur,1,open air
+sky walk,245,33,194,spur,1,open air
+sky walk,245,33,195,spur,1,open air
+sky walk,245,33,196,spur,1,open air
+sky walk,245,33,197,spur,1,open air
+sky walk,245,33,198,spur,1,open air
+sky walk,245,33,199,spur,1,open air
+sky walk,245,33,200,spur,1,open air
+sky walk,245,33,201,spur,1,open air
+sky walk,245,33,202,spur,1,open air
+sky walk,245,33,203,spur,1,open air
+sky walk,245,33,204,spur,1,open air
+sky walk,245,33,205,spur,1,open air
+sky walk,245,33,206,spur,1,open air
+sky walk,245,33,207,spur,1,open air
+sky walk,245,33,208,spur,1,open air
+sky walk,245,33,209,spur,1,open air
+sky walk,245,33,210,spur,1,open air
+sky walk,245,33,211,spur,1,open air
+sky walk,245,33,212,spur,1,open air
+sky walk,245,33,213,spur,1,open air
+sky walk,245,33,234,spur,1,open air
+sky walk,245,33,235,spur,1,open air
+sky walk,245,33,236,spur,1,open air
+sky walk,245,33,237,spur,1,open air
+sky walk,245,33,238,spur,1,open air
+sky walk,245,33,239,spur,1,open air
+sky walk,245,33,240,spur,1,open air
+sky walk,245,33,241,spur,1,open air
+sky walk,245,33,242,spur,1,open air
+sky walk,245,33,243,spur,1,open air
+sky walk,245,33,244,spur,1,open air
+sky walk,245,33,245,spur,1,open air
+sky walk,245,33,246,spur,1,open air
+sky walk,245,33,247,spur,1,open air
+sky walk,245,33,248,spur,1,open air
+sky walk,86,33,249,spur,1,open air
+sky walk,245,33,249,spur,1,open air
+sky walk,86,33,250,spur,1,open air
+sky walk,245,33,250,spur,1,open air
+sky walk,86,33,251,spur,1,open air
+sky walk,245,33,251,spur,1,open air
+sky walk,86,33,252,spur,1,open air
+sky walk,245,33,252,spur,1,open air
+sky walk,86,33,253,spur,1,open air
+sky walk,245,33,253,spur,1,open air
+sky walk,86,33,254,spur,1,open air
+sky walk,87,33,254,spur,1,open air
+sky walk,88,33,254,spur,1,open air
+sky walk,245,33,254,spur,1,open air
+sky walk,88,33,255,spur,1,open air
+sky walk,245,33,255,spur,1,open air
+sky walk,88,33,256,spur,1,open air
+sky walk,89,33,256,spur,1,open air
+sky walk,245,33,256,spur,1,open air
+sky walk,89,33,257,spur,1,open air
+sky walk,90,33,257,spur,1,open air
+sky walk,245,33,257,spur,1,open air
+sky walk,90,33,258,spur,1,open air
+sky walk,91,33,258,spur,1,open air
+sky walk,245,33,258,spur,1,open air
+sky walk,91,33,259,spur,1,open air
+sky walk,245,33,259,spur,1,open air
+sky walk,91,33,260,spur,1,open air
+sky walk,245,33,260,spur,1,open air
+sky walk,91,33,261,spur,1,open air
+sky walk,245,33,261,spur,1,open air
+sky walk,91,33,262,spur,1,open air
+sky walk,245,33,262,spur,1,open air
+sky walk,91,33,263,spur,1,open air
+sky walk,245,33,263,spur,1,open air
+sky walk,91,33,264,spur,1,open air
+sky walk,245,33,264,spur,1,open air
+sky walk,91,33,265,spur,1,open air
+sky walk,245,33,265,spur,1,open air
+sky walk,91,33,266,spur,1,open air
+sky walk,245,33,266,spur,1,open air
+sky walk,91,33,267,spur,1,open air
+sky walk,245,33,267,spur,1,open air
+sky walk,91,33,268,spur,1,open air
+sky walk,245,33,268,spur,1,open air
+sky walk,91,33,269,spur,1,open air
+sky walk,245,33,269,spur,1,open air
+sky walk,91,33,270,spur,1,open air
+sky walk,245,33,270,spur,1,open air
+sky walk,91,33,271,spur,1,open air
+sky walk,245,33,271,spur,1,open air
+sky walk,91,33,272,spur,1,open air
+sky walk,245,33,272,spur,1,open air
+sky walk,91,33,273,spur,1,open air
+sky walk,245,33,273,spur,1,open air
+sky walk,91,33,274,spur,1,open air
+sky walk,245,33,274,spur,1,open air
+sky walk,90,33,275,spur,1,open air
+sky walk,91,33,275,spur,1,open air
+sky walk,245,33,275,spur,1,open air
+sky walk,90,33,276,spur,1,open air
+sky walk,245,33,276,spur,1,open air
+sky walk,90,33,277,spur,1,open air
+sky walk,245,33,277,spur,1,open air
+sky walk,90,33,278,spur,1,open air
+sky walk,245,33,278,spur,1,open air
+sky walk,90,33,279,spur,1,open air
+sky walk,245,33,279,spur,1,open air
+sky walk,90,33,280,spur,1,open air
+sky walk,245,33,280,spur,1,open air
+sky walk,90,33,281,spur,1,open air
+sky walk,245,33,281,spur,1,open air
+sky walk,90,33,282,spur,1,open air
+sky walk,245,33,282,spur,1,open air
+sky walk,90,33,283,spur,1,open air
+sky walk,245,33,283,spur,1,open air
+sky walk,90,33,284,spur,1,open air
+sky walk,245,33,284,spur,1,open air
+sky walk,90,33,285,spur,1,open air
+sky walk,245,33,285,spur,1,open air
+sky walk,90,33,286,spur,1,open air
+sky walk,245,33,286,spur,1,open air
+sky walk,90,33,287,spur,1,open air
+sky walk,245,33,287,spur,1,open air
+sky walk,90,33,288,spur,1,open air
+sky walk,245,33,288,spur,1,open air
+sky walk,90,33,289,spur,1,open air
+sky walk,245,33,289,spur,1,open air
+sky walk,90,33,290,spur,1,open air
+sky walk,245,33,290,spur,1,open air
+sky walk,90,33,291,spur,1,open air
+sky walk,91,33,291,spur,1,open air
+sky walk,245,33,291,spur,1,open air
+sky walk,91,33,292,spur,1,open air
+sky walk,92,33,292,spur,1,open air
+sky walk,93,33,292,spur,1,open air
+sky walk,94,33,292,spur,1,open air
+sky walk,94,33,293,spur,1,open air
+sky walk,95,33,293,spur,1,open air
+sky walk,96,33,293,spur,1,open air
+sky walk,97,33,293,spur,1,open air
+sky walk,98,33,293,spur,1,open air
+sky walk,98,33,294,spur,1,open air
+sky walk,99,33,294,spur,1,open air
+sky walk,100,33,294,spur,1,open air
+sky walk,307,33,294,spur,1,open air
+sky walk,311,33,294,spur,1,open air
+sky walk,100,33,295,spur,1,open air
+sky walk,307,33,295,spur,1,open air
+sky walk,311,33,295,spur,1,open air
+sky walk,100,33,296,spur,1,open air
+sky walk,101,33,296,spur,1,open air
+sky walk,102,33,296,spur,1,open air
+sky walk,302,33,296,spur,1,open air
+sky walk,303,33,296,spur,1,open air
+sky walk,304,33,296,spur,1,open air
+sky walk,305,33,296,spur,1,open air
+sky walk,306,33,296,spur,1,open air
+sky walk,307,33,296,spur,1,open air
+sky walk,311,33,296,spur,1,open air
+sky walk,102,33,297,spur,1,open air
+sky walk,103,33,297,spur,1,open air
+sky walk,311,33,297,spur,1,open air
+sky walk,103,33,298,spur,1,open air
+sky walk,311,33,298,spur,1,open air
+sky walk,103,33,299,spur,1,open air
+sky walk,104,33,299,spur,1,open air
+sky walk,311,33,299,spur,1,open air
+sky walk,104,33,300,spur,1,open air
+sky walk,311,33,300,spur,1,open air
+sky walk,104,33,301,spur,1,open air
+sky walk,104,33,302,spur,1,open air
+sky walk,104,33,303,spur,1,open air
+sky walk,104,33,304,spur,1,open air
+sky walk,104,33,305,spur,1,open air
+sky walk,104,33,306,spur,1,open air
+sky walk,241,33,306,main run,2,open air
+sky walk,242,33,306,main run,2,open air
+sky walk,243,33,306,main run,2,open air
+sky walk,244,33,306,main run,2,open air
+sky walk,104,33,307,spur,1,open air
+sky walk,241,33,307,main run,2,open air
+sky walk,104,33,308,spur,1,open air
+sky walk,241,33,308,main run,2,open air
+sky walk,104,33,309,spur,1,open air
+sky walk,241,33,309,main run,2,open air
+sky walk,104,33,310,spur,1,open air
+sky walk,105,33,310,spur,1,open air
+sky walk,241,33,310,main run,2,open air
+sky walk,105,33,311,spur,1,open air
+sky walk,241,33,311,main run,2,open air
+sky walk,105,33,312,spur,1,open air
+sky walk,241,33,312,main run,2,open air
+sky walk,241,33,313,main run,2,open air
+sky walk,241,33,314,main run,2,open air
+sky walk,241,33,315,main run,2,open air
+sky walk,241,33,316,main run,2,open air
+sky walk,241,33,317,main run,2,open air
+sky walk,134,33,320,main run,2,open air
+sky walk,135,33,320,main run,2,open air
+sky walk,136,33,320,main run,2,open air
+sky walk,137,33,320,main run,2,open air
+sky walk,138,33,320,main run,2,open air
+sky walk,139,33,320,main run,2,open air
+sky walk,140,33,320,main run,2,open air
+sky walk,141,33,320,main run,2,open air
+sky walk,142,33,320,main run,2,open air
+sky walk,143,33,320,main run,2,open air
+sky walk,144,33,320,main run,2,open air
+sky walk,145,33,320,main run,2,open air
+sky walk,146,33,320,main run,2,open air
+sky walk,147,33,320,main run,2,open air
+sky walk,148,33,320,main run,2,open air
+sky walk,149,33,320,main run,2,open air
+sky walk,150,33,320,main run,2,open air
+sky walk,198,33,320,main run,2,open air
+sky walk,199,33,320,main run,2,open air
+sky walk,200,33,320,main run,2,open air
+sky walk,201,33,320,main run,2,open air
+sky walk,202,33,320,main run,2,open air
+sky walk,203,33,320,main run,2,open air
+sky walk,204,33,320,main run,2,open air
+sky walk,205,33,320,main run,2,open air
+sky walk,206,33,320,main run,2,open air
+sky walk,207,33,320,main run,2,open air
+sky walk,208,33,320,main run,2,open air
+sky walk,209,33,320,main run,2,open air
+sky walk,210,33,320,main run,2,open air
+sky walk,211,33,320,main run,2,open air
+sky walk,212,33,320,main run,2,open air
+sky walk,213,33,320,main run,2,open air
+sky walk,214,33,320,main run,2,open air
+sky walk,215,33,320,main run,2,open air
+sky walk,216,33,320,main run,2,open air
+sky walk,217,33,320,main run,2,open air
+sky walk,218,33,320,main run,2,open air
+sky walk,219,33,320,main run,2,open air
+sky walk,220,33,320,main run,2,open air
+sky walk,221,33,320,main run,2,open air
+sky walk,222,33,320,main run,2,open air
+sky walk,223,33,320,main run,2,open air
+sky walk,224,33,320,main run,2,open air
+sky walk,225,33,320,main run,2,open air
+sky walk,226,33,320,main run,2,open air
+sky walk,227,33,320,main run,2,open air
+sky walk,228,33,320,main run,2,open air
+sky walk,229,33,320,main run,2,open air
+sky walk,230,33,320,main run,2,open air
+sky walk,231,33,320,main run,2,open air
+sky walk,232,33,320,main run,2,open air
+sky walk,233,33,320,main run,2,open air
+sky walk,234,33,320,main run,2,open air
+sky walk,235,33,320,main run,2,open air
+sky walk,236,33,320,main run,2,open air
+sky walk,237,33,320,main run,2,open air
+sky walk,238,33,320,main run,2,open air
+sky walk,239,33,320,main run,2,open air
+sky walk,133,33,321,main run,2,open air
+sky walk,134,33,321,main run,2,open air
+sky walk,242,33,340,main run,2,open air
+sky walk,242,33,341,main run,2,open air
+sky walk,242,33,342,main run,2,open air
+sky walk,242,33,343,main run,2,open air
+sky walk,242,33,344,main run,2,open air
+sky walk,242,33,345,main run,2,open air
+sky walk,242,33,346,main run,2,open air
+sky walk,242,33,347,main run,2,open air
+sky walk,177,33,361,spur,1,open air
+sky walk,178,33,361,spur,1,open air
+sky walk,179,33,361,spur,1,open air
+sky walk,177,33,362,spur,1,open air
+sky walk,176,33,363,spur,1,open air
+sky walk,177,33,363,spur,1,open air
+sky walk,176,33,364,spur,1,open air
+sky walk,176,33,365,spur,1,open air
+sky walk,176,33,366,spur,1,open air
+sky walk,176,33,367,spur,1,open air
+sky walk,176,33,368,spur,1,open air
+sky walk,176,33,369,spur,1,open air
+sky walk,232,33,369,spur,1,open air
+sky walk,176,33,370,spur,1,open air
+sky walk,232,33,370,spur,1,open air
+sky walk,232,33,371,spur,1,open air
+sky walk,232,33,372,spur,1,open air
+sky walk,232,33,373,spur,1,open air
+sky walk,232,33,374,spur,1,open air
+sky walk,232,33,375,spur,1,open air
+sky walk,233,33,375,spur,1,open air
+sky walk,233,33,376,spur,1,open air
+sky walk,234,33,376,spur,1,open air
+sky walk,234,33,377,spur,1,open air
+sky walk,235,33,377,spur,1,open air
+sky walk,235,33,378,spur,1,open air
+sky walk,236,33,378,spur,1,open air
+sky walk,236,33,379,spur,1,open air
+sky walk,236,33,380,spur,1,open air
+sky walk,237,33,380,spur,1,open air
+sky walk,237,33,381,spur,1,open air
+sky walk,237,33,382,spur,1,open air
+sky walk,237,33,383,spur,1,open air
+sky walk,237,33,384,spur,1,open air
+sky walk,237,33,385,spur,1,open air
+sky walk,237,33,386,spur,1,open air
+sky walk,237,33,387,spur,1,open air
+sky walk,237,33,388,spur,1,open air
+sky walk,237,33,389,spur,1,open air
+sky walk,236,33,390,spur,1,open air
+sky walk,237,33,390,spur,1,open air
+sky walk,236,33,391,spur,1,open air
+sky walk,235,33,392,spur,1,open air
+sky walk,236,33,392,spur,1,open air
+sky walk,234,33,393,spur,1,open air
+sky walk,235,33,393,spur,1,open air
+sky walk,233,33,394,spur,1,open air
+sky walk,234,33,394,spur,1,open air
+sky walk,232,33,395,spur,1,open air
+sky walk,233,33,395,spur,1,open air
+sky walk,232,33,396,spur,1,open air
+sky walk,232,33,397,spur,1,open air
+sky walk,232,33,398,spur,1,open air
+sky walk,232,33,399,spur,1,open air
+sky walk,232,33,400,spur,1,open air
+sky walk,232,33,401,spur,1,open air
+existing base,262,59,310,,,open air
+existing base,261,59,310,,,open air
+existing base,260,59,310,,,open air
+existing base,260,59,309,,,open air
+existing base,259,59,309,,,open air
+existing base,258,59,309,,,open air
+existing base,257,59,309,,,open air
+existing base,256,59,309,,,open air
+existing base,256,59,308,,,open air
+existing base,255,59,308,,,dig rock
+existing base,254,59,308,,,dig rock
+existing base,253,59,308,,,open air
+existing base,252,59,308,,,open air
+existing base,251,59,308,,,open air
+existing base,251,59,309,,,open air
+existing base,251,59,310,,,open air
+existing base,251,59,311,,,open air
+existing base,251,59,312,,,open air
+existing base,251,59,313,,,open air
+existing base,251,59,314,,,open air
+existing base,251,59,315,,,open air
+existing base,251,59,316,,,open air
+existing base,251,59,317,,,open air
+existing base,250,59,317,,,open air
+existing base,249,59,317,,,open air
+existing base,248,59,317,,,open air
+existing base,247,59,317,,,open air
+existing base,246,59,317,,,open air
+existing base,245,59,317,,,open air
+existing base,244,59,317,,,open air
+existing base,243,59,317,,,open air
+existing base,242,59,317,,,dig rock
+existing base,241,59,317,,,dig rock
+existing base,240,59,317,,,open air
+existing base,240,59,318,,,open air
+existing base,281,61,297,,,open air
+existing base,281,61,298,,,open air
+existing base,280,61,298,,,open air
+existing base,279,61,298,,,dig rock
+existing base,278,61,298,,,open air
+existing base,278,61,299,,,open air
+existing base,278,61,300,,,open air
+existing base,277,61,300,,,open air
+existing base,277,61,301,,,open air
+existing base,277,61,302,,,open air
+existing base,277,61,303,,,open air
+existing base,277,61,304,,,open air
+existing base,277,61,305,,,open air
+existing base,277,61,306,,,open air
+existing base,277,61,307,,,open air
+existing base,277,61,308,,,open air
+existing base,276,61,308,,,open air
+existing base,275,61,308,,,open air
+existing base,274,61,308,,,open air
+existing base,273,61,308,,,open air
+existing base,272,61,308,,,open air
+existing base,271,61,308,,,open air
+existing base,270,61,308,,,open air
+existing base,269,61,308,,,open air
+existing base,268,61,308,,,open air
+existing base,268,60,308,,,open air
+existing base,267,60,308,,,open air
+existing base,266,60,308,,,open air
+existing base,265,60,308,,,open air
+existing base,264,60,308,,,open air
+existing base,263,60,308,,,open air
+existing base,262,60,308,,,open air
+existing base,261,60,308,,,open air
+existing base,260,60,308,,,open air
+existing base,259,60,308,,,open air
+existing base,258,60,308,,,open air
+existing base,257,60,308,,,open air
+existing base,256,60,308,,,open air
+existing base,287,60,297,,,dig rock
+existing base,286,60,297,,,dig rock
+existing base,285,60,297,,,dig rock
+existing base,284,60,297,,,open air
+existing base,284,60,298,,,open air
+existing base,284,60,299,,,open air
+existing base,284,60,300,,,open air
+existing base,284,60,301,,,open air
+existing base,284,60,302,,,open air
+existing base,284,60,303,,,open air
+existing base,284,60,304,,,open air
+existing base,284,60,305,,,open air
+existing base,284,60,306,,,open air
+existing base,284,60,307,,,open air
+existing base,284,60,308,,,open air
+existing base,284,60,309,,,open air
+existing base,284,60,310,,,open air
+existing base,284,60,311,,,open air
+existing base,284,60,312,,,open air
+existing base,284,60,313,,,open air
+existing base,284,60,314,,,open air
+existing base,284,60,315,,,open air
+existing base,284,60,316,,,open air
+existing base,284,60,317,,,open air
+existing base,283,60,317,,,open air
+existing base,282,60,317,,,open air
+existing base,281,60,317,,,open air
+existing base,280,60,317,,,open air
+existing base,279,60,317,,,open air
+existing base,278,60,317,,,open air
+existing base,277,60,317,,,open air
+existing base,276,60,317,,,open air
+existing base,275,60,317,,,open air
+existing base,274,60,317,,,open air
+existing base,273,60,317,,,open air
+existing base,272,60,317,,,open air
+existing base,271,60,317,,,open air
+existing base,270,60,317,,,open air
+existing base,269,60,317,,,open air
+existing base,268,60,317,,,open air
+existing base,267,60,317,,,open air
+existing base,266,60,317,,,open air
+existing base,265,60,317,,,open air
+existing base,264,60,317,,,open air
+existing base,263,60,317,,,open air
+existing base,262,60,317,,,open air
+existing base,261,60,317,,,open air
+existing base,260,60,317,,,open air
+existing base,259,60,317,,,open air
+existing base,258,60,317,,,open air
+existing base,257,60,317,,,open air
+existing base,256,60,317,,,open air
+existing base,255,60,317,,,dig rock
+existing base,254,60,317,,,dig rock
+existing base,253,60,317,,,dig rock
+existing base,252,60,317,,,dig rock
+existing base,251,60,317,,,open air
+existing base,250,60,317,,,open air
+existing base,249,60,317,,,open air
+existing base,248,60,317,,,open air
+existing base,247,60,317,,,open air
+existing base,289,60,303,,,dig rock
+existing base,288,60,303,,,dig rock
+existing base,287,60,303,,,open air
+existing base,286,60,303,,,open air
+existing base,285,60,303,,,open air
+existing base,285,60,304,,,open air
+existing base,274,60,316,,,open air
+existing base,268,59,281,,,open air
+existing base,268,59,282,,,dig rock
+existing base,268,59,283,,,dig rock
+existing base,268,59,284,,,dig rock
+existing base,268,59,285,,,dig rock
+existing base,268,59,286,,,dig rock
+existing base,268,59,287,,,dig rock
+existing base,268,59,288,,,dig rock
+existing base,268,59,289,,,dig rock
+existing base,268,59,290,,,dig rock
+existing base,268,59,291,,,dig rock
+existing base,268,59,292,,,dig rock
+existing base,268,59,293,,,dig rock
+existing base,268,59,294,,,open air
+existing base,268,59,295,,,open air
+existing base,268,59,296,,,open air
+existing base,268,59,297,,,open air
+existing base,268,59,298,,,open air
+existing base,268,59,299,,,open air
+existing base,268,59,300,,,open air
+existing base,268,59,301,,,open air
+existing base,268,59,302,,,open air
+existing base,268,59,303,,,open air
+existing base,268,59,304,,,open air
+existing base,268,59,305,,,open air
+existing base,268,59,306,,,open air
+existing base,268,59,307,,,open air
+existing base,268,59,308,,,open air
+existing base,267,59,308,,,open air
+existing base,266,59,308,,,open air
+existing base,265,59,308,,,open air
+existing base,264,59,308,,,open air
+existing base,263,59,308,,,open air
+existing base,262,59,308,,,open air
+existing base,261,59,308,,,open air
+existing base,260,59,308,,,open air
+existing base,259,59,308,,,open air
+existing base,258,59,308,,,open air
+existing base,257,59,308,,,open air
+existing base,279,59,295,,,dig rock
+existing base,278,59,295,,,open air
+existing base,278,59,296,,,open air
+existing base,278,59,297,,,open air
+existing base,278,59,298,,,open air
+existing base,278,59,299,,,open air
+existing base,278,59,300,,,open air
+existing base,278,59,301,,,open air
+existing base,278,59,302,,,open air
+existing base,278,59,303,,,open air
+existing base,278,59,304,,,open air
+existing base,278,59,305,,,open air
+existing base,278,59,306,,,open air
+existing base,278,59,307,,,open air
+existing base,277,59,307,,,open air
+existing base,276,59,307,,,open air
+existing base,275,59,307,,,open air
+existing base,274,59,307,,,open air
+existing base,274,59,308,,,open air
+existing base,273,59,308,,,open air
+existing base,272,59,308,,,open air
+existing base,271,59,308,,,open air
+existing base,270,59,308,,,open air
+existing base,269,59,308,,,open air
+existing base,266,59,273,,,open air
+existing base,266,59,274,,,open air
+existing base,267,59,274,,,open air
+existing base,267,59,275,,,dig rock
+existing base,267,59,276,,,open air
+existing base,267,59,277,,,open air
+existing base,267,59,278,,,open air
+existing base,267,59,279,,,open air
+existing base,267,59,280,,,open air
+existing base,267,59,281,,,open air
+existing base,267,59,282,,,dig rock
+existing base,267,59,283,,,dig rock
+existing base,267,59,284,,,dig rock
+existing base,267,59,285,,,dig rock
+existing base,267,59,286,,,dig rock
+existing base,267,59,287,,,dig rock
+existing base,267,59,288,,,dig rock
+existing base,267,59,289,,,dig rock
+existing base,267,59,290,,,dig rock
+existing base,267,59,291,,,dig rock
+existing base,267,59,292,,,dig rock
+existing base,267,59,293,,,dig rock
+existing base,267,59,294,,,open air
+existing base,267,59,295,,,open air
+existing base,267,59,296,,,open air
+existing base,267,59,297,,,open air
+existing base,267,59,298,,,open air
+existing base,267,59,299,,,open air
+existing base,267,59,300,,,open air
+existing base,267,59,301,,,open air
+existing base,267,59,302,,,open air
+existing base,267,59,303,,,open air
+existing base,267,59,304,,,open air
+existing base,267,59,305,,,open air
+existing base,267,59,306,,,open air
+existing base,266,59,306,,,open air
+existing base,266,59,307,,,open air
+existing base,218,60,287,,,open air
+existing base,218,60,288,,,open air
+existing base,218,60,289,,,open air
+existing base,218,60,290,,,dig rock
+existing base,218,60,291,,,dig rock
+existing base,218,60,292,,,open air
+existing base,219,60,292,,,open air
+existing base,220,60,292,,,open air
+existing base,221,60,292,,,open air
+existing base,222,60,292,,,open air
+existing base,223,60,292,,,open air
+existing base,224,60,292,,,open air
+existing base,225,60,292,,,open air
+existing base,226,60,292,,,open air
+existing base,226,60,291,,,open air
+existing base,227,60,291,,,open air
+existing base,228,60,291,,,open air
+existing base,228,60,292,,,open air
+existing base,228,60,293,,,open air
+existing base,228,60,294,,,open air
+existing base,228,60,295,,,open air
+existing base,228,60,296,,,open air
+existing base,228,60,297,,,open air
+existing base,228,60,298,,,open air
+existing base,228,60,299,,,open air
+existing base,228,60,300,,,open air
+existing base,228,60,301,,,open air
+existing base,228,60,302,,,open air
+existing base,228,60,303,,,open air
+existing base,228,60,304,,,open air
+existing base,228,60,305,,,open air
+existing base,228,60,306,,,open air
+existing base,229,60,306,,,open air
+existing base,230,60,306,,,open air
+existing base,231,60,306,,,open air
+existing base,232,60,306,,,open air
+existing base,233,60,306,,,open air
+existing base,233,59,306,,,open air
+existing base,234,59,306,,,open air
+existing base,235,59,306,,,open air
+existing base,236,59,306,,,open air
+existing base,237,59,306,,,dig rock
+existing base,238,59,306,,,open air
+existing base,239,59,306,,,open air
+existing base,239,59,307,,,open air
+existing base,239,59,308,,,open air
+existing base,240,59,308,,,open air
+existing base,240,59,309,,,open air
+existing base,240,59,310,,,open air
+existing base,240,59,311,,,open air
+existing base,240,59,312,,,open air
+existing base,240,59,313,,,open air
+existing base,240,59,314,,,open air
+existing base,240,59,315,,,open air
+existing base,240,59,316,,,open air
+existing base,235,59,319,,,open air
+existing base,236,59,319,,,open air
+existing base,237,59,319,,,dig rock
+existing base,238,59,319,,,dig rock
+existing base,239,59,319,,,dig rock
+existing base,237,59,324,,,dig rock
+existing base,238,59,324,,,dig rock
+existing base,239,59,324,,,dig rock
+existing base,240,59,324,,,open air
+existing base,240,59,323,,,open air
+existing base,240,59,322,,,open air
+existing base,240,59,321,,,open air
+existing base,240,59,320,,,open air
+existing base,233,59,312,,,open air
+existing base,233,59,313,,,open air
+existing base,233,59,314,,,open air
+existing base,233,59,315,,,open air
+existing base,233,59,316,,,open air
+existing base,233,59,317,,,open air
+existing base,233,59,318,,,open air
+existing base,233,59,319,,,open air
+existing base,234,59,319,,,open air
+existing base,216,60,336,,,open air
+existing base,217,60,336,,,open air
+existing base,218,60,336,,,open air
+existing base,219,60,336,,,open air
+existing base,220,60,336,,,open air
+existing base,221,60,336,,,open air
+existing base,222,60,336,,,open air
+existing base,223,60,336,,,open air
+existing base,224,60,336,,,open air
+existing base,225,60,336,,,open air
+existing base,226,60,336,,,open air
+existing base,227,60,336,,,open air
+existing base,228,60,336,,,open air
+existing base,229,60,336,,,open air
+existing base,230,60,336,,,open air
+existing base,231,60,336,,,open air
+existing base,232,60,336,,,open air
+existing base,233,60,336,,,open air
+existing base,234,60,336,,,open air
+existing base,235,60,336,,,open air
+existing base,236,60,336,,,open air
+existing base,237,60,336,,,open air
+existing base,238,60,336,,,open air
+existing base,239,60,336,,,open air
+existing base,240,60,336,,,open air
+existing base,240,60,335,,,open air
+existing base,240,60,334,,,open air
+existing base,240,60,333,,,open air
+existing base,240,60,332,,,open air
+existing base,240,60,331,,,open air
+existing base,240,60,330,,,open air
+existing base,240,60,329,,,open air
+existing base,240,60,328,,,open air
+existing base,240,60,327,,,open air
+existing base,240,60,326,,,open air
+existing base,240,60,325,,,open air
+existing base,240,60,324,,,open air
+existing base,240,60,323,,,open air
+existing base,240,60,322,,,open air
+existing base,240,60,321,,,open air
+existing base,240,60,320,,,open air
+existing base,240,60,319,,,open air
+existing base,252,59,331,,,dig rock
+existing base,252,59,330,,,dig rock
+existing base,252,59,329,,,open air
+existing base,251,59,329,,,open air
+existing base,250,59,329,,,open air
+existing base,249,59,329,,,open air
+existing base,248,59,329,,,open air
+existing base,247,59,329,,,open air
+existing base,247,59,328,,,open air
+existing base,247,59,327,,,open air
+existing base,246,59,327,,,open air
+existing base,245,59,327,,,open air
+existing base,244,59,327,,,open air
+existing base,243,59,327,,,open air
+existing base,242,59,327,,,dig rock
+existing base,241,59,327,,,dig rock
+existing base,240,59,327,,,open air
+existing base,240,59,326,,,open air
+existing base,240,59,325,,,open air
+existing base,252,59,341,,,dig rock
+existing base,252,59,340,,,open air
+existing base,252,59,339,,,open air
+existing base,252,59,338,,,open air
+existing base,252,59,337,,,open air
+existing base,252,59,336,,,open air
+existing base,251,59,336,,,open air
+existing base,250,59,336,,,open air
+existing base,249,59,336,,,open air
+existing base,248,59,336,,,open air
+existing base,247,59,336,,,open air
+existing base,246,59,336,,,open air
+existing base,245,59,336,,,open air
+existing base,244,59,336,,,open air
+existing base,243,59,336,,,open air
+existing base,242,59,336,,,open air
+existing base,241,59,336,,,open air
+existing base,240,59,336,,,open air
+existing base,240,59,335,,,open air
+existing base,240,59,334,,,open air
+existing base,240,59,333,,,open air
+existing base,240,59,332,,,open air
+existing base,240,59,331,,,open air
+existing base,240,59,330,,,open air
+existing base,240,59,329,,,open air
+existing base,240,59,328,,,open air
+existing base,247,59,313,,,open air
+existing base,247,59,314,,,open air
+existing base,247,59,315,,,open air
+existing base,247,59,316,,,open air
+existing base,207,60,298,,,open air
+existing base,207,60,299,,,open air
+existing base,207,60,300,,,open air
+existing base,208,60,300,,,open air
+existing base,209,60,300,,,open air
+existing base,210,60,300,,,open air
+existing base,211,60,300,,,open air
+existing base,212,60,300,,,open air
+existing base,213,60,300,,,open air
+existing base,214,60,300,,,open air
+existing base,215,60,300,,,open air
+existing base,216,60,300,,,open air
+existing base,217,60,300,,,open air
+existing base,218,60,300,,,open air
+existing base,219,60,300,,,open air
+existing base,219,60,301,,,open air
+existing base,219,60,302,,,open air
+existing base,219,60,303,,,open air
+existing base,219,60,304,,,open air
+existing base,220,60,304,,,open air
+existing base,221,60,304,,,open air
+existing base,221,60,305,,,open air
+existing base,221,60,306,,,open air
+existing base,222,60,306,,,dig rock
+existing base,223,60,306,,,dig rock
+existing base,224,60,306,,,open air
+existing base,225,60,306,,,dig rock
+existing base,226,60,306,,,dig rock
+existing base,227,60,306,,,open air
+existing base,234,59,316,,,open air
+existing base,234,59,317,,,open air
+existing base,234,59,318,,,open air
+shaft step,240,33,319,out lane,,open air
+shaft step,240,33,320,out lane,,open air
+shaft step,240,33,321,out lane,,open air
+shaft step,240,33,322,out lane,,open air
+shaft step,240,33,323,out lane,,open air
+shaft step,240,33,324,out lane,,open air
+shaft step,240,33,325,out lane,,open air
+shaft step,240,33,326,out lane,,open air
+shaft step,240,33,327,out lane,,open air
+shaft step,240,33,328,out lane,,open air
+shaft step,240,33,329,out lane,,open air
+shaft step,240,33,330,out lane,,open air
+shaft step,240,33,331,out lane,,open air
+shaft step,240,33,332,out lane,,open air
+shaft step,240,33,333,out lane,,open air
+shaft step,240,33,334,out lane,,open air
+shaft step,240,33,335,out lane,,open air
+shaft step,240,33,336,out lane,,open air
+shaft step,240,33,337,out lane,,open air
+shaft step,240,33,338,out lane,,open air
+shaft step,240,33,339,out lane,,open air
+shaft step,241,33,339,out lane,,open air
+shaft step,242,33,339,out lane,,open air
+shaft step,243,33,339,out lane,,open air
+shaft step,244,33,339,out lane,,open air
+shaft step,245,33,339,out lane,,open air
+shaft step,246,33,339,out lane,,open air
+shaft step,247,33,339,out lane,,open air
+shaft step,240,33,318,return lane,,open air
+shaft step,241,33,318,return lane,,open air
+shaft step,241,33,319,return lane,,open air
+shaft step,241,33,320,return lane,,open air
+shaft step,241,33,321,return lane,,open air
+shaft step,241,33,322,return lane,,open air
+shaft step,241,33,323,return lane,,open air
+shaft step,241,33,324,return lane,,open air
+shaft step,241,33,325,return lane,,open air
+shaft step,241,33,326,return lane,,open air
+shaft step,241,33,327,return lane,,open air
+shaft step,241,33,328,return lane,,open air
+shaft step,241,33,329,return lane,,open air
+shaft step,241,33,330,return lane,,open air
+shaft step,241,33,331,return lane,,open air
+shaft step,241,33,332,return lane,,open air
+shaft step,241,33,333,return lane,,open air
+shaft step,241,33,334,return lane,,open air
+shaft step,241,33,335,return lane,,open air
+shaft step,241,33,336,return lane,,open air
+shaft step,241,33,337,return lane,,open air
+shaft step,241,33,338,return lane,,open air
+shaft step,242,33,338,return lane,,open air
+shaft step,243,33,338,return lane,,open air
+shaft step,244,33,338,return lane,,open air
+shaft step,245,33,338,return lane,,open air
+shaft step,246,33,338,return lane,,open air
+shaft step,247,33,338,return lane,,open air
+shaft,240,58,319,down,,dig rock
+shaft,240,57,319,down,,open air
+shaft,240,56,319,down,,open air
+shaft,240,55,319,down,,open air
+shaft,240,54,319,down,,open air
+shaft,240,53,319,down,,open air
+shaft,240,52,319,down,,open air
+shaft,240,51,319,down,,open air
+shaft,240,50,319,down,,open air
+shaft,240,49,319,down,,open air
+shaft,240,48,319,down,,open air
+shaft,240,47,319,down,,open air
+shaft,240,46,319,down,,open air
+shaft,240,45,319,down,,open air
+shaft,240,44,319,down,,open air
+shaft,240,43,319,down,,open air
+shaft,240,42,319,down,,open air
+shaft,240,41,319,down,,open air
+shaft,240,40,319,down,,open air
+shaft,240,39,319,down,,open air
+shaft,240,38,319,down,,open air
+shaft,240,37,319,down,,open air
+shaft,240,36,319,down,,open air
+shaft,240,35,319,down,,dig rock
+shaft,240,34,319,down,,open air
+shaft,240,58,318,up,,dig rock
+shaft,240,57,318,up,,open air
+shaft,240,56,318,up,,open air
+shaft,240,55,318,up,,open air
+shaft,240,54,318,up,,open air
+shaft,240,53,318,up,,open air
+shaft,240,52,318,up,,open air
+shaft,240,51,318,up,,open air
+shaft,240,50,318,up,,open air
+shaft,240,49,318,up,,open air
+shaft,240,48,318,up,,open air
+shaft,240,47,318,up,,open air
+shaft,240,46,318,up,,open air
+shaft,240,45,318,up,,open air
+shaft,240,44,318,up,,open air
+shaft,240,43,318,up,,open air
+shaft,240,42,318,up,,open air
+shaft,240,41,318,up,,open air
+shaft,240,40,318,up,,open air
+shaft,240,39,318,up,,open air
+shaft,240,38,318,up,,open air
+shaft,240,37,318,up,,open air
+shaft,240,36,318,up,,open air
+shaft,240,35,318,up,,open air
+shaft,240,34,318,up,,open air
+shaft,247,32,339,down,,open air
+shaft,247,31,339,down,,open air
+shaft,247,30,339,down,,open air
+shaft,247,29,339,down,,open air
+shaft,247,28,339,down,,open air
+shaft,247,27,339,down,,open air
+shaft,247,26,339,down,,dig rock
+shaft,247,25,339,down,,open air
+shaft,247,24,339,down,,open air
+shaft,247,23,339,down,,open air
+shaft,247,22,339,down,,open air
+shaft,247,21,339,down,,open air
+shaft,247,20,339,down,,open air
+shaft,247,19,339,down,,open air
+shaft,247,18,339,down,,open air
+shaft,247,17,339,down,,dig rock
+shaft,247,16,339,down,,dig rock
+shaft,247,15,339,down,,dig rock
+shaft,247,32,338,up,,open air
+shaft,247,31,338,up,,open air
+shaft,247,30,338,up,,open air
+shaft,247,29,338,up,,open air
+shaft,247,28,338,up,,open air
+shaft,247,27,338,up,,open air
+shaft,247,26,338,up,,dig rock
+shaft,247,25,338,up,,open air
+shaft,247,24,338,up,,open air
+shaft,247,23,338,up,,open air
+shaft,247,22,338,up,,open air
+shaft,247,21,338,up,,open air
+shaft,247,20,338,up,,open air
+shaft,247,19,338,up,,open air
+shaft,247,18,338,up,,open air
+shaft,247,17,338,up,,dig rock
+shaft,247,16,338,up,,dig rock
+shaft,247,15,338,up,,dig rock

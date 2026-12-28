@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ore line ring plan</title>
+<meta name="claude:search" content="A working model and build plan for an ore processing line in a modded Minecraft base. A map from above at real coordinates shows 16 washers, fermentation stations and sieves, one ring of ender conduit shared by every ore and four spare stations, A to D. Pick a stage (now, blockages fixed, filters open, one ring, spare stations, the ring without the patch), change the ore order and watch where meat flows or jams. Looks like a metro map. Also covers sand supply, bottlenecks and a side view of one spare station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#edf0f4);--mute:light-dark(#555e6b,#a3adba);--rule:light-dark(#d8dde3,#2b323c);--tile:light-dark(#ffffff,#171c24);--floor:light-dark(#eef0f3,#161b22);--red:light-dark(#e6261f,#ff5a4f);--green:light-dark(#008a4e,#2fc27f);--blue:light-dark(#0a5cff,#6b9bff);--pipe:light-dark(#c3c9d1,#39424e);--band:light-dark(#d3d8df,#2c343f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,::before,::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.6vw,52px) max(4vw,16px)}.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;font-weight:800;margin:0 0 10px;max-width:24ch;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,32px);line-height:1.12;font-weight:800;margin:0 0 10px;max-width:30ch}
+h3{font-size:18px;line-height:1.25;font-weight:800;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:17px;max-width:66ch}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:20px 32px;margin-top:18px;align-items:start}
+svg{display:block;width:100%;height:auto}svg text{font-family:Figtree,system-ui,sans-serif}
+/* the layouts are stops on a metro line */
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stops li{position:relative}
+.stops li::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:6px;background:var(--ink)}
+.stops li:first-child::before{top:24px}.stops li.end::before{bottom:calc(100% - 24px)}
+.stops li.off::before{background:repeating-linear-gradient(var(--red) 0 7px,transparent 7px 13px)}
+.stops label{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:9px 8px 9px 0;min-height:48px;cursor:pointer;border-radius:10px}
+.stops input{position:absolute;opacity:0;width:32px;height:32px}
+.dot{width:26px;height:26px;margin:1px 0 0 3px;border-radius:50%;border:6px solid var(--ink);background:var(--bg);z-index:1}
+.off .dot{border-color:var(--red)}
+.stops input:checked~.dot{background:var(--ink);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--blue)}
+.off input:checked~.dot{background:var(--red)}
+.stops input:focus-visible~.dot{outline:3px solid var(--blue);outline-offset:8px}
+.stops b{display:block;font-size:17px;line-height:1.25;font-weight:800}.stops span.r{display:block;color:var(--mute);font-size:15px;line-height:1.4}
+.stops .go{color:var(--green);font-weight:600}.stops .bad{color:var(--red);font-weight:600}
+.read{display:flex;flex-wrap:wrap;gap:6px 28px;margin:10px 0 0}
+.read div{flex:1 1 120px}.read strong{display:block;font-size:28px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.read span{font-size:14px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button{font:600 16px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select{font:16px Figtree,system-ui,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--rule);background:var(--tile);color:var(--ink);padding:0 10px}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-top:14px}
+.order label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.order i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.order input{width:100%;min-height:44px;font:16px Figtree,system-ui,sans-serif;border:2px solid var(--rule);border-radius:10px;background:var(--tile);color:var(--ink);padding:0 10px}
+.say{min-height:3.1em;margin:10px 0 0}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;margin-top:18px}
+.key{background:var(--floor)}
+.rows{display:grid;gap:12px;margin-top:16px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 16px;align-items:center}
+.track{height:26px;background:var(--rule);border-radius:13px;position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:13px}
+.row b{font-weight:800}.row small{font-size:14px;color:var(--mute);display:block;line-height:1.35}
+.val{position:absolute;padding:0 12px;top:0;line-height:26px;font-size:14px;font-weight:600}
+.val.on{color:var(--bg)}
+ol.do{margin:14px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:20px}
+ol.do>li{align-items:start;counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+ol.do>li::before{content:counter(n);width:40px;height:40px;border-radius:50%;border:6px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:16px}
+ol.do p{margin:0 0 6px}#ringdo p{margin-top:7px}ol.do ul{margin:6px 0 0;padding-left:18px}ol.do li li{margin:3px 0;max-width:66ch}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:600;color:var(--mute);font-size:14px}
+.chip{display:inline-block;width:16px;height:16px;border-radius:4px;border:2px solid var(--ink);vertical-align:-3px;margin-right:8px}
+.src{font-size:14px;color:var(--mute);max-width:80ch}
+figure{margin:0}
+.lane{stroke-width:3.6;stroke-dasharray:11 3;animation:flow .9s linear infinite}@keyframes flow{to{stroke-dashoffset:-14}}
+.still .lane{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.lane{animation:none}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:8px 0 0;font-size:14px;color:var(--mute)}.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:18px;height:18px;border:2.5px solid var(--ink);background:var(--tile)}.k-w{border-radius:5px}.legend i.k-f{border-radius:50%;border-width:4px}.legend i.k-s{border-radius:3px;background:linear-gradient(var(--tile) 55%,var(--mute) 55%)}.legend i.k-c{border:0;border-radius:50%;background:conic-gradient(#c8352e 0 25%,#41cd34 0 50%,#1f8fa8 0 75%,#c354cd 0);-webkit-mask:radial-gradient(circle,transparent 5px,#000 5.5px);mask:radial-gradient(circle,transparent 5px,#000 5.5px)}.legend i.k-n{border-color:var(--blue);border-width:3px;border-radius:5px}
+.bad{color:var(--red);font-weight:600}
+.duo.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+#side{max-width:520px}
+ul.plain{margin:12px 0 18px;padding-left:20px}ul.plain li{margin:5px 0;max-width:62ch}
+.kit{table-layout:fixed}.kit th:first-child{width:28%}.kit th[scope=row]{color:var(--ink);font-size:15px}figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:70ch}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.map{order:-1}}
+@media(max-width:600px){#map text{font-size:21px}#map text.in{font-size:20px}.row{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding-right:6px}.chip{margin-right:5px}.kit th[scope=row]{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="band"><div class="in">
+<h1>Your second layer isn't the first bottleneck</h1>
+<p class="lead">You have sand for about 3,900 ores, five sieves can't get rid of their dust, and the ore filters leave most columns idle. Fix those and all 16 columns run. Then build your ring: with the patch on your server, every ore can share it without jamming, and four spare stations fit on it.</p>
+<div class="tool">
+<div>
+<ul class="stops" id="stops"></ul>
+</div>
+<div class="map">
+<svg id="map" viewBox="0 38 740 602" role="img" aria-label="The ore line from above at its real coordinates. Washers in the middle, fermentation stations around them and sieves on the outside, with ore meat moving between them."></svg>
+<p class="legend"><span><i class="k-w"></i>Washer</span><span><i class="k-f"></i>Fermentation Station</span><span><i class="k-s"></i>Sieve</span><span id="kC"><i class="k-c"></i>Lines in the ring: ores on their way</span><span id="kN"><i class="k-n"></i>New at this stop</span></p>
+<div class="read" aria-live="off"><div><strong id="rDust">0</strong><span id="rOf">dust made</span></div><div><strong id="rTime">0:00</strong><span>game time</span></div><div><strong id="rWork">0</strong><span id="rN">of 16 stations working</span></div><div><strong id="rStuck">0</strong><span>sieves stopped</span></div></div>
+<p class="say" id="say"></p>
+<div class="bar"><button class="main" id="play" type="button">Pause</button><button id="again" type="button">Start again</button><label for="speed">Speed <select id="speed"><option value="1">real time</option><option value="10">10 times</option><option value="30" selected>30 times</option><option value="90">90 times</option></select></label></div>
+</div>
+</div>
+<div class="order" id="order"></div>
+<p class="src" style="margin-top:8px"><span id="need"></span> Change the order and every result above is worked out again. Tin counts both kinds.</p>
+</div></div>
+
+<div class="band key"><div class="in">
+<h2>Sand runs out long before the stations do</h2>
+<div class="duo">
+<div><h3>What each part can keep up with</h3><p class="src">Ores an hour, with the four add-ons each machine has now.</p><div class="rows" id="layers"></div></div>
+<div><h3>What each ore can use today</h3><p class="src">Ores an hour, out of 15,360 with every washer open to every ore.</p><div class="rows" id="ores"></div></div>
+</div>
+<p class="src" style="margin-top:20px">Meat isn't short. The feed tank holds enough for 6,358 ores, and the tank in the crystal chest at 234, 63, 326 for 168,500 more. Place it again before a long run.</p>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>Fix it in this order</h2>
+<ol class="do" id="todo"></ol>
+</div></div>
+
+<div class="band key"><div class="in">
+<h2>Build one ring for every ore</h2>
+<p>Your server now has a patch that makes Ender Fluid Conduit hand over ore meat in whole steps only. I tried it on the test copy with 4 washers and 6 stations: 96 ores of 8 kinds, 37 random stoppages, and all 288 dust came out. No channels and no filters are needed.</p>
+<p>The ring takes 82 conduits, and the spare stations 32 more. You have 192 in the chest at 221, 63, 296.</p>
+<div class="duo wide">
+<ol class="do" id="ringdo"></ol>
+<div><h3>Where the ring goes</h3><table id="ringat"></table></div>
+</div></div></div>
+
+<div class="band"><div class="in">
+<h2>Add overflow as a station and a sieve</h2>
+<p>You don't need more washers. Your 16 can wash 21,700 ores an hour, and with one ring any of them can feed any station. Four spare pairs take a long mixed run from about 14,900 to 18,300 ores an hour.</p>
+<div class="duo wide">
+<figure><svg id="side" viewBox="0 22 470 622" role="img" aria-label="Spare station A from the side. The ring at y69 reaches over to a station at 205, 67, 300. A pipe at x204 leads down to a sieve at 206, 64, 300, and one duct under it joins the dust line."></svg>
+<figcaption>Spare station A from the side, looking north. Blue is new, grey is there already, and the dotted red line is power.</figcaption></figure>
+<div>
+<h3>Where everything goes</h3>
+<table class="kit"><tbody id="kit"></tbody></table>
+<p class="src" style="margin-top:8px">Coordinates are x, z. Every spot is free in your save.</p>
+<ul class="plain">
+<li>Use Ender Fluid Conduit for the link and for the pipe to the sieve. They don't touch each other, so they stay two separate networks.</li>
+<li>On top of the station: Insert. At its outer side: Extract, Always active. At the sieve: Insert.</li>
+<li>Power the station with Redstone Energy Fluxduct, the kind your feed line uses.</li>
+<li>The sieve gets sand and power from the sand ring.</li>
+</ul>
+<h3>What you still have to craft</h3>
+<p>4 stations and 3 sieves. One sieve is in your ME, and all 32 add-ons are in the chest at 220, 64, 329. Only gears are short: make 3 iron gears (15 iron) and 6 gold gears (24 gold and 6 iron).</p>
+<h3>Room for more</h3>
+<p>Two more pairs would bring it to about 19,800 ores an hour. After that the washers are the limit. Your feed duct carries 9,000 RF/t, and 20 stations with their sieves and 16 washers stay under 6,300.</p>
+</div>
+</div></div></div>
+
+<div class="band key"><div class="in">
+<h2>A part bucket can't freeze a station, but it can freeze a sieve</h2>
+<div class="duo">
+<figure><svg id="close" viewBox="0 0 560 300" role="img" aria-label="A sieve holding 60 of the 100 millibuckets of iron it needs. Copper fills the pipe behind it, and the missing iron waits behind the copper."></svg>
+<figcaption>How a shared ring jams without the patch. It stays like this until you break the sieve and place it again.</figcaption></figure>
+<div>
+<h3>Second layer: happens by itself</h3><p>A Fermentation Station works on any amount from 1 mB up, 20 mB at a time. It never waits for a full bucket.</p>
+<h3>Third layer: needs exactly 100 mB per dust</h3><p>Every ore's meat is its own fluid. A sieve left with 60 mB of iron refuses copper, and the copper blocks the iron that would finish it.</p>
+<h3>What the patch does</h3><p>One ore is 150 mB of raw meat, and a station doubles it to 300. So the ring hands a station 50, 100, 150 or 200 mB, never 60. If a whole step doesn't fit, the meat waits in the washer. The conduit itself stores nothing.</p>
+</div></div></div></div>
+
+<div class="band"><div class="in"><p class="src">Positions come from the world save of Dec 27, 00:47, and filters, tanks and stock from Dec 26, 17:11. Rates and pipe behaviour come from the code of Industrial Foregoing 1.12.13, Ender IO 5.3.72 and Thermal Dynamics 2.5.6.1, and your server's config. Sand makers' rates are worked out from their code, not measured. The model runs those rules tick by tick with sand, meat and power always there. The ring was tried on the test copy with 4 washers and 6 stations, not at full size, so add the spare stations one at a time and watch the first one.</p></div></div>
+<script>
+{
+// Ore line model, one step = one game tick (20 a second).
+// Every number comes from the mod code with the four add-ons that are in each machine.
+const K={wash:53,ferm:10,sieve:20,raw:150,fermStep:20,dose:100,wOut:8000,fIn:1000,fOut:1000,sIn:8000,pull:200,oldPull:100,duct:60,slot:64};
+// washer x,z  station x,z  sieve x,z  ores its filter lets in now  priority now  dust can't leave now
+const LINES=[
+ [208,301,207,301,206,301,['lapis','uranium','emerald','platinum','iridium'],0,0],
+ [209,301,207,299,206,298,['silver','lead','sulfur','iridium'],0,1],
+ [210,301,209,299,209,298,['silver','lead','sulfur'],0,1],
+ [212,301,212,299,212,298,['redstone','uranium','emerald','platinum','iridium'],0,1],
+ [214,301,215,299,215,298,['iron','tin','aluminum','copper'],3,1],
+ [215,301,217,299,218,298,['iron','tin','aluminum','copper'],2,1],
+ [216,301,217,301,218,301,['iron','tin','aluminum','copper'],1,0],
+ [208,304,207,304,206,304,[],0,0],
+ [216,304,217,304,218,304,['certus'],0,0],
+ [208,307,207,307,206,307,['gold','coal','diamond','lead','nickel'],0,0],
+ [209,307,207,309,206,310,['gold','coal','diamond','nickel','platinum'],0,0],
+ [210,307,209,309,209,310,['gold','coal','diamond','emerald','iridium'],0,0],
+ [212,307,212,309,212,310,['redstone'],0,0],
+ [214,307,215,309,215,310,['iron','tin','aluminum','copper'],3,0],
+ [215,307,217,309,218,310,['iron','tin','aluminum','copper'],2,0],
+ [216,307,217,307,218,307,['iron','tin','aluminum','copper'],1,0],
+ // the four spare stations with their sieves; no washer of their own
+ [211,301,205,300,206,300,[],0,0],
+ [213,301,219,300,218,300,[],0,0],
+ [211,307,205,308,206,308,[],0,0],
+ [213,307,219,308,218,308,[],0,0]];
+// which washers hang on each of the chest's four conduit faces, nearest first
+const NETS=[[3,2,1,0,7],[4,5,6],[13,12,14,15,11,10,9],[8]];
+const fl=o=>o==='gccopper'?'copper':o;
+const tank=c=>({t:null,a:0,c}),room=(k,t)=>(!k.a||k.t===t)?k.c-k.a:0;
+const put=(k,t,n,st=1)=>{n=Math.min(n,room(k,t));n-=n%st;if(n>0){k.t=t;k.a+=n;return n}return 0};
+const take=(k,n)=>{n=Math.min(n,k.a);k.a-=n;if(!k.a)k.t=null;return n};
+function make(cfg,order){
+  const N=cfg.n||16,WN=16;
+  const s={tick:0,cfg,N,chest:order.map(o=>[...o]),total:order.reduce((a,o)=>a+3*o[1],0),dust:0,by:{},last:0};
+  const open=cfg.filters==='open';
+  s.W=LINES.slice(0,WN).map((l,i)=>({i,slot:null,n:0,p:0,out:tank(K.wOut),ok:open?null:l[6],pr:open?0:l[7],off:i===7&&!!cfg.faults,any:i===7&&!open}));
+  s.nets=NETS.map(a=>({l:a.map(i=>s.W[i]),rr:0}));
+  if(!open)for(const n of s.nets)n.l.sort((a,b)=>b.pr-a.pr);
+  s.F=LINES.slice(0,N).map(()=>({in:tank(K.fIn),out:tank(K.fOut),p:0}));
+  s.G=s.F.map(()=>tank(2000));
+  s.S=s.F.map((f,i)=>({t:tank(K.sIn),p:0,slot:0,dead:!!cfg.faults&&LINES[i][8]}));
+  for(const w of s.W)w.rr=w.i%N;
+  return s}
+const takes=(w,o)=>!w.off&&(w.any||!w.ok||w.ok.includes(o));
+function feed(s){ // each face pulls 4 items of one stack every 10 ticks
+  if(s.tick%10)return;
+  for(const n of s.nets){const L=n.l.length;
+    for(const c of s.chest){if(!c[1])continue;let left=Math.min(4,c[1]),got=0;
+      for(let j=0;j<L&&left;j++){const w=n.l[(n.rr+j)%L];if(!takes(w,c[0])||(w.n&&w.slot!==c[0]))continue;
+        const m=Math.min(left,K.slot-w.n);if(m>0){w.slot=c[0];w.n+=m;left-=m;got+=m;if(s.cfg.filters==='open'){n.rr=(n.rr+j+1)%L;j=-1;if(got)break}}}
+      if(got){c[1]-=got;break}}}}
+function step(s){
+  s.tick++;feed(s);
+  for(const w of s.W)if(w.n&&room(w.out,fl(w.slot))>=K.raw&&++w.p>=K.wash){w.p=0;put(w.out,fl(w.slot),K.raw);if(!--w.n)w.slot=null}
+  if(s.cfg.ring)for(const w of s.W){ // Ender conduit: straight from the washer to the next station with room, in whole steps
+    if(!w.out.a)continue;let n=Math.min(K.pull,w.out.a);const L=s.F.length;
+    for(let j=0;j<L&&n>0&&w.out.a;j++){const q=(w.rr+j)%L,g=put(s.F[q].in,w.out.t,n,s.cfg.ring);if(g){take(w.out,g);n-=g;w.rr=(q+1)%L}}}
+  else for(const w of s.W)if(w.out.a)take(w.out,put(s.F[w.i].in,w.out.t,Math.min(K.pull,w.out.a)));
+  for(let i=0;i<s.F.length;i++){const f=s.F[i],g=s.G[i],v=s.S[i];
+    if(f.in.a&&room(f.out,f.in.t)>=2&&++f.p>=K.ferm){f.p=0;const t=f.in.t,n=Math.min(K.fermStep,f.in.a,room(f.out,t)>>1);take(f.in,n);put(f.out,t,2*n)}
+    if(f.out.a)take(f.out,put(g,f.out.t,Math.min(K.duct,f.out.a)));
+    if(g.a)take(g,put(v.t,g.t,Math.min(K.duct,g.a)));
+    if(v.t.a>=K.dose&&v.slot<64&&++v.p>=K.sieve){v.p=0;const t=v.t.t;take(v.t,K.dose);v.slot++;if(!v.dead){v.slot=0;s.dust++;s.by[t]=(s.by[t]||0)+1;s.last=s.tick}}}
+}
+// stuck: the sieve holds a part dose of one ore while another ore waits behind it
+const stuck=(s,i)=>{const v=s.S[i].t,g=s.G[i],f=s.F[i];return v.a>0&&v.a<K.dose&&((g.a>0&&g.t!==v.t)||(!g.a&&f.out.a>0&&f.out.t!==v.t))};
+const full=(s,i)=>s.S[i].slot>=64;
+const TODO=[
+['Get sand moving',`<p>Every ore takes 3 sand. You have 11,703, enough for 3,901 of your 156,506 ores. Nothing refills the Black Hole Unit on the sand ring, and both Rotary Macerators, at 245, 64, 339 and 340, are stopped: 64 sand fills each output and nothing takes it out.</p><ul><li>Put an ME Import Bus on each macerator and keep both fed with cobble. Together they make about 11,000 sand an hour, enough for 4 columns.</li><li>All 16 columns need 9 macerators, and with the spare stations 10. Or try one Material StoneWork Factory: it makes sand from water and lava, by my estimate 7,000 or more an hour, with no cobble to carry.</li><li>To refill the ring from the ME, put an ME Interface that keeps sand at 219, 64, 309 and a servo on the duct at 218, 64, 309, on the side facing it. Seven cables reach your dust interface: 220, 64 from z309 to 313, then 220, 65, 313 and 220, 66, 313.</li></ul>`],
+['Give the five z298 sieves a way out',`<p>Their dust ducts stop at y61. Place 17 opaque itemducts at y60: x206 to 218 along z298, then x206 and x218 at z299 and z300. They meet your dust line at z301. You have 1,834.</p>`],
+['Switch washer 208, 71, 304 on',`<p>The item conduit face above it is set to Disabled. Set it to Insert.</p>`],
+['Open the filters',`<p>Take the ore filter out of the conduit face above every washer and give all of them the same priority. Turn on Round Robin on the four faces that pull from the ore chest.</p><ul><li>Make one pattern per ore: 1 ore in, 3 dust out. About 56,000 of your Thermal copper, tin, aluminum and lead ores have no pattern today.</li><li>To wash ore without ordering dust each time, put a cable at 215, 75, 304 with an Export Bus facing the ore chest, and give it the ores you want washed.</li><li>Keep zinc ore out. I found no zinc dust in your pack, so one zinc ore blocks a washer until you take it out by hand.</li></ul>`],
+['Build the ring, then add the spare stations',`<p>Both are drawn below. The ring alone already helps mixed orders, because no station waits for its own washer any more. Do it once sand keeps up.</p>`],
+];
+const RINGDO=[
+`<p>Let the line run empty, so no station or sieve holds ore meat. In your save from 12:47 AM they were all empty. If a sieve keeps less than 100 mB, break it and place it again.</p>`,
+`<p>Take out the old pressurized conduits with your wrench (sneak and right-click). An Ender conduit won't go into a spot that still has an old one. The 32 at y70 along z299, z300, z308 and z309 aren't needed any more.</p>`,
+`<p>Place the 82 Ender conduits from the table. They join up by themselves, and all of these spots are free or hold an old conduit.</p>`,
+`<p>Set the faces while the line is still empty, and leave the channels on green and Self Feed off.</p><ul><li>Under all 16 washers: Extract, Always active, Round Robin on. A washer face left on In/Out lets other washers' ore meat run into its meat tank.</li><li>On top of all 16 stations: Insert.</li></ul>`,
+`<p>Send 32 iron and 32 copper through and watch the sieves run empty. Then write to me here, and I'll check in the server log that the patch is working on your ring.</p>`,
+];
+const RINGAT=[
+['y70, under the washers','z301 and z307, x207 to 217',22],
+['y70, the two z304 washers','x207, 208, 216 and 217, z304',4],
+['y69, long sides','z299 and z309, x207 to 217',22],
+['y69, short sides','x207 and x217, z300 to 308',18],
+['y68, on top of each station','the 16 spots that have a conduit now',16],
+];
+const KH=['Part','A','B','C','D'];
+const KIT=[
+['Station, y67','205, 300','219, 300','205, 308','219, 308'],
+['Magma, y66','205, 300','219, 300','205, 308','219, 308'],
+['Packed ice, y67','205, 299','219, 299','205, 309','219, 309'],
+['Link to the ring, y69','205 and 206, 300','218 and 219, 300','205 and 206, 308','218 and 219, 308'],
+['Link to the ring, y68','205, 300','219, 300','205, 308','219, 308'],
+['Pipe to the sieve, y67 to 64','204, 300','220, 300','204, 308','220, 308'],
+['Pipe to the sieve, y64','205, 300','219, 300','205, 308','219, 308'],
+['Sieve, y64','206, 300','218, 300','206, 308','218, 308'],
+['Dust duct, y63','206, 300','218, 300','206, 308','218, 308'],
+['Power duct, y67','206, 300 to 302','218, 300','206, 306 to 308','218, 308'],
+];
+const $=i=>document.getElementById(i),fmt=n=>Math.round(n).toLocaleString('en-US');
+const ORE={iron:['Iron','#d6402f','Fe'],copper:['IC2 copper','#f08a24','Cu'],gccopper:['Galacticraft copper','#f08a24','Cu'],tin:['Tin','#2f7de1','Sn'],aluminum:['Aluminum','#8a5cd6','Al'],silver:['Silver','#7f8b98','Ag'],gold:['Gold','#e0ac00','Au']};
+const amounts={iron:640,copper:192,gccopper:128,tin:160,aluminum:160,silver:160,gold:320};
+const SAND=11703,MEAT=(1271712+33702761)/200;
+const STOPS=[
+ {id:'now',name:'Now',cfg:{faults:1,filters:'now'},say:'Five sieves at z298 fill up with dust and stop, washer 208, 304 is switched off, and most washers wait for an ore that isn\'t in the order.'},
+ {id:'fixed',name:'Blockages fixed',cfg:{filters:'now'},say:'The z298 sieves reach the dust line and washer 208, 304 takes ore. The order finishes, but the filters still leave most columns idle.'},
+ {id:'open',name:'Filters open',cfg:{filters:'open'},say:'Every washer takes whatever comes. Each column has its own pipes, so it finishes one ore before it starts the next.'},
+ {id:'ring',name:'One ring for every ore',cfg:{filters:'open',ring:50},ring:1,say:'Every washer feeds every station through one ring of Ender Fluid Conduit. The patch on your server only lets whole steps through, so different ores share it and no sieve ends up with a part dose.'},
+ {id:'more',name:'Four spare stations on the ring',cfg:{filters:'open',ring:50,n:20},ring:1,say:'A, B, C and D are a station and a sieve each, with no washer of their own. They take meat from whichever washer has some.'},
+ {id:'shared',name:'The same ring without the patch',cfg:{filters:'open',ring:1},ring:1,bad:1,say:'Meat gets split into odd amounts. Sieves are left holding part doses of one ore, and the next ore can\'t get past them.'}];
+const orderList=()=>Object.keys(ORE).filter(k=>amounts[k]>0).map(k=>[k,amounts[k]]);
+const mmss=t=>{const s=Math.floor(t/20);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let pick='more',sim,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,hold=0;
+const stop=()=>STOPS.find(s=>s.id===pick);
+
+$('stops').innerHTML=STOPS.map((s,i)=>`<li class="${i===4?'end':''}${s.bad?'off':''}"><label for="s-${s.id}"><input type="radio" name="stop" id="s-${s.id}" value="${s.id}"${s.id===pick?' checked':''}><span class="dot"></span><span><b>${s.name}</b><span class="r" id="r-${s.id}"></span></span></label></li>`).join('');
+$('order').innerHTML=Object.keys(ORE).map(k=>`<label for="o-${k}"><span><i style="background:${ORE[k][1]}"></i>${ORE[k][0]}</span><input id="o-${k}" type="number" inputmode="numeric" min="0" max="20000" step="16" value="${amounts[k]}"></label>`).join('');
+
+function solve(){
+  const o=orderList(),ores=o.reduce((a,x)=>a+x[1],0);
+  for(const st of STOPS){const s=make(st.cfg,o);while(s.dust<s.total&&s.tick-s.last<9000)step(s);
+    const done=s.dust===s.total,jam=s.F.filter((f,i)=>stuck(s,i)).length,min=s.tick/1200;
+    const t=min<1?Math.round(min*60)+' seconds':min.toFixed(1)+' minutes';
+    let h;if(!ores)h='Add some ore below.';
+    else if(done)h=st.id==='more'?`Done in ${t}. A long mixed run makes about 18,300 ores an hour, not 14,900.`:`Done in ${t}.`;
+    else h=`<span class="bad">${jam?'Freezes':'Never finishes'}.</span> Stops at ${fmt(s.dust)} of ${fmt(s.total)} dust${jam?`, with ${jam} of 16 sieves jammed`:''}.`;
+    $('r-'+st.id).innerHTML=h}
+  const need=ores*3;$('need').innerHTML=`This order is ${fmt(ores)} ores and takes ${fmt(need)} sand. `+(need>SAND?`<span class="bad">You have ${fmt(SAND)}, so it stops after ${fmt(SAND/3)} ores.</span>`:`You have ${fmt(SAND)}.`);
+}
+
+/* the map: real x and z, seen from above */
+const C=40,X=x=>(x-203.6)*C+34,Z=z=>(z-296.6)*C+34;
+const P=(...a)=>a.map((p,i)=>(i?'L':'M')+X(p[0])+' '+Z(p[1])).join('');
+const RAW=LINES.map(l=>{const [wx,wz,fx,fz]=l,dx=fx-wx,dz=fz-wz,m=Math.min(Math.abs(dx),Math.abs(dz));return P([wx,wz],[fx-Math.sign(dx)*m,fz-Math.sign(dz)*m],[fx,fz])});
+// the ring seen from above: y69 around the outside, y70 under the washers. One lane per ore, always in the same place
+const LANES=['iron','copper','tin','aluminum','silver','gold'];
+const loop=d=>`${P([207-d,299-d],[217+d,299-d],[217+d,309+d],[207-d,309+d])}Z`,cross=d=>P([207,301+d],[217,301+d])+P([207,307+d],[217,307+d])+P([207,304+d],[208,304+d])+P([217,304+d],[216,304+d]);
+const arms=d=>LINES.slice(16).map(l=>P([l[2]<212?207:217,l[3]+(l[3]===308?-.17:.17)+d],[l[2],l[3]+(l[3]===308?-.17:.17)+d])).join('');
+const NEW=[16,17,18,19];
+function drawMap(){
+  const T=(x,y,t,a='')=>`<text x="${x}" y="${y}" fill="var(--mute)" font-size="13" text-anchor="middle" ${a}>${t}</text>`;
+  let h=`<rect x="${X(206.5)}" y="${Z(298.5)}" width="${11*C}" height="${11*C}" rx="26" fill="var(--floor)"/>`;
+  for(const x of [206,209,212,215,218])h+=T(X(x),56,'x'+x);
+  for(const z of [298,301,304,307,310])h+=T(2,Z(z)+4,z).replace('"middle"','"start"');
+  // dust line under the floor
+  h+=`<g fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="${P([206,301],[206,310],[218,310],[218,301])}" stroke="var(--rule)"/><path d="${P([218,310],[219.2,311.2],[220,311.2])}" stroke="var(--rule)"/><path id="join" d="${P([206,301],[206,298],[218,298],[218,301])}"/></g>`;
+  h+=LINES.map((l,i)=>l[8]?`<path class="deadend" d="${P([l[4],l[5]],[l[4],l[5]-.62])}M${X(l[4])-9} ${Z(l[5]-.62)}h18" stroke="var(--red)" stroke-width="5" fill="none"/>`:'').join('');
+  h+=T(X(219.75),Z(311.2)-12,'to the ME');
+  // the ring and what flows in it
+  h+=`<g id="halves" fill="none"><g stroke="var(--band)" stroke-width="28" stroke-linejoin="round"><path d="${loop(0)}"/><path d="${cross(0)}"/><path class="more" d="${arms(0)}"/></g>`+
+    LANES.map((o,k)=>{const d=(k-2.5)*4.3/C;return `<g class="lane" id="lane-${o}" stroke="${ORE[o][1]}"><path d="${loop(d)}"/><path d="${cross(d)}"/><path class="more" d="${arms(d)}"/></g>`}).join('')+`</g>`;
+  h+=RAW.map((d,i)=>i>15?'':`<path id="p${i}" d="${d}" fill="none" stroke-width="9" stroke-linejoin="round"/>`).join('');
+  h+=LINES.map((l,i)=>{const o=i>15?.17:0,z=l[3]+(l[3]===308?-o:o);return `<path id="q${i}" class="${i>15?'more':''}" d="${i>15?P([l[2],z],[l[4],z]):P([l[2],l[3]],[l[4],l[5]])}" fill="none" stroke-width="7"/>`}).join('');
+  h+=`<g><rect x="${X(214)-15}" y="${Z(304)-13}" width="30" height="26" rx="4" fill="#5b8f86"/><path d="M${X(214)-15} ${Z(304)-2}h30" stroke="#fff" stroke-width="2"/><rect x="${X(214)-3}" y="${Z(304)-5}" width="6" height="7" fill="#fff"/></g>`+T(X(214),Z(304)+30,'Ore chest');
+  h+=`<g><rect x="${X(210.6)-13}" y="${Z(304)-15}" width="26" height="30" rx="6" fill="#d9487a"/><ellipse cx="${X(210.6)}" cy="${Z(304)-13}" rx="13" ry="4" fill="#f08bab"/></g>`+T(X(210.6),Z(304)+30,'Meat tank');
+  h+=`<g id="halo" fill="none" stroke="var(--blue)" stroke-width="4"></g>`;
+  h+=LINES.map((l,i)=>{const [wx,wz,fx,fz,sx,sz]=l;
+    return `<g class="${i>15?'more':''}"><rect x="${X(sx)-15}" y="${Z(sz)-15}" width="30" height="30" rx="5" fill="var(--tile)" stroke="var(--ink)" stroke-width="2.5" id="s${i}"/><rect x="${X(sx)-12}" width="24" id="sf${i}"/><text id="st${i}" x="${X(sx)}" y="${Z(sz)+5}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)" class="in"></text>
+<circle cx="${X(fx)}" cy="${Z(fz)}" r="15" fill="var(--tile)" stroke="var(--ink)" stroke-width="5" id="f${i}"/><circle cx="${X(fx)}" cy="${Z(fz)}" id="ff${i}"/>${i>15?'':`
+<rect x="${X(wx)-16}" y="${Z(wz)-16}" width="32" height="32" rx="7" fill="var(--tile)" stroke="var(--ink)" stroke-width="2.5" id="w${i}"/><rect x="${X(wx)-13}" width="26" rx="3" id="wf${i}"/><text id="wt${i}" x="${X(wx)}" y="${Z(wz)+5}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)" class="in"></text>`}</g>`}).join('');
+  h+=NEW.map((i,k)=>{const l=LINES[i],left=l[2]<212;return `<text class="more" x="${X(l[2])+(left?-34:34)}" y="${Z(l[3])+7}" text-anchor="middle" font-size="19" font-weight="800" fill="var(--blue)">${'ABCD'[k]}</text>`}).join('');
+  $('map').innerHTML=h}
+const col=t=>t?ORE[t][1]:null;
+function dress(){ // what a layout adds, drawn in blue
+  const st=stop(),n=st.cfg.n||16,box=(x,z,r)=>`<rect x="${X(x)-r}" y="${Z(z)-r}" width="${2*r}" height="${2*r}" rx="${r/2.4}"/>`;
+  document.querySelectorAll('#map .more').forEach(e=>e.style.display=n>16?'':'none');
+  document.querySelectorAll('#map .deadend').forEach(e=>e.style.display=st.cfg.faults?'':'none');
+  $('halves').style.display=st.ring===1?'':'none';
+  $('kC').style.display=st.ring===1?'':'none';$('kN').style.display=st.id==='fixed'||st.id==='more'?'':'none';$('join').setAttribute('stroke',st.cfg.faults?'none':st.id==='fixed'?'var(--blue)':'var(--rule)');
+  $('halo').innerHTML=st.id==='fixed'?box(208,304,21):st.id==='more'?NEW.map(i=>{const l=LINES[i];return box((l[2]+l[4])/2,l[3],21).replace(/x="[^"]+" (y="[^"]+") width="[^"]+"/,`x="${X(Math.min(l[2],l[4]))-22}" $1 width="${C+42}"`)}).join(''):''}
+function paint(){
+  const st=stop();let work=0,dead=0;
+  const set=(id,a)=>{const e=$(id);for(const k in a)if(e.getAttribute(k)!==String(a[k]))e.setAttribute(k,a[k])};
+  if(st.ring)for(const o of LANES)$('lane-'+o).style.display=sim.W.some(w=>w.out.t===o||(w.slot&&fl(w.slot)===o))?'':'none';
+  sim.W.forEach((w,i)=>{const l=LINES[i],off=w.off,wt=w.slot?fl(w.slot):w.out.t;
+    set('w'+i,{stroke:off?'var(--red)':'var(--ink)','stroke-dasharray':off?'4 4':'none'});
+    set('wf'+i,{fill:wt?col(wt):'none',y:Z(l[1])-13+26*(1-Math.min(1,.35+w.n/24)),height:wt?26*Math.min(1,.35+w.n/24):0,opacity:.85});
+    $('wt'+i).textContent=off?'off':wt?ORE[wt][2]:'';
+    const f=sim.F[i];set('p'+i,{stroke:st.ring?'none':w.out.a||f.in.a?col(w.out.t||f.in.t):'var(--pipe)'})});
+  for(let i=0;i<sim.N;i++){const f=sim.F[i],g=sim.G[i],s=sim.S[i],l=LINES[i];
+    const jam=stuck(sim,i),fullUp=full(sim,i);
+    if(jam||fullUp)dead++;else if(f.in.a||f.p)work++;
+    const ft=f.out.t||f.in.t||g.t,lev=Math.min(1,(f.in.a+f.out.a/2)/600);
+    set('ff'+i,{r:ft?5+7.5*lev:0,fill:ft?col(ft):'none'});
+    set('f'+i,{stroke:jam||fullUp?'var(--red)':'var(--ink)'});
+    set('q'+i,{stroke:g.t||f.out.t?col(g.t||f.out.t):s.t.a?col(s.t.t):'var(--pipe)'});
+    const sl=Math.min(1,s.t.a/300);
+    set('s'+i,{stroke:jam||fullUp?'var(--red)':'var(--ink)','stroke-width':jam||fullUp?5:2.5});
+    set('sf'+i,{fill:s.t.t?col(s.t.t):'none',y:Z(l[5])+12-24*sl,height:24*sl,opacity:.85});
+    $('st'+i).textContent=fullUp?'full':jam?s.t.a:''}
+  $('rDust').textContent=fmt(sim.dust);$('rOf').textContent='of '+fmt(sim.total)+' dust made';$('rTime').textContent=mmss(sim.tick);
+  $('rWork').textContent=work;$('rN').textContent=`of ${sim.N} stations working`;$('rStuck').textContent=dead}
+function restart(){sim=make(stop().cfg,orderList());hold=0;$('say').textContent=stop().say;dress();paint()}
+let prev=0,acc=0;
+function frame(t){const dt=Math.min(100,t-prev);prev=t;
+  if(playing&&!document.hidden){
+    const over=sim.dust>=sim.total||sim.tick-sim.last>9000;
+    if(over){hold+=dt;if(hold>6000&&sim.total)restart()}
+    else{acc+=dt/50*$('speed').value;let n=Math.min(400,Math.floor(acc));acc-=n;while(n-->0)step(sim);paint()}}
+  requestAnimationFrame(frame)}
+
+$('stops').addEventListener('change',e=>{pick=e.target.value;restart()});
+$('order').addEventListener('input',e=>{const k=e.target.id.slice(2);amounts[k]=Math.max(0,Math.min(20000,Math.floor(+e.target.value||0)));solve();restart()});
+const setPlay=p=>{playing=p;$('play').textContent=p?'Pause':'Play';$('map').classList.toggle('still',!p)};
+$('play').addEventListener('click',()=>setPlay(!playing));
+$('again').addEventListener('click',restart);
+/* close-up of a jam */
+$('close').innerHTML=`
+<rect x="16" y="24" width="528" height="252" rx="18" fill="var(--bg)"/>
+<path d="M96 96H400" stroke="${ORE.copper[1]}" stroke-width="22" stroke-linecap="round"/>
+<circle cx="96" cy="96" r="40" fill="var(--tile)" stroke="var(--ink)" stroke-width="10"/><circle cx="96" cy="96" r="22" fill="${ORE.iron[1]}"/>
+<rect x="386" y="56" width="104" height="148" rx="12" fill="var(--tile)" stroke="var(--red)" stroke-width="8"/>
+<rect x="394" y="118" width="88" height="78" rx="4" fill="${ORE.iron[1]}"/><path d="M386 70h104" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="438" y="164" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">60 mB</text>
+<text x="438" y="232" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">Sieve</text><text x="438" y="254" text-anchor="middle" font-size="15" fill="var(--mute)">needs 100 mB of iron</text>
+<text x="96" y="164" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">Station</text><text x="106" y="186" text-anchor="middle" font-size="15" fill="var(--mute)">holds the last iron</text>
+<text x="254" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">Pipe full of copper</text><text x="254" y="134" text-anchor="middle" font-size="15" fill="var(--mute)">the sieve refuses it,</text><text x="254" y="154" text-anchor="middle" font-size="15" fill="var(--mute)">the iron can't pass it</text>`;
+
+/* spare station A from the side, looking north */
+(()=>{const U=44,SX=x=>(x-203.5)*U+58,SY=y=>(72.6-y)*U+30;
+  const blk=(x,y,f,s='var(--ink)',w=2.5,r=6)=>`<rect x="${SX(x)-U/2+3}" y="${SY(y)-U/2+3}" width="${U-6}" height="${U-6}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+  const line=(pts,c,w,d='')=>`<path d="${pts.map((p,i)=>(i?'L':'M')+SX(p[0])+' '+SY(p[1])).join('')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${d}/>`;
+  const t=(x,y,s,a='start',c='var(--ink)',w=600,z=14)=>`<text style="paint-order:stroke;stroke:var(--bg);stroke-width:7;stroke-linejoin:round" x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="${w}" fill="${c}">${s}</text>`;
+  let h='';
+  for(const y of [71,70,69,67,64,63,60])h+=`<path d="M46 ${SY(y)}H${SX(212.5)}" stroke="var(--rule)" stroke-width="1"/>`+t(6,SY(y)+5,'y'+y,'start','var(--mute)',400,13);
+  for(const x of [204,205,206,207,208,209,210,211,212])h+=t(SX(x),SY(59.25)+8,x,'middle','var(--mute)',400,13);
+  // what stands there already
+  h+=line([[207.6,72],[212.5,72]],'var(--pipe)',9);
+  for(const x of [208,209,210,212])h+=blk(x,71,'var(--tile)','var(--pipe)');
+  h+=blk(207,67,'var(--tile)','var(--pipe)',2.5,19);
+  h+=line([[212.5,70],[207,70],[207,69],[212.5,69]],'var(--band)',22);
+  h+=line([[206,62.4],[206,60],[212.5,60]],'var(--pipe)',9);
+  h+=blk(207,64,'#e2c98a','none',0,4)+t(SX(207)+26,SY(64)+5,'sand duct','start','var(--mute)',400,13);
+  h+=t(SX(209.3),SY(60)-10,'dust to the ME','start','var(--mute)',400,13);
+  // new
+  h+=line([[206.4,69],[205,69],[205,67.8]],'var(--blue)',28)+line([[207,69],[205,69],[205,67.6]],'var(--band)',20);
+  h+=line([[210,70.5],[210,70],[207,70],[207,69],[205,69],[205,67.6]],ORE.iron[1],5);
+  h+=line([[204.5,67],[204,67],[204,64],[205.4,64]],'var(--blue)',9);
+  h+=line([[205.6,67],[206.45,67]],'var(--red)',4,'stroke-dasharray="2 7"');
+  h+=line([[206,63.4],[206,62.6]],'var(--blue)',9);
+  h+=blk(205,67,'var(--tile)','var(--blue)',5,19)+blk(205,66,'#d9601f','none',0,5)+blk(206,64,'var(--tile)','var(--blue)',5);
+  for(const [x,y] of [[205,67],[206,64]])h+=t(SX(x),SY(y)+6,'A','middle','var(--ink)',800,17).replace(/style="[^"]*" /,'');
+  h+=t(SX(205)+24,SY(66)+5,'magma','start','var(--ink)',600,13)+t(SX(207.4),SY(71)+5,'Layer 1, washers','end')+t(SX(212.5),SY(68.3)+5,'ring','end','var(--mute)',600,13)+t(SX(207.7),SY(67)+5,'Layer 2, stations')+t(SX(212.5),SY(64)+5,'Layer 3, sieves','end')+t(SX(210),SY(72)-10,'ore from the chest','middle','var(--mute)',400,13);
+  $('side').innerHTML=h})();
+
+const bar=(n,sub,v,max,c,label)=>{const p=v/max*100,inn=p>70;return `<div class="row"><div><b>${n}</b>${sub?`<small>${sub}</small>`:''}</div><div class="track"><i style="width:${p}%;${c?'background:'+c:''}"></i><span class="val${inn?' on':''}" style="${inn?`right:${100-p}%`:`left:${p}%`}">${label||fmt(v)}</span></div></div>`};
+$('layers').innerHTML=bar('Sand today','both macerators stand still',0,21736,'var(--red)','0')+bar('Sand, both macerators on','about 11,000 sand an hour',3700,21736,'var(--red)','3,700')+bar('16 stations','75 ticks an ore',15360,21736)+bar('16 sieves','60 ticks an ore',19200,21736)+bar('16 washers','53 ticks an ore',21736,21736);
+$('ores').innerHTML=bar('Iron','4 columns that work',3840,15360)+bar('IC2 copper, tin, aluminum','share the same 4 columns',3840,15360)+bar('Gold','3 columns',2880,15360)+bar('Silver','2 columns, both blocked',0,15360,0,'0')+bar('Galacticraft copper','its only washer is off',0,15360,0,'0')+bar('Thermal copper, tin, aluminum','no filter and no pattern',0,15360,0,'0');
+$('ringat').innerHTML='<thead><tr><th>Height</th><th>Where</th><th>Conduits</th></tr></thead><tbody>'+RINGAT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'<tr><td><b>All together</b></td><td></td><td><b>'+RINGAT.reduce((a,r)=>a+r[2],0)+'</b></td></tr></tbody>';
+$('todo').innerHTML=TODO.map(([t,b])=>`<li><div><h3>${t}</h3>${b}</div></li>`).join('');
+$('ringdo').innerHTML=RINGDO.map(b=>`<li><div>${b}</div></li>`).join('');
+$('kit').innerHTML=KIT.map(r=>`<tr>${r.map((c,i)=>i?`<td data-l="${KH[i]}">${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('');
+$('kit').insertAdjacentHTML('beforebegin',`<thead><tr>${KH.map(x=>`<th>${x}</th>`).join('')}</tr></thead>`);
+drawMap();solve();restart();setPlay(playing);requestAnimationFrame(frame);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

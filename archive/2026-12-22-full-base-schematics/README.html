@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tekxit · Schematic library</title>
+<style>
+:root{color-scheme:dark;--a:#98eee7;--b:#f4b965}*{box-sizing:border-box}body{background:#101821;color:#edf1f2;font:16px/1.55 system-ui,sans-serif;max-width:1100px;margin:auto;padding:4vw}
+p,li{max-width:80ch}h1,h2,h3{line-height:1.18;margin:1.3em 0 .6em}h1{font-size:clamp(30px,5vw,58px);margin-top:14px;letter-spacing:-.035em}h2{font-size:24px}h3{font-size:18px}a{color:var(--a);text-underline-offset:4px}a:hover{color:var(--b)}nav,.links{display:flex;gap:9px 18px;flex-wrap:wrap;margin:1.2em 0}small{letter-spacing:.13em;color:var(--b);font-weight:600}header{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}img{width:100%;border-radius:12px}.links a,summary{padding:8px 13px;border-radius:8px;background:#203142;text-decoration:none;font-weight:500}details{margin:10px 0}summary{cursor:pointer;color:var(--a)}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid #35404d;vertical-align:top}th{color:var(--b)}.scroll{overflow:auto}code,pre{background:#202c38;color:#c8e7f4;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:14px}strong{color:#ffcf85}a,td{overflow-wrap:anywhere} @media(max-width:760px){header{display:block}td,th{min-width:110px}td:first-child{min-width:185px}}
+</style><body><nav><a href="index.html">← Library</a><a href="README.md">Markdown</a></nav><h1>Tekxit schematic library</h1>
+<p>Open <a href="index.html">Start here</a> after extracting the archive. The library works locally. No server, AI session or live controller is required to review a design. Project Bench is required for in-game use of native surveys.</p>
+<h2>Pick a set</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Contents</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Individual / Pad-Works</td>
+<td>Four original buildings</td>
+<td>Arc Foundry, Trident Works, Split Refinery and Seed Vault</td>
+</tr>
+<tr>
+<td>Individual / Orbital-Works</td>
+<td>32 numbered buildings</td>
+<td>Sixteen have proposed deck positions. The other sixteen use neutral preview origins.</td>
+</tr>
+<tr>
+<td>Individual / Floors</td>
+<td>Seven floor files</td>
+<td>Y53, Y44, Y35 and the east and west halves of Y26 and Y17</td>
+</tr>
+<tr>
+<td>Combined / Project-Bench</td>
+<td>26 smaller native surveys</td>
+<td>Thirteen cavern sections across five floors and thirteen more for five display rows</td>
+</tr>
+<tr>
+<td>Combined / Masters</td>
+<td>Twelve Alpha schematics</td>
+<td>Five assembled floors, five display rows and two complete archives</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>Equipment, paths and materials</td>
+<td>Local and world coordinates, ME channel estimates and commissioning checks</td>
+</tr>
+<tr>
+<td>Fleet</td>
+<td>Operations guide, two diagnostics, reports and 21 offline tests</td>
+<td>Future orchestration and fault recovery</td>
+</tr>
+<tr>
+<td>Views</td>
+<td>Local interactive previews and concept art</td>
+<td>Open cavern-atlas.html for the latest designs and pad-studio.html for the first collection</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Design data, original visualization fragments, generator snapshots and historical references</td>
+<td>Original source files retain their old project paths. Only Tools/combine.py is intended for portable reassembly.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Combined layouts</h2>
+<p><strong>Cavern</strong> preserves the proposed world coordinates of five patterned decks and sixteen assigned structures. The other twenty designs would overlap if combined at their original preview coordinates. <strong>Exhibition</strong> lays them out in five separate rows east of the model. This placement is for a design study only. Those display coordinates have no clearance in the live world.</p>
+<ul>
+<li><a href="Combined/Masters/cavern-all-five.schematic">Cavern master</a> contains 279,112 targets.</li>
+<li><a href="Combined/Masters/all-43-with-exhibition.schematic">Full collection master</a> contains all 457,475 targets, including the display area.</li>
+<li><a href="Catalog.csv">Catalog</a> lists the minimum occupied corner, bounds and block count of every set. <a href="Combined/Membership.json">Membership</a> identifies source groups. <a href="Combined/Exhibition.csv">Exhibition</a> records the relocated lots. Combined bounds trim unused outer margins. Original files retain their stored origins.</li>
+<li><a href="Combined/Materials-per-file.csv">Per-file material counts</a> are alternatives. Count either the master or its sections. Counting both would double the totals.</li>
+</ul>
+<p><strong>Use the native sections in Project Bench.</strong> The two full masters exceed the local import ceiling of 4,194,304 cells. They are for compatible offline tooling and preservation. The 26 combined native sections each stay within 262,144 total cells and below 40,000 non-ignored targets. The Alpha format uses SchematicaMapping, AddBlocks and ProjectBenchOrigin. An editor that ignores these tags can misread modded blocks or placement. Do not paste these files into a live world with a tool that treats structure void as a real placement.</p>
+<h2>Preview in a test copy</h2>
+<ol>
+<li>Back up the test world. Start with <code>Combined/Project-Bench/cavern-y53/cavern-y53-01.pbs</code>. Copy that one file into the test server's <code>world/projectbench/surveys</code> folder. Keep the archived library outside the world folder.</li>
+<li>Use <code>/pbplan list</code> and then <code>/pbplan show cavern-y53-01 184 53 234</code>. Check the stair opening and the proposed Meridian location. Hide it with <code>/pbplan hide cavern-y53-01</code>.</li>
+<li>For a multi-section floor, use the individual minimum X/Y/Z values in the catalog for each part. To move the assembly as one, apply the same X/Y/Z offset to every part. Avoid moving every part to the same corner. Review one section at a time to stay under the renderer budget.</li>
+<li>Inspect live conflicts before planning construction. The schematics are architectural models. Colored blocks represent several machines, paths or services. The ME diagrams are proposed connections. Functional machinery, energy, actual cable routes and multiblock clearances require separate checks.</li>
+</ol>
+<p>All published individual and combined entries use structure void for unused cells. Historical survey inputs in Source have separate reference suffixes and a zipped copy. They contain old clearance instructions, including explicit air. Never load the historical source as a construction job. Earlier visualizations are retained for comparison. The latest atlas supersedes their placement suggestions.</p>
+<h2>Check or rebuild</h2>
+<ul>
+<li><code>python Tools/verify.py</code> checks the distributed files in place with Python 3. Keep files in the original directory structure.</li>
+<li>To rebuild the combined exports from the saved individual plans, work in a duplicate folder. Run <code>python Tools/combine.py</code> with Python 3.10+ and NumPy. It rewrites the derived plans and catalogs in that duplicate. Existing checksums then describe the original distribution.</li>
+<li>The individual plans are byte-for-byte copies. Combined exports were decoded and compared with their source block sets. Matching coordinates and block states do not prove live build clearance.</li>
+</ul></body></html>

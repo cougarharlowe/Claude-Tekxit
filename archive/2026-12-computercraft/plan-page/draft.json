@@ -1,0 +1,1088 @@
+[
+ {
+  "id": "off-1",
+  "kind": "poly",
+  "name": "Off limits",
+  "room": "Off limits",
+  "use": "off",
+  "floor": 62,
+  "height": 0,
+  "note": "From Cougar's comment 1 (10 Dec): off limits, the base grows the other way (north and west).",
+  "geom": {
+   "pts": [
+    [
+     293,
+     275
+    ],
+    [
+     296,
+     310
+    ],
+    [
+     292,
+     336
+    ],
+    [
+     283,
+     337
+    ],
+    [
+     272,
+     347
+    ],
+    [
+     244,
+     348
+    ],
+    [
+     211,
+     353
+    ],
+    [
+     209,
+     355
+    ],
+    [
+     206,
+     362
+    ],
+    [
+     206,
+     365
+    ],
+    [
+     213,
+     369
+    ],
+    [
+     217,
+     373
+    ],
+    [
+     230,
+     378
+    ],
+    [
+     246,
+     381
+    ],
+    [
+     292,
+     378
+    ],
+    [
+     306,
+     369
+    ],
+    [
+     318,
+     350
+    ],
+    [
+     314,
+     285
+    ],
+    [
+     309,
+     269
+    ],
+    [
+     303,
+     264
+    ],
+    [
+     299,
+     264
+    ],
+    [
+     295,
+     270
+    ],
+    [
+     292,
+     277
+    ],
+    [
+     293,
+     279
+    ]
+   ]
+  },
+  "t": 1796868000000
+ },
+ {
+  "id": "off-2",
+  "kind": "poly",
+  "name": "Off limits",
+  "room": "Off limits",
+  "use": "off",
+  "floor": 62,
+  "height": 0,
+  "note": "From Cougar's comment 1 (10 Dec): off limits, the base grows the other way (north and west).",
+  "geom": {
+   "pts": [
+    [
+     219,
+     353
+    ],
+    [
+     216,
+     346
+    ],
+    [
+     211,
+     341
+    ],
+    [
+     210,
+     333
+    ],
+    [
+     205,
+     332
+    ],
+    [
+     192,
+     339
+    ],
+    [
+     189,
+     347
+    ],
+    [
+     200,
+     378
+    ],
+    [
+     209,
+     384
+    ],
+    [
+     217,
+     387
+    ],
+    [
+     225,
+     387
+    ],
+    [
+     242,
+     379
+    ]
+   ]
+  },
+  "t": 1796868000000
+ },
+ {
+  "id": "cr-deck",
+  "kind": "rect",
+  "name": "Command deck",
+  "room": "Command deck",
+  "use": "room",
+  "floor": 66,
+  "height": 9,
+  "note": "Control room + CEO office, y 67-75 (9 high). North end z 300-306 = bridge looking into the reactor cave; z 307-322 your office; z 323-332 Claude's core. From your comment on x 243-254.",
+  "geom": {
+   "x1": 243,
+   "z1": 300,
+   "x2": 254,
+   "z2": 332
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "cr-dock",
+  "kind": "rect",
+  "name": "Turtle dock",
+  "room": "Turtle dock",
+  "use": "room",
+  "floor": 75,
+  "height": 3,
+  "note": "Turtle home, y 76-78, just under the surface: 6 parking bays with supply and return ender chests, dock computer + monitor, surface hatch, turtle shaft down to the machine floors, ladder from the deck. First schematic. The PC checks the rock cover above it first (ground is about y 78-80 here).",
+  "geom": {
+   "x1": 245,
+   "z1": 324,
+   "x2": 252,
+   "z2": 332
+  },
+  "t": 1796874000000
+ },
+ {
+  "id": "cr-win-n",
+  "kind": "path",
+  "name": "Bridge window",
+  "room": "Bridge window",
+  "use": "glass",
+  "floor": 67,
+  "height": 0,
+  "note": "Floor-to-ceiling window into the reactor cave.",
+  "geom": {
+   "pts": [
+    [
+     244,
+     300
+    ],
+    [
+     253,
+     300
+    ]
+   ],
+   "w": 1
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "cr-win-e",
+  "kind": "path",
+  "name": "Refinery window",
+  "room": "Refinery window",
+  "use": "glass",
+  "floor": 67,
+  "height": 0,
+  "note": "Window band into the refinery hall.",
+  "geom": {
+   "pts": [
+    [
+     254,
+     307
+    ],
+    [
+     254,
+     322
+    ]
+   ],
+   "w": 1
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "ae-cpu-a",
+  "kind": "rect",
+  "name": "CPU pillar A",
+  "room": "CPU pillar A",
+  "use": "room",
+  "floor": 48,
+  "height": 9,
+  "note": "3x3x9 crafting CPU, y 49-57: 64k storage down the middle column, co-processors around. Existing 1x1 CPU stays at x 233 z 311.",
+  "geom": {
+   "x1": 229,
+   "z1": 309,
+   "x2": 231,
+   "z2": 311
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "ae-cpu-b",
+  "kind": "rect",
+  "name": "CPU pillar B",
+  "room": "CPU pillar B",
+  "use": "room",
+  "floor": 48,
+  "height": 9,
+  "note": "1x1x9 second CPU so two jobs run at once.",
+  "geom": {
+   "x1": 235,
+   "z1": 311,
+   "x2": 235,
+   "z2": 311
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "ae-flowers",
+  "kind": "paint",
+  "name": "Assembler flowers",
+  "room": "Assembler flowers",
+  "use": "room",
+  "floor": 48,
+  "height": 5,
+  "note": "Three flowers in a row, y 49-53: interface columns at x 230/232/234 z 319, assemblers around each; the ones between flowers are shared. See the plan doc.",
+  "geom": {
+   "cells": [
+    "229,319",
+    "230,318",
+    "230,319",
+    "230,320",
+    "231,319",
+    "232,318",
+    "232,319",
+    "232,320",
+    "233,319",
+    "234,318",
+    "234,319",
+    "234,320",
+    "235,319"
+   ]
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "ic-glass",
+  "kind": "rect",
+  "name": "Glass floor over core",
+  "room": "Glass floor over core",
+  "use": "glass",
+  "floor": 64,
+  "height": 0,
+  "note": "Look down onto the reactor core (240,58,289). Cave ceiling stays rock.",
+  "geom": {
+   "x1": 238,
+   "z1": 287,
+   "x2": 242,
+   "z2": 291
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "ic-note",
+  "kind": "note",
+  "name": "Reactor safety loop",
+  "room": "Reactor safety loop",
+  "use": "idea",
+  "floor": 62,
+  "height": 0,
+  "note": "Run = lever/computer AND heat trip (Energy Control thermal monitor, wired) AND storage not full. Vent-only layout; computer swaps fuel cells.",
+  "geom": {
+   "x": 236,
+   "z": 281
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "er-turbine",
+  "kind": "rect",
+  "name": "Turbine hall (later)",
+  "room": "Turbine hall (later)",
+  "use": "idea",
+  "floor": 66,
+  "height": 8,
+  "note": "Only if the computer-controlled rods show we need more power: coolant ports + steam turbine here.",
+  "geom": {
+   "x1": 199,
+   "z1": 276,
+   "x2": 208,
+   "z2": 288
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "er-note",
+  "kind": "note",
+  "name": "Rod computer",
+  "room": "Rod computer",
+  "use": "idea",
+  "floor": 62,
+  "height": 0,
+  "note": "Computer on the port at 213,69,280 sets the rods from the buffer and logs RF per fuel.",
+  "geom": {
+   "x": 213,
+   "z": 279
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "st-note",
+  "kind": "note",
+  "name": "Sorted chest wall",
+  "room": "Sorted chest wall",
+  "use": "idea",
+  "floor": 62,
+  "height": 0,
+  "note": "Drop-off chest -> Thermal duct loop -> filtered crystal chest groups (pipes, cables, machines...) -> overflow. Tank wall for storage-only black hole tanks.",
+  "geom": {
+   "x": 226,
+   "z": 338
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "ore-note",
+  "kind": "note",
+  "name": "Ore inlet",
+  "room": "Ore inlet",
+  "use": "idea",
+  "floor": 62,
+  "height": 0,
+  "note": "One inlet, one filter per line: meat chain / pulverizer / smeltery / check-me chest. Dusts to furnaces, ingots to AE2.",
+  "geom": {
+   "x": 204,
+   "z": 300
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "ic2m-note",
+  "kind": "note",
+  "name": "ME interfaces on machines",
+  "room": "ME interfaces on machines",
+  "use": "idea",
+  "floor": 62,
+  "height": 0,
+  "note": "One interface on each IC2 machine's unused face so AE2 can use it; you keep using them by hand.",
+  "geom": {
+   "x": 252,
+   "z": 339
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "eio-note",
+  "kind": "note",
+  "name": "Battery wall",
+  "room": "Battery wall",
+  "use": "idea",
+  "floor": 62,
+  "height": 0,
+  "note": "The 7 Thermal cells side by side behind glass, one bus, counted in the base total.",
+  "geom": {
+   "x": 284,
+   "z": 297
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "dome-tree",
+  "kind": "ellipse",
+  "name": "Tree dome",
+  "room": "Tree dome",
+  "use": "room",
+  "floor": 62,
+  "height": 24,
+  "note": "Bio dome over your tree farm, floor y 63, glass crown breaks the surface (~y 86).",
+  "geom": {
+   "cx": 268,
+   "cz": 272,
+   "rx": 14,
+   "rz": 15
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "dome-crop",
+  "kind": "ellipse",
+  "name": "Greenhouse dome",
+  "room": "Greenhouse dome",
+  "use": "room",
+  "floor": 62,
+  "height": 14,
+  "note": "IF plant sower, gatherer, fertilizer. Between your curve and the no-build strip (z 264).",
+  "geom": {
+   "cx": 298,
+   "cz": 258,
+   "rx": 12,
+   "rz": 5
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "tube-1",
+  "kind": "path",
+  "name": "Glass tube",
+  "room": "Glass tube",
+  "use": "hall",
+  "floor": 62,
+  "height": 4,
+  "note": "Tree dome to the north artery.",
+  "geom": {
+   "pts": [
+    [
+     268,
+     287
+    ],
+    [
+     268,
+     293
+    ]
+   ],
+   "w": 3
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "tube-2",
+  "kind": "path",
+  "name": "Glass tube",
+  "room": "Glass tube",
+  "use": "hall",
+  "floor": 62,
+  "height": 4,
+  "note": "Tree dome to the greenhouse dome.",
+  "geom": {
+   "pts": [
+    [
+     281,
+     262
+    ],
+    [
+     287,
+     258
+    ]
+   ],
+   "w": 3
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "eg-corridor",
+  "kind": "path",
+  "name": "Endgame corridor",
+  "room": "Endgame corridor",
+  "use": "hall",
+  "floor": 62,
+  "height": 4,
+  "note": "Main hall of the endgame wing.",
+  "geom": {
+   "pts": [
+    [
+     284,
+     191
+    ],
+    [
+     317,
+     191
+    ]
+   ],
+   "w": 3
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "eg-lava",
+  "kind": "rect",
+  "name": "Lava and stone",
+  "room": "Lava and stone",
+  "use": "room",
+  "floor": 62,
+  "height": 4,
+  "note": "IF lava fabricator (feeds geothermal + refinery), stonework factory.",
+  "geom": {
+   "x1": 284,
+   "z1": 181,
+   "x2": 294,
+   "z2": 188
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "eg-ench",
+  "kind": "rect",
+  "name": "Enchanting",
+  "room": "Enchanting",
+  "use": "room",
+  "floor": 62,
+  "height": 4,
+  "note": "IF enchantment extractor, refiner, applicator.",
+  "geom": {
+   "x1": 296,
+   "z1": 181,
+   "x2": 304,
+   "z2": 188
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "eg-bio",
+  "kind": "rect",
+  "name": "Bio power",
+  "room": "Bio power",
+  "use": "room",
+  "floor": 62,
+  "height": 4,
+  "note": "IF bioreactor + protein reactor with their generators.",
+  "geom": {
+   "x1": 306,
+   "z1": 181,
+   "x2": 318,
+   "z2": 188
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "eg-mob",
+  "kind": "rect",
+  "name": "Mob line",
+  "room": "Mob line",
+  "use": "room",
+  "floor": 56,
+  "height": 7,
+  "note": "Dug down to y 57 around the dungeon spawner at 301,58,196: slaughter factory -> liquid meat for the ore washers.",
+  "geom": {
+   "x1": 295,
+   "z1": 194,
+   "x2": 306,
+   "z2": 202
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "eg-laser-link",
+  "kind": "path",
+  "name": "Endgame corridor",
+  "room": "Endgame corridor",
+  "use": "hall",
+  "floor": 62,
+  "height": 4,
+  "note": "To the laser drill hall.",
+  "geom": {
+   "pts": [
+    [
+     312,
+     192
+    ],
+    [
+     312,
+     205
+    ]
+   ],
+   "w": 3
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "eg-laser",
+  "kind": "rect",
+  "name": "Laser drill",
+  "room": "Laser drill",
+  "use": "room",
+  "floor": 62,
+  "height": 6,
+  "note": "IF laser base + drills, lenses for the ores you need; ores to the ore inlet by ender chest.",
+  "geom": {
+   "x1": 306,
+   "z1": 205,
+   "x2": 318,
+   "z2": 219
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "eg-spine",
+  "kind": "path",
+  "name": "Endgame spine",
+  "room": "Endgame spine",
+  "use": "hall",
+  "floor": 62,
+  "height": 4,
+  "note": "The east artery carried north from its end at x 284 z 258 into the endgame area inside your curve.",
+  "geom": {
+   "pts": [
+    [
+     284,
+     257
+    ],
+    [
+     284,
+     192
+    ]
+   ],
+   "w": 3
+  },
+  "t": 1796871261394
+ },
+ {
+  "id": "ls-pad",
+  "kind": "rect",
+  "name": "Launch pad",
+  "room": "Launch silo",
+  "use": "room",
+  "floor": 11,
+  "height": 1,
+  "note": "3x3 Galacticraft pad at y 12 on the pyramid's top step, in line with your 3-wide path (x 223-225). The beacon block goes to storage. Fuel and cargo loaders touch the pad's sides at y 12.",
+  "geom": {
+   "x1": 223,
+   "z1": 258,
+   "x2": 225,
+   "z2": 260
+  },
+  "t": 1796873000000
+ },
+ {
+  "id": "ls-shaft",
+  "kind": "ellipse",
+  "name": "Launch eye (keep clear)",
+  "room": "Launch silo",
+  "use": "idea",
+  "floor": 11,
+  "height": 81,
+  "note": "7-wide clear eye from the pad (y 12) up through the big hall to the crater (y 92), on your path's line (x 224). Nothing crosses it, so the path goes round it on the top gallery.",
+  "geom": {
+   "cx": 224,
+   "cz": 259,
+   "rx": 3,
+   "rz": 3
+  },
+  "t": 1796873000000
+ },
+ {
+  "id": "ls-stair",
+  "kind": "arc",
+  "name": "Spiral ramp",
+  "room": "Launch silo",
+  "use": "hall",
+  "floor": 7,
+  "height": 55,
+  "note": "Big 5-wide slab ramp, 7 to 11 blocks out from the centre, around an open well and the launch eye. Starts at the south landing where your 3-wide path comes in, heads east and spirals down counter-clockwise (seen from above): half a block of rise per block, about 28 blocks a turn, just under 2 turns from the hall floor (y 62) to the pit floor (y 8). Iron balustrade on the well side, landings every 6 blocks at the side rooms.",
+  "geom": {
+   "cx": 224,
+   "cz": 259,
+   "r": 9,
+   "w": 5,
+   "a1": 0,
+   "a2": 359
+  },
+  "t": 1796873700000
+ },
+ {
+  "id": "ls-note",
+  "kind": "note",
+  "name": "Silo levels",
+  "room": "Silo levels",
+  "use": "idea",
+  "floor": 62,
+  "height": 0,
+  "note": "Side rooms off the ramp: y 50 GC machines, 38 fuel (cave joins), 26 oxygen (cave joins), 14 cargo + launch controller. The diamond pyramid (y 8-11) is the launch plinth; its steps lead down to the pit floor. Mission control on the y 62 floor of the big hall. Crater = the existing hole at y 92, widened.",
+  "geom": {
+   "x": 199,
+   "z": 245
+  },
+  "t": 1796874300000
+ },
+ {
+  "id": "bio-dome-a",
+  "kind": "ellipse",
+  "name": "Bio dome A",
+  "room": "Bio dome A",
+  "use": "room",
+  "floor": 62,
+  "height": 11,
+  "note": "For your next bio project. Crown stops at y 73 under the AE2 meteorite; lamps in the ribs.",
+  "geom": {
+   "cx": 258,
+   "cz": 251,
+   "rx": 8,
+   "rz": 8
+  },
+  "t": 1796874300000
+ },
+ {
+  "id": "bio-dome-b",
+  "kind": "ellipse",
+  "name": "Bio dome B",
+  "room": "Bio dome B",
+  "use": "room",
+  "floor": 62,
+  "height": 11,
+  "note": "For your next bio project. Crown stops at y 73 under the meteorite. Opens onto the endgame spine.",
+  "geom": {
+   "cx": 275,
+   "cz": 247,
+   "rx": 7,
+   "rz": 7
+  },
+  "t": 1796874300000
+ },
+ {
+  "id": "bio-ring-a",
+  "kind": "ellipse",
+  "name": "Bio circle A (y 51)",
+  "room": "Bio dome A",
+  "use": "room",
+  "floor": 50,
+  "height": 8,
+  "note": "Enclosed round chamber under dome A, y 51-58, solid rock (no sealing needed), lamp ceiling, round stair up to the dome.",
+  "geom": {
+   "cx": 258,
+   "cz": 251,
+   "rx": 7,
+   "rz": 7
+  },
+  "t": 1796874300000
+ },
+ {
+  "id": "bio-ring-b",
+  "kind": "ellipse",
+  "name": "Bio circle B (y 51)",
+  "room": "Bio dome B",
+  "use": "room",
+  "floor": 50,
+  "height": 8,
+  "note": "Enclosed round chamber under dome B, y 51-58, lamp ceiling, round stair up to the dome.",
+  "geom": {
+   "cx": 275,
+   "cz": 247,
+   "rx": 6,
+   "rz": 6
+  },
+  "t": 1796874300000
+ },
+ {
+  "id": "tube-4",
+  "kind": "path",
+  "name": "Glass tube",
+  "room": "Bio dome A",
+  "use": "hall",
+  "floor": 62,
+  "height": 4,
+  "note": "Launch hall to bio dome A.",
+  "geom": {
+   "pts": [
+    [
+     243,
+     254
+    ],
+    [
+     251,
+     252
+    ]
+   ],
+   "w": 3
+  },
+  "t": 1796874300000
+ },
+ {
+  "id": "tube-5",
+  "kind": "path",
+  "name": "Glass tube",
+  "room": "Bio dome B",
+  "use": "hall",
+  "floor": 62,
+  "height": 4,
+  "note": "Bio dome A to bio dome B.",
+  "geom": {
+   "pts": [
+    [
+     265,
+     249
+    ],
+    [
+     269,
+     248
+    ]
+   ],
+   "w": 3
+  },
+  "t": 1796874300000
+ },
+ {
+  "id": "tube-6",
+  "kind": "path",
+  "name": "Glass tube",
+  "room": "Bio dome B",
+  "use": "hall",
+  "floor": 62,
+  "height": 4,
+  "note": "Bio dome B to the endgame spine.",
+  "geom": {
+   "pts": [
+    [
+     281,
+     247
+    ],
+    [
+     284,
+     247
+    ]
+   ],
+   "w": 3
+  },
+  "t": 1796874300000
+ },
+ {
+  "id": "bio-note",
+  "kind": "note",
+  "name": "Enclosed levels",
+  "room": "Enclosed levels",
+  "use": "idea",
+  "floor": 62,
+  "height": 0,
+  "note": "Going down, the bio domes become enclosed circles: y 51 now (solid rock); y 39 later needs sealing (caves 30-44 with small water/lava pockets).",
+  "geom": {
+   "x": 266,
+   "z": 240
+  },
+  "t": 1796874300000
+ },
+ {
+  "id": "ls-plinth",
+  "kind": "rect",
+  "name": "Diamond plinth",
+  "room": "Launch silo",
+  "use": "room",
+  "floor": 7,
+  "height": 4,
+  "note": "Your 164-block diamond pyramid (y 8-11), moved 2 blocks west by turtles so its top lines up with your path (x 224). Only the beacon comes off.",
+  "geom": {
+   "x1": 220,
+   "z1": 255,
+   "x2": 228,
+   "z2": 263
+  },
+  "t": 1796873000000
+ },
+ {
+  "id": "ls-land-n",
+  "kind": "rect",
+  "name": "North landing",
+  "room": "Launch silo",
+  "use": "hall",
+  "floor": 62,
+  "height": 4,
+  "note": "5x5 landing where your path carries on north (x 223-225, z 248-251).",
+  "geom": {
+   "x1": 222,
+   "z1": 248,
+   "x2": 226,
+   "z2": 252
+  },
+  "t": 1796873700000
+ },
+ {
+  "id": "ls-land-s",
+  "kind": "rect",
+  "name": "South landing",
+  "room": "Launch silo",
+  "use": "hall",
+  "floor": 62,
+  "height": 4,
+  "note": "5x5 top landing on your 3-wide path where it reaches the shaft (x 223-225 meets its middle). Ramp goes east from here, gallery goes west. A diamond chest at 226,63,270 sits here and moves aside.",
+  "geom": {
+   "x1": 222,
+   "z1": 266,
+   "x2": 226,
+   "z2": 270
+  },
+  "t": 1796873700000
+ },
+ {
+  "id": "ls-gallery",
+  "kind": "arc",
+  "name": "Top gallery",
+  "room": "Launch silo",
+  "use": "hall",
+  "floor": 62,
+  "height": 4,
+  "note": "Flat 5-wide y 62 walkway round the west side, joining your path's south entry to its north exit. Railing on the well side. The ramp drops away under the east side.",
+  "geom": {
+   "cx": 224,
+   "cz": 259,
+   "r": 9,
+   "w": 5,
+   "a1": 90,
+   "a2": 270
+  },
+  "t": 1796873700000
+ },
+ {
+  "id": "ls-wall",
+  "kind": "ellipse",
+  "name": "Widened shaft",
+  "room": "Launch silo",
+  "use": "idea",
+  "floor": 7,
+  "height": 55,
+  "note": "Pit widened into a round shaft 25 across from the bottom to y 62 (the hall above is already wider): about 9,200 blocks of rock to dig and about 540 blocks of lava and a little oil near the bottom (y 5-19) to seal. No machines or builds in the way.",
+  "geom": {
+   "cx": 224,
+   "cz": 259,
+   "rx": 12,
+   "rz": 12
+  },
+  "t": 1796873700000
+ },
+ {
+  "id": "dock-bays",
+  "kind": "paint",
+  "name": "Parking bays",
+  "room": "Turtle dock",
+  "use": "room",
+  "floor": 75,
+  "height": 2,
+  "note": "6 bays along the west wall. Each turtle parks at x 246 facing west into a supply ender chest (x 245): blocks and fuel sent from AE2 by the depot. A return ender chest above each turtle takes dug rock back into AE2 through an ME interface.",
+  "geom": {
+   "cells": [
+    "245,325",
+    "245,326",
+    "245,327",
+    "245,328",
+    "245,329",
+    "245,330",
+    "246,325",
+    "246,326",
+    "246,327",
+    "246,328",
+    "246,329",
+    "246,330"
+   ]
+  },
+  "t": 1796874000000
+ },
+ {
+  "id": "dock-console",
+  "kind": "rect",
+  "name": "Dock computer",
+  "room": "Turtle dock",
+  "use": "room",
+  "floor": 75,
+  "height": 3,
+  "note": "Dock computer with an ender modem (talks to the fleet and the base computer), a 2x2 monitor showing each turtle's job, fuel and position, and a disk drive for loading programs.",
+  "geom": {
+   "x1": 252,
+   "z1": 325,
+   "x2": 252,
+   "z2": 328
+  },
+  "t": 1796874000000
+ },
+ {
+  "id": "dock-hatch",
+  "kind": "rect",
+  "name": "Surface hatch",
+  "room": "Turtle dock",
+  "use": "hall",
+  "floor": 78,
+  "height": 1,
+  "note": "3x3 iron trapdoor hatch in the roof to the surface, for turtles and for you. Hidden under grass on the outside.",
+  "geom": {
+   "x1": 248,
+   "z1": 330,
+   "x2": 250,
+   "z2": 332
+  },
+  "t": 1796874000000
+ },
+ {
+  "id": "dock-shaft",
+  "kind": "rect",
+  "name": "Turtle shaft",
+  "room": "Turtle dock",
+  "use": "hall",
+  "floor": 57,
+  "height": 18,
+  "note": "1-wide turtle-only shaft from the dock down past the deck's east wall to the machine floors, so turtles never cross the control room.",
+  "geom": {
+   "x1": 253,
+   "z1": 332,
+   "x2": 253,
+   "z2": 332
+  },
+  "t": 1796874000000
+ },
+ {
+  "id": "dock-ladder",
+  "kind": "rect",
+  "name": "Ladder from the deck",
+  "room": "Turtle dock",
+  "use": "hall",
+  "floor": 66,
+  "height": 12,
+  "note": "Your way up: a ladder from the deck's back corner (Claude's core end) into the dock.",
+  "geom": {
+   "x1": 245,
+   "z1": 332,
+   "x2": 245,
+   "z2": 332
+  },
+  "t": 1796874000000
+ }
+]

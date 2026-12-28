@@ -1,0 +1,43 @@
+Fleet records read at 2026-12-22T21:00:27 local time
+Controller status file 2026-12-21T06:00:58 | STOP present False
+The timestamps below are observations of saved files. A file alone cannot establish liveness.
+Static route mask 2026-12-21T00:36:30
+Cached inventory 2026-12-21T06:00:56
+  quark:basalt@1 absent or unknown
+  quark:basalt@0 128
+
+Empty planner messages by reported stock {'0': 1185}
+Logged ME-unavailable fallback count 0
+Empty manifests 1185 | malformed records 0 | uncertain deliveries 0
+Matching hub acknowledgements 56 | evidence of relay only
+Stone 45 orders, 7369 distinct targets, 0 duplicates
+Basalt 11 orders, 1550 distinct targets, 0 duplicates
+Median interval between hub records 14.0 s, minimum 8.8 s
+Recorded original stops
+  path01t19 [day 14 13:44] stopped: cannot move to 235,45,302 (something keeps standing there) - moved 55, dug 0, ores 0, unloads 0, fuel 15497
+  recovery [day 14 21:03] stopped: pass01t19.lua:84: dock unreachable - moved 359, dug 0, ores 0, unloads 0, fuel 15138
+  path01t9 [day 14 15:15] stopped: cannot move to 235,45,302 (something keeps standing there) - moved 52, dug 0, ores 0, unloads 0, fuel 12976
+  recovery [day 14 21:53] stopped: pass01t9.lua:84: dock unreachable - moved 308, dug 0, ores 0, unloads 0, fuel 12668
+
+ID  home     fuel     last recorded job           final log   no-dig
+01  yes      4003     path1797843284t1            finished    False
+02  yes      5494     path1797843338t2            finished    False
+03  yes      96564    path1797843027t3            finished    False
+04  yes      97372    path1797843409t4            finished    False
+05  yes      96704    path1797843424t5            finished    False
+06  yes      41214    path1797843438t6            finished    False
+07  yes      23716    path1797843041t7            finished    False
+08  yes      35182    path1797843055t8            finished    False
+09  yes      12210    path1797843069t9            finished    False
+10  yes      6552     path1797843394t10           finished    False
+11  yes      8908     path1797843228t11           finished    False
+12  yes      11754    path1797843104t12           finished    False
+13  yes      12692    path1797843178t13           finished    False
+14  yes      10404    path1797843310t14           finished    False
+15  yes      13466    path1797843324t15           finished    False
+16  yes      12778    path1797843258t16           finished    False
+17  yes      96680    path1797843380t17           finished    False
+18  yes      9006     path1797843366t18           finished    False
+19  yes      14226    path1797843244t19           finished    False
+20  yes      17024    path1797843352t20           finished    False
+20 of 20 at recorded homes. No saved target state or real-time turtle identity is inferred.

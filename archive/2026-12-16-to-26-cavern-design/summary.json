@@ -1,0 +1,1172 @@
+{
+ "floors": [
+  {
+   "name": "floor-1",
+   "plan": "cavern-f1-*",
+   "pattern": "Big squares, mixed",
+   "y": 53,
+   "radius": 37,
+   "cells": 1965,
+   "counts": {
+    "basalt": 300,
+    "glass": 387,
+    "marble": 1278
+   },
+   "pads": 3,
+   "pad_sizes": [
+    96,
+    94,
+    92
+   ],
+   "posts": 0,
+   "structures": {
+    "square courts": 0,
+    "diamond courts": 0,
+    "balconies": 4
+   },
+   "layers": [
+    {
+     "layer": "pads",
+     "plan": "cavern-f1-1-pads",
+     "cells": 300,
+     "counts": {
+      "basalt": 300
+     }
+    },
+    {
+     "layer": "paths",
+     "plan": "cavern-f1-2-paths",
+     "cells": 301,
+     "counts": {
+      "glass": 117,
+      "marble": 184
+     }
+    },
+    {
+     "layer": "plaza",
+     "plan": "cavern-f1-3-plaza",
+     "cells": 958,
+     "counts": {
+      "glass": 176,
+      "marble": 782
+     }
+    },
+    {
+     "layer": "features",
+     "plan": "cavern-f1-4-features",
+     "cells": 406,
+     "counts": {
+      "glass": 94,
+      "marble": 312
+     }
+    }
+   ]
+  },
+  {
+   "name": "floor-2",
+   "plan": "cavern-f2-*",
+   "pattern": "Big squares, mixed",
+   "y": 44,
+   "radius": 68,
+   "cells": 6128,
+   "counts": {
+    "basalt": 2725,
+    "dirt": 69,
+    "glass": 1054,
+    "marble": 2280
+   },
+   "pads": 10,
+   "pad_sizes": [
+    645,
+    436,
+    378,
+    354,
+    173
+   ],
+   "posts": 0,
+   "structures": {
+    "garden courts": 1,
+    "square courts": 1,
+    "diamond courts": 0,
+    "arches": 1,
+    "balconies": 3
+   },
+   "layers": [
+    {
+     "layer": "pads",
+     "plan": "cavern-f2-1-pads",
+     "cells": 2725,
+     "counts": {
+      "basalt": 2725
+     }
+    },
+    {
+     "layer": "paths",
+     "plan": "cavern-f2-2-paths",
+     "cells": 1955,
+     "counts": {
+      "dirt": 69,
+      "glass": 656,
+      "marble": 1230
+     }
+    },
+    {
+     "layer": "plaza",
+     "plan": "cavern-f2-3-plaza",
+     "cells": 867,
+     "counts": {
+      "glass": 309,
+      "marble": 558
+     }
+    },
+    {
+     "layer": "features",
+     "plan": "cavern-f2-4-features",
+     "cells": 581,
+     "counts": {
+      "glass": 89,
+      "marble": 492
+     }
+    }
+   ]
+  },
+  {
+   "name": "floor-3",
+   "plan": "cavern-f3-*",
+   "pattern": "Big squares, mixed",
+   "y": 35,
+   "radius": 99,
+   "cells": 35537,
+   "counts": {
+    "basalt": 19464,
+    "dirt": 175,
+    "glass": 4682,
+    "marble": 10459,
+    "dglass": 757
+   },
+   "pads": 50,
+   "pad_sizes": [
+    1511,
+    947,
+    728,
+    713,
+    708
+   ],
+   "posts": 0,
+   "structures": {
+    "garden courts": 3,
+    "square courts": 0,
+    "diamond courts": 2,
+    "arches": 5,
+    "balconies": 13,
+    "tower buildings": 2,
+    "sawtooth buildings": 1,
+    "diamond buildings": 2
+   },
+   "layers": [
+    {
+     "layer": "pads",
+     "plan": "cavern-f3-1-pads",
+     "cells": 19464,
+     "counts": {
+      "basalt": 19464
+     }
+    },
+    {
+     "layer": "paths",
+     "plan": "cavern-f3-2-paths",
+     "cells": 8861,
+     "counts": {
+      "dirt": 175,
+      "glass": 3040,
+      "marble": 5646
+     }
+    },
+    {
+     "layer": "plaza",
+     "plan": "cavern-f3-3-plaza",
+     "cells": 1136,
+     "counts": {
+      "glass": 416,
+      "marble": 720
+     }
+    },
+    {
+     "layer": "features",
+     "plan": "cavern-f3-4-features",
+     "cells": 1545,
+     "counts": {
+      "glass": 413,
+      "marble": 1132
+     }
+    },
+    {
+     "layer": "buildings",
+     "plan": "cavern-f3-5-buildings",
+     "cells": 4531,
+     "counts": {
+      "dglass": 757,
+      "glass": 813,
+      "marble": 2961
+     }
+    }
+   ]
+  },
+  {
+   "name": "floor-4",
+   "plan": "cavern-f4-*",
+   "pattern": "Big squares, mixed",
+   "y": 26,
+   "radius": 130,
+   "cells": 61679,
+   "counts": {
+    "basalt": 34975,
+    "dirt": 143,
+    "glass": 7179,
+    "marble": 17351,
+    "dglass": 2031
+   },
+   "pads": 84,
+   "pad_sizes": [
+    1434,
+    1381,
+    1258,
+    855,
+    795
+   ],
+   "posts": 0,
+   "structures": {
+    "garden courts": 3,
+    "square courts": 4,
+    "diamond courts": 4,
+    "arches": 7,
+    "balconies": 15,
+    "sawtooth buildings": 3,
+    "glassblock buildings": 1,
+    "diamond buildings": 1
+   },
+   "layers": [
+    {
+     "layer": "pads",
+     "plan": "cavern-f4-1-pads",
+     "cells": 34975,
+     "counts": {
+      "basalt": 34975
+     }
+    },
+    {
+     "layer": "paths",
+     "plan": "cavern-f4-2-paths",
+     "cells": 15590,
+     "counts": {
+      "dirt": 143,
+      "glass": 5287,
+      "marble": 10160
+     }
+    },
+    {
+     "layer": "plaza",
+     "plan": "cavern-f4-3-plaza",
+     "cells": 1136,
+     "counts": {
+      "glass": 416,
+      "marble": 720
+     }
+    },
+    {
+     "layer": "features",
+     "plan": "cavern-f4-4-features",
+     "cells": 1815,
+     "counts": {
+      "glass": 432,
+      "marble": 1383
+     }
+    },
+    {
+     "layer": "buildings",
+     "plan": "cavern-f4-5-buildings",
+     "cells": 8163,
+     "counts": {
+      "dglass": 2031,
+      "glass": 1044,
+      "marble": 5088
+     }
+    }
+   ]
+  },
+  {
+   "name": "floor-5",
+   "plan": "cavern-f5-*",
+   "pattern": "Big squares, mixed",
+   "y": 17,
+   "radius": 161,
+   "cells": 97829,
+   "counts": {
+    "basalt": 52528,
+    "dirt": 522,
+    "glass": 11372,
+    "marble": 29797,
+    "dglass": 3610
+   },
+   "pads": 143,
+   "pad_sizes": [
+    1534,
+    729,
+    729,
+    729,
+    723
+   ],
+   "posts": 0,
+   "structures": {
+    "garden courts": 12,
+    "square courts": 13,
+    "diamond courts": 7,
+    "arches": 9,
+    "tower buildings": 2,
+    "sawtooth buildings": 6,
+    "glassblock buildings": 2,
+    "diamond buildings": 4
+   },
+   "layers": [
+    {
+     "layer": "pads",
+     "plan": "cavern-f5-1-pads",
+     "cells": 52528,
+     "counts": {
+      "basalt": 52528
+     }
+    },
+    {
+     "layer": "paths",
+     "plan": "cavern-f5-2-paths",
+     "cells": 26824,
+     "counts": {
+      "dirt": 522,
+      "glass": 8667,
+      "marble": 17635
+     }
+    },
+    {
+     "layer": "plaza",
+     "plan": "cavern-f5-3-plaza",
+     "cells": 1136,
+     "counts": {
+      "glass": 416,
+      "marble": 720
+     }
+    },
+    {
+     "layer": "features",
+     "plan": "cavern-f5-4-features",
+     "cells": 574,
+     "counts": {
+      "marble": 574
+     }
+    },
+    {
+     "layer": "buildings",
+     "plan": "cavern-f5-5-buildings",
+     "cells": 16767,
+     "counts": {
+      "dglass": 3610,
+      "glass": 2289,
+      "marble": 10868
+     }
+    }
+   ]
+  }
+ ],
+ "domes": [
+  {
+   "key": "eden",
+   "title": "Eden bubbles (Bio dome A)",
+   "plan": "cavern-bio-1-eden",
+   "floor": "base level y 62",
+   "centre": [
+    258,
+    62,
+    251
+   ],
+   "box": {
+    "min": [
+     248,
+     62,
+     241
+    ],
+    "max": [
+     267,
+     73,
+     258
+    ]
+   },
+   "counts": {
+    "air": 1143,
+    "dglass": 301,
+    "dirt": 44,
+    "glass": 15,
+    "marble": 60,
+    "rib": 332
+   },
+   "cells": 1895,
+   "notes": [
+    "Bio dome A from the Dec 10 plan, now three merged geodesic bubbles after the Eden Project. Crown y 73, under the AE2 meteorite. Soil beds, a ring walk, and the round stairwell down in the middle."
+   ]
+  },
+  {
+   "key": "spheres",
+   "title": "Triple spheres (Bio dome B)",
+   "plan": "cavern-bio-2-spheres",
+   "floor": "base level y 62",
+   "centre": [
+    275,
+    62,
+    247
+   ],
+   "box": {
+    "min": [
+     268,
+     62,
+     235
+    ],
+    "max": [
+     288,
+     73,
+     257
+    ]
+   },
+   "counts": {
+    "air": 963,
+    "dglass": 285,
+    "dirt": 74,
+    "rib": 339
+   },
+   "cells": 1661,
+   "notes": [
+    "Bio dome B from the Dec 10 plan, now three glass spheres pushed into each other after Amazon's Seattle Spheres. Crown y 73. A small round stair in the big sphere goes down to Bio circle B."
+   ]
+  },
+  {
+   "key": "circles",
+   "title": "Bio circles A and B (y 51-58) and their round stairs",
+   "plan": "cavern-bio-circles",
+   "floor": "base level y 50",
+   "centre": [
+    258,
+    50,
+    251
+   ],
+   "box": {
+    "min": [
+     251,
+     50,
+     240
+    ],
+    "max": [
+     282,
+     65,
+     259
+    ]
+   },
+   "counts": {
+    "air": 2624,
+    "glass": 28,
+    "marble": 922,
+    "mstair": 62
+   },
+   "cells": 3636,
+   "notes": []
+  },
+  {
+   "key": "spiral",
+   "title": "Spiral stair from Bio dome A to floor 3",
+   "plan": "cavern-bio-spiral",
+   "floor": "floor-3",
+   "centre": [
+    258,
+    35,
+    251
+   ],
+   "box": {
+    "min": [
+     249,
+     35,
+     242
+    ],
+    "max": [
+     267,
+     65,
+     260
+    ]
+   },
+   "counts": {
+    "air": 2257,
+    "dglass": 231,
+    "glass": 48,
+    "marble": 383,
+    "mstair": 235,
+    "rib": 73
+   },
+   "cells": 3227,
+   "notes": [
+    "Round stair 27 steps from the Bio dome A floor (y 62) through Bio circle A (y 51-58) and the rock, out of floor 2's underside in a glass tube, onto floor 3 at y 35."
+   ]
+  },
+  {
+   "key": "cloud",
+   "title": "Cloud forest (Tree dome)",
+   "plan": "cavern-bio-3-treedome",
+   "floor": "base level y 62",
+   "centre": [
+    271,
+    62,
+    272
+   ],
+   "box": {
+    "min": [
+     260,
+     63,
+     258
+    ],
+    "max": [
+     282,
+     86,
+     286
+    ]
+   },
+   "counts": {
+    "dglass": 1272,
+    "glass": 44,
+    "marble": 68,
+    "rib": 772
+   },
+   "cells": 2156,
+   "notes": [
+    "Tree dome from the Dec 10 plan, after the Cloud Forest at Gardens by the Bay: a tall glass shell over the tree farm, crown ~y 86 breaking the surface, a skywalk ring 10 up. Inside is left as it is (the farm). The PC checks the farm room's shape before this is switched on."
+   ]
+  },
+  {
+   "key": "ziggurat",
+   "title": "Stepped greenhouse (Greenhouse dome)",
+   "plan": "cavern-bio-6-greenhouse",
+   "floor": "base level y 62",
+   "centre": [
+    298,
+    62,
+    258
+   ],
+   "box": {
+    "min": [
+     288,
+     62,
+     253
+    ],
+    "max": [
+     308,
+     77,
+     263
+    ]
+   },
+   "counts": {
+    "air": 1428,
+    "dglass": 354,
+    "dirt": 114,
+    "glass": 19,
+    "marble": 38,
+    "rib": 497
+   },
+   "cells": 2450,
+   "notes": [
+    "Greenhouse dome from the Dec 10 plan, now a stepped glass hall after Biosphere 2's ziggurat: four tiers, 25 by 11, 15 high, soil beds either side of a glass centre path for the IF sower and gatherer."
+   ]
+  },
+  {
+   "key": "vortex",
+   "title": "Rain vortex (floor 3)",
+   "plan": "cavern-bio-4-rainvortex",
+   "floor": "floor-3",
+   "centre": [
+    280,
+    35,
+    212
+   ],
+   "box": {
+    "min": [
+     270,
+     33,
+     202
+    ],
+    "max": [
+     290,
+     62,
+     222
+    ]
+   },
+   "counts": {
+    "air": 14,
+    "dglass": 1114,
+    "dirt": 242,
+    "glass": 40,
+    "marble": 194,
+    "rib": 362,
+    "water": 147
+   },
+   "cells": 2113,
+   "notes": [
+    "After Jewel Changi's Rain Vortex: a doughnut glass roof with an open oculus; a 3x3 waterfall drops 26 blocks from the cavern ceiling through it into a pool on floor 3. The pool is dug 2 deep into floor 3's plate. Water is placed by hand last."
+   ]
+  },
+  {
+   "key": "fuller",
+   "title": "Fuller sphere (floor 4)",
+   "plan": "cavern-bio-5-fuller",
+   "floor": "floor-4",
+   "centre": [
+    320,
+    26,
+    214
+   ],
+   "box": {
+    "min": [
+     307,
+     26,
+     201
+    ],
+    "max": [
+     333,
+     48,
+     227
+    ]
+   },
+   "counts": {
+    "basalt": 48,
+    "dglass": 1084,
+    "dirt": 529,
+    "glass": 68,
+    "marble": 216,
+    "rib": 609
+   },
+   "cells": 2554,
+   "notes": [
+    "After Buckminster Fuller's Montreal Biosphere: a near-whole sphere with two ring decks inside. Linked to the rain vortex by a glass tube."
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "from": "floor-2",
+   "to": "floor-1",
+   "bearing": -62,
+   "top": [
+    188,
+    53,
+    254
+   ]
+  },
+  {
+   "from": "floor-2",
+   "to": "floor-1",
+   "bearing": 0,
+   "top": [
+    221,
+    53,
+    234
+   ]
+  },
+  {
+   "from": "floor-3",
+   "to": "floor-2",
+   "bearing": -80,
+   "top": [
+    154,
+    44,
+    259
+   ]
+  },
+  {
+   "from": "floor-3",
+   "to": "floor-2",
+   "bearing": -30,
+   "top": [
+    187,
+    44,
+    212
+   ]
+  },
+  {
+   "from": "floor-3",
+   "to": "floor-2",
+   "bearing": 28,
+   "top": [
+    253,
+    44,
+    211
+   ]
+  },
+  {
+   "from": "floor-4",
+   "to": "floor-3",
+   "bearing": -150,
+   "top": [
+    172,
+    35,
+    357
+   ]
+  },
+  {
+   "from": "floor-4",
+   "to": "floor-3",
+   "bearing": -100,
+   "top": [
+    124,
+    35,
+    288
+   ]
+  },
+  {
+   "from": "floor-4",
+   "to": "floor-3",
+   "bearing": -48,
+   "top": [
+    147,
+    35,
+    205
+   ]
+  },
+  {
+   "from": "floor-4",
+   "to": "floor-3",
+   "bearing": 12,
+   "top": [
+    242,
+    35,
+    174
+   ]
+  },
+  {
+   "from": "floor-4",
+   "to": "floor-3",
+   "bearing": 110,
+   "top": [
+    314,
+    35,
+    305
+   ]
+  },
+  {
+   "from": "floor-4",
+   "to": "floor-3",
+   "bearing": 160,
+   "top": [
+    255,
+    35,
+    364
+   ]
+  },
+  {
+   "from": "floor-5",
+   "to": "floor-4",
+   "bearing": -170,
+   "top": [
+    198,
+    26,
+    399
+   ]
+  },
+  {
+   "from": "floor-5",
+   "to": "floor-4",
+   "bearing": -128,
+   "top": [
+    119,
+    26,
+    351
+   ]
+  },
+  {
+   "from": "floor-5",
+   "to": "floor-4",
+   "bearing": -86,
+   "top": [
+    91,
+    26,
+    262
+   ]
+  },
+  {
+   "from": "floor-5",
+   "to": "floor-4",
+   "bearing": -40,
+   "top": [
+    137,
+    26,
+    171
+   ]
+  },
+  {
+   "from": "floor-5",
+   "to": "floor-4",
+   "bearing": 30,
+   "top": [
+    286,
+    26,
+    158
+   ]
+  },
+  {
+   "from": "floor-5",
+   "to": "floor-4",
+   "bearing": 72,
+   "top": [
+    345,
+    26,
+    231
+   ]
+  },
+  {
+   "from": "floor-5",
+   "to": "floor-4",
+   "bearing": 115,
+   "top": [
+    339,
+    26,
+    326
+   ]
+  },
+  {
+   "from": "floor-5",
+   "to": "floor-4",
+   "bearing": 150,
+   "top": [
+    286,
+    26,
+    384
+   ]
+  },
+  {
+   "from": "floor-5",
+   "to": "floor-4",
+   "bearing": 196,
+   "top": [
+    185,
+    26,
+    396
+   ]
+  }
+ ],
+ "tubes": [
+  {
+   "from": "eden",
+   "to": "spheres",
+   "start": [
+    265,
+    62,
+    249
+   ],
+   "end": [
+    270,
+    62,
+    248
+   ],
+   "length": 5,
+   "drop": 0
+  },
+  {
+   "from": "spheres",
+   "to": "cloud",
+   "start": [
+    274,
+    62,
+    252
+   ],
+   "end": [
+    273,
+    62,
+    261
+   ],
+   "length": 9,
+   "drop": 0
+  },
+  {
+   "from": "cloud",
+   "to": "ziggurat",
+   "start": [
+    281,
+    62,
+    267
+   ],
+   "end": [
+    294,
+    62,
+    260
+   ],
+   "length": 15,
+   "drop": 0
+  },
+  {
+   "from": "cloud",
+   "to": "north artery",
+   "start": [
+    268,
+    62,
+    286
+   ],
+   "end": [
+    268,
+    62,
+    292
+   ],
+   "length": 6,
+   "drop": 0
+  },
+  {
+   "from": "vortex",
+   "to": "fuller",
+   "start": [
+    290,
+    35,
+    212
+   ],
+   "end": [
+    308,
+    26,
+    213
+   ],
+   "length": 22,
+   "drop": 9,
+   "flight_starts": 9.219544457292887
+  }
+ ],
+ "stairs_counts": {
+  "marble": 3440,
+  "mstair": 480
+ },
+ "stair_plans": [
+  "cavern-stairs-f2-to-f1",
+  "cavern-stairs-f3-to-f2",
+  "cavern-stairs-f4-to-f3",
+  "cavern-stairs-f5-to-f4"
+ ],
+ "tube_counts": {
+  "air": 345,
+  "dglass": 556,
+  "glass": 55,
+  "marble": 330,
+  "mstair": 30,
+  "rib": 64
+ },
+ "floating": [
+  {
+   "over": "floor-3",
+   "level_with": "floor-2",
+   "centre": [
+    189,
+    44,
+    194
+   ],
+   "kind": "lookout"
+  },
+  {
+   "over": "floor-3",
+   "level_with": "floor-2",
+   "centre": [
+    254,
+    44,
+    192
+   ],
+   "kind": "pavilion"
+  },
+  {
+   "over": "floor-3",
+   "level_with": "floor-2",
+   "centre": [
+    146,
+    44,
+    240
+   ],
+   "kind": "lookout"
+  },
+  {
+   "over": "floor-4",
+   "level_with": "floor-3",
+   "centre": [
+    142,
+    35,
+    350
+   ],
+   "kind": "lookout"
+  },
+  {
+   "over": "floor-4",
+   "level_with": "floor-3",
+   "centre": [
+    177,
+    35,
+    164
+   ],
+   "kind": "garden"
+  },
+  {
+   "over": "floor-4",
+   "level_with": "floor-3",
+   "centre": [
+    221,
+    35,
+    157
+   ],
+   "kind": "pavilion"
+  },
+  {
+   "over": "floor-4",
+   "level_with": "floor-3",
+   "centre": [
+    139,
+    35,
+    189
+   ],
+   "kind": "lookout"
+  },
+  {
+   "over": "floor-4",
+   "level_with": "floor-3",
+   "centre": [
+    300,
+    35,
+    350
+   ],
+   "kind": "lookout"
+  },
+  {
+   "over": "floor-5",
+   "level_with": "floor-4",
+   "centre": [
+    276,
+    26,
+    139
+   ],
+   "kind": "lookout"
+  },
+  {
+   "over": "floor-5",
+   "level_with": "floor-4",
+   "centre": [
+    322,
+    26,
+    372
+   ],
+   "kind": "garden"
+  },
+  {
+   "over": "floor-5",
+   "level_with": "floor-4",
+   "centre": [
+    120,
+    26,
+    372
+   ],
+   "kind": "pavilion"
+  },
+  {
+   "over": "floor-5",
+   "level_with": "floor-4",
+   "centre": [
+    76,
+    26,
+    271
+   ],
+   "kind": "pavilion"
+  },
+  {
+   "over": "floor-5",
+   "level_with": "floor-4",
+   "centre": [
+    118,
+    26,
+    168
+   ],
+   "kind": "pavilion"
+  },
+  {
+   "over": "floor-5",
+   "level_with": "floor-4",
+   "centre": [
+    221,
+    26,
+    416
+   ],
+   "kind": "garden"
+  }
+ ],
+ "floating_links": [
+  [
+   139,
+   189,
+   177,
+   164
+  ],
+  [
+   177,
+   164,
+   221,
+   157
+  ]
+ ],
+ "floating_count": 14,
+ "floating_counts": {
+  "dglass": 182,
+  "dirt": 96,
+  "glass": 667,
+  "marble": 3488
+ },
+ "problems": {
+  "skywalks: cuts plate y35": {
+   "count": 1,
+   "first": [
+    [
+     298,
+     35,
+     209
+    ]
+   ]
+  },
+  "stairs: cuts plate y44": {
+   "count": 2,
+   "first": [
+    [
+     189,
+     44,
+     211
+    ],
+    [
+     251,
+     44,
+     210
+    ]
+   ]
+  },
+  "stairs: cuts plate y35": {
+   "count": 2,
+   "first": [
+    [
+     174,
+     35,
+     358
+    ],
+    [
+     146,
+     35,
+     207
+    ]
+   ]
+  },
+  "stairs: cuts plate y26": {
+   "count": 1,
+   "first": [
+    [
+     118,
+     26,
+     349
+    ]
+   ]
+  }
+ }
+}

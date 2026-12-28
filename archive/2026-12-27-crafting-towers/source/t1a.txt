@@ -1,0 +1,190 @@
+# mod|name|use|recipe|waits for      (! = replace the recipe of one already in the planner)
+MC|Stick|H!|2 planks makes 4|
+MC|Glass Pane|M!|6 glass makes 16|
+MC|Sugar|M|1 sugar cane|
+MC|Redstone Torch|M!|1 redstone + 1 stick|
+MC|Bone Meal|M|1 bone block makes 9|
+MC|Gold Nugget|M|1 gold makes 9|
+MC|Iron Nugget|M|1 iron makes 9|
+MC|Trapped Chest|M|1 chest + 1 tripwire hook. Check the chest slot in JEI|
+MC|Book|M|3 paper + 1 leather|
+MC|Block of Quartz|M!|4 nether quartz|
+MC|Crafting Table|M!|4 planks|
+MC|Bucket|M|3 iron|
+MC|Eye of Ender|M|1 ender pearl + 1 blaze powder|
+MC|Block of Redstone|M!|9 redstone|
+MC|Furnace|M|8 cobblestone|
+MC|Lapis Lazuli Block|M|9 lapis|
+MC|Block of Iron|M|9 iron|
+MC|Block of Gold|M|9 gold|
+MC|Block of Diamond|M|9 diamond|
+MC|Block of Emerald|L|9 emerald|
+MC|Block of Coal|L|9 coal|
+MC|Glass Bottle|M|3 glass makes 3|
+MC|Repeater|M!|2 redstone torch + 1 redstone + 3 stone|
+MC|Comparator|M!|3 redstone torch + 1 nether quartz + 3 stone|
+MC|Spruce Planks|M|1 spruce log makes 4|
+MC|Birch Planks|M|1 birch log makes 4|
+MC|Jungle Planks|L|1 rubber wood makes 3 (or 1 jungle log makes 4)|
+MC|Acacia Planks|L|1 acacia log makes 4|
+MC|Dark Oak Planks|L|1 dark oak log makes 4|dark oak logs
+MC|Stone Button|M|1 stone|
+MC|Stone Pressure Plate|M|2 stone|
+MC|Clock|M|4 gold + 1 redstone|
+MC|Compass|M|4 iron + 1 redstone|
+MC|Blaze Powder|M|1 blaze rod makes 2|
+MC|Item Frame|M|8 stick + 1 leather|
+MC|Stone Slab|M|3 stone makes 6|
+MC|Oak Slab|M|3 planks makes 6|
+MC|Bowl|M|3 planks makes 4|
+MC|Lever|M!|1 stick + 1 cobblestone|
+MC|Sandstone|M|4 sand|
+MC|Glowstone|M!|4 glowstone dust|
+MC|Rail|M|6 iron + 1 stick makes 16|
+MC|Powered Rail|L|6 gold + 1 stick + 1 redstone makes 6|
+MC|Detector Rail|L|6 iron + 1 stone pressure plate + 1 redstone makes 6|
+MC|Activator Rail|L|6 iron + 2 stick + 1 redstone torch makes 6|
+MC|Sticky Piston|M!|1 slimeball + 1 piston|
+MC|Flint and Steel|M|1 steel + 1 flint|steel
+MC|Magma Cream|M|1 blaze powder + 1 slimeball|
+MC|Dispenser|M|3 string + 3 stick + 1 dropper|
+MC|Dropper|M|7 cobblestone + 1 redstone|
+MC|Note Block|M|8 planks + 1 redstone|
+MC|TNT|M|5 gunpowder + 4 sand|
+MC|Stone Bricks|M|4 stone makes 4|
+MC|Cauldron|M|7 iron|
+MC|Fermented Spider Eye|M|1 spider eye + 1 brown mushroom + 1 sugar|
+MC|Ender Chest|M|8 obsidian + 1 eye of ender|
+MC|Redstone Lamp|M!|4 redstone + 1 glowstone|
+MC|Tripwire Hook|L|1 iron + 1 stick + 1 planks makes 2|
+MC|Daylight Sensor|L|3 glass + 3 nether quartz + 3 wood slab|
+MC|Shears|L|2 iron|
+MC|Brewing Stand|L|1 blaze rod + 3 cobblestone|
+MC|Oak Trapdoor|L|6 planks makes 2|
+MC|Observer|L|6 cobblestone + 2 redstone + 1 nether quartz|
+MC|Oak Door|L|6 planks makes 3|
+MC|Bookshelf|L|6 planks + 3 book|
+MC|Iron Door|L|6 iron makes 3|
+EIO|Simple Machine Chassis|H!|4 iron bars + 4 iron + 1 grains of infinity|
+EIO|Octadic Capacitor|M!|2 integrated circuit + 2 vibrant alloy + 2 double-layer capacitor + 1 engineering processor|integrated circuits, vibrant alloy, processors
+EIO|Double-Layer Capacitor|M!|2 energetic alloy + 2 basic capacitor + 1 coal dust|energetic alloy
+EIO|Vibrant Bimetal Gear|M!|8 vibrant alloy nugget + 1 infinity bimetal gear|vibrant alloy
+EIO|Energized Bimetal Gear|M!|8 energetic alloy nugget + 1 infinity bimetal gear|energetic alloy
+EIO|Dark Bimetal Gear|L|8 dark steel nugget + 1 infinity bimetal gear|
+EIO|Infinity Bimetal Gear|M!|4 iron nugget + 4 iron + 1 grains of infinity|
+EIO|Pulsating Crystal|H!|8 pulsating iron nugget + 1 diamond|pulsating iron
+EIO|Vibrant Crystal|H!|8 vibrant alloy nugget + 1 emerald|vibrant alloy
+EIO|Machine Parts|M|8 iron + 1 industrial machine chassis makes 16|industrial machine chassis
+EIO|Simple Machine Parts|L|8 iron + 1 simple machine chassis makes 16|
+EIO|Enhanced Machine Parts|L|8 iron + 1 enhanced machine chassis makes 16|enhanced machine chassis
+EIO|Redstone Filter Base|L|4 redstone alloy + 4 paper + 1 iron|redstone alloy
+EIO|Fluid Tank (EnderIO)|L|4 iron + 4 iron bars + 1 glass|
+EIO|Pressurized Fluid Tank|L|4 dark steel + 4 dark iron bars + 1 hardened glass|
+EIO|Dark Iron Bars|L|6 dark steel makes 16|
+EIO|Conduit Probe|L|2 electrical steel nugget + 4 iron + 1 yeta wrench + 1 grains of infinity. Uses up the wrench|electrical steel
+EIO|Yeta Wrench|L|3 electrical steel + 1 stone gear|electrical steel
+EIO|Item Conduit|M!|6 conduit binder + 3 pulsating iron nugget makes 8|conduit binder, pulsating iron
+EIO|Energy Conduit|M!|6 conduit binder + 3 conductive iron makes 8|conduit binder, conductive iron
+EIO|Enhanced Energy Conduit|L!|6 conduit binder + 2 energetic alloy + 1 energy conduit makes 8|conduit binder, energetic alloy
+EIO|Ender Energy Conduit|L!|6 conduit binder + 2 vibrant alloy + 1 enhanced energy conduit makes 8|conduit binder, vibrant alloy
+EIO|Fluid Conduit|L!|6 conduit binder + 3 fused glass makes 8|conduit binder, fused glass
+EIO|Pressurized Fluid Conduit|M!|6 conduit binder + 3 fused quartz makes 8|conduit binder
+EIO|Ender Fluid Conduit|L!|6 conduit binder + 2 vibrant alloy + 1 fused quartz makes 8|conduit binder, vibrant alloy
+EIO|Redstone Conduit|L!|6 conduit binder + 3 redstone alloy makes 8|conduit binder, redstone alloy
+EIO|ME Conduit|L|6 conduit binder + 1 glass or covered cable makes 4|conduit binder
+EIO|Dense ME Conduit|L|5 conduit binder + 4 ME conduit|conduit binder
+EIO|Travel Anchor|L|4 iron + 4 conduit binder + 1 pulsating crystal|conduit binder, pulsating iron
+EIO|Basic Capacitor Bank|L|4 iron + 4 basic capacitor + 1 block of redstone|
+EIO|Capacitor Bank|L|4 electrical steel + 4 double-layer capacitor + 1 block of redstone|electrical steel, energetic alloy
+EIO|Vibrant Capacitor Bank|L|4 electrical steel + 4 octadic capacitor + 1 vibrant crystal|electrical steel, vibrant alloy, processors
+EIO|Simple Photovoltaic Cell|L|2 electrical steel + 1 fused glass + 3 photovoltaic plate + 2 grains of infinity + 1 infinity bimetal gear|electrical steel, fused glass, photovoltaic plates
+EIO|Photovoltaic Cell|L|2 energetic alloy + 1 fused quartz + 1 simple photovoltaic cell + 2 basic capacitor + 1 daylight sensor|energetic alloy, electrical steel
+EIO|Basic Item Filter (EnderIO)|L!|4 paper + 1 hopper|
+EIO|Advanced Item Filter|L|4 redstone + 4 paper + 1 z-logic controller|z-logic controller
+EIO|Limited Item Filter|L|2 comparator + 1 advanced item filter|z-logic controller
+EIO|Big Item Filter|L|4 obsidian dust + 4 paper + 1 skeletal contractor|skeletal contractor
+EIO|Simple Alloy Smelter|M|3 iron + 2 furnace + 1 simple machine chassis + 2 stone gear + 1 bucket|
+EIO|Alloy Smelter|L|2 dark steel + 1 simple alloy smelter + 1 industrial machine chassis + 1 simple powered furnace + 2 dark bimetal gear|industrial machine chassis
+EIO|Simple SAG Mill|M|3 flint + 2 iron + 1 simple machine chassis + 2 stone gear + 1 piston|
+EIO|SAG Mill|L|2 dark steel + 1 simple SAG mill + 2 dark bimetal gear + 1 industrial machine chassis|industrial machine chassis
+EIO|Simple Powered Furnace|M|2 iron + 1 furnace + 2 stone bricks + 1 simple machine chassis + 2 stone gear + 1 bucket|
+EIO|Simple Stirling Generator|L|4 stone bricks + 1 furnace + 1 simple machine chassis + 2 infinity bimetal gear + 1 piston|
+EIO|Stirling Generator|L|2 dark steel + 1 simple stirling generator + 2 dark bimetal gear + 1 industrial machine chassis|industrial machine chassis
+EIO|Combustion Generator|L|2 dark steel + 1 electrical steel + 2 fluid tank + 1 industrial machine chassis + 2 dark bimetal gear + 1 piston|electrical steel, industrial machine chassis
+EIO|The Vat|L|2 electrical steel + 1 cauldron + 2 fluid tank + 1 industrial machine chassis + 2 dark steel + 1 furnace|electrical steel, industrial machine chassis
+EIO|Simple Crafter|L|3 silicon + 2 iron + 1 simple machine chassis + 2 stone gear + 1 crafting table|
+EIO|Crafter|L|1 simple crafter + 2 infinity bimetal gear + 1 industrial machine chassis|industrial machine chassis
+EIO|Wired Charger|L|4 electrical steel + 1 industrial machine chassis + 1 simple wired charger|electrical steel, industrial machine chassis
+EIO|Power Monitor|L|6 electrical steel + 1 conduit probe + 1 industrial machine chassis + 1 energy conduit|electrical steel, industrial machine chassis
+EIO|Item Buffer|L|4 iron + 4 electrical steel + 1 chest|electrical steel
+EIO|Power Buffer|L|4 iron + 4 electrical steel + 1 industrial machine chassis|electrical steel, industrial machine chassis
+EIO|Dimensional Transceiver|L|2 electrical steel + 1 ender resonator + 2 fused quartz + 1 ender crystal + 2 fiery ingot + 1 octadic capacitor|electrical steel, ender resonator, ender crystal, fiery ingots
+EIO|Extract Speed Upgrade|L|3 iron + 4 electrical steel + 1 piston + 1 redstone torch|electrical steel
+EIO|Extract Speed Downgrade|L|3 iron + 4 electrical steel + 1 slimeball + 1 stick|electrical steel
+EIO|Painting Machine|L|2 nether quartz + 1 diamond + 2 infinity bimetal gear + 1 industrial machine chassis + 3 electrical steel|electrical steel, industrial machine chassis
+EIO|Soul Binder|L|4 soularium + 1 soul chassis + 1 enderman, 1 creeper, 1 zombie and 1 skeleton head|soularium, soul chassis, mob heads
+EIO|Slice'N'Splice|L|4 soularium + 1 mob head + 1 soul chassis + 2 energized bimetal gear + 1 iron bars|soularium, soul chassis, mob heads
+EIO|Farming Station|L|2 vibrant crystal + 1 z-logic controller + 2 soularium + 1 soul chassis + 2 energized bimetal gear + 1 pulsating crystal|soularium, soul chassis, z-logic controller
+EIO|Vacuum Chest|L|7 iron + 1 chest + 1 pulsating crystal|pulsating iron
+EIO|Impulse Hopper|L|4 electrical steel + 1 hopper + 2 energized bimetal gear + 1 industrial machine chassis + 1 redstone alloy|electrical steel, redstone alloy, industrial machine chassis
+TE|Machine Frame (Thermal)|H!|2 iron + 3 glass + 1 tin gear + 2 steel plate + 1 seared bricks|steel, seared bricks
+TE|Gold Gear|M|4 gold + 1 iron|
+TE|Diamond Gear|L|4 diamond + 1 iron|
+TE|Platinum Gear|L|4 platinum + 1 iron|
+TE|Enderium Gear|L|4 enderium + 1 iron|enderium
+TE|Steel Gear|L|4 steel + 1 iron|steel
+TE|Constantan Gear|L!|4 constantan + 1 iron|constantan
+TE|Lumium Gear|L!|4 lumium + 1 iron|lumium
+TE|Iron Gear|M!|5 iron|
+TE|Tin Gear|M!|4 tin + 1 iron|
+TE|Redstone Servo|M!|2 redstone + 1 iron|
+TE|Redstone Conductance Coil|M!|2 redstone + 1 electrum|
+TE|Pyrotheum Dust|M!|2 blaze powder + 1 redstone + 1 sulfur makes 2|
+TE|Cryotheum Dust|X!|2 blizz powder + 1 redstone + 1 snowball makes 2|blizz powder
+TE|Device Frame|M!|4 tin + 4 glass + 1 copper gear|
+TE|Vacuum Itemduct|L|2 tin + 1 hardened glass makes 6|
+TE|Bronze Blend|M|3 copper dust + 1 tin dust makes 4|
+TE|Electrum Blend|L|1 gold dust + 1 silver dust makes 2|
+TE|Invar Blend|L|2 iron dust + 1 nickel dust makes 3|
+TE|Constantan Blend|L|1 copper dust + 1 nickel dust makes 2|
+TE|Steel Blend|M|2 iron + 1 coal dust makes 2. Smelts into steel in a furnace|
+TE|Hardened Servo|L|2 iron nugget + 1 glass + 2 invar + 1 redstone makes 2|
+TE|Hardened Filter|L|2 iron nugget + 1 glass + 2 invar + 1 paper makes 2|
+TE|Reinforced Servo|L|2 iron nugget + 1 glass + 2 electrum + 1 redstone makes 2|
+TE|Signalum Servo|L|2 iron nugget + 1 glass + 2 signalum + 1 redstone makes 2|
+TE|Energy Cell (Thermal, basic)|L|1 block of redstone + 2 lead + 1 energy cell frame + 1 redstone conductance coil|
+TE|Flux Capacitor (basic)|L|3 redstone + 2 lead + 1 copper + 1 sulfur|
+TE|Reservoir (basic)|L|1 tin + 2 copper + 1 bucket + 1 redstone servo|
+TE|Portable Tank (basic)|L|3 glass + 1 copper + 1 redstone servo|
+TE|Signalum Upgrade Kit|L!|4 signalum + 1 electrum gear + 2 cryotheum dust|blizz powder
+TE|Resonant Upgrade Kit|M!|2 iridium plate + 4 enderium + 1 lumium gear + 2 pyrotheum dust. The Star needs 3|enderium
+TE|Steam Dynamo|L|1 transmission coil + 2 iron + 1 copper gear + 2 copper + 1 redstone|
+TE|Magmatic Dynamo|L|1 transmission coil + 2 iron + 1 invar gear + 2 invar + 1 redstone|
+TE|Compression Dynamo|L|1 transmission coil + 2 iron + 1 tin gear + 2 tin + 1 redstone|
+TE|Reactant Dynamo|L|1 transmission coil + 2 iron + 1 lead gear + 2 lead + 1 redstone|
+TE|Enervation Dynamo|L|1 transmission coil + 2 iron + 1 electrum gear + 2 electrum + 1 redstone|
+TE|Numismatic Dynamo|L|1 transmission coil + 2 iron + 1 constantan gear + 2 constantan + 1 redstone|constantan
+TE|Redstone Furnace|L|1 redstone + 2 brick block + 1 machine frame + 2 copper gear + 1 reception coil|machine frame, brick blocks
+TE|Pulverizer|M|1 piston + 2 flint + 1 machine frame + 2 copper gear + 1 reception coil|machine frame
+TE|Sawmill|L|1 saw blade + 2 planks + 1 machine frame + 2 copper gear + 1 reception coil|machine frame, saw blade
+TE|Induction Smelter|M|1 invar gear + 2 sand + 1 machine frame + 2 copper gear + 1 reception coil|machine frame
+TE|Phytogenic Insolator|L|1 lumium gear + 2 dirt + 1 machine frame + 2 copper gear + 1 reception coil|machine frame, lumium
+TE|Compactor|M|1 piston + 2 bronze + 1 machine frame + 2 copper gear + 1 reception coil|machine frame
+TE|Magma Crucible|L|1 hardened glass + 2 nether brick + 1 machine frame + 2 copper gear + 1 reception coil|machine frame
+TE|Fluid Transposer|L|1 bucket + 2 glass + 1 machine frame + 2 copper gear + 1 reception coil|machine frame
+TE|Fractionating Still|L|1 nickel gear + 2 glass + 1 machine frame + 2 constantan gear + 1 reception coil|machine frame, constantan
+TE|Energetic Infuser|L|1 lead gear + 2 transmission coil + 1 machine frame + 2 copper gear + 1 reception coil|machine frame
+TE|Centrifugal Separator|L|1 compass + 2 constantan + 1 machine frame + 2 copper gear + 1 reception coil|machine frame, constantan
+TE|Sequential Fabricator|L|1 crafting table + 2 tin + 1 machine frame + 2 copper gear + 1 reception coil|machine frame
+TE|Glacial Precipitator|L|1 piston + 2 invar + 1 machine frame + 2 copper gear + 1 reception coil|machine frame
+TE|Igneous Extruder|L|1 glass + 2 invar + 1 machine frame + 2 copper gear + 1 reception coil|machine frame
+TE|Arcane Ensorcellator|L|1 enchanting table + 2 lapis block + 1 machine frame + 2 constantan gear + 1 reception coil|machine frame, constantan, enchanting table
+TE|Alchemical Imbuer|L|1 brewing stand + 2 hardened glass + 1 machine frame + 2 constantan gear + 1 reception coil|machine frame, constantan
+TE|Aqueous Accumulator|L|1 bucket + 2 glass + 1 device frame + 2 iron gear + 1 redstone servo|
+TE|Arboreal Extractor|L|1 copper + 2 planks + 1 device frame + 2 iron gear + 1 redstone servo|
+TE|Nullifier|L|1 lava bucket + 2 brick block + 1 device frame + 2 iron gear + 1 redstone servo. Gives the bucket back|lava bucket, brick blocks
+TE|Factorizer|L|1 crafting table + 2 lead + 1 device frame + 2 iron gear + 1 redstone servo|
+TE|Gearworking Die|L|1 iron gear + 2 lead plate + 1 redstone servo + 1 piston|lead plates
+EIO|Pulsating Iron Nugget|M!|1 pulsating iron makes 9|pulsating iron
+EIO|Vibrant Alloy Nugget|M!|1 vibrant alloy makes 9|vibrant alloy
+EIO|Energetic Alloy Nugget|L!|1 energetic alloy makes 9|energetic alloy

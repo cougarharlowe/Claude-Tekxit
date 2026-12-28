@@ -1,0 +1,2394 @@
+diff --git a/mods/projectbench/.gitignore b/mods/projectbench/.gitignore
+index 2555ec8..6d725fc 100644
+--- a/mods/projectbench/.gitignore
++++ b/mods/projectbench/.gitignore
+@@ -23,3 +23,6 @@ build
+ # other
+ eclipse
+ run
++
++# Mod jars copied from the server for compiling against (not ours to share)
++libs/
+diff --git a/mods/projectbench/gradle.properties b/mods/projectbench/gradle.properties
+index 87a98d0..f140497 100644
+--- a/mods/projectbench/gradle.properties
++++ b/mods/projectbench/gradle.properties
+@@ -18,7 +18,7 @@ show_testing_output = false
+ 
+ # Mod Information
+ # HIGHLY RECOMMEND complying with SemVer for mod_version: https://semver.org/
+-mod_version = 0.6.0
++mod_version = 0.7.0
+ root_package = tekxit
+ mod_id = projectbench
+ mod_name = Project Bench
+diff --git a/mods/projectbench/gradle/scripts/dependencies.gradle b/mods/projectbench/gradle/scripts/dependencies.gradle
+index fbd777b..2b0a4bd 100644
+--- a/mods/projectbench/gradle/scripts/dependencies.gradle
++++ b/mods/projectbench/gradle/scripts/dependencies.gradle
+@@ -39,6 +39,13 @@ dependencies {
+     // Include OSXNarratorBlocker by default for the dev env, for M1+ Macs
+     runtimeOnly 'com.cleanroommc:osxnarratorblocker:1.0'
+ 
++    // CC: Tweaked 1.89.2 for the Projection Bench peripheral: the exact jar from the server's mods
++    // folder, copied into libs/ (nothing is downloaded). Without it the build leaves the
++    // ComputerCraft part out and the mod works the same apart from the peripheral.
++    if (file('libs/cc-tweaked-1.12.2-1.89.2.jar').exists()) {
++        compileOnly rfg.deobf(files('libs/cc-tweaked-1.12.2-1.89.2.jar'))
++    }
++
+     // Example - Dependency descriptor:
+     // 'com.google.code.gson:gson:2.8.6' << group: com.google.code.gson, name:gson, version:2.8.6
+     // 'group:name:version:classifier' where classifier is optional
+@@ -94,3 +101,8 @@ tasks.shadowJar {
+     archiveClassifier = 'uberdev'
+     configurations = [ project.configurations.shade ]
+ }
++
++// No CC: Tweaked jar in libs/: build without the ComputerCraft peripheral.
++if (!file('libs/cc-tweaked-1.12.2-1.89.2.jar').exists()) {
++    sourceSets.main.java.exclude 'tekxit/projectbench/compat/cc/**'
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/CommonProxy.java b/mods/projectbench/src/main/java/tekxit/projectbench/CommonProxy.java
+index d5d3539..c43b1d9 100644
+--- a/mods/projectbench/src/main/java/tekxit/projectbench/CommonProxy.java
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/CommonProxy.java
+@@ -5,6 +5,7 @@ import net.minecraft.util.EnumHand;
+ import net.minecraft.util.math.BlockPos;
+ import tekxit.projectbench.block.ContainerProjectBench;
+ import tekxit.projectbench.network.PacketSurveyPart;
++import tekxit.projectbench.plan.WorldPlan;
+ import tekxit.projectbench.survey.SurveySummary;
+ 
+ import java.util.List;
+@@ -45,4 +46,7 @@ public class CommonProxy {
+ 
+     public void handleSurveyPart(PacketSurveyPart part) {
+     }
++
++    public void handleWorldPlans(List<WorldPlan> plans) {
++    }
+ }
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/ProjectBench.java b/mods/projectbench/src/main/java/tekxit/projectbench/ProjectBench.java
+index ddc738e..f75fe45 100644
+--- a/mods/projectbench/src/main/java/tekxit/projectbench/ProjectBench.java
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/ProjectBench.java
+@@ -1,8 +1,11 @@
+ package tekxit.projectbench;
+ 
++import net.minecraftforge.fml.common.Loader;
+ import net.minecraftforge.fml.common.Mod;
+ import net.minecraftforge.fml.common.SidedProxy;
++import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
++import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
+ import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
+ import net.minecraftforge.fml.common.network.NetworkRegistry;
+ import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
+@@ -18,6 +21,11 @@ import tekxit.projectbench.network.PacketSaveSurvey;
+ import tekxit.projectbench.network.PacketSurveyList;
+ import tekxit.projectbench.network.PacketSurveyPart;
+ import tekxit.projectbench.network.PacketSurveyorCorners;
++import tekxit.projectbench.network.PacketWorldPlanAction;
++import tekxit.projectbench.network.PacketWorldPlans;
++import tekxit.projectbench.command.CommandPlans;
++import tekxit.projectbench.plan.PlanCheck;
++import tekxit.projectbench.plan.WorldPlanStore;
+ import tekxit.projectbench.survey.SurveyStore;
+ 
+ /**
+@@ -25,6 +33,8 @@ import tekxit.projectbench.survey.SurveyStore;
+  * Bench, and rebuild it anywhere from the Blueprint's ghost blocks. The Projection Bench shows a
+  * survey as a hologram; the Planning Bench and Planning Document lay out machines and pipes like the
+  * refinery map page, and the Simulation Station projects that plan in 3D with the flow running.
++ * World plans are surveys that belong at fixed coordinates: dropped into world/projectbench/plans/,
++ * shown in place for everyone, switched with /pb, the Projection Bench screen or ComputerCraft.
+  */
+ @Mod(modid = Tags.MOD_ID, name = Tags.MOD_NAME, version = Tags.VERSION, acceptedMinecraftVersions = "[1.12.2]")
+ public class ProjectBench {
+@@ -51,13 +61,36 @@ public class ProjectBench {
+         NETWORK.registerMessage(PacketSurveyPart.Handler.class, PacketSurveyPart.class, id++, Side.CLIENT);
+         NETWORK.registerMessage(PacketProjectorSettings.Handler.class, PacketProjectorSettings.class, id++, Side.SERVER);
+         NETWORK.registerMessage(PacketPlanUpdate.Handler.class, PacketPlanUpdate.class, id++, Side.SERVER);
++        NETWORK.registerMessage(PacketWorldPlans.Handler.class, PacketWorldPlans.class, id++, Side.CLIENT);
++        NETWORK.registerMessage(PacketWorldPlanAction.Handler.class, PacketWorldPlanAction.class, id++, Side.SERVER);
+         NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
+         proxy.preInit();
+         LOGGER.info("{} {} loaded", Tags.MOD_NAME, Tags.VERSION);
+     }
+ 
++    @Mod.EventHandler
++    public void init(FMLInitializationEvent event) {
++        if (Loader.isModLoaded("computercraft")) {
++            try {
++                // By name, so the mod still loads when it was built without the ComputerCraft jar.
++                Class.forName("tekxit.projectbench.compat.cc.CCCompat").getMethod("register").invoke(null);
++                LOGGER.info("Projection Bench is a ComputerCraft peripheral (projection_bench)");
++            } catch (ReflectiveOperationException | LinkageError e) {
++                LOGGER.warn("ComputerCraft is installed but this build has no ComputerCraft support", e);
++            }
++        }
++    }
++
++    @Mod.EventHandler
++    public void serverStarting(FMLServerStartingEvent event) {
++        event.registerServerCommand(new CommandPlans());
++        WorldPlanStore.clear();
++    }
++
+     @Mod.EventHandler
+     public void serverStopped(FMLServerStoppedEvent event) {
+         SurveyStore.clearCache();
++        WorldPlanStore.clear();
++        PlanCheck.clear();
+     }
+ }
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/client/ClientProxy.java b/mods/projectbench/src/main/java/tekxit/projectbench/client/ClientProxy.java
+index bb42990..edc9f12 100644
+--- a/mods/projectbench/src/main/java/tekxit/projectbench/client/ClientProxy.java
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/client/ClientProxy.java
+@@ -12,6 +12,7 @@ import tekxit.projectbench.CommonProxy;
+ import tekxit.projectbench.block.ContainerProjectBench;
+ import tekxit.projectbench.item.ItemBlueprint;
+ import tekxit.projectbench.network.PacketSurveyPart;
++import tekxit.projectbench.plan.WorldPlan;
+ import tekxit.projectbench.survey.SurveySummary;
+ 
+ import java.util.ArrayList;
+@@ -80,4 +81,9 @@ public class ClientProxy extends CommonProxy {
+     public void handleSurveyPart(PacketSurveyPart part) {
+         Minecraft.getMinecraft().addScheduledTask(() -> ClientSurveyCache.receive(part));
+     }
++
++    @Override
++    public void handleWorldPlans(List<WorldPlan> plans) {
++        Minecraft.getMinecraft().addScheduledTask(() -> ClientWorldPlans.receive(plans));
++    }
+ }
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/client/ClientSurveyCache.java b/mods/projectbench/src/main/java/tekxit/projectbench/client/ClientSurveyCache.java
+index f972c91..ce8e34f 100644
+--- a/mods/projectbench/src/main/java/tekxit/projectbench/client/ClientSurveyCache.java
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/client/ClientSurveyCache.java
+@@ -70,6 +70,15 @@ public final class ClientSurveyCache {
+         }
+     }
+ 
++    /** Forget one survey so it's fetched again (its file changed on the server). */
++    static void forget(String name) {
++        SURVEYS.remove(name);
++        REQUESTED.remove(name);
++        PARTS.remove(name);
++        HologramRenderer.clearAll();
++        GhostRenderer.markAllDirty();
++    }
++
+     /** Forget everything, e.g. when leaving a server. */
+     public static void clear() {
+         SURVEYS.clear();
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/client/ClientWorldPlans.java b/mods/projectbench/src/main/java/tekxit/projectbench/client/ClientWorldPlans.java
+new file mode 100644
+index 0000000..7e4cfcd
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/client/ClientWorldPlans.java
+@@ -0,0 +1,50 @@
++package tekxit.projectbench.client;
++
++import tekxit.projectbench.plan.WorldPlan;
++
++import javax.annotation.Nullable;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++
++/** The world plans the server told us about. GhostRenderer draws the shown ones in place. */
++public final class ClientWorldPlans {
++
++    private static List<WorldPlan> plans = Collections.emptyList();
++    private static final Map<String, Long> VERSIONS = new HashMap<>();
++
++    private ClientWorldPlans() {
++    }
++
++    static void receive(List<WorldPlan> list) {
++        for (WorldPlan p : list) {
++            Long old = VERSIONS.put(p.name, p.version);
++            if (old != null && old != p.version) {
++                ClientSurveyCache.forget(p.name); // its blocks changed on the server
++            }
++        }
++        plans = Collections.unmodifiableList(new ArrayList<>(list));
++        GhostRenderer.markAllDirty();
++    }
++
++    public static List<WorldPlan> all() {
++        return plans;
++    }
++
++    @Nullable
++    public static WorldPlan get(String name) {
++        for (WorldPlan p : plans) {
++            if (p.name.equals(name)) {
++                return p;
++            }
++        }
++        return null;
++    }
++
++    static void clear() {
++        plans = Collections.emptyList();
++        VERSIONS.clear();
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/client/GhostRenderer.java b/mods/projectbench/src/main/java/tekxit/projectbench/client/GhostRenderer.java
+index e8fa4af..d5fa4d6 100644
+--- a/mods/projectbench/src/main/java/tekxit/projectbench/client/GhostRenderer.java
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/client/GhostRenderer.java
+@@ -29,6 +29,7 @@ import org.lwjgl.opengl.GL14;
+ import tekxit.projectbench.PBConfig;
+ import tekxit.projectbench.Tags;
+ import tekxit.projectbench.item.ItemBlueprint;
++import tekxit.projectbench.plan.WorldPlan;
+ import tekxit.projectbench.survey.Placement;
+ import tekxit.projectbench.survey.Survey;
+ 
+@@ -42,7 +43,8 @@ import java.util.Map;
+ import java.util.Set;
+ 
+ /**
+- * Ghost blocks for every placed blueprint in the player's inventory, drawn the way Schematica
++ * Ghost blocks for every placed blueprint in the player's inventory and every shown world plan,
++ * drawn the way Schematica
+  * draws a loaded schematic: the blocks still to place as solid ghost blocks (see-through if
+  * enableAlpha is on), and coloured boxes at a quarter opacity: light blue = missing, red = wrong
+  * block, orange = right block with the wrong state (facing), purple = should be air. The whole
+@@ -170,6 +172,7 @@ public final class GhostRenderer {
+         Minecraft.getMinecraft().addScheduledTask(() -> {
+             clearAll();
+             ClientSurveyCache.clear();
++            ClientWorldPlans.clear();
+         });
+     }
+ 
+@@ -213,6 +216,16 @@ public final class GhostRenderer {
+                 }
+             }
+         }
++        // World plans: shown for everyone at their own coordinates, no Blueprint needed.
++        for (WorldPlan wp : ClientWorldPlans.all()) {
++            if (wp.shown && wp.dimension == dim) {
++                Placement pl = wp.placement();
++                String k = "plan:" + wp.name + "|" + pl.key() + "|" + wp.layerMode + "|" + wp.layer + "|" + wp.version;
++                if (seen.add(k) && !GHOSTS.containsKey(k)) {
++                    GHOSTS.put(k, new Ghost(wp.name, pl, wp.layerMode, wp.layer));
++                }
++            }
++        }
+         Iterator<Map.Entry<String, Ghost>> it = GHOSTS.entrySet().iterator();
+         while (it.hasNext()) {
+             Map.Entry<String, Ghost> e = it.next();
+@@ -245,10 +258,13 @@ public final class GhostRenderer {
+         IBlockState[] want = new IBlockState[n];
+         boolean[] air = new boolean[n];
+         IBakedModel[] models = new IBakedModel[n];
++        boolean[] ignore = new boolean[n];
+         for (int i = 0; i < n; i++) {
+             want[i] = p.transform(s.palette.get(i));
+             air[i] = want[i].getBlock() == Blocks.AIR;
+-            models[i] = air[i] ? null : modelFor(brd, want[i]);
++            // Structure void means "leave whatever is there": no ghost, no colour.
++            ignore[i] = want[i].getBlock() == Blocks.STRUCTURE_VOID;
++            models[i] = air[i] || ignore[i] ? null : modelFor(brd, want[i]);
+         }
+ 
+         // Classify every position, in placed (world-facing) coordinates, with a 1-block border.
+@@ -270,6 +286,9 @@ public final class GhostRenderer {
+             for (int z = 0; z < s.sizeZ; z++) {
+                 for (int x = 0; x < s.sizeX; x++) {
+                     int idx = s.blocks[s.index(x, y, z)];
++                    if (ignore[idx]) {
++                        continue;
++                    }
+                     BlockPos local = p.toLocal(x, y, z);
+                     wp.setPos(p.anchor.getX() + local.getX(), p.anchor.getY() + local.getY(), p.anchor.getZ() + local.getZ());
+                     if (!world.isBlockLoaded(wp)) {
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/client/GuiProjectionBench.java b/mods/projectbench/src/main/java/tekxit/projectbench/client/GuiProjectionBench.java
+index 7414965..00dd987 100644
+--- a/mods/projectbench/src/main/java/tekxit/projectbench/client/GuiProjectionBench.java
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/client/GuiProjectionBench.java
+@@ -13,6 +13,8 @@ import tekxit.projectbench.Tags;
+ import tekxit.projectbench.block.TileProjectionBench;
+ import tekxit.projectbench.block.TileProjectionBench.Setting;
+ import tekxit.projectbench.network.PacketProjectorSettings;
++import tekxit.projectbench.network.PacketWorldPlanAction;
++import tekxit.projectbench.plan.WorldPlan;
+ import tekxit.projectbench.survey.Survey;
+ import tekxit.projectbench.survey.SurveySummary;
+ 
+@@ -22,7 +24,8 @@ import java.util.List;
+ /**
+  * Projection Bench screen. Left: the surveys saved in this world (click one to project it).
+  * Right: projector on/off, colours, size, turn, spin, layers and height. Changes go to the
+- * server and every nearby player sees the same hologram.
++ * server and every nearby player sees the same hologram. World plans are listed in gold; the
++ * button under the list shows or hides the selected one in the world, at its own coordinates.
+  */
+ public class GuiProjectionBench extends GuiScreen {
+ 
+@@ -33,7 +36,7 @@ public class GuiProjectionBench extends GuiScreen {
+     private static final int LIST_Y = 20;
+     private static final int LIST_W = 110;
+     private static final int ROW_H = 11;
+-    private static final int ROWS = 13;
++    private static final int ROWS = 11;
+     private static final int CTRL_X = 126;
+     private static final int CTRL_W = 114;
+ 
+@@ -45,6 +48,7 @@ public class GuiProjectionBench extends GuiScreen {
+     private GuiButton btnOn;
+     private GuiButton btnColours;
+     private GuiButton btnSpin;
++    private GuiButton btnInWorld;
+ 
+     public GuiProjectionBench(BlockPos pos) {
+         this.pos = pos;
+@@ -76,6 +80,7 @@ public class GuiProjectionBench extends GuiScreen {
+         addButton(new GuiButton(8, x + CTRL_W - 20, y + 110, 20, 20, "+"));
+         addButton(new GuiButton(9, x, y + 132, 20, 20, "-"));
+         addButton(new GuiButton(10, x + CTRL_W - 20, y + 132, 20, 20, "+"));
++        btnInWorld = addButton(new GuiButton(11, left + LIST_X, top + LIST_Y + ROWS * ROW_H + 4, LIST_W, 20, ""));
+         updateLabels();
+     }
+ 
+@@ -98,6 +103,10 @@ public class GuiProjectionBench extends GuiScreen {
+         btnOn.displayString = I18n.format("projectbench.gui.projector", I18n.format(te.isOn() ? "projectbench.gui.on" : "projectbench.gui.off"));
+         btnColours.displayString = I18n.format("projectbench.gui.colours", I18n.format(te.isBlockColours() ? "projectbench.gui.colours.blocks" : "projectbench.gui.colours.blue"));
+         btnSpin.displayString = I18n.format("projectbench.gui.spin", I18n.format("projectbench.gui.spin." + te.getSpin()));
++        WorldPlan plan = te.getSurvey().isEmpty() ? null : ClientWorldPlans.get(te.getSurvey());
++        btnInWorld.enabled = plan != null;
++        btnInWorld.displayString = plan == null ? I18n.format("projectbench.gui.notplan")
++                : I18n.format("projectbench.gui.inworld", I18n.format(plan.shown ? "projectbench.gui.shown" : "projectbench.gui.hidden"));
+     }
+ 
+     private void send(Setting setting, int value) {
+@@ -143,6 +152,14 @@ public class GuiProjectionBench extends GuiScreen {
+             case 10:
+                 send(Setting.HEIGHT, te.getHeight() + 1);
+                 break;
++            case 11: {
++                WorldPlan plan = te.getSurvey().isEmpty() ? null : ClientWorldPlans.get(te.getSurvey());
++                if (plan != null) {
++                    ProjectBench.NETWORK.sendToServer(new PacketWorldPlanAction(pos, plan.name,
++                            plan.shown ? PacketWorldPlanAction.HIDE : PacketWorldPlanAction.SHOW));
++                }
++                break;
++            }
+             default:
+                 break;
+         }
+@@ -231,7 +248,8 @@ public class GuiProjectionBench extends GuiScreen {
+             if (sel) {
+                 drawRect(left + LIST_X, y, left + LIST_X + LIST_W, y + ROW_H, 0xFF2C6E86);
+             }
+-            fontRenderer.drawString(fontRenderer.trimStringToWidth(s.name, LIST_W - 6), left + LIST_X + 3, y + 2, sel ? 0xFFFFFF : 0x9FE8FF);
++            int colour = sel ? 0xFFFFFF : ClientWorldPlans.get(s.name) != null ? 0xFFD27F : 0x9FE8FF;
++            fontRenderer.drawString(fontRenderer.trimStringToWidth(s.name, LIST_W - 6), left + LIST_X + 3, y + 2, colour);
+         }
+         if (list.size() > ROWS) {
+             int h = ROWS * ROW_H;
+@@ -250,8 +268,12 @@ public class GuiProjectionBench extends GuiScreen {
+                     : I18n.format("projectbench.gui.layerof", te.getLayer() + 1, Math.max(layers, te.getLayer() + 1));
+             centre(I18n.format("projectbench.gui.layer", layer), cx, y + 116);
+             centre(I18n.format("projectbench.gui.height", te.getHeight()), cx, y + 138);
++            WorldPlan plan = current.isEmpty() ? null : ClientWorldPlans.get(current);
+             if (!current.isEmpty() && ClientSurveyCache.get(current) == null) {
+                 fontRenderer.drawString(I18n.format("projectbench.gui.loading"), left + CTRL_X, top + 7, 0x404040);
++            } else if (plan != null) {
++                String at = I18n.format("projectbench.gui.planat", plan.origin.getX(), plan.origin.getY(), plan.origin.getZ());
++                fontRenderer.drawString(at, left + W - 8 - fontRenderer.getStringWidth(at), top + 7, 0x404040);
+             }
+         }
+         super.drawScreen(mouseX, mouseY, partialTicks);
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/command/CommandPlans.java b/mods/projectbench/src/main/java/tekxit/projectbench/command/CommandPlans.java
+new file mode 100644
+index 0000000..d3d9a12
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/command/CommandPlans.java
+@@ -0,0 +1,153 @@
++package tekxit.projectbench.command;
++
++import net.minecraft.command.CommandBase;
++import net.minecraft.command.CommandException;
++import net.minecraft.command.ICommandSender;
++import net.minecraft.command.WrongUsageException;
++import net.minecraft.server.MinecraftServer;
++import net.minecraft.util.math.BlockPos;
++import net.minecraft.util.text.TextComponentString;
++import tekxit.projectbench.plan.PlanActions;
++import tekxit.projectbench.plan.PlanActions.PlanException;
++import tekxit.projectbench.plan.PlanCheck;
++import tekxit.projectbench.plan.WorldPlan;
++import tekxit.projectbench.plan.WorldPlanStore;
++
++import javax.annotation.Nullable;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.List;
++import java.util.Map;
++
++/**
++ * /pb plans                         list the world plans
++ * /pb show NAME [Y]                 show a plan for everyone (only layer Y if given)
++ * /pb hide NAME                     hide it
++ * /pb layers NAME all|single|below [Y]
++ * /pb progress NAME                 how much of it is built
++ * /pb reload                        read the plans folder now (operators)
++ */
++public class CommandPlans extends CommandBase {
++
++    @Override
++    public String getName() {
++        return "pb";
++    }
++
++    @Override
++    public String getUsage(ICommandSender sender) {
++        return "/pb plans | show <name> [y] | hide <name> | layers <name> all|single|below [y] | progress <name> | reload";
++    }
++
++    @Override
++    public int getRequiredPermissionLevel() {
++        return 0;
++    }
++
++    @Override
++    public boolean checkPermission(MinecraftServer server, ICommandSender sender) {
++        return true;
++    }
++
++    private static void say(ICommandSender sender, String text) {
++        sender.sendMessage(new TextComponentString("[Project Bench] " + text));
++    }
++
++    @Nullable
++    private static Integer y(String[] args, int i) throws CommandException {
++        return args.length > i ? parseInt(args[i]) : null;
++    }
++
++    private static String name(String[] args) throws CommandException {
++        if (args.length < 2) {
++            throw new WrongUsageException("/pb " + args[0] + " <name>");
++        }
++        return args[1];
++    }
++
++    @Override
++    public void execute(MinecraftServer server, ICommandSender sender, String[] args) throws CommandException {
++        if (args.length == 0) {
++            throw new WrongUsageException(getUsage(sender));
++        }
++        String who = sender.getName();
++        try {
++            switch (args[0].toLowerCase()) {
++                case "plans":
++                case "list": {
++                    List<WorldPlan> plans = WorldPlanStore.all();
++                    if (plans.isEmpty()) {
++                        say(sender, "No world plans. Put NAME.json with NAME.pbs or NAME.schematic in world/projectbench/plans/.");
++                    }
++                    for (WorldPlan p : plans) {
++                        BlockPos o = p.origin;
++                        say(sender, p.name + (p.shown ? " [shown]" : " [hidden]") + " at " + o.getX() + " " + o.getY() + " " + o.getZ()
++                                + ", " + p.placement().worldSizeX() + " x " + p.sizeY + " x " + p.placement().worldSizeZ()
++                                + (p.note.isEmpty() ? "" : " - " + p.note));
++                    }
++                    return;
++                }
++                case "show": {
++                    WorldPlan p = PlanActions.show(name(args), y(args, 2), who);
++                    say(sender, p.name + " is shown" + (args.length > 2 ? " (layer y " + args[2] + ")" : ""));
++                    return;
++                }
++                case "hide": {
++                    WorldPlan p = PlanActions.hide(name(args), who);
++                    say(sender, p.name + " is hidden");
++                    return;
++                }
++                case "layers": {
++                    if (args.length < 3) {
++                        throw new WrongUsageException("/pb layers <name> all|single|below [y]");
++                    }
++                    WorldPlan p = PlanActions.layers(args[1], args[2], y(args, 3), who);
++                    say(sender, p.name + ": " + WorldPlan.layerModeName(p.layerMode)
++                            + (p.layerMode == 0 ? "" : " at y " + (p.origin.getY() + p.layer)));
++                    return;
++                }
++                case "progress": {
++                    PlanCheck.Result r = PlanActions.progress(name(args), 0, null, true, 0);
++                    Map<Object, Object> m = PlanCheck.toLua(r);
++                    say(sender, args[1] + ": " + m.get("percent") + "% built (" + r.done + " of " + r.total + " blocks), "
++                            + r.missing + " to place, " + r.extra + " to clear, " + r.wrong + " wrong, " + r.facing + " facing wrong"
++                            + (r.unloaded > 0 ? ", " + r.unloaded + " in unloaded chunks" : ""));
++                    return;
++                }
++                case "reload": {
++                    if (!sender.canUseCommand(2, getName())) {
++                        say(sender, "Only operators can reload the plans folder.");
++                        return;
++                    }
++                    WorldPlanStore.clear();
++                    WorldPlanStore.scan();
++                    WorldPlanStore.broadcast();
++                    say(sender, WorldPlanStore.all().size() + " world plans loaded");
++                    return;
++                }
++                default:
++                    throw new WrongUsageException(getUsage(sender));
++            }
++        } catch (PlanException e) {
++            say(sender, e.getMessage());
++        }
++    }
++
++    @Override
++    public List<String> getTabCompletions(MinecraftServer server, ICommandSender sender, String[] args, @Nullable BlockPos targetPos) {
++        if (args.length == 1) {
++            return getListOfStringsMatchingLastWord(args, "plans", "show", "hide", "layers", "progress", "reload");
++        }
++        if (args.length == 2 && !"plans".equalsIgnoreCase(args[0]) && !"reload".equalsIgnoreCase(args[0])) {
++            List<String> names = new ArrayList<>();
++            for (WorldPlan p : WorldPlanStore.all()) {
++                names.add(p.name);
++            }
++            return getListOfStringsMatchingLastWord(args, names);
++        }
++        if (args.length == 3 && "layers".equalsIgnoreCase(args[0])) {
++            return getListOfStringsMatchingLastWord(args, "all", "single", "below");
++        }
++        return Collections.emptyList();
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/compat/cc/CCCompat.java b/mods/projectbench/src/main/java/tekxit/projectbench/compat/cc/CCCompat.java
+new file mode 100644
+index 0000000..d9ae4e1
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/compat/cc/CCCompat.java
+@@ -0,0 +1,17 @@
++package tekxit.projectbench.compat.cc;
++
++import dan200.computercraft.api.ComputerCraftAPI;
++
++/**
++ * ComputerCraft support. Only called (by reflection) when ComputerCraft is installed, and only
++ * compiled when the CC: Tweaked jar is in libs/ (see gradle/scripts/dependencies.gradle).
++ */
++public final class CCCompat {
++
++    private CCCompat() {
++    }
++
++    public static void register() {
++        ComputerCraftAPI.registerPeripheralProvider(new ProjectorProvider());
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/compat/cc/ProjectorPeripheral.java b/mods/projectbench/src/main/java/tekxit/projectbench/compat/cc/ProjectorPeripheral.java
+new file mode 100644
+index 0000000..2c1182f
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/compat/cc/ProjectorPeripheral.java
+@@ -0,0 +1,179 @@
++package tekxit.projectbench.compat.cc;
++
++import dan200.computercraft.api.lua.ILuaContext;
++import dan200.computercraft.api.lua.LuaException;
++import dan200.computercraft.api.peripheral.IComputerAccess;
++import dan200.computercraft.api.peripheral.IPeripheral;
++import tekxit.projectbench.block.TileProjectionBench;
++import tekxit.projectbench.plan.PlanActions;
++import tekxit.projectbench.plan.PlanActions.PlanException;
++import tekxit.projectbench.plan.PlanCheck;
++import tekxit.projectbench.plan.WorldPlan;
++import tekxit.projectbench.plan.WorldPlanStore;
++import tekxit.projectbench.survey.SurveyStore;
++
++import javax.annotation.Nonnull;
++import javax.annotation.Nullable;
++import java.util.LinkedHashMap;
++import java.util.Map;
++
++/**
++ * Peripheral "projection_bench": world plans from a computer. Heights are world y.
++ *
++ *   plans()                          every plan: name, x y z (low corner), x2 y2 z2, size, shown, layers, note
++ *   info(name)                       one plan
++ *   show(name[, y])                  show it for everyone (only layer y if given)
++ *   hide(name)
++ *   layers(name, "all"|"single"|"below"[, y])
++ *   progress(name[, y])              done / missing / wrong / facing / extra / unloaded / total / percent
++ *   todo(name[, limit[, y[, kinds]]])  progress plus the first positions to fix, lowest first:
++ *                                    {x, y, z, kind = missing|wrong|facing|extra, block, meta, state, has}
++ *                                    kinds: "missing,extra" etc. (default all); limit up to 4096
++ *   project(name)                    also show it as this bench's hologram
++ *   reload()                         read the plans folder now
++ *
++ * Every call that touches the world runs on the server thread.
++ */
++public class ProjectorPeripheral implements IPeripheral {
++
++    private static final String[] METHODS = {"plans", "info", "show", "hide", "layers", "progress", "todo", "project", "reload"};
++
++    private final TileProjectionBench bench;
++
++    public ProjectorPeripheral(TileProjectionBench bench) {
++        this.bench = bench;
++    }
++
++    @Nonnull
++    @Override
++    public String getType() {
++        return "projection_bench";
++    }
++
++    @Nonnull
++    @Override
++    public String[] getMethodNames() {
++        return METHODS;
++    }
++
++    private static String who(IComputerAccess computer) {
++        return "computer " + computer.getID();
++    }
++
++    private static String str(Object[] args, int i, String what) throws LuaException {
++        if (args.length <= i || !(args[i] instanceof String)) {
++            throw new LuaException("Argument #" + (i + 1) + " (" + what + ") must be a string");
++        }
++        return (String) args[i];
++    }
++
++    @Nullable
++    private static String optStr(Object[] args, int i) throws LuaException {
++        if (args.length <= i || args[i] == null) {
++            return null;
++        }
++        if (!(args[i] instanceof String)) {
++            throw new LuaException("Argument #" + (i + 1) + " must be a string");
++        }
++        return (String) args[i];
++    }
++
++    @Nullable
++    private static Integer optInt(Object[] args, int i) throws LuaException {
++        if (args.length <= i || args[i] == null) {
++            return null;
++        }
++        if (!(args[i] instanceof Number)) {
++            throw new LuaException("Argument #" + (i + 1) + " must be a number");
++        }
++        return ((Number) args[i]).intValue();
++    }
++
++    private interface Action {
++        Object[] run() throws PlanException;
++    }
++
++    private static Object[] onMain(ILuaContext context, Action action) throws LuaException, InterruptedException {
++        return context.executeMainThreadTask(() -> {
++            try {
++                return action.run();
++            } catch (PlanException e) {
++                throw new LuaException(e.getMessage());
++            }
++        });
++    }
++
++    @Override
++    public Object[] callMethod(@Nonnull IComputerAccess computer, @Nonnull ILuaContext context, int method, @Nonnull Object[] args)
++            throws LuaException, InterruptedException {
++        if (method < 0 || method >= METHODS.length) {
++            throw new LuaException("No such method");
++        }
++        String who = who(computer);
++        switch (METHODS[method]) {
++            case "plans":
++                return onMain(context, () -> new Object[]{PlanActions.describeAll(WorldPlanStore.all())});
++            case "info": {
++                String name = str(args, 0, "plan name");
++                return onMain(context, () -> new Object[]{PlanActions.describe(PlanActions.plan(name))});
++            }
++            case "show": {
++                String name = str(args, 0, "plan name");
++                Integer y = optInt(args, 1);
++                return onMain(context, () -> new Object[]{PlanActions.describe(PlanActions.show(name, y, who))});
++            }
++            case "hide": {
++                String name = str(args, 0, "plan name");
++                return onMain(context, () -> new Object[]{PlanActions.describe(PlanActions.hide(name, who))});
++            }
++            case "layers": {
++                String name = str(args, 0, "plan name");
++                String mode = str(args, 1, "all, single or below");
++                Integer y = optInt(args, 2);
++                return onMain(context, () -> new Object[]{PlanActions.describe(PlanActions.layers(name, mode, y, who))});
++            }
++            case "progress": {
++                String name = str(args, 0, "plan name");
++                Integer y = optInt(args, 1);
++                return onMain(context, () -> {
++                    Map<Object, Object> m = PlanCheck.toLua(PlanActions.progress(name, 0, y, true, 0));
++                    m.remove("todo");
++                    return new Object[]{m};
++                });
++            }
++            case "todo": {
++                String name = str(args, 0, "plan name");
++                Integer limit = optInt(args, 1);
++                Integer y = optInt(args, 2);
++                String kinds = optStr(args, 3);
++                int lim = limit == null ? 64 : limit;
++                return onMain(context, () -> new Object[]{PlanCheck.toLua(PlanActions.progress(name, lim, y, true, PlanCheck.kindsOf(kinds)))});
++            }
++            case "project": {
++                String name = str(args, 0, "plan name");
++                return onMain(context, () -> {
++                    WorldPlan p = PlanActions.plan(name);
++                    bench.apply(TileProjectionBench.Setting.SURVEY, 0, p.name);
++                    bench.apply(TileProjectionBench.Setting.ON, 1, "");
++                    return new Object[]{SurveyStore.exists(p.name)};
++                });
++            }
++            case "reload":
++                return onMain(context, () -> {
++                    WorldPlanStore.clear();
++                    WorldPlanStore.scan();
++                    WorldPlanStore.broadcast();
++                    Map<Object, Object> m = new LinkedHashMap<>();
++                    m.put("plans", WorldPlanStore.all().size());
++                    return new Object[]{m};
++                });
++            default:
++                throw new LuaException("No such method");
++        }
++    }
++
++    @Override
++    public boolean equals(@Nullable IPeripheral other) {
++        return other instanceof ProjectorPeripheral && ((ProjectorPeripheral) other).bench == bench;
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/compat/cc/ProjectorProvider.java b/mods/projectbench/src/main/java/tekxit/projectbench/compat/cc/ProjectorProvider.java
+new file mode 100644
+index 0000000..25e2e8e
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/compat/cc/ProjectorProvider.java
+@@ -0,0 +1,22 @@
++package tekxit.projectbench.compat.cc;
++
++import dan200.computercraft.api.peripheral.IPeripheral;
++import dan200.computercraft.api.peripheral.IPeripheralProvider;
++import net.minecraft.tileentity.TileEntity;
++import net.minecraft.util.EnumFacing;
++import net.minecraft.util.math.BlockPos;
++import net.minecraft.world.World;
++import tekxit.projectbench.block.TileProjectionBench;
++
++import javax.annotation.Nonnull;
++import javax.annotation.Nullable;
++
++/** Tells ComputerCraft that a Projection Bench is a peripheral ("projection_bench"). */
++public class ProjectorProvider implements IPeripheralProvider {
++    @Nullable
++    @Override
++    public IPeripheral getPeripheral(@Nonnull World world, @Nonnull BlockPos pos, @Nonnull EnumFacing side) {
++        TileEntity te = world.getTileEntity(pos);
++        return te instanceof TileProjectionBench ? new ProjectorPeripheral((TileProjectionBench) te) : null;
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/network/PacketWorldPlanAction.java b/mods/projectbench/src/main/java/tekxit/projectbench/network/PacketWorldPlanAction.java
+new file mode 100644
+index 0000000..dcf929a
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/network/PacketWorldPlanAction.java
+@@ -0,0 +1,67 @@
++package tekxit.projectbench.network;
++
++import io.netty.buffer.ByteBuf;
++import net.minecraft.entity.player.EntityPlayerMP;
++import net.minecraft.tileentity.TileEntity;
++import net.minecraft.util.math.BlockPos;
++import net.minecraftforge.fml.common.network.ByteBufUtils;
++import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
++import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
++import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
++import tekxit.projectbench.block.TileProjectionBench;
++import tekxit.projectbench.plan.WorldPlanStore;
++
++/** Client to server, from the Projection Bench screen: show or hide a world plan for everyone. */
++public class PacketWorldPlanAction implements IMessage {
++
++    public static final int HIDE = 0;
++    public static final int SHOW = 1;
++
++    private long bench;
++    private String name = "";
++    private int action;
++
++    public PacketWorldPlanAction() {
++    }
++
++    public PacketWorldPlanAction(BlockPos bench, String name, int action) {
++        this.bench = bench.toLong();
++        this.name = name;
++        this.action = action;
++    }
++
++    @Override
++    public void fromBytes(ByteBuf buf) {
++        bench = buf.readLong();
++        name = ByteBufUtils.readUTF8String(buf);
++        action = buf.readByte();
++    }
++
++    @Override
++    public void toBytes(ByteBuf buf) {
++        buf.writeLong(bench);
++        ByteBufUtils.writeUTF8String(buf, name.length() > 64 ? name.substring(0, 64) : name);
++        buf.writeByte(action);
++    }
++
++    public static class Handler implements IMessageHandler<PacketWorldPlanAction, IMessage> {
++        @Override
++        public IMessage onMessage(PacketWorldPlanAction msg, MessageContext ctx) {
++            EntityPlayerMP player = ctx.getServerHandler().player;
++            player.getServerWorld().addScheduledTask(() -> {
++                BlockPos p = BlockPos.fromLong(msg.bench);
++                if (!player.world.isBlockLoaded(p) || player.getDistanceSqToCenter(p) > 64.0D) {
++                    return;
++                }
++                TileEntity te = player.world.getTileEntity(p);
++                if (!(te instanceof TileProjectionBench)) {
++                    return;
++                }
++                if (msg.action == SHOW || msg.action == HIDE) {
++                    WorldPlanStore.setShown(msg.name, msg.action == SHOW, player.getName());
++                }
++            });
++            return null;
++        }
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/network/PacketWorldPlans.java b/mods/projectbench/src/main/java/tekxit/projectbench/network/PacketWorldPlans.java
+new file mode 100644
+index 0000000..3694e6e
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/network/PacketWorldPlans.java
+@@ -0,0 +1,55 @@
++package tekxit.projectbench.network;
++
++import io.netty.buffer.ByteBuf;
++import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
++import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
++import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
++import tekxit.projectbench.ProjectBench;
++import tekxit.projectbench.plan.WorldPlan;
++
++import java.util.ArrayList;
++import java.util.List;
++
++/** Server to client: every world plan (where it goes, shown or not, which layers). Sent at login and on every change. */
++public class PacketWorldPlans implements IMessage {
++
++    private static final int MAX_PLANS = 512;
++
++    public List<WorldPlan> plans = new ArrayList<>();
++
++    public PacketWorldPlans() {
++    }
++
++    public PacketWorldPlans(List<WorldPlan> plans) {
++        this.plans = plans;
++    }
++
++    @Override
++    public void fromBytes(ByteBuf buf) {
++        int n = buf.readInt();
++        if (n < 0 || n > MAX_PLANS) {
++            throw new IllegalArgumentException("Bad world plan count " + n);
++        }
++        plans = new ArrayList<>(n);
++        for (int i = 0; i < n; i++) {
++            plans.add(WorldPlan.read(buf));
++        }
++    }
++
++    @Override
++    public void toBytes(ByteBuf buf) {
++        int n = Math.min(plans.size(), MAX_PLANS);
++        buf.writeInt(n);
++        for (int i = 0; i < n; i++) {
++            plans.get(i).write(buf);
++        }
++    }
++
++    public static class Handler implements IMessageHandler<PacketWorldPlans, IMessage> {
++        @Override
++        public IMessage onMessage(PacketWorldPlans msg, MessageContext ctx) {
++            ProjectBench.proxy.handleWorldPlans(msg.plans);
++            return null;
++        }
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/plan/PlanActions.java b/mods/projectbench/src/main/java/tekxit/projectbench/plan/PlanActions.java
+new file mode 100644
+index 0000000..1ec6439
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/plan/PlanActions.java
+@@ -0,0 +1,104 @@
++package tekxit.projectbench.plan;
++
++import net.minecraft.util.math.BlockPos;
++import tekxit.projectbench.item.ItemBlueprint;
++
++import javax.annotation.Nullable;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++
++/**
++ * What the /pb command and the ComputerCraft peripheral both do with world plans, in one place.
++ * Every method must run on the server thread. Errors come back as PlanException with a message a
++ * player can read.
++ */
++public final class PlanActions {
++
++    public static final int MAX_TODO = 4096;
++
++    public static class PlanException extends Exception {
++        public PlanException(String message) {
++            super(message);
++        }
++    }
++
++    private PlanActions() {
++    }
++
++    public static WorldPlan plan(String name) throws PlanException {
++        WorldPlan p = WorldPlanStore.get(name);
++        if (p == null) {
++            throw new PlanException("No world plan called " + name + " (see the list of plans)");
++        }
++        return p;
++    }
++
++    public static WorldPlan show(String name, @Nullable Integer y, String who) throws PlanException {
++        plan(name);
++        if (y != null) {
++            WorldPlanStore.setLayers(name, ItemBlueprint.LAYERS_SINGLE, y, who);
++        }
++        return WorldPlanStore.setShown(name, true, who);
++    }
++
++    public static WorldPlan hide(String name, String who) throws PlanException {
++        plan(name);
++        return WorldPlanStore.setShown(name, false, who);
++    }
++
++    /** mode: "all", "single" (only layer y) or "below" (everything up to y). */
++    public static WorldPlan layers(String name, String mode, @Nullable Integer y, String who) throws PlanException {
++        WorldPlan p = plan(name);
++        int m = WorldPlan.layerModeOf(mode);
++        if (m != ItemBlueprint.LAYERS_ALL && y == null) {
++            throw new PlanException("Give a height (y) for " + mode);
++        }
++        int worldY = y == null ? p.origin.getY() : y;
++        if (y != null && (y < p.origin.getY() || y >= p.origin.getY() + p.sizeY)) {
++            throw new PlanException(p.name + " runs from y " + p.origin.getY() + " to " + (p.origin.getY() + p.sizeY - 1));
++        }
++        return WorldPlanStore.setLayers(name, m, worldY, who);
++    }
++
++    public static PlanCheck.Result progress(String name, int limit, @Nullable Integer y, boolean allLayers, int kinds) throws PlanException {
++        WorldPlan p = plan(name);
++        PlanCheck.Result r = PlanCheck.check(p, Math.max(0, Math.min(limit, MAX_TODO)), y, allLayers, kinds);
++        if (r == null) {
++            throw new PlanException("Can't read the blocks of " + name);
++        }
++        return r;
++    }
++
++    public static Map<Object, Object> describe(WorldPlan p) {
++        Map<Object, Object> m = new LinkedHashMap<>();
++        m.put("name", p.name);
++        m.put("x", p.origin.getX());
++        m.put("y", p.origin.getY());
++        m.put("z", p.origin.getZ());
++        BlockPos far = p.origin.add(p.placement().worldSizeX() - 1, p.sizeY - 1, p.placement().worldSizeZ() - 1);
++        m.put("x2", far.getX());
++        m.put("y2", far.getY());
++        m.put("z2", far.getZ());
++        m.put("dimension", p.dimension);
++        m.put("sizeX", p.placement().worldSizeX());
++        m.put("sizeY", p.sizeY);
++        m.put("sizeZ", p.placement().worldSizeZ());
++        m.put("rotation", p.rotation);
++        m.put("mirror", p.mirror);
++        m.put("shown", p.shown);
++        m.put("layers", WorldPlan.layerModeName(p.layerMode));
++        m.put("layerY", p.origin.getY() + p.layer);
++        m.put("note", p.note);
++        m.put("by", p.by);
++        return m;
++    }
++
++    public static Map<Object, Object> describeAll(List<WorldPlan> plans) {
++        Map<Object, Object> m = new LinkedHashMap<>();
++        for (int i = 0; i < plans.size(); i++) {
++            m.put(i + 1, describe(plans.get(i)));
++        }
++        return m;
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/plan/PlanCheck.java b/mods/projectbench/src/main/java/tekxit/projectbench/plan/PlanCheck.java
+new file mode 100644
+index 0000000..1991820
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/plan/PlanCheck.java
+@@ -0,0 +1,210 @@
++package tekxit.projectbench.plan;
++
++import net.minecraft.block.state.IBlockState;
++import net.minecraft.init.Blocks;
++import net.minecraft.util.ResourceLocation;
++import net.minecraft.util.math.BlockPos;
++import net.minecraft.world.World;
++import net.minecraftforge.common.DimensionManager;
++import tekxit.projectbench.survey.Placement;
++import tekxit.projectbench.survey.Survey;
++import tekxit.projectbench.survey.SurveyStore;
++
++import javax.annotation.Nullable;
++import java.util.ArrayList;
++import java.util.HashMap;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++
++/**
++ * Server side: how far a world plan is built. Same rules as the ghost colours: done = right block
++ * and meta, missing = air where the plan has a block, wrong = another block, facing = right block
++ * with another meta (usually facing), extra = a block where the plan has air (still to dig out).
++ * Structure void in a plan means "leave whatever is there" and is skipped. Parts in unloaded
++ * chunks are counted as unloaded. Must run on the server thread.
++ */
++public final class PlanCheck {
++
++    public static final int KIND_MISSING = 0;
++    public static final int KIND_WRONG = 1;
++    public static final int KIND_FACING = 2;
++    public static final int KIND_EXTRA = 3;
++    private static final String[] KINDS = {"missing", "wrong", "facing", "extra"};
++
++    /** Surveys kept between checks, dropped when the plan's version changes. */
++    private static final Map<String, Survey> SURVEYS = new HashMap<>();
++    private static final Map<String, Long> VERSIONS = new HashMap<>();
++
++    public static final class Result {
++        public int done;
++        public int missing;
++        public int wrong;
++        public int facing;
++        public int extra;
++        public int unloaded;
++        /** Blocks the plan has (not counting its air), in the layers looked at. */
++        public int total;
++        /** The first positions still to fix, lowest first. */
++        public final List<Map<Object, Object>> todo = new ArrayList<>();
++    }
++
++    private PlanCheck() {
++    }
++
++    public static void clear() {
++        SURVEYS.clear();
++        VERSIONS.clear();
++    }
++
++    @Nullable
++    private static Survey survey(WorldPlan p) {
++        Long v = VERSIONS.get(p.name);
++        Survey s = SURVEYS.get(p.name);
++        if (s == null || v == null || v != p.version) {
++            s = SurveyStore.load(p.name);
++            if (s == null) {
++                return null;
++            }
++            SURVEYS.put(p.name, s);
++            VERSIONS.put(p.name, p.version);
++        }
++        return s;
++    }
++
++    /**
++     * @param limit       how many positions to list in todo (0 for none)
++     * @param onlyY       a world height to look at only that layer, or null for the plan's shown layers
++     *                    (all layers when allLayers is true)
++     * @param wantKinds   which kinds go into todo (bit 1 << KIND_...)
++     */
++    @Nullable
++    public static Result check(WorldPlan p, int limit, @Nullable Integer onlyY, boolean allLayers, int wantKinds) {
++        Survey s = survey(p);
++        if (s == null) {
++            return null;
++        }
++        World world = DimensionManager.getWorld(p.dimension);
++        Result r = new Result();
++        if (world == null) {
++            r.unloaded = s.countNonAir();
++            r.total = r.unloaded;
++            return r;
++        }
++        Placement pl = new Placement(p.origin, p.rotation, p.mirror, s.sizeX, s.sizeY, s.sizeZ);
++        int n = s.palette.size();
++        IBlockState[] want = new IBlockState[n];
++        boolean[] air = new boolean[n];
++        boolean[] ignore = new boolean[n];
++        for (int i = 0; i < n; i++) {
++            want[i] = pl.transform(s.palette.get(i));
++            air[i] = want[i].getBlock() == Blocks.AIR;
++            // Structure void means "leave whatever is there", as in vanilla structure files.
++            ignore[i] = want[i].getBlock() == Blocks.STRUCTURE_VOID;
++        }
++        BlockPos.MutableBlockPos wp = new BlockPos.MutableBlockPos();
++        for (int y = 0; y < s.sizeY; y++) {
++            if (onlyY != null) {
++                if (p.origin.getY() + y != onlyY) {
++                    continue;
++                }
++            } else if (!allLayers && !WorldPlanStore.isLayerShown(p, y)) {
++                continue;
++            }
++            for (int z = 0; z < s.sizeZ; z++) {
++                for (int x = 0; x < s.sizeX; x++) {
++                    int idx = s.blocks[s.index(x, y, z)];
++                    if (ignore[idx]) {
++                        continue;
++                    }
++                    BlockPos local = pl.toLocal(x, y, z);
++                    wp.setPos(p.origin.getX() + local.getX(), p.origin.getY() + local.getY(), p.origin.getZ() + local.getZ());
++                    if (!air[idx]) {
++                        r.total++;
++                    }
++                    if (!world.isBlockLoaded(wp)) {
++                        if (!air[idx]) {
++                            r.unloaded++;
++                        }
++                        continue;
++                    }
++                    IBlockState have = world.getBlockState(wp);
++                    boolean mcAir = world.isAirBlock(wp);
++                    int kind = -1;
++                    if (!mcAir && air[idx]) {
++                        r.extra++;
++                        kind = KIND_EXTRA;
++                    } else if (!mcAir) {
++                        if (have.getBlock() != want[idx].getBlock()) {
++                            r.wrong++;
++                            kind = KIND_WRONG;
++                        } else if (have.getBlock().getMetaFromState(have) != want[idx].getBlock().getMetaFromState(want[idx])) {
++                            r.facing++;
++                            kind = KIND_FACING;
++                        } else {
++                            r.done++;
++                        }
++                    } else if (!air[idx]) {
++                        r.missing++;
++                        kind = KIND_MISSING;
++                    }
++                    if (kind >= 0 && r.todo.size() < limit && (wantKinds & (1 << kind)) != 0) {
++                        r.todo.add(entry(wp, kind, want[idx], have));
++                    }
++                }
++            }
++        }
++        return r;
++    }
++
++    private static Map<Object, Object> entry(BlockPos pos, int kind, IBlockState want, IBlockState have) {
++        Map<Object, Object> m = new LinkedHashMap<>();
++        m.put("x", pos.getX());
++        m.put("y", pos.getY());
++        m.put("z", pos.getZ());
++        m.put("kind", KINDS[kind]);
++        ResourceLocation id = want.getBlock().getRegistryName();
++        m.put("block", id == null ? "minecraft:air" : id.toString());
++        m.put("meta", want.getBlock().getMetaFromState(want));
++        m.put("state", want.toString());
++        if (kind == KIND_WRONG || kind == KIND_FACING || kind == KIND_EXTRA) {
++            ResourceLocation h = have.getBlock().getRegistryName();
++            m.put("has", h == null ? "minecraft:air" : h.toString());
++            m.put("hasState", have.toString());
++        }
++        return m;
++    }
++
++    public static Map<Object, Object> toLua(Result r) {
++        Map<Object, Object> m = new LinkedHashMap<>();
++        m.put("done", r.done);
++        m.put("missing", r.missing);
++        m.put("wrong", r.wrong);
++        m.put("facing", r.facing);
++        m.put("extra", r.extra);
++        m.put("unloaded", r.unloaded);
++        m.put("total", r.total);
++        m.put("percent", r.total == 0 ? 100 : Math.round(r.done * 1000.0 / r.total) / 10.0);
++        Map<Object, Object> todo = new LinkedHashMap<>();
++        for (int i = 0; i < r.todo.size(); i++) {
++            todo.put(i + 1, r.todo.get(i));
++        }
++        m.put("todo", todo);
++        return m;
++    }
++
++    public static int kindsOf(String names) {
++        if (names == null || names.isEmpty() || "all".equalsIgnoreCase(names)) {
++            return 0xF;
++        }
++        int k = 0;
++        for (String part : names.split("[,; ]+")) {
++            for (int i = 0; i < KINDS.length; i++) {
++                if (KINDS[i].equalsIgnoreCase(part)) {
++                    k |= 1 << i;
++                }
++            }
++        }
++        return k == 0 ? 0xF : k;
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/plan/PlanEvents.java b/mods/projectbench/src/main/java/tekxit/projectbench/plan/PlanEvents.java
+new file mode 100644
+index 0000000..c6d686d
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/plan/PlanEvents.java
+@@ -0,0 +1,46 @@
++package tekxit.projectbench.plan;
++
++import net.minecraft.entity.player.EntityPlayerMP;
++import net.minecraftforge.fml.common.Mod;
++import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
++import net.minecraftforge.fml.common.gameevent.PlayerEvent;
++import net.minecraftforge.fml.common.gameevent.TickEvent;
++import tekxit.projectbench.ProjectBench;
++import tekxit.projectbench.Tags;
++import tekxit.projectbench.network.PacketWorldPlans;
++
++/** Server side: look at the plans folder every 5 seconds, and send the plans to each player who joins. */
++@Mod.EventBusSubscriber(modid = Tags.MOD_ID)
++public final class PlanEvents {
++
++    private static final int SCAN_EVERY_TICKS = 100;
++    private static int ticks;
++
++    private PlanEvents() {
++    }
++
++    @SubscribeEvent
++    public static void onServerTick(TickEvent.ServerTickEvent event) {
++        if (event.phase != TickEvent.Phase.END) {
++            return;
++        }
++        if (++ticks % SCAN_EVERY_TICKS != 0) {
++            return;
++        }
++        try {
++            if (WorldPlanStore.scan()) {
++                WorldPlanStore.broadcast();
++            }
++        } catch (RuntimeException e) {
++            ProjectBench.LOGGER.error("World plan scan failed", e);
++        }
++    }
++
++    @SubscribeEvent
++    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
++        if (event.player instanceof EntityPlayerMP) {
++            WorldPlanStore.scan();
++            ProjectBench.NETWORK.sendTo(new PacketWorldPlans(WorldPlanStore.all()), (EntityPlayerMP) event.player);
++        }
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/plan/SchematicReader.java b/mods/projectbench/src/main/java/tekxit/projectbench/plan/SchematicReader.java
+new file mode 100644
+index 0000000..7aa9034
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/plan/SchematicReader.java
+@@ -0,0 +1,116 @@
++/*
++ * Reading MCEdit / Schematica ".schematic" files is ported from Schematica's SchematicAlpha
++ * (github.com/Lunatrius/Schematica, 1.12.2 branch), Copyright (c) Jadran "Lunatrius" Kotnik,
++ * MIT licence: see LICENSE-SCHEMATICA-MIT.
++ */
++package tekxit.projectbench.plan;
++
++import net.minecraft.block.Block;
++import net.minecraft.block.state.IBlockState;
++import net.minecraft.init.Blocks;
++import net.minecraft.nbt.CompressedStreamTools;
++import net.minecraft.nbt.NBTTagCompound;
++import net.minecraft.nbt.NBTTagList;
++import net.minecraft.util.ResourceLocation;
++import net.minecraftforge.common.util.Constants;
++import net.minecraftforge.fml.common.registry.ForgeRegistries;
++import tekxit.projectbench.survey.Survey;
++
++import java.io.File;
++import java.io.FileInputStream;
++import java.io.IOException;
++import java.io.InputStream;
++import java.util.HashMap;
++import java.util.Map;
++
++/**
++ * A ".schematic" file as a Survey. Block ids go through the file's SchematicaMapping (block name to
++ * the id used in the file) when it has one, so a schematic made in another world still gets the
++ * right blocks; without a mapping the ids are taken as this game's ids. Tile entity data is kept
++ * with its positions, as Survey keeps it.
++ */
++public final class SchematicReader {
++
++    private SchematicReader() {
++    }
++
++    public static Survey read(File file, String name) throws IOException {
++        try (InputStream in = new FileInputStream(file)) {
++            return fromNBT(CompressedStreamTools.readCompressed(in), name);
++        }
++    }
++
++    @SuppressWarnings("deprecation")
++    public static Survey fromNBT(NBTTagCompound tag, String name) {
++        byte[] blocks = tag.getByteArray("Blocks");
++        byte[] meta = tag.getByteArray("Data");
++        byte[] extra = null;
++        if (tag.hasKey("AddBlocks")) {
++            // MCEdit: two 4-bit high parts per byte, the first position in the upper half.
++            byte[] nibbles = tag.getByteArray("AddBlocks");
++            extra = new byte[nibbles.length * 2];
++            for (int i = 0; i < nibbles.length; i++) {
++                extra[i * 2] = (byte) ((nibbles[i] >> 4) & 0xF);
++                extra[i * 2 + 1] = (byte) (nibbles[i] & 0xF);
++            }
++        } else if (tag.hasKey("Add")) {
++            // Schematica's own: one high byte per position.
++            extra = tag.getByteArray("Add");
++        }
++        int width = tag.getShort("Width");
++        int height = tag.getShort("Height");
++        int length = tag.getShort("Length");
++        int volume = width * height * length;
++        if (width <= 0 || height <= 0 || length <= 0 || blocks.length < volume || meta.length < volume) {
++            throw new IllegalArgumentException("Schematic " + name + " is damaged or empty (" + width + " x " + height + " x " + length + ")");
++        }
++
++        Map<Integer, Block> byOldId = new HashMap<>();
++        if (tag.hasKey("SchematicaMapping")) {
++            NBTTagCompound mapping = tag.getCompoundTag("SchematicaMapping");
++            for (String blockName : mapping.getKeySet()) {
++                Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(blockName));
++                byOldId.put((int) mapping.getShort(blockName), b == null ? Blocks.AIR : b);
++            }
++        }
++
++        Survey s = new Survey();
++        s.name = name;
++        s.author = "schematic";
++        s.created = System.currentTimeMillis();
++        s.sizeX = width;
++        s.sizeY = height;
++        s.sizeZ = length;
++        s.blocks = new int[volume];
++        Map<IBlockState, Integer> index = new HashMap<>();
++        for (int y = 0; y < height; y++) {
++            for (int z = 0; z < length; z++) {
++                for (int x = 0; x < width; x++) {
++                    int i = x + (y * length + z) * width;
++                    int id = (blocks[i] & 0xFF) | (extra != null && i < extra.length ? (extra[i] & 0xFF) << 8 : 0);
++                    Block block = byOldId.containsKey(id) ? byOldId.get(id) : Block.getBlockById(id);
++                    IBlockState state;
++                    try {
++                        state = block.getStateFromMeta(meta[i] & 0xF);
++                    } catch (RuntimeException e) {
++                        state = block.getDefaultState();
++                    }
++                    Integer pi = index.get(state);
++                    if (pi == null) {
++                        pi = s.palette.size();
++                        s.palette.add(state);
++                        index.put(state, pi);
++                    }
++                    s.blocks[s.index(x, y, z)] = pi;
++                }
++            }
++        }
++        NBTTagList tiles = tag.getTagList("TileEntities", Constants.NBT.TAG_COMPOUND);
++        for (int i = 0; i < tiles.tagCount(); i++) {
++            NBTTagCompound te = tiles.getCompoundTagAt(i).copy();
++            // Schematic tile entities already carry x, y, z relative to the schematic's corner.
++            s.tiles.appendTag(te);
++        }
++        return s;
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/plan/WorldPlan.java b/mods/projectbench/src/main/java/tekxit/projectbench/plan/WorldPlan.java
+new file mode 100644
+index 0000000..6884780
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/plan/WorldPlan.java
+@@ -0,0 +1,117 @@
++package tekxit.projectbench.plan;
++
++import io.netty.buffer.ByteBuf;
++import net.minecraft.util.math.BlockPos;
++import net.minecraftforge.fml.common.network.ByteBufUtils;
++import tekxit.projectbench.item.ItemBlueprint;
++import tekxit.projectbench.survey.Placement;
++
++/**
++ * A world plan: a survey that belongs at fixed coordinates. Its ghost shows in place for everyone
++ * while it's shown, without a Blueprint. The record lives in world/projectbench/plans/NAME.json and
++ * the blocks in world/projectbench/surveys/NAME.pbs (imported from plans/NAME.pbs or
++ * plans/NAME.schematic when those are newer).
++ */
++public final class WorldPlan {
++
++    public String name = "";
++    /** Low corner of the plan's box after turning, in world coordinates. */
++    public BlockPos origin = BlockPos.ORIGIN;
++    public int dimension;
++    /** Quarter turns clockwise seen from above, 0 to 3. */
++    public int rotation;
++    public boolean mirror;
++    public boolean shown;
++    /** ItemBlueprint.LAYERS_ALL, LAYERS_SINGLE or LAYERS_BELOW. */
++    public int layerMode = ItemBlueprint.LAYERS_ALL;
++    /** Layer counted from the plan's bottom, 0 = its lowest row. */
++    public int layer;
++    public String note = "";
++    /** Who made it ("claude", a player name...). */
++    public String by = "";
++    public int sizeX;
++    public int sizeY;
++    public int sizeZ;
++    /** Changes whenever the plan's blocks change, so players' games fetch them again. */
++    public long version;
++
++    public Placement placement() {
++        return new Placement(origin, rotation, mirror, sizeX, sizeY, sizeZ);
++    }
++
++    public static String layerModeName(int mode) {
++        switch (mode) {
++            case ItemBlueprint.LAYERS_SINGLE:
++                return "single";
++            case ItemBlueprint.LAYERS_BELOW:
++                return "below";
++            default:
++                return "all";
++        }
++    }
++
++    public static int layerModeOf(String name) {
++        if ("single".equalsIgnoreCase(name) || "layer".equalsIgnoreCase(name)) {
++            return ItemBlueprint.LAYERS_SINGLE;
++        }
++        if ("below".equalsIgnoreCase(name)) {
++            return ItemBlueprint.LAYERS_BELOW;
++        }
++        return ItemBlueprint.LAYERS_ALL;
++    }
++
++    public WorldPlan copy() {
++        WorldPlan p = new WorldPlan();
++        p.name = name;
++        p.origin = origin;
++        p.dimension = dimension;
++        p.rotation = rotation;
++        p.mirror = mirror;
++        p.shown = shown;
++        p.layerMode = layerMode;
++        p.layer = layer;
++        p.note = note;
++        p.by = by;
++        p.sizeX = sizeX;
++        p.sizeY = sizeY;
++        p.sizeZ = sizeZ;
++        p.version = version;
++        return p;
++    }
++
++    public void write(ByteBuf buf) {
++        ByteBufUtils.writeUTF8String(buf, name);
++        buf.writeLong(origin.toLong());
++        buf.writeInt(dimension);
++        buf.writeByte(rotation);
++        buf.writeBoolean(mirror);
++        buf.writeBoolean(shown);
++        buf.writeByte(layerMode);
++        buf.writeInt(layer);
++        ByteBufUtils.writeUTF8String(buf, note.length() > 200 ? note.substring(0, 200) : note);
++        ByteBufUtils.writeUTF8String(buf, by.length() > 32 ? by.substring(0, 32) : by);
++        buf.writeInt(sizeX);
++        buf.writeInt(sizeY);
++        buf.writeInt(sizeZ);
++        buf.writeLong(version);
++    }
++
++    public static WorldPlan read(ByteBuf buf) {
++        WorldPlan p = new WorldPlan();
++        p.name = ByteBufUtils.readUTF8String(buf);
++        p.origin = BlockPos.fromLong(buf.readLong());
++        p.dimension = buf.readInt();
++        p.rotation = buf.readByte() & 3;
++        p.mirror = buf.readBoolean();
++        p.shown = buf.readBoolean();
++        p.layerMode = buf.readByte();
++        p.layer = buf.readInt();
++        p.note = ByteBufUtils.readUTF8String(buf);
++        p.by = ByteBufUtils.readUTF8String(buf);
++        p.sizeX = buf.readInt();
++        p.sizeY = buf.readInt();
++        p.sizeZ = buf.readInt();
++        p.version = buf.readLong();
++        return p;
++    }
++}
+diff --git a/mods/projectbench/src/main/java/tekxit/projectbench/plan/WorldPlanStore.java b/mods/projectbench/src/main/java/tekxit/projectbench/plan/WorldPlanStore.java
+new file mode 100644
+index 0000000..9857977
+--- /dev/null
++++ b/mods/projectbench/src/main/java/tekxit/projectbench/plan/WorldPlanStore.java
+@@ -0,0 +1,386 @@
++package tekxit.projectbench.plan;
++
++import com.google.gson.Gson;
++import com.google.gson.GsonBuilder;
++import com.google.gson.JsonElement;
++import com.google.gson.JsonObject;
++import com.google.gson.JsonParser;
++import net.minecraft.nbt.CompressedStreamTools;
++import net.minecraft.util.math.BlockPos;
++import net.minecraftforge.common.DimensionManager;
++import tekxit.projectbench.ProjectBench;
++import tekxit.projectbench.item.ItemBlueprint;
++import tekxit.projectbench.network.PacketWorldPlans;
++import tekxit.projectbench.survey.Survey;
++import tekxit.projectbench.survey.SurveyStore;
++import tekxit.projectbench.survey.SurveySummary;
++
++import javax.annotation.Nullable;
++import java.io.File;
++import java.io.FileInputStream;
++import java.io.FileOutputStream;
++import java.io.IOException;
++import java.io.InputStream;
++import java.io.InputStreamReader;
++import java.io.OutputStreamWriter;
++import java.io.Reader;
++import java.io.Writer;
++import java.nio.charset.StandardCharsets;
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.TreeSet;
++
++/**
++ * World plans on the server. The folder world/projectbench/plans/ is looked at every few seconds,
++ * so a plan can be dropped in while the server runs (by Claude through the PC, or by hand):
++ *
++ *   NAME.json        where it goes and how it shows (written back when someone shows or hides it)
++ *   NAME.pbs         the blocks, a Project Bench survey, or
++ *   NAME.schematic   the blocks, an MCEdit / Schematica schematic
++ *
++ * The blocks are copied into world/projectbench/surveys/NAME.pbs (so benches, holograms and
++ * blueprints can use them too) whenever the file in plans/ is newer. NAME.json:
++ *
++ *   {"x": 222, "y": 8, "z": 247, "dimension": 0, "rotation": 0, "mirror": false,
++ *    "shown": true, "layers": "all" | "single" | "below", "layerY": 62,
++ *    "note": "what it is", "by": "claude"}
++ *
++ * x, y, z is the low corner (north-west, bottom) of the plan's box in the world. Without x, y, z the
++ * survey's own origin is used. layerY is a world height, used when layers is single or below.
++ */
++public final class WorldPlanStore {
++
++    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
++
++    private static final Map<String, WorldPlan> PLANS = new LinkedHashMap<>();
++    private static String fingerprint = "";
++
++    private WorldPlanStore() {
++    }
++
++    public static File folder() {
++        File root = DimensionManager.getCurrentSaveRootDirectory();
++        if (root == null) {
++            throw new IllegalStateException("No world is loaded");
++        }
++        File dir = new File(new File(root, "projectbench"), "plans");
++        if (!dir.isDirectory() && !dir.mkdirs()) {
++            throw new IllegalStateException("Can't create " + dir);
++        }
++        return dir;
++    }
++
++    public static synchronized List<WorldPlan> all() {
++        List<WorldPlan> out = new ArrayList<>();
++        for (WorldPlan p : PLANS.values()) {
++            out.add(p.copy());
++        }
++        return out;
++    }
++
++    @Nullable
++    public static synchronized WorldPlan get(String name) {
++        WorldPlan p = PLANS.get(name);
++        if (p == null) {
++            for (WorldPlan q : PLANS.values()) {
++                if (q.name.equalsIgnoreCase(name)) {
++                    return q.copy();
++                }
++            }
++            return null;
++        }
++        return p.copy();
++    }
++
++    public static synchronized void clear() {
++        PLANS.clear();
++        fingerprint = "";
++    }
++
++    /** Names, sizes and times of every file that matters, so a scan can tell when nothing changed. */
++    private static String fingerprint(File dir) {
++        StringBuilder sb = new StringBuilder();
++        File[] files = dir.listFiles();
++        if (files == null) {
++            return "";
++        }
++        Arrays.sort(files);
++        File surveys = SurveyStore.folder();
++        for (File f : files) {
++            String n = f.getName();
++            if (n.endsWith(".json") || n.endsWith(SurveyStore.EXTENSION) || n.endsWith(".schematic")) {
++                sb.append(n).append(':').append(f.length()).append(':').append(f.lastModified()).append(';');
++                if (n.endsWith(".json")) {
++                    File s = new File(surveys, base(n) + SurveyStore.EXTENSION);
++                    sb.append(s.lastModified()).append(';');
++                }
++            }
++        }
++        return sb.toString();
++    }
++
++    private static String base(String fileName) {
++        int dot = fileName.lastIndexOf('.');
++        return dot < 0 ? fileName : fileName.substring(0, dot);
++    }
++
++    /** Look at the folder and reload if anything changed. True when the plans changed. */
++    public static synchronized boolean scan() {
++        File dir;
++        try {
++            dir = folder();
++        } catch (IllegalStateException e) {
++            return false;
++        }
++        String fp = fingerprint(dir);
++        if (fp.equals(fingerprint)) {
++            return false;
++        }
++        Map<String, WorldPlan> fresh = new LinkedHashMap<>();
++        TreeSet<String> names = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
++        File[] files = dir.listFiles();
++        if (files != null) {
++            for (File f : files) {
++                String n = f.getName();
++                if (n.endsWith(".json") || n.endsWith(SurveyStore.EXTENSION) || n.endsWith(".schematic")) {
++                    String name = base(n);
++                    if (name.equals(SurveyStore.cleanName(name))) {
++                        names.add(name);
++                    } else {
++                        ProjectBench.LOGGER.warn("World plan file {} skipped: use letters, digits, space, dash, dot and underscore", n);
++                    }
++                }
++            }
++        }
++        for (String name : names) {
++            try {
++                WorldPlan p = load(dir, name);
++                if (p != null) {
++                    fresh.put(p.name, p);
++                }
++            } catch (RuntimeException | IOException e) {
++                ProjectBench.LOGGER.error("Could not load world plan {}", name, e);
++            }
++        }
++        boolean changed = !samePlans(fresh);
++        PLANS.clear();
++        PLANS.putAll(fresh);
++        fingerprint = fingerprint(dir);
++        if (changed) {
++            ProjectBench.LOGGER.info("World plans: {}", PLANS.keySet());
++        }
++        return changed;
++    }
++
++    private static boolean samePlans(Map<String, WorldPlan> fresh) {
++        if (fresh.size() != PLANS.size()) {
++            return false;
++        }
++        for (WorldPlan p : fresh.values()) {
++            WorldPlan q = PLANS.get(p.name);
++            if (q == null || q.version != p.version || q.shown != p.shown || q.layerMode != p.layerMode || q.layer != p.layer
++                    || !q.origin.equals(p.origin) || q.rotation != p.rotation || q.mirror != p.mirror || q.dimension != p.dimension
++                    || !q.note.equals(p.note)) {
++                return false;
++            }
++        }
++        return true;
++    }
++
++    @Nullable
++    private static WorldPlan load(File dir, String name) throws IOException {
++        File json = new File(dir, name + ".json");
++        File schematic = new File(dir, name + ".schematic");
++        File pbs = new File(dir, name + SurveyStore.EXTENSION);
++        File target = new File(SurveyStore.folder(), name + SurveyStore.EXTENSION);
++        JsonObject o = json.isFile() ? readJson(json) : new JsonObject();
++
++        // Newest source file in plans/ wins; copy it into the surveys folder when it's newer there.
++        File source = null;
++        if (schematic.isFile()) {
++            source = schematic;
++        }
++        if (pbs.isFile() && (source == null || pbs.lastModified() > source.lastModified())) {
++            source = pbs;
++        }
++        if (source != null && (!target.isFile() || source.lastModified() > target.lastModified())) {
++            Survey s = source == schematic ? SchematicReader.read(schematic, name) : readPbs(pbs);
++            s.name = name;
++            if (o.has("x") && o.has("y") && o.has("z")) {
++                s.origin = new BlockPos(o.get("x").getAsInt(), o.get("y").getAsInt(), o.get("z").getAsInt());
++            }
++            if (o.has("dimension")) {
++                s.dimension = o.get("dimension").getAsInt();
++            }
++            if (s.author == null || s.author.isEmpty() || "schematic".equals(s.author)) {
++                s.author = str(o, "by", "plan");
++            }
++            SurveyStore.save(s);
++            ProjectBench.LOGGER.info("World plan {}: blocks imported from {}", name, source.getName());
++        }
++        if (!target.isFile()) {
++            if (json.isFile()) {
++                ProjectBench.LOGGER.warn("World plan {} has no blocks yet (no {}.pbs or {}.schematic)", name, name, name);
++            }
++            return null;
++        }
++        SurveySummary sum = SurveyStore.summary(name);
++        if (sum == null) {
++            return null;
++        }
++
++        WorldPlan p = new WorldPlan();
++        p.name = name;
++        p.sizeX = sum.sizeX;
++        p.sizeY = sum.sizeY;
++        p.sizeZ = sum.sizeZ;
++        p.version = target.lastModified();
++        if (o.has("x") && o.has("y") && o.has("z")) {
++            p.origin = new BlockPos(o.get("x").getAsInt(), o.get("y").getAsInt(), o.get("z").getAsInt());
++            p.dimension = o.has("dimension") ? o.get("dimension").getAsInt() : 0;
++        } else {
++            Survey s = SurveyStore.load(name);
++            if (s == null) {
++                return null;
++            }
++            p.origin = s.origin;
++            p.dimension = o.has("dimension") ? o.get("dimension").getAsInt() : s.dimension;
++        }
++        p.rotation = o.has("rotation") ? Math.floorMod(o.get("rotation").getAsInt(), 4) : 0;
++        p.mirror = o.has("mirror") && o.get("mirror").getAsBoolean();
++        p.shown = o.has("shown") && o.get("shown").getAsBoolean();
++        p.layerMode = WorldPlan.layerModeOf(str(o, "layers", "all"));
++        int layerY = o.has("layerY") ? o.get("layerY").getAsInt() : p.origin.getY();
++        p.layer = clampLayer(p, layerY - p.origin.getY());
++        p.note = str(o, "note", "");
++        p.by = str(o, "by", "");
++        if (!json.isFile()) {
++            writeJson(p); // A plan dropped in with only its blocks gets a record, hidden at first.
++        }
++        return p;
++    }
++
++    private static String str(JsonObject o, String key, String fallback) {
++        JsonElement e = o.get(key);
++        return e == null || e.isJsonNull() ? fallback : e.getAsString();
++    }
++
++    private static int clampLayer(WorldPlan p, int layer) {
++        return Math.max(0, Math.min(layer, Math.max(0, p.sizeY - 1)));
++    }
++
++    private static Survey readPbs(File f) throws IOException {
++        try (InputStream in = new FileInputStream(f)) {
++            return Survey.readFromNBT(CompressedStreamTools.readCompressed(in));
++        }
++    }
++
++    private static JsonObject readJson(File f) throws IOException {
++        try (Reader r = new InputStreamReader(new FileInputStream(f), StandardCharsets.UTF_8)) {
++            JsonElement e = new JsonParser().parse(r);
++            if (!e.isJsonObject()) {
++                throw new IOException(f + " is not a JSON object");
++            }
++            return e.getAsJsonObject();
++        }
++    }
++
++    /** Write the record, keeping any extra fields someone else put in the file. */
++    private static void writeJson(WorldPlan p) throws IOException {
++        File dir = folder();
++        File f = new File(dir, p.name + ".json");
++        JsonObject o = f.isFile() ? readJson(f) : new JsonObject();
++        o.addProperty("x", p.origin.getX());
++        o.addProperty("y", p.origin.getY());
++        o.addProperty("z", p.origin.getZ());
++        o.addProperty("dimension", p.dimension);
++        o.addProperty("rotation", p.rotation);
++        o.addProperty("mirror", p.mirror);
++        o.addProperty("shown", p.shown);
++        o.addProperty("layers", WorldPlan.layerModeName(p.layerMode));
++        o.addProperty("layerY", p.origin.getY() + p.layer);
++        o.addProperty("note", p.note);
++        o.addProperty("by", p.by);
++        File tmp = new File(dir, p.name + ".json.tmp");
++        try (Writer w = new OutputStreamWriter(new FileOutputStream(tmp), StandardCharsets.UTF_8)) {
++            GSON.toJson(o, w);
++        }
++        if (f.exists() && !f.delete()) {
++            throw new IOException("Can't replace " + f);
++        }
++        if (!tmp.renameTo(f)) {
++            throw new IOException("Can't rename " + tmp + " to " + f);
++        }
++    }
++
++    private static void changed(WorldPlan p) {
++        PLANS.put(p.name, p);
++        try {
++            writeJson(p);
++        } catch (IOException e) {
++            ProjectBench.LOGGER.error("Could not save world plan {}", p.name, e);
++        }
++        File dir = folder();
++        fingerprint = fingerprint(dir);
++        broadcast();
++    }
++
++    /** Show or hide a plan for everyone. Null if there's no such plan. */
++    @Nullable
++    public static synchronized WorldPlan setShown(String name, boolean shown, String who) {
++        WorldPlan p = find(name);
++        if (p == null) {
++            return null;
++        }
++        p.shown = shown;
++        changed(p);
++        ProjectBench.LOGGER.info("World plan {} {} by {}", p.name, shown ? "shown" : "hidden", who);
++        return p.copy();
++    }
++
++    /** All layers, one layer, or everything up to a layer; y is a world height. */
++    @Nullable
++    public static synchronized WorldPlan setLayers(String name, int mode, int worldY, String who) {
++        WorldPlan p = find(name);
++        if (p == null) {
++            return null;
++        }
++        p.layerMode = mode;
++        p.layer = clampLayer(p, worldY - p.origin.getY());
++        changed(p);
++        ProjectBench.LOGGER.info("World plan {} layers {} at y {} by {}", p.name, WorldPlan.layerModeName(mode), worldY, who);
++        return p.copy();
++    }
++
++    @Nullable
++    private static WorldPlan find(String name) {
++        WorldPlan p = PLANS.get(name);
++        if (p != null) {
++            return p;
++        }
++        for (WorldPlan q : PLANS.values()) {
++            if (q.name.equalsIgnoreCase(name)) {
++                return q;
++            }
++        }
++        return null;
++    }
++
++    public static void broadcast() {
++        ProjectBench.NETWORK.sendToAll(new PacketWorldPlans(all()));
++    }
++
++    public static boolean isLayerShown(WorldPlan p, int layer) {
++        switch (p.layerMode) {
++            case ItemBlueprint.LAYERS_SINGLE:
++                return layer == p.layer;
++            case ItemBlueprint.LAYERS_BELOW:
++                return layer <= p.layer;
++            default:
++                return true;
++        }
++    }
++}
+diff --git a/mods/projectbench/src/main/resources/assets/projectbench/lang/en_us.lang b/mods/projectbench/src/main/resources/assets/projectbench/lang/en_us.lang
+index cd46a21..dccad71 100644
+--- a/mods/projectbench/src/main/resources/assets/projectbench/lang/en_us.lang
++++ b/mods/projectbench/src/main/resources/assets/projectbench/lang/en_us.lang
+@@ -89,3 +89,10 @@ projectbench.key.left=Move blueprint left
+ projectbench.key.right=Move blueprint right
+ projectbench.key.up=Raise blueprint
+ projectbench.key.down=Lower blueprint
++
++# World plans (0.7.0)
++projectbench.gui.inworld=In world: %s
++projectbench.gui.shown=shown
++projectbench.gui.hidden=hidden
++projectbench.gui.notplan=Not a world plan
++projectbench.gui.planat=Plan at %s %s %s
+diff --git a/mods/projectbench/tools/make_plan.py b/mods/projectbench/tools/make_plan.py
+new file mode 100644
+index 0000000..bdf2711
+--- /dev/null
++++ b/mods/projectbench/tools/make_plan.py
+@@ -0,0 +1,417 @@
++"""Makes a world plan for Project Bench: NAME.pbs (the blocks) and NAME.json (where it goes and how it shows).
++Drop both into the server's world/projectbench/plans/ folder; the server picks them up within a few seconds,
++and a player, /pb or the "projection_bench" ComputerCraft peripheral turns the ghost on.
++
++A plan is written from a small JSON spec in WORLD coordinates (blocks are inclusive):
++
++  {
++    "name": "turtle-dock",                     letters, digits, space, dash, dot, underscore (48 max)
++    "note": "what it is", "by": "claude",
++    "dimension": 0, "shown": false, "layers": "all", "layerY": 76,
++    "fill": "minecraft:structure_void",        what the rest of the box is (structure_void = leave as it is)
++    "box": [[x1, y1, z1], [x2, y2, z2]],       optional; otherwise the box around all parts
++    "parts": [                                  later parts win where they overlap
++      {"box": [[245, 76, 324], [252, 78, 332]], "block": "minecraft:air"},
++      {"box": [[244, 75, 323], [253, 79, 333]], "block": "quark:world_stone_bricks@3", "hollow": true},
++      {"box": [...], "block": "...", "walls": true},              four walls, no floor or roof
++      {"cylinder": {"x": 224, "z": 259, "y1": 8, "y2": 62, "r": 12, "inner": 6}, "block": "minecraft:air"},
++      {"at": [[245, 76, 332], [245, 77, 332]], "block": "minecraft:ladder", "meta": 3}
++    ]
++  }
++
++A block is "mod:name", "mod:name@meta", or "mod:name" with "meta". minecraft:air in a plan means "dig this out";
++minecraft:structure_void means "leave whatever is there" (never shown, never counted).
++
++Usage:
++  python3 tools/make_plan.py SPEC.json OUTDIR              writes OUTDIR/NAME.pbs and OUTDIR/NAME.json
++  python3 tools/make_plan.py SPEC.json OUTDIR --at X Y Z   moves the plan so its low corner is at X Y Z
++  python3 tools/make_plan.py --info FILE.pbs              prints a plan's size, origin and block counts
++  python3 tools/make_plan.py --json NAME X Y Z OUTDIR      only NAME.json, for a NAME.schematic you already have
++
++Other scripts can import it: Plan(name, (x1, y1, z1), (x2, y2, z2)), .set(), .box(), .cylinder(), .save(outdir).
++"""
++import gzip
++import io
++import json
++import os
++import re
++import struct
++import sys
++import time
++
++STRUCTURE_VOID = ('minecraft:structure_void', 0)
++AIR = ('minecraft:air', 0)
++
++
++# ---------------------------------------------------------------- NBT (just what a survey needs)
++
++TAG_END, TAG_BYTE, TAG_SHORT, TAG_INT, TAG_LONG, TAG_FLOAT, TAG_DOUBLE, TAG_BYTE_ARRAY, TAG_STRING, TAG_LIST, \
++    TAG_COMPOUND, TAG_INT_ARRAY = range(12)
++
++
++class Long(int):
++    """An int that is written as TAG_Long."""
++
++
++def _str(out, s):
++    b = s.encode('utf-8')  # Java's modified UTF-8 only differs for NUL and characters outside the BMP
++    out.write(struct.pack('>H', len(b)))
++    out.write(b)
++
++
++def _tag_type(v):
++    if isinstance(v, Long):
++        return TAG_LONG
++    if isinstance(v, bool):
++        return TAG_BYTE
++    if isinstance(v, int):
++        return TAG_INT
++    if isinstance(v, str):
++        return TAG_STRING
++    if isinstance(v, dict):
++        return TAG_COMPOUND
++    if isinstance(v, IntArray):
++        return TAG_INT_ARRAY
++    if isinstance(v, list):
++        return TAG_LIST
++    raise TypeError('No NBT type for %r' % (v,))
++
++
++class IntArray(list):
++    """A list of ints that is written as TAG_Int_Array."""
++
++
++def _payload(out, v):
++    t = _tag_type(v)
++    if t == TAG_LONG:
++        out.write(struct.pack('>q', v))
++    elif t == TAG_BYTE:
++        out.write(struct.pack('>b', 1 if v else 0))
++    elif t == TAG_INT:
++        out.write(struct.pack('>i', v))
++    elif t == TAG_STRING:
++        _str(out, v)
++    elif t == TAG_INT_ARRAY:
++        out.write(struct.pack('>i', len(v)))
++        out.write(struct.pack('>%di' % len(v), *v))
++    elif t == TAG_LIST:
++        et = _tag_type(v[0]) if v else TAG_END
++        out.write(struct.pack('>bi', et, len(v)))
++        for e in v:
++            _payload(out, e)
++    elif t == TAG_COMPOUND:
++        for k, e in v.items():
++            out.write(struct.pack('>b', _tag_type(e)))
++            _str(out, k)
++            _payload(out, e)
++        out.write(struct.pack('>b', TAG_END))
++
++
++def write_nbt(root):
++    """Gzip NBT the way CompressedStreamTools.writeCompressed does: a compound named ""."""
++    out = io.BytesIO()
++    out.write(struct.pack('>b', TAG_COMPOUND))
++    _str(out, '')
++    _payload(out, root)
++    return gzip.compress(out.getvalue())
++
++
++def _read_payload(inp, t):
++    if t == TAG_BYTE:
++        return struct.unpack('>b', inp.read(1))[0]
++    if t == TAG_SHORT:
++        return struct.unpack('>h', inp.read(2))[0]
++    if t == TAG_INT:
++        return struct.unpack('>i', inp.read(4))[0]
++    if t == TAG_LONG:
++        return Long(struct.unpack('>q', inp.read(8))[0])
++    if t == TAG_FLOAT:
++        return struct.unpack('>f', inp.read(4))[0]
++    if t == TAG_DOUBLE:
++        return struct.unpack('>d', inp.read(8))[0]
++    if t == TAG_BYTE_ARRAY:
++        n = struct.unpack('>i', inp.read(4))[0]
++        return inp.read(n)
++    if t == TAG_STRING:
++        n = struct.unpack('>H', inp.read(2))[0]
++        return inp.read(n).decode('utf-8')
++    if t == TAG_LIST:
++        et, n = struct.unpack('>bi', inp.read(5))
++        return [_read_payload(inp, et) for _ in range(n)]
++    if t == TAG_COMPOUND:
++        d = {}
++        while True:
++            et = struct.unpack('>b', inp.read(1))[0]
++            if et == TAG_END:
++                return d
++            n = struct.unpack('>H', inp.read(2))[0]
++            k = inp.read(n).decode('utf-8')
++            d[k] = _read_payload(inp, et)
++    if t == TAG_INT_ARRAY:
++        n = struct.unpack('>i', inp.read(4))[0]
++        return IntArray(struct.unpack('>%di' % n, inp.read(4 * n)))
++    raise ValueError('Unknown NBT tag %d' % t)
++
++
++def read_nbt(data):
++    inp = io.BytesIO(gzip.decompress(data))
++    t = struct.unpack('>b', inp.read(1))[0]
++    n = struct.unpack('>H', inp.read(2))[0]
++    inp.read(n)
++    return _read_payload(inp, t)
++
++
++# ---------------------------------------------------------------- BlockPos.toLong / fromLong (1.12.2)
++
++def pos_to_long(x, y, z):
++    v = ((x & 0x3FFFFFF) << 38) | ((y & 0xFFF) << 26) | (z & 0x3FFFFFF)
++    return Long(v - (1 << 64) if v >= (1 << 63) else v)
++
++
++def pos_from_long(v):
++    v &= (1 << 64) - 1
++
++    def signed(n, bits):
++        return n - (1 << bits) if n >= (1 << (bits - 1)) else n
++    return signed(v >> 38, 26), signed((v >> 26) & 0xFFF, 12), signed(v & 0x3FFFFFF, 26)
++
++
++# ---------------------------------------------------------------- plans
++
++NAME_OK = re.compile(r'^[A-Za-z0-9 _.\-]{1,48}$')
++
++
++def parse_block(block, meta=None):
++    """'mod:name', 'mod:name@3' or ('mod:name', 3) -> ('mod:name', meta)."""
++    if isinstance(block, (list, tuple)):
++        return str(block[0]), int(block[1])
++    name, _, m = str(block).partition('@')
++    if ':' not in name:
++        name = 'minecraft:' + name
++    return name, int(m) if m else int(meta or 0)
++
++
++class Plan:
++    def __init__(self, name, low, high, fill=STRUCTURE_VOID, dimension=0):
++        if not NAME_OK.match(name) or name.startswith('.'):
++            raise ValueError('Plan name %r: use letters, digits, space, dash, dot and underscore (48 max)' % name)
++        self.name = name
++        self.x0, self.y0, self.z0 = (min(a, b) for a, b in zip(low, high))
++        x1, y1, z1 = (max(a, b) for a, b in zip(low, high))
++        self.sx, self.sy, self.sz = x1 - self.x0 + 1, y1 - self.y0 + 1, z1 - self.z0 + 1
++        if self.y0 < 0 or y1 > 255:
++            raise ValueError('Plan %s goes outside y 0-255' % name)
++        if self.sx * self.sy * self.sz > 8_000_000:
++            raise ValueError('Plan %s is too big (%d blocks)' % (name, self.sx * self.sy * self.sz))
++        self.dimension = dimension
++        self.palette = [parse_block(fill)]
++        self.index = {self.palette[0]: 0}
++        self.blocks = [0] * (self.sx * self.sy * self.sz)
++        self.note, self.by, self.shown, self.layers, self.layer_y = '', 'claude', False, 'all', None
++        self.outside = 0
++
++    def _id(self, block, meta=None):
++        b = parse_block(block, meta)
++        if b not in self.index:
++            self.index[b] = len(self.palette)
++            self.palette.append(b)
++        return self.index[b]
++
++    def _i(self, x, y, z):
++        x, y, z = x - self.x0, y - self.y0, z - self.z0
++        if 0 <= x < self.sx and 0 <= y < self.sy and 0 <= z < self.sz:
++            return (y * self.sz + z) * self.sx + x  # Survey.index: (y * sizeZ + z) * sizeX + x
++        return None
++
++    def set(self, x, y, z, block, meta=None):
++        i = self._i(x, y, z)
++        if i is None:
++            self.outside += 1
++            return
++        self.blocks[i] = self._id(block, meta)
++
++    def get(self, x, y, z):
++        i = self._i(x, y, z)
++        return None if i is None else self.palette[self.blocks[i]]
++
++    def box(self, a, b, block, meta=None, hollow=False, walls=False):
++        (x1, y1, z1), (x2, y2, z2) = [tuple(map(min, a, b)), tuple(map(max, a, b))]
++        bid = self._id(block, meta)
++        for y in range(y1, y2 + 1):
++            for z in range(z1, z2 + 1):
++                for x in range(x1, x2 + 1):
++                    side = x in (x1, x2) or z in (z1, z2)
++                    if walls and not side:
++                        continue
++                    if hollow and not (side or y in (y1, y2)):
++                        continue
++                    i = self._i(x, y, z)
++                    if i is None:
++                        self.outside += 1
++                    else:
++                        self.blocks[i] = bid
++
++    def cylinder(self, cx, cz, y1, y2, r, block, meta=None, inner=None):
++        """Upright round column (or ring with inner > 0). Same circle rule as the plan page: d^2 <= r^2 + r."""
++        bid = self._id(block, meta)
++        r_out = r * r + r
++        r_in = None if inner is None or inner <= 0 else inner * inner + inner
++        for y in range(min(y1, y2), max(y1, y2) + 1):
++            for z in range(cz - r, cz + r + 1):
++                for x in range(cx - r, cx + r + 1):
++                    d = (x - cx) ** 2 + (z - cz) ** 2
++                    if d > r_out or (r_in is not None and d <= r_in):
++                        continue
++                    i = self._i(x, y, z)
++                    if i is None:
++                        self.outside += 1
++                    else:
++                        self.blocks[i] = bid
++
++    def counts(self):
++        n = [0] * len(self.palette)
++        for b in self.blocks:
++            n[b] += 1
++        return {'%s@%d' % self.palette[i]: c for i, c in enumerate(n) if c}
++
++    def move_to(self, x, y, z):
++        if self.layer_y is not None:
++            self.layer_y += y - self.y0
++        self.x0, self.y0, self.z0 = x, y, z
++
++    def survey_nbt(self):
++        return {
++            'Version': 1,
++            'Name': self.name,
++            'Author': self.by or 'claude',
++            'Created': Long(int(time.time() * 1000)),
++            'SizeX': self.sx, 'SizeY': self.sy, 'SizeZ': self.sz,
++            'Origin': pos_to_long(self.x0, self.y0, self.z0),
++            'Dimension': self.dimension,
++            'Palette': [{'Name': n, 'Meta': m} for n, m in self.palette],
++            'Blocks': IntArray(self.blocks),
++            'Tiles': [],
++        }
++
++    def record(self):
++        return {
++            'x': self.x0, 'y': self.y0, 'z': self.z0, 'dimension': self.dimension,
++            'rotation': 0, 'mirror': False, 'shown': bool(self.shown),
++            'layers': self.layers, 'layerY': self.y0 if self.layer_y is None else self.layer_y,
++            'note': self.note, 'by': self.by,
++        }
++
++    def save(self, outdir):
++        os.makedirs(outdir, exist_ok=True)
++        pbs = os.path.join(outdir, self.name + '.pbs')
++        with open(pbs + '.tmp', 'wb') as f:
++            f.write(write_nbt(self.survey_nbt()))
++        os.replace(pbs + '.tmp', pbs)
++        write_record(outdir, self.name, self.record())
++        return pbs
++
++
++def write_record(outdir, name, record):
++    os.makedirs(outdir, exist_ok=True)
++    path = os.path.join(outdir, name + '.json')
++    with open(path + '.tmp', 'w', encoding='utf-8') as f:
++        json.dump(record, f, indent=2)
++        f.write('\n')
++    os.replace(path + '.tmp', path)
++    return path
++
++
++def _bounds(parts):
++    lo, hi = [None] * 3, [None] * 3
++
++    def add(x, y, z):
++        for k, v in enumerate((x, y, z)):
++            lo[k] = v if lo[k] is None else min(lo[k], v)
++            hi[k] = v if hi[k] is None else max(hi[k], v)
++    for p in parts:
++        if 'box' in p:
++            add(*p['box'][0])
++            add(*p['box'][1])
++        elif 'cylinder' in p:
++            c = p['cylinder']
++            add(c['x'] - c['r'], c['y1'], c['z'] - c['r'])
++            add(c['x'] + c['r'], c['y2'], c['z'] + c['r'])
++        elif 'at' in p:
++            for xyz in p['at']:
++                add(*xyz)
++    if lo[0] is None:
++        raise ValueError('The spec has no parts and no box')
++    return lo, hi
++
++
++def from_spec(spec):
++    parts = spec.get('parts', [])
++    if 'box' in spec:
++        lo, hi = spec['box']
++    else:
++        lo, hi = _bounds(parts)
++    plan = Plan(spec['name'], lo, hi, spec.get('fill', 'minecraft:structure_void'), spec.get('dimension', 0))
++    plan.note = spec.get('note', '')
++    plan.by = spec.get('by', 'claude')
++    plan.shown = spec.get('shown', False)
++    plan.layers = spec.get('layers', 'all')
++    plan.layer_y = spec.get('layerY')
++    for p in parts:
++        block, meta = p.get('block', 'minecraft:air'), p.get('meta')
++        if 'box' in p:
++            plan.box(p['box'][0], p['box'][1], block, meta, p.get('hollow', False), p.get('walls', False))
++        elif 'cylinder' in p:
++            c = p['cylinder']
++            plan.cylinder(c['x'], c['z'], c['y1'], c['y2'], c['r'], block, meta, c.get('inner'))
++        elif 'at' in p:
++            for x, y, z in p['at']:
++                plan.set(x, y, z, block, meta)
++        else:
++            raise ValueError('A part needs box, cylinder or at: %r' % (p,))
++    return plan
++
++
++def info(path):
++    tag = read_nbt(open(path, 'rb').read())
++    sx, sy, sz = tag['SizeX'], tag['SizeY'], tag['SizeZ']
++    x, y, z = pos_from_long(tag['Origin'])
++    pal = ['%s@%d' % (e['Name'], e['Meta']) for e in tag['Palette']]
++    n = [0] * len(pal)
++    for b in tag['Blocks']:
++        n[b] += 1
++    print('%s by %s: %d x %d x %d at %d %d %d (to %d %d %d), dimension %d, %d blocks' % (
++        tag['Name'], tag['Author'], sx, sy, sz, x, y, z, x + sx - 1, y + sy - 1, z + sz - 1, tag['Dimension'], len(tag['Blocks'])))
++    for name, c in sorted(zip(pal, n), key=lambda t: -t[1]):
++        if c:
++            print('  %7d  %s' % (c, name))
++    return tag
++
++
++def main(argv):
++    if len(argv) >= 2 and argv[0] == '--info':
++        for p in argv[1:]:
++            info(p)
++        return 0
++    if len(argv) == 6 and argv[0] == '--json':
++        name, x, y, z, outdir = argv[1], int(argv[2]), int(argv[3]), int(argv[4]), argv[5]
++        print(write_record(outdir, name, {'x': x, 'y': y, 'z': z, 'dimension': 0, 'rotation': 0, 'mirror': False,
++                                          'shown': False, 'layers': 'all', 'layerY': y, 'note': '', 'by': 'claude'}))
++        return 0
++    if len(argv) not in (2, 6) or (len(argv) == 6 and argv[2] != '--at'):
++        print(__doc__)
++        return 2
++    spec = json.load(open(argv[0], encoding='utf-8'))
++    plan = from_spec(spec)
++    if len(argv) == 6:
++        plan.move_to(int(argv[3]), int(argv[4]), int(argv[5]))
++    path = plan.save(argv[1])
++    print('%s: %d x %d x %d at %d %d %d' % (path, plan.sx, plan.sy, plan.sz, plan.x0, plan.y0, plan.z0))
++    for name, c in sorted(plan.counts().items(), key=lambda t: -t[1]):
++        print('  %7d  %s' % (c, name))
++    if plan.outside:
++        print('  (%d blocks fell outside the box and were left out)' % plan.outside)
++    return 0
++
++
++if __name__ == '__main__':
++    sys.exit(main(sys.argv[1:]))

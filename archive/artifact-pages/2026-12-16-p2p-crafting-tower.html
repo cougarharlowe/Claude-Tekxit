@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P2P crafting tower</title>
+<meta name="claude:search" content="A build diagram for an Applied Energistics 2 crafting tower fed by one ME P2P tunnel in Minecraft 1.12. A side cut and a floor plan with coordinates show the controller, the P2P input and output, the one-channel cable line, the dense trunk and 32 interfaces with molecular assemblers, plus a before and after of why the tunnel was off, channel counts, build steps and a parts list.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15141a);--ink:light-dark(#1c1b22,#ece9f4);--mut:light-dark(#5d5a68,#a9a5b6);--line:light-dark(#e4e1ea,#2d2b35);--card:light-dark(#f7f6fa,#1c1b22);--fx:light-dark(#6d3fd0,#b28cff);--bad:light-dark(#c62f3a,#ff6b74);--new:#f2c230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1280px;margin:0 auto}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,34px)}
+h3{font:700 19px/1.2 Barlow,sans-serif;margin:0 0 4px}
+p{max-width:70ch;margin:.4em 0 .8em}.mut{color:var(--mut)}
+.hero{background:#1d1c24;color:#f1eef8}
+.hero .band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.hero .band{grid-template-columns:minmax(0,1fr)}}
+.hero p{color:#cfcadb}
+.kf{display:grid;gap:12px;margin-top:18px}
+.kf div{border-left:4px solid #b28cff;padding:4px 12px}.kf div.y{border-color:var(--new)}
+.kf b{display:block;font:700 30px/1.05 "Barlow Condensed",sans-serif;color:#fff}
+.kf span{color:#cfcadb;font-size:15px}
+figure{margin:0}figcaption{font-size:15px;color:var(--mut);margin-top:8px;max-width:70ch}
+.hero figcaption{color:#b9b4c7}
+.scroll{overflow-x:auto}
+svg{display:block;max-width:100%;height:auto}
+.side{color:#f1eef8;min-width:620px}
+.g{stroke:currentColor;stroke-opacity:.07}
+.ax{fill:currentColor;fill-opacity:.62;font:500 12px Barlow,sans-serif}
+.bt{fill:#10131a;font:700 12px Barlow,sans-serif}
+.an{fill:currentColor;font:500 13px Barlow,sans-serif}.an.nw{fill:#f2c230;font-weight:700}.an.bad{fill:#ff8a91}.an.mu{fill-opacity:.65}
+.ld{stroke:currentColor;stroke-opacity:.45}
+.tn{fill:#f2a8ff;font:700 13px Barlow,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.top{max-width:440px;color:var(--ink)}
+.em{fill:none;stroke:currentColor;stroke-opacity:.18;stroke-dasharray:4 4}
+.ct{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+svg[data-m=s] .outer{opacity:.12}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden;width:max-content;max-width:100%;margin:6px 0 12px}
+.seg button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:#e6a43a;color:#1a1200}
+:focus-visible{outline:3px solid var(--fx);outline-offset:2px}
+.big{display:flex;flex-wrap:wrap;gap:10px 28px;margin:8px 0}
+.big div b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+.big div span{color:var(--mut);font-size:15px}
+.bars{display:grid;gap:14px;max-width:760px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:4px 12px;align-items:center}
+.bar .l{grid-column:1/-1;font-weight:600}
+.bar .t{height:16px;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--fx)}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.ba{display:grid;gap:18px;max-width:780px}
+.ba h3{margin-top:6px}
+.lb{fill:currentColor;font:500 13px Barlow,sans-serif}.b{font-weight:700}.sm{fill:currentColor;font:500 12px Barlow,sans-serif}
+.fx{fill:var(--fx)}.bad{fill:var(--bad)}.mu{fill-opacity:.6}
+.bx{fill:var(--card);stroke:currentColor;stroke-opacity:.5}
+ol.steps{padding-left:1.3em;max-width:78ch}ol.steps li{margin:.6em 0}ol.steps b{font-weight:700}
+ul{padding-left:1.2em;max-width:76ch}li{margin:.35em 0}
+table{border-collapse:collapse;width:100%;max-width:820px;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.new{background:color-mix(in srgb,var(--new) 30%,transparent);padding:0 4px;border-radius:3px}
+.src{font-size:14px}
+html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="hero"><div class="band">
+<div>
+<h1>32 crafting channels on 1 channel of cable</h1>
+<p>One P2P tunnel carries a whole controller face, 32 channels, from under your controller down to a crafting tower. The cable line between them only carries the output part's own channel.</p>
+<div class="kf">
+<div><b>1 channel</b><span>on the P2P line out to the tower</span></div>
+<div><b>32 interfaces</b><span>8 floors of 4 around a dense trunk</span></div>
+<div class="y"><b>1 smart cable</b><span>at 231,62,315 switches the tunnel on</span></div>
+</div>
+</div>
+<figure>
+<div class="scroll">
+<svg class="side" viewBox="0 0 808 524" role="img" aria-label="Side cut at x 232: the P2P input under the ME controller, the P2P line running down and south to the output at 232,58,327, the tunnel carrying 32 channels, and a dense trunk with 8 floors of interfaces and assemblers below it.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#f2a8ff"/></marker>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#ff6b74" stroke-width="2"/></pattern></defs>
+<line x1="48" y1="24" x2="48" y2="480" class="g"/>
+<line x1="48" y1="24" x2="504" y2="24" class="g"/>
+<line x1="72" y1="24" x2="72" y2="480" class="g"/>
+<line x1="48" y1="48" x2="504" y2="48" class="g"/>
+<line x1="96" y1="24" x2="96" y2="480" class="g"/>
+<line x1="48" y1="72" x2="504" y2="72" class="g"/>
+<line x1="120" y1="24" x2="120" y2="480" class="g"/>
+<line x1="48" y1="96" x2="504" y2="96" class="g"/>
+<line x1="144" y1="24" x2="144" y2="480" class="g"/>
+<line x1="48" y1="120" x2="504" y2="120" class="g"/>
+<line x1="168" y1="24" x2="168" y2="480" class="g"/>
+<line x1="48" y1="144" x2="504" y2="144" class="g"/>
+<line x1="192" y1="24" x2="192" y2="480" class="g"/>
+<line x1="48" y1="168" x2="504" y2="168" class="g"/>
+<line x1="216" y1="24" x2="216" y2="480" class="g"/>
+<line x1="48" y1="192" x2="504" y2="192" class="g"/>
+<line x1="240" y1="24" x2="240" y2="480" class="g"/>
+<line x1="48" y1="216" x2="504" y2="216" class="g"/>
+<line x1="264" y1="24" x2="264" y2="480" class="g"/>
+<line x1="48" y1="240" x2="504" y2="240" class="g"/>
+<line x1="288" y1="24" x2="288" y2="480" class="g"/>
+<line x1="48" y1="264" x2="504" y2="264" class="g"/>
+<line x1="312" y1="24" x2="312" y2="480" class="g"/>
+<line x1="48" y1="288" x2="504" y2="288" class="g"/>
+<line x1="336" y1="24" x2="336" y2="480" class="g"/>
+<line x1="48" y1="312" x2="504" y2="312" class="g"/>
+<line x1="360" y1="24" x2="360" y2="480" class="g"/>
+<line x1="48" y1="336" x2="504" y2="336" class="g"/>
+<line x1="384" y1="24" x2="384" y2="480" class="g"/>
+<line x1="48" y1="360" x2="504" y2="360" class="g"/>
+<line x1="408" y1="24" x2="408" y2="480" class="g"/>
+<line x1="48" y1="384" x2="504" y2="384" class="g"/>
+<line x1="432" y1="24" x2="432" y2="480" class="g"/>
+<line x1="48" y1="408" x2="504" y2="408" class="g"/>
+<line x1="456" y1="24" x2="456" y2="480" class="g"/>
+<line x1="48" y1="432" x2="504" y2="432" class="g"/>
+<line x1="480" y1="24" x2="480" y2="480" class="g"/>
+<line x1="48" y1="456" x2="504" y2="456" class="g"/>
+<line x1="504" y1="24" x2="504" y2="480" class="g"/>
+<line x1="48" y1="480" x2="504" y2="480" class="g"/>
+<text x="42" y="472" text-anchor="end" class="ax">48</text>
+<text x="42" y="448" text-anchor="end" class="ax">49</text>
+<text x="42" y="424" text-anchor="end" class="ax">50</text>
+<text x="42" y="400" text-anchor="end" class="ax">51</text>
+<text x="42" y="376" text-anchor="end" class="ax">52</text>
+<text x="42" y="352" text-anchor="end" class="ax">53</text>
+<text x="42" y="328" text-anchor="end" class="ax">54</text>
+<text x="42" y="304" text-anchor="end" class="ax">55</text>
+<text x="42" y="280" text-anchor="end" class="ax">56</text>
+<text x="42" y="256" text-anchor="end" class="ax">57</text>
+<text x="42" y="232" text-anchor="end" class="ax">58</text>
+<text x="42" y="208" text-anchor="end" class="ax">59</text>
+<text x="42" y="184" text-anchor="end" class="ax">60</text>
+<text x="42" y="160" text-anchor="end" class="ax">61</text>
+<text x="42" y="136" text-anchor="end" class="ax">62</text>
+<text x="42" y="112" text-anchor="end" class="ax">63</text>
+<text x="42" y="88" text-anchor="end" class="ax">64</text>
+<text x="42" y="64" text-anchor="end" class="ax">65</text>
+<text x="42" y="40" text-anchor="end" class="ax">66</text>
+<text x="108" y="496" text-anchor="middle" class="ax">315</text>
+<text x="156" y="496" text-anchor="middle" class="ax">317</text>
+<text x="228" y="496" text-anchor="middle" class="ax">320</text>
+<text x="300" y="496" text-anchor="middle" class="ax">323</text>
+<text x="348" y="496" text-anchor="middle" class="ax">325</text>
+<text x="396" y="496" text-anchor="middle" class="ax">327</text>
+<text x="444" y="496" text-anchor="middle" class="ax">329</text>
+<text x="42" y="16" text-anchor="end" class="ax">y</text>
+<text x="276.0" y="514" text-anchor="middle" class="ax">z: north on the left, south on the right</text>
+<rect x="97" y="49" width="70" height="70" rx="3" fill="#35b8a2"/>
+<text x="132" y="82" text-anchor="middle" class="bt">ME</text><text x="132" y="96" text-anchor="middle" class="bt">controller</text>
+<polyline points="108,132 108,228 396,228" fill="none" stroke="#a77bff" stroke-width="6" stroke-linejoin="round"/>
+<rect x="103" y="127" width="10" height="10" fill="#a77bff"/>
+<rect x="98" y="121" width="20" height="6" rx="1" fill="#d8d5e0" stroke="#1d1c24"/>
+<rect x="391" y="223" width="10" height="10" fill="#a77bff"/>
+<rect x="386" y="233" width="20" height="6" rx="1" fill="#d8d5e0" stroke="#1d1c24"/>
+<rect x="390" y="240" width="12" height="216" fill="#8b5cf6"/>
+<rect x="362" y="434" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="372" y="449" text-anchor="middle" class="bt">I</text>
+<rect x="410" y="434" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="420" y="449" text-anchor="middle" class="bt">I</text>
+<rect x="338" y="434" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="348" y="449" text-anchor="middle" class="bt">A</text>
+<rect x="434" y="434" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="444" y="449" text-anchor="middle" class="bt">A</text>
+<rect x="362" y="410" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="372" y="425" text-anchor="middle" class="bt">I</text>
+<rect x="410" y="410" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="420" y="425" text-anchor="middle" class="bt">I</text>
+<rect x="338" y="410" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="348" y="425" text-anchor="middle" class="bt">A</text>
+<rect x="434" y="410" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="444" y="425" text-anchor="middle" class="bt">A</text>
+<rect x="362" y="386" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="372" y="401" text-anchor="middle" class="bt">I</text>
+<rect x="410" y="386" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="420" y="401" text-anchor="middle" class="bt">I</text>
+<rect x="338" y="386" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="348" y="401" text-anchor="middle" class="bt">A</text>
+<rect x="434" y="386" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="444" y="401" text-anchor="middle" class="bt">A</text>
+<rect x="362" y="362" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="372" y="377" text-anchor="middle" class="bt">I</text>
+<rect x="410" y="362" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="420" y="377" text-anchor="middle" class="bt">I</text>
+<rect x="338" y="362" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="348" y="377" text-anchor="middle" class="bt">A</text>
+<rect x="434" y="362" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="444" y="377" text-anchor="middle" class="bt">A</text>
+<rect x="362" y="338" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="372" y="353" text-anchor="middle" class="bt">I</text>
+<rect x="410" y="338" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="420" y="353" text-anchor="middle" class="bt">I</text>
+<rect x="338" y="338" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="348" y="353" text-anchor="middle" class="bt">A</text>
+<rect x="434" y="338" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="444" y="353" text-anchor="middle" class="bt">A</text>
+<rect x="362" y="314" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="372" y="329" text-anchor="middle" class="bt">I</text>
+<rect x="410" y="314" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="420" y="329" text-anchor="middle" class="bt">I</text>
+<rect x="338" y="314" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="348" y="329" text-anchor="middle" class="bt">A</text>
+<rect x="434" y="314" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="444" y="329" text-anchor="middle" class="bt">A</text>
+<rect x="362" y="290" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="372" y="305" text-anchor="middle" class="bt">I</text>
+<rect x="410" y="290" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="420" y="305" text-anchor="middle" class="bt">I</text>
+<rect x="338" y="290" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="348" y="305" text-anchor="middle" class="bt">A</text>
+<rect x="434" y="290" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="444" y="305" text-anchor="middle" class="bt">A</text>
+<rect x="362" y="266" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="372" y="281" text-anchor="middle" class="bt">I</text>
+<rect x="410" y="266" width="20" height="20" rx="2" fill="#4f9fe0"/><text x="420" y="281" text-anchor="middle" class="bt">I</text>
+<rect x="338" y="266" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="348" y="281" text-anchor="middle" class="bt">A</text>
+<rect x="434" y="266" width="20" height="20" rx="2" fill="#e6a43a" opacity=".6" stroke="#e6a43a" stroke-dasharray="3 2"/><text x="444" y="281" text-anchor="middle" class="bt">A</text>
+<rect x="362" y="242" width="20" height="20" fill="url(#hatch)" stroke="#ff6b74" stroke-width="1.5"/>
+<rect x="410" y="242" width="20" height="20" fill="url(#hatch)" stroke="#ff6b74" stroke-width="1.5"/>
+<rect x="93" y="117" width="30" height="30" rx="4" fill="none" stroke="#f2c230" stroke-width="2.5" stroke-dasharray="5 3"/>
+<path d="M123,132 C264,96 480,144 410,236" fill="none" stroke="#f2a8ff" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<text x="264" y="150" text-anchor="middle" class="tn">tunnel: 32 channels, no cable</text>
+<text x="396" y="473" text-anchor="middle" class="an">dense trunk, y 49 to 57</text>
+<line x1="514" y1="84" x2="170" y2="84" class="ld"/>
+<text x="518" y="88" class="an ">ME controller: 32 channels per face</text>
+<line x1="514" y1="126" x2="123" y2="128" class="ld"/>
+<text x="518" y="130" class="an ">P2P input, faces up into the controller</text>
+<line x1="514" y1="146" x2="124" y2="140" class="ld"/>
+<text x="518" y="150" class="an nw">+ new smart cable one block west</text>
+<text x="518" y="166" class="an nw">   at 231,62,315, touching 231,63,315</text>
+<line x1="514" y1="196" x2="252" y2="225" class="ld"/>
+<text x="518" y="200" class="an ">P2P line: carries 1 channel</text>
+<line x1="514" y1="228" x2="412" y2="228" class="ld"/>
+<text x="518" y="232" class="an ">P2P output, faces down into the trunk</text>
+<line x1="514" y1="252" x2="430" y2="252" class="ld"/>
+<text x="518" y="256" class="an bad">keep empty: nothing touches the line</text>
+<line x1="514" y1="324" x2="454" y2="324" class="ld"/>
+<text x="518" y="328" class="an ">8 floors, y 49 to 56</text>
+<text x="518" y="346" class="an ">I = ME Interface (4 per floor)</text>
+<text x="518" y="364" class="an ">A = Molecular Assembler</text>
+<text x="518" y="382" class="an mu">(this cut shows the outer ring;</text>
+<text x="518" y="400" class="an mu">the corner ones sit beside it)</text>
+</svg>
+</div>
+<figcaption>Side cut through x 232, looking east. Purple is cable: the thin line is the P2P line, the thick bar is the dense trunk. Light grey plates are the two P2P parts. Coordinates from your world save of Dec 15, 9:59 PM.</figcaption>
+</figure>
+</div></header>
+
+<section class="band">
+<div class="two">
+<div>
+<h2>Why the tunnel is off right now</h2>
+<p>The P2P input touches the controller, but the cable it sits on goes nowhere else. A P2P part takes its power and its own channel from the cable it is mounted on, so with that cable cut off, the tunnel never switches on and the tower runs as a separate little network.</p>
+<div class="ba">
+<div><h3>Now</h3>
+<div class="scroll"><svg viewBox="0 0 672 266" role="img" aria-label="Now: the P2P line is not connected to the main network, so the tunnel is off and the tower is a separate network powered only by a quartz fiber."><rect x="10" y="80" width="190" height="90" rx="6" fill="#35b8a2"/><text x="105" y="115" text-anchor="middle" class="bt b">Main network</text><text x="105" y="135" text-anchor="middle" class="bt">controller, storage, CPU</text>
+<rect x="212" y="80" width="240" height="90" rx="6" class="bx"/><text x="332" y="115" text-anchor="middle" class="lb b">P2P line</text><text x="332" y="135" text-anchor="middle" class="lb">17 cables, 2 P2P parts</text>
+<rect x="202" y="90" width="10" height="70" rx="2" fill="#d8d5e0" stroke="#1d1c24"/>
+<rect x="452" y="90" width="10" height="70" rx="2" fill="#d8d5e0" stroke="#1d1c24"/>
+<rect x="462" y="80" width="200" height="90" rx="6" fill="#4f9fe0"/><text x="562" y="115" text-anchor="middle" class="bt b">Crafting tower</text><text x="562" y="135" text-anchor="middle" class="bt">own 8-device network</text>
+<text x="207" y="184" text-anchor="middle" class="sm">input</text><text x="457" y="184" text-anchor="middle" class="sm">output</text>
+<path d="M207,88 C260,28 400,28 457,88" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 5"/><text x="332" y="22" text-anchor="middle" class="lb mu">tunnel off</text>
+<path d="M120,170 C120,212 300,212 300,170" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="5 4"/><text x="318" y="202" class="lb bad">missing: no cable from the line to main,</text><text x="318" y="218" class="lb bad">so no power and no channel</text>
+<path d="M60,170 C60,262 560,262 560,170" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/><text x="600" y="258" text-anchor="end" class="sm mu">quartz fiber: power only</text></svg></div></div>
+<div><h3>After the one new cable</h3>
+<div class="scroll"><svg viewBox="0 0 672 222" role="img" aria-label="After: a smart cable joins the P2P line to the main network, the tunnel turns on and carries 32 channels, and the tower becomes part of the main network.">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--fx)"/></marker></defs><rect x="10" y="80" width="190" height="90" rx="6" fill="#35b8a2"/><text x="105" y="115" text-anchor="middle" class="bt b">Main network</text><text x="105" y="135" text-anchor="middle" class="bt">controller, storage, CPU</text>
+<rect x="212" y="80" width="240" height="90" rx="6" class="bx"/><text x="332" y="115" text-anchor="middle" class="lb b">P2P line</text><text x="332" y="135" text-anchor="middle" class="lb">17 cables, 2 P2P parts</text>
+<rect x="202" y="90" width="10" height="70" rx="2" fill="#d8d5e0" stroke="#1d1c24"/>
+<rect x="452" y="90" width="10" height="70" rx="2" fill="#d8d5e0" stroke="#1d1c24"/>
+<rect x="462" y="80" width="200" height="90" rx="6" fill="#4f9fe0"/><text x="562" y="115" text-anchor="middle" class="bt b">Crafting tower</text><text x="562" y="135" text-anchor="middle" class="bt">part of the main network</text>
+<text x="207" y="184" text-anchor="middle" class="sm">input</text><text x="457" y="184" text-anchor="middle" class="sm">output</text>
+<path d="M207,88 C260,28 400,28 457,88" fill="none" stroke="var(--fx)" stroke-width="3" marker-end="url(#ah2)"/><text x="332" y="22" text-anchor="middle" class="lb fx b">tunnel on: 32 channels</text>
+<path d="M120,170 C120,212 300,212 300,170" fill="none" stroke="#f2c230" stroke-width="5"/><text x="318" y="206" class="lb">new smart cable at 231,62,315 (2 channels)</text></svg></div></div>
+</div>
+</div>
+<div>
+<h2>Where the channels go</h2>
+<p>Once it is on, these are the only channel costs. Each controller face has its own 32, so the tower doesn't take anything away from the rest of your base.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="two">
+<figure>
+<h2>Every floor, from above</h2>
+<p>The same on all 8 floors, y 49 to 56. North is at the top. The dark marks show which assembler faces touch an interface: corner assemblers touch 2, outer ones touch 1.</p>
+<div class="seg" id="mode" role="group" aria-label="Assembler count"><button id="m-s" data-m="s" aria-pressed="true">Start: corners only</button><button id="m-f" data-m="f" aria-pressed="false">Full: corners and outer ring</button></div>
+<svg class="top" id="top" data-m="s" viewBox="0 0 440 440" role="img" aria-label="Floor plan: dense trunk at 232,327, interfaces on its four sides, assemblers on the four corners between interfaces and, in the full version, four more on the outside."><text x="92.0" y="28" text-anchor="middle" class="ax">x 230</text>
+<text x="164.0" y="28" text-anchor="middle" class="ax">x 231</text>
+<text x="236.0" y="28" text-anchor="middle" class="ax">x 232</text>
+<text x="308.0" y="28" text-anchor="middle" class="ax">x 233</text>
+<text x="380.0" y="28" text-anchor="middle" class="ax">x 234</text>
+<text x="48" y="81.0" text-anchor="end" class="ax">325</text>
+<text x="48" y="153.0" text-anchor="end" class="ax">326</text>
+<text x="48" y="225.0" text-anchor="end" class="ax">327</text>
+<text x="48" y="297.0" text-anchor="end" class="ax">328</text>
+<text x="48" y="369.0" text-anchor="end" class="ax">329</text>
+<text x="48" y="28" text-anchor="end" class="ax">z</text>
+<rect x="59" y="43" width="66" height="66" rx="4" class="em"/>
+<rect x="59" y="115" width="66" height="66" rx="4" class="em"/>
+<g class="outer"><rect x="59" y="187" width="66" height="66" rx="4" fill="#e6a43a"/><text x="92.0" y="225.0" text-anchor="middle" class="bt">Assembler</text></g>
+<rect x="59" y="259" width="66" height="66" rx="4" class="em"/>
+<rect x="59" y="331" width="66" height="66" rx="4" class="em"/>
+<rect x="131" y="43" width="66" height="66" rx="4" class="em"/>
+<g class=""><rect x="131" y="115" width="66" height="66" rx="4" fill="#e6a43a"/><text x="164.0" y="153.0" text-anchor="middle" class="bt">Assembler</text></g>
+<rect x="131" y="187" width="66" height="66" rx="4" fill="#4f9fe0"/><text x="164.0" y="225.0" text-anchor="middle" class="bt">Interface</text>
+<g class=""><rect x="131" y="259" width="66" height="66" rx="4" fill="#e6a43a"/><text x="164.0" y="297.0" text-anchor="middle" class="bt">Assembler</text></g>
+<rect x="131" y="331" width="66" height="66" rx="4" class="em"/>
+<g class="outer"><rect x="203" y="43" width="66" height="66" rx="4" fill="#e6a43a"/><text x="236.0" y="81.0" text-anchor="middle" class="bt">Assembler</text></g>
+<rect x="203" y="115" width="66" height="66" rx="4" fill="#4f9fe0"/><text x="236.0" y="153.0" text-anchor="middle" class="bt">Interface</text>
+<rect x="203" y="187" width="66" height="66" rx="4" class="em"/><rect x="222.0" y="206.0" width="28" height="28" rx="3" fill="#8b5cf6"/><text x="236.0" y="248" text-anchor="middle" class="ax">trunk</text>
+<rect x="203" y="259" width="66" height="66" rx="4" fill="#4f9fe0"/><text x="236.0" y="297.0" text-anchor="middle" class="bt">Interface</text>
+<g class="outer"><rect x="203" y="331" width="66" height="66" rx="4" fill="#e6a43a"/><text x="236.0" y="369.0" text-anchor="middle" class="bt">Assembler</text></g>
+<rect x="275" y="43" width="66" height="66" rx="4" class="em"/>
+<g class=""><rect x="275" y="115" width="66" height="66" rx="4" fill="#e6a43a"/><text x="308.0" y="153.0" text-anchor="middle" class="bt">Assembler</text></g>
+<rect x="275" y="187" width="66" height="66" rx="4" fill="#4f9fe0"/><text x="308.0" y="225.0" text-anchor="middle" class="bt">Interface</text>
+<g class=""><rect x="275" y="259" width="66" height="66" rx="4" fill="#e6a43a"/><text x="308.0" y="297.0" text-anchor="middle" class="bt">Assembler</text></g>
+<rect x="275" y="331" width="66" height="66" rx="4" class="em"/>
+<rect x="347" y="43" width="66" height="66" rx="4" class="em"/>
+<rect x="347" y="115" width="66" height="66" rx="4" class="em"/>
+<g class="outer"><rect x="347" y="187" width="66" height="66" rx="4" fill="#e6a43a"/><text x="380.0" y="225.0" text-anchor="middle" class="bt">Assembler</text></g>
+<rect x="347" y="259" width="66" height="66" rx="4" class="em"/>
+<rect x="347" y="331" width="66" height="66" rx="4" class="em"/>
+<line x1="218" y1="112" x2="254" y2="112" class="ct outer"/>
+<line x1="200" y1="130" x2="200" y2="166" class="ct "/>
+<line x1="146" y1="184" x2="182" y2="184" class="ct "/>
+<line x1="272" y1="130" x2="272" y2="166" class="ct "/>
+<line x1="290" y1="184" x2="326" y2="184" class="ct "/>
+<line x1="128" y1="202" x2="128" y2="238" class="ct outer"/>
+<line x1="344" y1="202" x2="344" y2="238" class="ct outer"/>
+<line x1="200" y1="274" x2="200" y2="310" class="ct "/>
+<line x1="146" y1="256" x2="182" y2="256" class="ct "/>
+<line x1="272" y1="274" x2="272" y2="310" class="ct "/>
+<line x1="290" y1="256" x2="326" y2="256" class="ct "/>
+<line x1="218" y1="328" x2="254" y2="328" class="ct outer"/></svg>
+<figcaption>Interfaces stacked on top of each other are fine: on the same network they ignore each other and only push into assemblers.</figcaption>
+</figure>
+<div>
+<h2>What the tower adds up to</h2>
+<div class="big" id="big"></div>
+<h3>Rules that make or break it</h3>
+<ul>
+<li>The cable the P2P parts sit on must connect to your main network.</li>
+<li>The input goes on a controller face that nothing else uses.</li>
+<li>Nothing in the tower may touch the P2P line, the main network or another tower, or the channels go round the tunnel instead of through it. That is why 232,57,326 and 232,57,328 stay empty.</li>
+<li>Dense cable for the whole trunk. Smart and normal cable stop at 8.</li>
+<li>At most 32 channel devices in the tower, so 32 interfaces and nothing else. Assemblers and cables use none.</li>
+<li>Crafting patterns only. Processing patterns belong on interfaces beside machines.</li>
+<li>No tunnel inside a tunnel. For another 32, build another tunnel with its own frequency on its own controller face.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="two">
+<div>
+<h2>Build it in this order</h2>
+<ol class="steps">
+<li><b>Switch the tunnel on.</b> Place a <span class="new">smart cable at 231,62,315</span>, under controller block 231,63,315 and beside the P2P input. The P2P parts light up and your 8 interfaces join the main network.</li>
+<li><b>Clear the old loop.</b> Remove the fluix cable that runs from the bottom of the trunk around to the quartz fiber: 232,49 to 51,327, 232,49,328 to 329, 230 to 231,49,329, the column at x 230 z 330 from y 49 to 61, 230 to 231,61,327 to 329, 230 to 232,58,330 and 232,58,329. Take the quartz fiber off 231,61,326 but leave that block's cable, because it is part of your main power line.</li>
+<li><b>Make the trunk dense.</b> Dense cable from 232,49,327 up to 232,57,327, replacing the fluix at y 49 to 51 and the smart cable at y 52 to 55.</li>
+<li><b>Fill the floors with interfaces.</b> Your 8 at y 52 and 54 are already in the right spots. Add 24 more on the other 6 floors. Move the assembler at 231,55,327, because that spot is for an interface.</li>
+<li><b>Add assemblers.</b> Corners first on every floor, then the outer ring if you want more crafting at once.</li>
+<li><b>Cards.</b> Acceleration Cards in the assemblers, up to 5 each, and Pattern Expansion Cards in the interfaces, up to 36 patterns each.</li>
+<li><b>Check it.</b> The P2P parts are lit, a Network Tool on the P2P line shows 1 channel, the Interface Terminal lists the tower, and your dry rubber pattern shows as craftable.</li>
+</ol>
+</div>
+<div>
+<h2>Parts list</h2>
+<table class="stack">
+<thead><tr><th>Part</th><th class="n">Already placed</th><th class="n">Start</th><th class="n">Full</th></tr></thead>
+<tbody>
+<tr><td>Smart cable at 231,62,315</td><td class="n">0</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td>Dense cable for the trunk</td><td class="n">2</td><td class="n">9</td><td class="n">9</td></tr>
+<tr><td>ME Interface</td><td class="n">8</td><td class="n">32</td><td class="n">32</td></tr>
+<tr><td>Molecular Assembler</td><td class="n">2</td><td class="n">32</td><td class="n">64</td></tr>
+<tr><td>ME P2P tunnel</td><td class="n">2</td><td class="n">2</td><td class="n">2</td></tr>
+</tbody></table>
+<p class="mut" style="font-size:15px">Start and Full are totals for the tower. Acceleration and Pattern Expansion Cards are extra and optional.</p>
+<h3 style="margin-top:22px">Speed</h3>
+<p>Your CPU has 7 co-processors, so it hands out about 8 patterns per tick. To keep 32 interfaces and up to 64 assemblers busy at once, add more co-processors.</p>
+<h3>A second tower</h3>
+<p>Put a new P2P input under a different controller block, for example 233,62,315. Shift-right-click it with a Memory Card to give it a new frequency, right-click its output with the card, and mount that output on the same P2P line where the new tower will stand. The line then carries 2 channels, one per output.</p>
+</div>
+</div>
+</section>
+
+<section class="band src mut">
+<p>Sources: <a href="https://appliedenergistics.org/ae2-site-archive/P2P-Tunnel">AE2 P2P Tunnel page (1.12-era site archive)</a>: up to 32 channels per ME tunnel, one channel per tunnel point, one input to many outputs, no nesting, Memory Card linking. <a href="https://allthemods.github.io/alltheguides/mods/ae2/p2p">All The Mods AE2 P2P guide</a>: the input usually sits on the controller, and the cable holding the tunnels uses only their own channels. Block positions and the three separate networks come from a read of your world save. Also in your <a href="https://claude.ai/artifact/LHNQ4aRVQQrbfd1PvF7Cb7">AE2 guide</a>.</p>
+</section>
+
+<script>
+{
+const bars=[['Controller face under 232,63,315, to the tower through the tunnel',32,32],['Controller face under 231,63,315, for the two P2P parts',2,32],['P2P line (smart cable), for the output part',1,8]];
+document.getElementById('bars').innerHTML=bars.map(([l,n,m])=>`<div class="bar"><span class="l">${l}</span><span class="t"><i style="width:${n/m*100}%"></i></span><span class="n">${n} / ${m}</span></div>`).join('');
+const svg=document.getElementById('top'),big=document.getElementById('big');
+const show=m=>{svg.dataset.m=m;for(const b of document.querySelectorAll('#mode button'))b.setAttribute('aria-pressed',String(b.dataset.m===m));
+const per=m==='s'?4:8;
+big.innerHTML=[['32','interfaces, 32 channels'],[String(per*8),'assemblers'],[String(per),'assemblers per floor'],[m==='s'?'2':'3','assemblers touching each interface']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');};
+for(const b of document.querySelectorAll('#mode button'))b.addEventListener('click',()=>show(b.dataset.m));
+show('s');
+}
+</script>
+</body></html>

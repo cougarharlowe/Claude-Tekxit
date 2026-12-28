@@ -1,0 +1,12 @@
+block,meta,what,count,stacks
+appliedenergistics2:cable_bus,0,ME cable,7030,110
+thermaldynamics:duct_0,4,Resonant fluxduct,6479,102
+thermaldynamics:duct_16,2,Hardened fluiduct,875,14
+thermaldynamics:duct_0,5,Cryo-stabilized fluxduct (spine),75,2
+thermalexpansion:cell,0,Energy cell as breaker,64,1
+computercraft:computer (advanced),0,,38,1
+computercraft:advanced_modem,0,,32,1
+enderstorage:ender_storage,1,Ender tank,19,1
+thermalexpansion:device,0,Aqueous Accumulator,6,1
+projectred bundled cable,,Bundled cable (not in a plan file),2504,40
+wrcbe receiver,,Wireless Redstone receiver (not in a plan file),55,1

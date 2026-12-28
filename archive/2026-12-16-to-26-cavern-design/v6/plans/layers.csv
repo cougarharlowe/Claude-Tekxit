@@ -1,0 +1,72 @@
+plan,title,floor,kind,x,y,z,sx,sy,sz,blocks,must_be_open
+cav6-floor-1-0-dig,Floor 1: rock left standing on the circle,1,plots,206,54,276,41,3,28,0,434
+cav6-arboretum-0-dig,Arboretum: rock to dig out first,7,arboretum,248,53,250,39,23,39,0,835
+cav6-arboretum-1-shell,Arboretum: glass shell and ribs,7,arboretum,247,49,246,45,28,49,4629,0
+cav6-arboretum-2-upper,"Arboretum: garden, trees and canopy walk",7,arboretum,248,60,247,43,13,45,2346,0
+cav6-arboretum-3-under,Arboretum: the space underneath,7,arboretum,248,48,247,42,15,47,3462,0
+cav6-floor-5-1-plots,Floor 5: machine plots,5,plots,36,17,86,371,1,371,28060,0
+cav6-floor-5-2-paths,Floor 5: paths,5,paths,37,17,86,369,1,370,28684,0
+cav6-floor-4-1-plots,Floor 4: machine plots,4,plots,92,26,142,259,1,259,17743,0
+cav6-floor-4-2-paths,Floor 4: paths,4,paths,93,26,143,257,1,259,13422,0
+cav6-floor-3-1-plots,Floor 3: machine plots,3,plots,126,35,173,195,1,197,6009,0
+cav6-floor-3-2-paths,Floor 3: paths,3,paths,127,35,176,191,1,193,9249,0
+cav6-floor-2-1-plots,Floor 2: machine plots,2,plots,154,44,203,136,1,137,5633,0
+cav6-floor-2-2-paths,Floor 2: paths,2,paths,155,44,205,130,1,133,3456,0
+cav6-floor-1-1-plots,Floor 1: machine plots,1,plots,184,53,235,75,1,73,1785,0
+cav6-floor-1-2-paths,Floor 1: paths,1,paths,186,53,236,71,1,71,1021,0
+cav6-stairs-5-to-4,Stairs between floor 5 and floor 4,5,stairs,84,18,141,275,9,265,2160,10
+cav6-stairs-4-to-3,Stairs between floor 4 and floor 3,4,stairs,115,27,172,213,9,200,1512,6
+cav6-stairs-3-to-2,Stairs between floor 3 and floor 2,3,stairs,146,36,202,151,9,144,1296,6
+cav6-stairs-2-to-1,Stairs between floor 2 and floor 1,2,stairs,203,45,230,37,9,87,864,3
+cav6-floor-5-3-gardens,Floor 5: gardens,5,gardens,36,16,85,371,11,372,44778,0
+cav6-floor-4-3-gardens,Floor 4: gardens,4,gardens,92,25,141,257,11,260,16501,0
+cav6-floor-4-5-rim,Floor 4: rim walls and balconies,4,rim,91,21,142,279,14,262,2423,0
+cav6-floor-3-3-gardens,Floor 3: gardens,3,gardens,122,34,173,198,11,198,16411,0
+cav6-floor-3-5-rim,Floor 3: rim walls and balconies,3,rim,122,35,173,202,3,198,855,0
+cav6-floor-2-3-gardens,Floor 2: gardens,2,gardens,153,43,208,136,11,131,3394,0
+cav6-floor-2-5-rim,Floor 2: rim walls and balconies,2,rim,153,44,203,140,3,142,753,0
+cav6-floor-1-3-gardens,Floor 1: gardens,1,gardens,185,53,234,68,2,74,470,0
+cav6-floor-1-5-rim,Floor 1: rim walls and balconies,1,rim,184,53,234,69,3,74,296,0
+cav6-kept-v4-bio-1-eden,"Eden bubbles, Bio dome A",7,kept,248,62,231,20,12,18,689,190
+cav6-kept-v4-bio-2-spheres,"Triple spheres, Bio dome B",7,kept,268,62,225,21,12,23,679,309
+cav6-kept-v4-bio-6-greenhouse,Stepped greenhouse,7,kept,288,62,253,21,16,11,961,1192
+cav6-kept-v4-bio-circles,Bio circles A and B under the domes,7,kept,251,50,230,32,14,20,947,32
+cav6-kept-v4-bio-spiral,Round stair from Bio dome A down to floor 3,7,kept,249,35,232,19,28,19,969,75
+cav6-floor-5-4-plot-buildings,Floor 5: buildings on the plots,5,plots,49,17,114,346,31,333,23937,17
+cav6-floor-4-4-plot-buildings,Floor 4: buildings on the plots,4,plots,144,26,262,139,9,93,4571,0
+cav6-floor-3-4-plot-buildings,Floor 3: buildings on the plots,3,plots,138,36,235,17,18,17,660,0
+cav6-floor-2-4-plot-buildings,Floor 2: buildings on the plots,2,plots,241,45,307,15,7,15,245,0
+cav6-landmark-cooling,Cooling tower garden,5,own,364,17,244,28,31,29,2997,0
+cav6-landmark-flower,Flower dome,5,own,208,17,88,31,22,41,4130,4
+cav6-landmark-gas,Gas holder,5,own,44,18,244,31,21,31,2232,0
+cav6-landmark-fuller,Fuller sphere,4,own,320,26,246,27,23,27,2224,0
+cav6-landmark-lotus,Lotus hall,4,own,210,26,369,32,22,32,2297,0
+cav6-landmark-spiral,Ammonite greenhouse,4,own,97,26,248,24,12,21,1302,0
+cav6-building-03-nautilus,Nautilus,35,library,78,35,311,65,16,65,9201,20
+cav6-building-15-event-horizon,Event Horizon,35,library,221,22,96,71,31,71,11085,0
+cav6-building-18-fold-gate,Fold Gate,35,library,138,35,367,49,11,71,5909,0
+cav6-building-20-signal-crown,Signal Crown,35,library,311,35,307,67,25,60,6317,0
+cav6-building-24-night-ferry,Night Ferry,35,library,188,35,392,77,23,31,7389,0
+cav6-building-32-aurora,Aurora,35,library,39,26,170,89,24,82,17473,1864
+cav6-building-02-peregrine,Peregrine,5,library,268,17,268,89,8,51,8865,0
+cav6-building-04-longbow,Longbow,5,library,232,17,315,43,8,71,6842,0
+cav6-building-06-sunken-orchard,Sunken Orchard,5,library,296,15,134,69,14,53,12365,724
+cav6-building-12-crucible,Crucible,5,library,84,12,127,59,13,61,7954,1262
+cav6-building-14-ion-keel,Ion Keel,5,library,80,17,280,73,8,51,9061,13
+cav6-building-16-dynamo-reef,Dynamo Reef,5,library,248,17,173,69,8,69,8841,20
+cav6-building-22-echo-vault,Echo Vault,5,library,128,14,387,57,12,57,9825,1003
+cav6-building-23-atlas-loom,Atlas Loom,5,library,297,17,333,75,16,75,10090,4
+cav6-building-27-parallax,Parallax,5,library,112,17,189,95,8,57,10686,6
+cav6-building-31-tessera,Tessera,5,library,156,17,314,63,8,63,8175,0
+cav6-building-07-trillium,Trillium,4,library,128,26,176,63,8,60,6176,0
+cav6-building-10-violet-ray,Violet Ray,4,library,242,26,290,83,8,64,9400,3
+cav6-building-26-calyx,Calyx,4,library,246,26,180,77,8,53,7868,1
+cav6-building-30-horizon,Horizon,4,library,124,26,292,75,8,63,8496,10
+cav6-building-seed-vault,Seed Vault,4,library,182,27,158,28,8,39,1750,0
+cav6-building-19-stack-array,Stack Array,3,library,149,35,270,50,8,73,12148,10
+cav6-building-21-prism-lab,Prism Lab,3,library,240,35,272,65,8,57,6933,2
+cav6-building-split-refinery,Split Refinery,3,library,154,36,200,33,8,28,1933,0
+cav6-building-trident-works,Trident Works,3,library,254,36,196,41,8,35,1617,0
+cav6-floating-walkways,Sky walk: docks and walkways at floor 3 height,3,walkways,44,35,92,338,2,350,10695,0
+cav6-building-09-heat-harrier,Heat Harrier,2,library,160,44,238,43,8,69,8957,0
+cav6-building-28-meridian,Meridian,1,library,190,53,248,17,8,37,1970,16

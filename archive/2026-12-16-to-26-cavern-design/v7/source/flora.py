@@ -1,0 +1,58 @@
+"""Mod plants, trees and decor used by version 7. kind: 0 solid, 1 glass, 2 glowing, 3 water, 4 plant, 5 glowing plant,
+6 flat (carpet, stepping stone), 7 small lamp, 8 small furniture. Last field: how sure the block and data value are:
+w = the same block and value stands in the world scan, s = the block has one form or a standard colour value, h = value to check in game."""
+NEW = {
+ # trees near the base
+ "redlog1": ("redwoods:redwood_log_quarter", 4, (104,64,46), 0, "Redwood log, corner", "w"), "redlog2": ("redwoods:redwood_log_quarter", 5, (104,64,46), 0, "Redwood log, corner", "w"),
+ "redlog3": ("redwoods:redwood_log_quarter", 6, (104,64,46), 0, "Redwood log, corner", "w"), "redlog4": ("redwoods:redwood_log_quarter", 7, (104,64,46), 0, "Redwood log, corner", "w"),
+ "redleaf": ("redwoods:redwood_leaves", 4, (62,104,66), 0, "Redwood leaves", "w"),
+ "firlog": ("redwoods:fir_log", 4, (88,70,52), 0, "Fir log", "w"), "firleaf": ("redwoods:fir_leaves", 4, (40,84,62), 0, "Fir leaves", "w"),
+ "maplog": ("natura:overworld_logs", 0, (120,86,56), 0, "Maple log", "w"), "mapleaf": ("natura:overworld_leaves", 4, (208,92,40), 0, "Maple leaves", "w"),
+ "sillog": ("natura:overworld_logs", 1, (196,196,186), 0, "Silverbell log", "w"), "silleaf": ("natura:overworld_leaves", 5, (196,222,214), 0, "Silverbell leaves", "w"),
+ "saklog": ("natura:overworld_logs2", 3, (124,78,66), 0, "Sakura log", "w"), "sakleaf": ("natura:overworld_leaves2", 7, (244,172,204), 0, "Sakura leaves", "w"),
+ "euclog": ("natura:overworld_logs2", 1, (190,168,140), 0, "Eucalyptus log", "w"), "eucleaf": ("natura:overworld_leaves2", 5, (112,164,110), 0, "Eucalyptus leaves", "w"),
+ "wilog": ("natura:overworld_logs2", 0, (110,96,70), 0, "Willow log", "s"), "wileaf": ("natura:overworld_leaves2", 4, (140,164,78), 0, "Willow leaves", "s"),
+ "redaut": ("traverse:red_autumnal_leaves", 0, (190,52,40), 0, "Red autumn leaves", "s"), "oraaut": ("traverse:orange_autumnal_leaves", 0, (226,122,40), 0, "Orange autumn leaves", "s"),
+ "yelaut": ("traverse:yellow_autumnal_leaves", 0, (232,186,60), 0, "Yellow autumn leaves", "s"), "broaut": ("traverse:brown_autumnal_leaves", 0, (140,92,56), 0, "Brown autumn leaves", "s"),
+ # trees from further away
+ "canlog": ("twilightforest:twilight_log", 1, (84,70,58), 0, "Canopy tree log", "s"), "canleaf": ("twilightforest:twilight_leaves", 5, (58,104,66), 0, "Canopy tree leaves", "s"),
+ "twilog": ("twilightforest:twilight_log", 0, (112,92,66), 0, "Twilight oak log", "s"),
+ "rb1": ("twilightforest:twilight_leaves", 7, (222,120,120), 0, "Rainbow oak leaves", "s"), "rb2": ("twilightforest:twilight_leaves", 7, (120,196,130), 0, "Rainbow oak leaves", "s"), "rb3": ("twilightforest:twilight_leaves", 7, (120,150,226), 0, "Rainbow oak leaves", "s"),
+ "slimlog": ("tconstruct:slime_congealed", 0, (120,190,110), 0, "Congealed green slime", "w"), "sliblue": ("tconstruct:slime_leaves", 4, (84,196,202), 0, "Blue slime leaves", "w"), "slipurp": ("tconstruct:slime_leaves", 5, (172,92,222), 0, "Purple slime leaves", "w"),
+ "aelog": ("aether_legacy:aether_log", 0, (122,112,84), 0, "Skyroot log", "s"), "golog": ("aether_legacy:aether_log", 1, (150,120,60), 0, "Golden oak log", "s"),
+ "cryleaf": ("aether_legacy:crystal_leaves", 0, (150,222,250), 0, "Crystal tree leaves", "s"), "golleaf": ("aether_legacy:aether_leaves", 1, (238,200,72), 0, "Golden oak leaves", "h"),
+ "palog": ("oe:palm_log", 0, (166,136,96), 0, "Palm log", "h"), "paleaf": ("oe:palm_leaves", 0, (96,160,62), 0, "Palm leaves", "h"),
+ "gcbam": ("growthcraft_bamboo:bamboo_stalk", 0, (150,190,84), 8, "Bamboo stalk", "h"), "gcbaml": ("growthcraft_bamboo:bamboo_leaves", 0, (124,178,84), 0, "Bamboo leaves", "h"),
+ "fr_red": ("harvestcraft:pamapple", 2, (214,52,46), 8, "Apples on the tree", "s"), "fr_ora": ("harvestcraft:pamorange", 2, (242,146,40), 8, "Oranges on the tree", "s"), "fr_yel": ("harvestcraft:pamlemon", 2, (246,222,70), 8, "Lemons on the tree", "s"), "fr_pea": ("harvestcraft:pampeach", 2, (246,170,130), 8, "Peaches on the tree", "s"), "fr_plu": ("harvestcraft:pamplum", 2, (120,60,150), 8, "Plums on the tree", "s"),
+ # mushrooms and crystals
+ "mstalk": ("minecraft:brown_mushroom_block", 15, (222,214,196), 0, "Mushroom stem", "s"),
+ "capblu": ("natura:nether_blue_large_glowshroom", 14, (90,150,240), 2, "Blue glowshroom cap", "h"), "cappur": ("natura:nether_purple_large_glowshroom", 14, (180,110,236), 2, "Purple glowshroom cap", "h"), "capgre": ("natura:nether_green_large_glowshroom", 14, (120,220,120), 2, "Green glowshroom cap", "h"),
+ "mycel": ("minecraft:mycelium", 0, (122,104,120), 0, "Mycelium", "s"),
+ "crywhi": ("quark:crystal", 0, (240,240,246), 2, "White cave crystal", "w"), "cryblu": ("quark:crystal", 5, (90,140,240), 2, "Blue cave crystal", "w"), "crygre": ("quark:crystal", 4, (110,220,120), 2, "Green cave crystal", "w"), "cryvio": ("quark:crystal", 7, (190,110,240), 2, "Violet cave crystal", "w"), "crycya": ("quark:crystal", 6, (90,100,220), 2, "Indigo cave crystal", "w"),
+ # flowers
+ "bluebell": ("natura:bluebells_flower", 0, (96,120,226), 4, "Bluebells", "w"),
+ "cornfl": ("futuremc:cornflower", 0, (80,110,230), 4, "Cornflower", "s"), "lilyv": ("futuremc:lily_of_the_valley", 0, (246,250,246), 4, "Lily of the valley", "s"),
+ "my_whi": ("botania:flower", 0, (242,242,244), 4, "White mystical flower", "w"), "my_ora": ("botania:flower", 1, (240,136,40), 4, "Orange mystical flower", "w"), "my_yel": ("botania:flower", 4, (246,214,60), 4, "Yellow mystical flower", "w"), "my_lim": ("botania:flower", 5, (150,220,60), 4, "Lime mystical flower", "w"), "my_pin": ("botania:flower", 6, (246,160,196), 4, "Pink mystical flower", "s"), "my_lbl": ("botania:flower", 3, (120,190,246), 4, "Light blue mystical flower", "s"), "my_cya": ("botania:flower", 9, (50,176,190), 4, "Cyan mystical flower", "s"), "my_pur": ("botania:flower", 10, (160,80,210), 4, "Purple mystical flower", "w"), "my_red": ("botania:flower", 14, (214,50,50), 4, "Red mystical flower", "w"),
+ "gl_whi": ("botania:shinyflower", 0, (250,250,250), 5, "Glimmering white flower", "s"), "gl_ora": ("botania:shinyflower", 1, (255,150,60), 5, "Glimmering orange flower", "s"), "gl_yel": ("botania:shinyflower", 4, (255,226,90), 5, "Glimmering yellow flower", "s"), "gl_lim": ("botania:shinyflower", 5, (180,246,90), 5, "Glimmering lime flower", "s"), "gl_lbl": ("botania:shinyflower", 3, (150,214,255), 5, "Glimmering light blue flower", "s"), "gl_cya": ("botania:shinyflower", 9, (80,210,224), 5, "Glimmering cyan flower", "s"), "gl_pin": ("botania:shinyflower", 6, (255,180,214), 5, "Glimmering pink flower", "s"), "gl_pur": ("botania:shinyflower", 10, (196,120,246), 5, "Glimmering purple flower", "s"),
+ "sh_blu": ("botania:mushroom", 11, (96,120,240), 5, "Blue shimmering mushroom", "w"), "sh_lim": ("botania:mushroom", 5, (170,240,90), 5, "Lime shimmering mushroom", "w"), "sh_pur": ("botania:mushroom", 10, (190,110,240), 5, "Purple shimmering mushroom", "w"), "sh_ora": ("botania:mushroom", 1, (250,160,70), 5, "Orange shimmering mushroom", "w"),
+ "cinder": ("dungeontactics:flower_cinder", 0, (230,96,40), 4, "Cinderbloom", "w"), "feather": ("dungeontactics:flower_feather", 0, (226,232,240), 4, "Featherbloom", "w"), "sangui": ("dungeontactics:flower_sanguine", 0, (180,36,50), 4, "Sanguine flower", "w"), "tangle": ("dungeontactics:flower_tangle", 0, (110,170,90), 4, "Tanglebloom", "w"),
+ "ae_pur": ("aether_legacy:purple_flower", 0, (150,100,220), 4, "Aether purple flower", "s"), "ae_whi": ("aether_legacy:white_flower", 0, (244,246,240), 4, "Aether white rose", "s"),
+ "reeds": ("minecraft:reeds", 0, (150,196,98), 4, "Sugar cane", "s"), "grassy": ("minecraft:tallgrass", 1, (112,160,72), 4, "Tall grass", "s"), "deadb": ("minecraft:deadbush", 0, (150,112,62), 4, "Dead bush", "s"),
+ "berryb": ("natura:overworld_berrybush_blueberry", 3, (76,96,170), 0, "Ripe blueberry bush", "w"), "berryr": ("natura:overworld_berrybush_raspberry", 3, (176,50,70), 0, "Ripe raspberry bush", "w"), "cherryb": ("dungeontactics:bush_cherrybomb", 3, (188,60,54), 0, "Cherrybomb bush", "w"),
+ "cotton": ("natura:cotton_crop", 4, (240,240,236), 4, "Cotton", "w"), "barley": ("natura:barley_crop", 3, (220,190,90), 4, "Barley", "w"),
+ "shadeg": ("harvestcraft:shadedgarden", 0, (120,150,90), 4, "Shaded garden", "w"), "soggyg": ("harvestcraft:soggygarden", 0, (90,150,130), 4, "Soggy garden", "w"), "tropic": ("harvestcraft:tropicalgarden", 0, (240,150,80), 4, "Tropical garden", "s"),
+ "lilypad": ("minecraft:waterlily", 0, (60,140,60), 6, "Lily pad", "s"),
+ # ground
+ "podzol": ("minecraft:dirt", 2, (112,82,50), 0, "Podzol", "s"), "coarse": ("minecraft:dirt", 1, (120,88,62), 0, "Coarse dirt", "s"), "vivid": ("botania:altgrass", 2, (84,190,70), 0, "Vivid grass", "s"), "goldg": ("botania:altgrass", 1, (216,190,80), 0, "Golden grass", "s"),
+ "aegrass": ("aether_legacy:aether_grass", 0, (170,216,176), 0, "Aether grass", "s"), "gravel": ("minecraft:gravel", 0, (134,128,126), 0, "Gravel", "s"), "sand": ("oe:shell_sand", 0, (232,218,170), 0, "Shell sand", "s"),
+ "dior": ("minecraft:stone", 3, (206,206,208), 0, "Diorite", "s"), "qlime": ("quark:limestone", 0, (182,170,150), 0, "Limestone", "s"), "bluer": ("traverse:blue_rock", 0, (110,132,160), 0, "Blue rock", "s"), "livrock": ("botania:livingrock", 0, (222,220,204), 0, "Livingrock", "s"),
+ "rusty": ("quark:iron_plate", 1, (164,96,62), 0, "Rusty iron plate", "s"), "iplate": ("quark:iron_plate", 0, (150,152,156), 0, "Iron plate", "w"),
+ "corb": ("oe:blue_coral_block", 0, (60,100,230), 0, "Blue coral block", "s"), "corp": ("oe:pink_coral_block", 0, (236,110,176), 0, "Pink coral block", "s"), "cory": ("oe:yellow_coral_block", 0, (240,214,70), 0, "Yellow coral block", "s"), "corv": ("oe:purple_coral_block", 0, (160,70,200), 0, "Purple coral block", "s"),
+ # small things
+ "carpg": ("quark:leaf_carpet", 0, (82,134,54), 6, "Leaf carpet", "s"), "carpd": ("quark:leaf_carpet", 1, (54,96,62), 6, "Spruce leaf carpet", "s"), "stepst": ("openblocks:path", 0, (164,160,152), 6, "Stepping stones", "s"),
+ "firefly": ("twilightforest:firefly_jar", 0, (236,250,120), 7, "Firefly jar", "s"), "paperl": ("quark:paper_lantern", 0, (255,236,196), 2, "Paper lantern", "s"), "blazel": ("quark:blaze_lantern", 0, (255,190,70), 2, "Blaze lantern", "s"), "brazier": ("dungeontactics:brazier", 0, (255,140,50), 7, "Brazier", "s"), "campf": ("futuremc:campfire", 0, (255,150,60), 7, "Campfire", "h"),
+ "bench": ("cfm:park_bench_dark_oak", 0, (96,66,42), 8, "Park bench", "s"), "birdb": ("cfm:bird_bath_water", 0, (170,200,214), 8, "Bird bath", "s"), "post": ("minecraft:cobblestone_wall", 0, (150,150,150), 8, "Lamp post (wall)", "s"), "birdh": ("cfm:bird_house", 0, (190,130,80), 8, "Bird house", "h"),
+ "hive": ("harvestcraft:beehive", 0, (220,176,80), 0, "Beehive", "w"), "hedge": ("cfm:hedge_dark_oak", 0, (44,98,40), 0, "Hedge", "s"), "hedgeb": ("cfm:hedge_birch", 0, (122,160,84), 0, "Birch hedge", "s"),
+ "cloudw": ("natura:clouds", 0, (246,248,252), 1, "Cloud block", "s"), "aercl": ("aether_legacy:aercloud", 1, (170,206,246), 1, "Blue aercloud", "s"), "aurora": ("twilightforest:aurora_block", 0, (120,210,214), 0, "Aurora block", "s"),
+ "glowc": ("minecraft:glowstone", 0, (250,214,130), 2, "Hidden lamp (glowstone)", "s"),
+}
