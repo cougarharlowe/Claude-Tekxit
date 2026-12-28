@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IC2 Classic vs Experimental</title>
+<meta name="claude:search" content="A comparison dashboard of the two IndustrialCraft 2 versions for Minecraft 1.12.2: IC2 Classic and IC2 Experimental. It shows the ore-processing chains side by side, headline figures, and a filterable table of features by category, marking which Experimental features the IC2C Extras add-on brings to Classic. Styled like a machine panel with inventory slots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a comparison read like a newspaper graphics desk
+   IDEA an IC2 machine panel: grey GUI plates, item slots, progress arrows
+   PICTURE two ore-processing lanes drawn as slot rows, Classic vs Experimental
+   COLOUR panel grey ground, ink near-black, IC2 red for Experimental-only, copper for Extras, EU blue for Classic
+   TYPE Barlow Condensed 700 + Barlow
+   LAYOUT finding and figures across the top, lanes full width beneath, filter + table below; phone stacks lanes vertically */
+:root{color-scheme:light dark;--bg:light-dark(#d9dbdd,#17191b);--panel:light-dark(#eceeef,#22262a);--slot:light-dark(#8b8e91,#0f1113);--slotin:light-dark(#b5b8bb,#2c3136);--ink:light-dark(#121416,#eef0f1);--mute:light-dark(#4a4f55,#a9b0b7);--line:light-dark(#b9bdc1,#3a4046);--red:light-dark(#c3261c,#ff6a5c);--cu:light-dark(#a8561a,#f0a05a);--blue:light-dark(#1d5fb8,#6aa8ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);text-wrap:balance;max-width:20ch}
+h2{font-size:28px;margin-bottom:12px}
+.lede{font-size:17px;max-width:62ch;margin:12px 0 0;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.fig b{display:block;font:700 clamp(30px,3.6vw,42px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.fig span{font-size:14px;color:var(--mute)}
+.lanes{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px clamp(12px,2vw,24px);display:grid;gap:18px}
+.lane{display:grid;grid-template-columns:11em minmax(0,1fr);gap:14px;align-items:center}
+.lane h3{margin:0;font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.lane h3 small{display:block;font:500 14px Barlow,sans-serif;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.st{display:grid;justify-items:center;gap:4px;width:84px;text-align:center;font-size:13px;line-height:1.2}
+.slot{width:48px;height:48px;background:var(--slotin);border:3px solid;border-color:var(--slot) var(--panel) var(--panel) var(--slot);display:grid;place-items:center}
+.slot i{display:block;width:26px;height:26px}
+.m{border-radius:3px;background:linear-gradient(135deg,#9aa0a6,#5d636a);box-shadow:inset 0 0 0 3px #3f444a}
+.m.r{background:linear-gradient(135deg,#e2574c,#8f1d15)}
+.ore{background:radial-gradient(circle at 30% 35%,#d9a066 0 4px,transparent 5px),radial-gradient(circle at 70% 60%,#d9a066 0 4px,transparent 5px),#7d7d7d}
+.dust{border-radius:50% 50% 40% 40%;background:#d8d2c8;transform:scale(.8,.6) translateY(6px)}
+.crush{background:repeating-linear-gradient(45deg,#c79a6a 0 4px,#8a8a8a 4px 8px)}
+.pure{background:repeating-linear-gradient(45deg,#e1b98a 0 4px,#bdbdbd 4px 8px)}
+.ingot{background:linear-gradient(#f0f0f0,#a8a8a8);clip-path:polygon(15% 30%,85% 30%,100% 75%,0 75%)}
+.arw{width:26px;height:16px;background:var(--mute);clip-path:polygon(0 35%,60% 35%,60% 0,100% 50%,60% 100%,60% 65%,0 65%)}
+.st.x .slot{border-color:var(--red) var(--panel) var(--panel) var(--red)}
+.tag{font-size:12px;font-weight:600;padding:1px 6px;border-radius:3px;white-space:nowrap}
+.t-c{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+.t-x{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.t-e{background:color-mix(in srgb,var(--cu) 18%,transparent);color:var(--cu)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chips button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:700 16px "Barlow Condensed",sans-serif;background:color-mix(in srgb,var(--slot) 22%,var(--panel))}
+td:first-child{font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cols div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.cols h3{margin:0 0 6px;font:700 20px "Barlow Condensed",sans-serif}
+.cols p{margin:0;font-size:16px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lane{grid-template-columns:minmax(0,1fr)}.st{width:72px}table{font-size:14px}th,td{padding:6px 8px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600}}
+@media(prefers-reduced-motion:no-preference){.st{animation:in .4s both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1>IC2 Experimental is a harder, deeper IC2. IC2C Extras brings over most of the factory side.</h1>
+   <p class="lede">Your Tekxit pack runs IC2 Classic 1.5.15. Below is what Experimental changed, and which of those changes the tested IC2C Extras 1.4.8.8 would add to your world.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+ </div>
+
+ <div class="lanes" aria-label="Ore processing compared">
+  <div class="lane"><h3>Classic now<small>your pack today</small></h3><div class="row" id="l1"></div></div>
+  <div class="lane"><h3>Experimental<small>and Classic + Extras</small></h3><div class="row" id="l2"></div></div>
+  <div class="key"><span><span class="tag t-c">Classic</span> in your pack now</span><span><span class="tag t-e">Extras</span> added by IC2C Extras</span><span><span class="tag t-x">Exp only</span> Experimental only, no Classic version</span></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Feature by feature</h2>
+ <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+ <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Area</th><th>IC2 Classic (your pack)</th><th>IC2 Experimental</th><th>With IC2C Extras</th></tr></thead><tbody></tbody></table></div>
+ <p class="note">Based on IC2 Classic 1.5.15 and IC2C Extras 1.4.8.8 as loaded on your staging server, and the standard IC2 Experimental 2.8 feature set. Yields are typical figures and vary by ore.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>What it means for your world</h2>
+ <div class="cols">
+  <div><h3>Your machines keep working</h3><p>Extras adds to IC2 Classic and doesn't replace it. Every placed machine, cable and storage block stays as it is.</p></div>
+  <div><h3>The macerator changes</h3><p>With Extras on default settings, ore makes crushed ore, not dust. Wash and spin it for more output, or smelt the crushed ore directly.</p></div>
+  <div><h3>Switching to Experimental: no</h3><p>Experimental would break every IC2 block in your world and the add-ons built for Classic. Extras is the safe route to the same features.</p></div>
+ </div>
+</div></section>
+
+<script>
+{
+const S={c:['t-c','Classic'],e:['t-e','Extras'],x:['t-x','Exp only']};
+const rows=[
+ ['Ores','Ore processing','Macerator: 1 ore → 2 dust','Macerator → 2 crushed → Ore Washing Plant → purified + tiny dusts → Thermal Centrifuge → dust + bonus','e','Same chain: crushed and purified ores, washing plant, thermal centrifuge, thermal washer'],
+ ['Ores','Uranium','Uranium ore item → enriched uranium','Crushed uranium → centrifuge into U-238 and U-235 for fuel','e','Harder uranium processing; ore drops as a block'],
+ ['Machines','Metal shaping','Crafted plates from ingots in the grid','Metal Former (rolling, extruding, cutting) and Block Cutter','e','Roller, Extruder, Cutter, Metal Bender, Impellerized Roller, Liquescent Extruder'],
+ ['Machines','Canning','Canning Machine for food and fuel cans','Solid Canner and Fluid/Solid Canning Machine','e','Fluid Canning Machine, Universal Fluid Cell'],
+ ['Machines','Crafting','Industrial Workbench, Advanced Machines built in','Batch Crafter','e','Auto Crafting Table'],
+ ['Machines','Machine upgrades','Overclocker, transformer, storage upgrades','Same plus ejector/pulling upgrades and redstone inverter','c','No change'],
+ ['Power','Generators','Generator, Geothermal, Solar, Wind Mill, Water Mill','Kinetic system: wind/water rotors → Kinetic Generator; Stirling, Fluid Heat, Electric Heater','x','Electric Heat Generator and Thermoelectric Generator only; no rotors'],
+ ['Power','Steam','None in base Classic','Steam Generator and Steam Kinetic Generator, heat exchangers','e','Advanced Steam Turbine (compact steam power)'],
+ ['Power','Biofuel','Biomass → biofuel cells','Fermenter: biomass → biogas, fertilizer','e','Fermenter and biofuel production'],
+ ['Nuclear','Reactor','Classic reactor: uranium cells make EU directly; steam option in IC2C','Fluid reactor: hot coolant → heat exchanger → steam turbines. Pressure vessel builds','x','Classic reactor stays; reactor-mixin tweaks don\'t load in your pack'],
+ ['Nuclear','Fuels','Uranium cells','Uranium and MOX cells','e','Thorium, MOX and plutonium cells, re-enriching, Plutonium RTG'],
+ ['Nuclear','Radiation','None','Uranium and nuclear items poison you without a Hazmat suit','e','Item radiation on by default (can be turned off)'],
+ ['Farming','Crops','Same crop-stick breeding (Growth/Gain/Resistance 0–31) plus Crop Scanner, Crop Library, breeding calculator, difficulty setting, JSON crops','Same core mechanics, but rebuilt code and crop API; Crop-Matron takes water and Weed-EX as fluids; different crop list','c','No change (Crops++ needs Experimental and crashes)'],
+ ['Farming','Rubber','Manual Treetap on resin spots','Manual and Electric Treetap','e','Tree Tapper machine taps resin spots on its own'],
+ ['Matter','UU-Matter','Mass Fabricator; UU recipes made in the crafting grid','Pattern Scanner + Replicator; UU recipes removed from the grid','c','No change: grid UU recipes stay'],
+ ['Gear','Tools and armour','Nano/Quantum suits, drills, chainsaw, mining laser','Same family, different recipes; jetpack variants','c','Nuclear jetpack mixins don\'t load; tools unchanged'],
+ ['Gear','Wrench','Wrench may lose the machine (drops casing)','Wrench loses machines unless lossless mode','e','Wrench always returns the machine'],
+ ['Power','Cables and storage','Copper/gold/iron/glass fibre; BatBox to MFSU; adjustable transformer','Same tiers; transformer modes by redstone','c','Reinforced encased cable added']
+];
+const cats=['All',...new Set(rows.map(r=>r[0]))];
+let cur='All';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tb=document.querySelector('#tbl tbody');
+function draw(){
+ tb.innerHTML=rows.filter(r=>cur==='All'||r[0]===cur).map(r=>{const t=S[r[4]];return `<tr><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><span class="tag ${t[0]}">${t[1]}</span> ${esc(r[5])}</td></tr>`}).join('');
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
+}
+const ch=document.getElementById('chips');
+ch.innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;draw()});
+draw();
+const n=k=>rows.filter(r=>r[4]===k).length;
+document.getElementById('figs').innerHTML=[
+ [n('e')+' of '+rows.length,'Experimental changes Extras brings over'],
+ [n('x'),'still Experimental-only (kinetic power, fluid reactor)'],
+ ['2 → ~2.3','dusts per ore with the washing chain'],
+ ['0','IC2 blocks lost in your world']
+].map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+const st=(icon,label,x)=>`<div class="st${x?' x':''}"><div class="slot"><i class="${icon}"></i></div>${label}</div>`;
+const a='<div class="arw" aria-hidden="true"></div>';
+document.getElementById('l1').innerHTML=[st('ore','Ore'),a,st('m','Macerator'),a,st('dust','2 dust'),a,st('ingot','2 ingots')].join('');
+document.getElementById('l2').innerHTML=[st('ore','Ore'),a,st('m','Macerator'),a,st('crush','2 crushed'),a,st('m r','Ore Washing',1),a,st('pure','Purified + tiny',1),a,st('m r','Thermal Centrifuge',1),a,st('dust','Dust + bonus'),a,st('ingot','~2.3 ingots')].join('');
+}
+</script>
+</body>
+</html>

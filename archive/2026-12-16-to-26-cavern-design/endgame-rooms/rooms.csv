@@ -1,0 +1,23 @@
+plan,room,size_x,size_z,height,blocks,left_open,machine_plan,machine_blocks,door,computer_x,computer_z,hatches,place_by_hand
+er01-star-forge,The Star Cradle,39,39,17,2650,10,er01-star-forge-machine,218,south,-10,10,1 Big item input bus; 1 Ludicrous energy input hatch; 1 Ludicrous fluid input hatch; 1 Tiny item output bus,
+er02-assembly-line,The Glass Works,27,27,8,2698,5,er02-assembly-line-machine,74,south,-9,8,1 Big item input bus; 1 Huge energy input hatch; 1 Tiny item output bus,
+er03-cleanroom,The White Room,27,27,8,2831,6,er03-cleanroom-machine,82,south,-5,11,1 Normal item input bus; 2 Normal fluid input hatch; 1 Big energy input hatch; 1 Tiny item output bus,
+er04-hyperalloy-foundry,The Six Crucibles,27,25,8,2129,7,er04-hyperalloy-foundry-machine,82,south,0,-10,1 Normal item input bus; 1 Reinforced energy input hatch; 1 Small fluid input hatch; 1 Tiny item output bus,
+er05-cryogenic-mixer,The Crystal Cave,27,27,8,1992,5,er05-cryogenic-mixer-machine,26,south,-5,9,2 Normal fluid input hatch; 1 Reinforced energy input hatch; 1 Normal fluid output hatch; 1 Small item input bus,
+er06-cryogenic-liquefier,The Frozen Organ,27,27,8,2643,6,er06-cryogenic-liquefier-machine,26,south,-6,11,2 Normal fluid input hatch; 1 Big energy input hatch; 1 Normal fluid output hatch; 1 Tiny item input bus,
+er07-bio-reactor,The Living Reactor,27,27,8,1921,6,er07-bio-reactor-machine,26,south,-6,8,1 Small item input bus; 1 Reinforced energy input hatch; 1 Normal fluid input hatch; 1 Mana input; 1 Tiny item output bus,
+er08-chemical-power-plant,The Test Stand,27,27,8,1558,3,er08-chemical-power-plant-machine,82,south,-5,10,2 Normal fluid input hatch; 1 Ultimate energy output hatch; 1 Normal fluid output hatch,
+er09-electrolytic-cell,The Water Molecule,27,27,8,1612,6,er09-electrolytic-cell-machine,26,south,-4,10,3 Normal fluid output hatch; 1 Reinforced energy input hatch; 1 Normal fluid input hatch,
+er10-air-separation-plant,The Wind Hall,27,27,8,2221,5,er10-air-separation-plant-machine,34,south,-6,11,4 Normal fluid output hatch; 1 Big energy input hatch,
+er11-distillation-tower,The Still House,27,27,8,2073,4,er11-distillation-tower-machine,58,south,-5,9,4 Small fluid output hatch; 1 Reinforced energy input hatch; 1 Normal fluid input hatch,
+er12-chemical-reactor,The Flask,27,27,13,1544,6,er12-chemical-reactor-machine,26,south,-5,10,2 Reinforced fluid input hatch; 1 Reinforced energy input hatch; 1 Normal fluid output hatch; 1 Tiny item input bus,
+er13-ore-leacher,The Prismatic Pool,27,27,7,1304,5,er13-ore-leacher-machine,26,south,-6,10,1 Tiny item input bus; 1 Big energy input hatch; 1 Normal fluid input hatch; 1 Small item output bus,
+er14-launch-station,The Tulip Pad,27,27,8,1225,5,er14-launch-station-machine,66,south,-9,10,1 Tiny item input bus; 1 Ludicrous fluid input hatch; 1 Ludicrous energy input hatch; 1 Big item output bus,
+er15-draconic-energy-core,The Accretion Disc,35,35,20,2180,6,er15-draconic-energy-core-machine,1209,south,-12,3,,36 Core stabilizer
+er16-draconic-reactor,The Dragon's Claw,31,31,16,1978,4,er16-draconic-reactor-machine,6,south,-6,11,,4 Reactor stabilizer; 1 Reactor energy injector
+er17-draconic-fusion,The Ring Hall,27,27,8,1101,5,er17-draconic-fusion-machine,21,south,-6,10,,20 Fusion crafting injector
+er18-fission-fusion,Split and Join,27,27,8,1176,4,er18-fission-fusion-machine,204,south,-6,11,,1 Fission controller; 1 Fusion controller
+er19-combination-crafting,The Star Bench,27,27,13,1626,5,er19-combination-crafting-machine,21,south,-5,6,,
+er20-quantum-quarry,The Chandelier,27,27,16,1426,4,er20-quantum-quarry-machine,7,south,-6,10,,6 Quantum Quarry actuator
+er21-laser-drill,The Light Well,17,17,8,490,5,er21-laser-drill-machine,5,south,-6,0,,4 Laser drill
+er22-quantum-bridge,The Wormhole,17,17,8,557,3,er22-quantum-bridge-machine,9,south,0,-7,,8 Quantum ring; 1 Quantum link chamber

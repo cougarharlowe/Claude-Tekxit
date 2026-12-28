@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ore line ring plan</title>
+<meta name="claude:search" content="A working model and build plan for an ore processing line in a modded Minecraft base. A map from above at real coordinates shows 16 washers, fermentation stations and sieves, one ring of ender conduit shared by every ore and four spare stations, A to D. Pick a stage (now, blockages fixed, filters open, one ring, spare stations, the ring without the patch), change the ore order and watch where meat flows or jams. Looks like a metro map. Also covers sand supply, bottlenecks and a side view of one spare station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#edf0f4);--mute:light-dark(#555e6b,#a3adba);--rule:light-dark(#d8dde3,#2b323c);--tile:light-dark(#ffffff,#171c24);--floor:light-dark(#eef0f3,#161b22);--red:light-dark(#e6261f,#ff5a4f);--green:light-dark(#008a4e,#2fc27f);--blue:light-dark(#0a5cff,#6b9bff);--pipe:light-dark(#c3c9d1,#39424e);--band:light-dark(#d3d8df,#2c343f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,::before,::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.6vw,52px) max(4vw,16px)}.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;font-weight:800;margin:0 0 10px;max-width:24ch;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,32px);line-height:1.12;font-weight:800;margin:0 0 10px;max-width:30ch}
+h3{font-size:18px;line-height:1.25;font-weight:800;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:17px;max-width:66ch}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:20px 32px;margin-top:18px;align-items:start}
+svg{display:block;width:100%;height:auto}svg text{font-family:Figtree,system-ui,sans-serif}
+/* the layouts are stops on a metro line */
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stops li{position:relative}
+.stops li::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:6px;background:var(--ink)}
+.stops li:first-child::before{top:24px}.stops li.end::before{bottom:calc(100% - 24px)}
+.stops li.off::before{background:repeating-linear-gradient(var(--red) 0 7px,transparent 7px 13px)}
+.stops label{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:9px 8px 9px 0;min-height:48px;cursor:pointer;border-radius:10px}
+.stops input{position:absolute;opacity:0;width:32px;height:32px}
+.dot{width:26px;height:26px;margin:1px 0 0 3px;border-radius:50%;border:6px solid var(--ink);background:var(--bg);z-index:1}
+.off .dot{border-color:var(--red)}
+.stops input:checked~.dot{background:var(--ink);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--blue)}
+.off input:checked~.dot{background:var(--red)}
+.stops input:focus-visible~.dot{outline:3px solid var(--blue);outline-offset:8px}
+.stops b{display:block;font-size:17px;line-height:1.25;font-weight:800}.stops span.r{display:block;color:var(--mute);font-size:15px;line-height:1.4}
+.stops .go{color:var(--green);font-weight:600}.stops .bad{color:var(--red);font-weight:600}
+.read{display:flex;flex-wrap:wrap;gap:6px 28px;margin:10px 0 0}
+.read div{flex:1 1 120px}.read strong{display:block;font-size:28px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.read span{font-size:14px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button{font:600 16px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select{font:16px Figtree,system-ui,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--rule);background:var(--tile);color:var(--ink);padding:0 10px}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-top:14px}
+.order label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.order i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.order input{width:100%;min-height:44px;font:16px Figtree,system-ui,sans-serif;border:2px solid var(--rule);border-radius:10px;background:var(--tile);color:var(--ink);padding:0 10px}
+.say{min-height:3.1em;margin:10px 0 0}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;margin-top:18px}
+.key{background:var(--floor)}
+.rows{display:grid;gap:12px;margin-top:16px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 16px;align-items:center}
+.track{height:26px;background:var(--rule);border-radius:13px;position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:13px}
+.row b{font-weight:800}.row small{font-size:14px;color:var(--mute);display:block;line-height:1.35}
+.val{position:absolute;padding:0 12px;top:0;line-height:26px;font-size:14px;font-weight:600}
+.val.on{color:var(--bg)}
+ol.do{margin:14px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:20px}
+ol.do>li{align-items:start;counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+ol.do>li::before{content:counter(n);width:40px;height:40px;border-radius:50%;border:6px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:16px}
+ol.do p{margin:0 0 6px}#ringdo p{margin-top:7px}ol.do ul{margin:6px 0 0;padding-left:18px}ol.do li li{margin:3px 0;max-width:66ch}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:600;color:var(--mute);font-size:14px}
+.chip{display:inline-block;width:16px;height:16px;border-radius:4px;border:2px solid var(--ink);vertical-align:-3px;margin-right:8px}
+.src{font-size:14px;color:var(--mute);max-width:80ch}
+figure{margin:0}
+.lane{stroke-width:3.6;stroke-dasharray:11 3;animation:flow .9s linear infinite}@keyframes flow{to{stroke-dashoffset:-14}}
+.still .lane{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.lane{animation:none}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:8px 0 0;font-size:14px;color:var(--mute)}.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:18px;height:18px;border:2.5px solid var(--ink);background:var(--tile)}.k-w{border-radius:5px}.legend i.k-f{border-radius:50%;border-width:4px}.legend i.k-s{border-radius:3px;background:linear-gradient(var(--tile) 55%,var(--mute) 55%)}.legend i.k-c{border:0;border-radius:50%;background:conic-gradient(#c8352e 0 25%,#41cd34 0 50%,#1f8fa8 0 75%,#c354cd 0);-webkit-mask:radial-gradient(circle,transparent 5px,#000 5.5px);mask:radial-gradient(circle,transparent 5px,#000 5.5px)}.legend i.k-n{border-color:var(--blue);border-width:3px;border-radius:5px}
+.bad{color:var(--red);font-weight:600}
+.duo.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+#side{max-width:520px}
+ul.plain{margin:12px 0 18px;padding-left:20px}ul.plain li{margin:5px 0;max-width:62ch}
+.kit{table-layout:fixed}.kit th:first-child{width:28%}.kit th[scope=row]{color:var(--ink);font-size:15px}figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:70ch}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.map{order:-1}}
+@media(max-width:600px){#map text{font-size:21px}#map text.in{font-size:20px}.row{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding-right:6px}.chip{margin-right:5px}.kit th[scope=row]{font-size:14px}}
+</style>
+</head>

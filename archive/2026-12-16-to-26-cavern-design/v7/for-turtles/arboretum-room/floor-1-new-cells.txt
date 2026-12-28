@@ -1,0 +1,6 @@
+# floor 1 deck y=53: every deck cell that changed, with the block it gets now (69 cells)
+# painted cobble counts as quark:basalt:1; enderio:block_painted_glowstone_solid:0 = glowstone painted as sea lantern
+quark:basalt:1 54: 253/253-256 252/255-256 251/256-257 255/256 256/258 249/261-263 257/261-262 250-251/263 248/264-268 249/265-266 258/266 248/270-278 258/270 258/272-276 249/280-282 257/280-281 250/283-284 256/284 251/285-286 255/286 252/287 253/288 253/290
+chisel:marble:11 6: 250/258 249/260 257-258/267 257-258/269
+chisel:marble1:2 5: 254/254 248/269 249/279 254/288 253/289
+minecraft:stained_glass:9 4: 250/259 256-258/268

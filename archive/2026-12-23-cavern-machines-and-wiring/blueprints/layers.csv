@@ -1,0 +1,73 @@
+plan,title,floor,system,kind,x,y,z,sx,sy,sz,blocks,rock_to_dig_first,takes_the_place_of_a_v7_block
+wire1-base-power,Existing base: power,base,power,colours to look at,219,61,289,22,8,38,19,1,0
+wire1-base-power-build,Existing base: power,base,power,real blocks,219,61,289,22,8,38,19,1,0
+wire1-base-fluid,Existing base: fluids,base,fluid,colours to look at,273,63,295,8,1,22,3,0,0
+wire1-base-fluid-build,Existing base: fluids,base,fluid,real blocks,273,63,295,8,1,22,3,0,0
+wire1-base-controls,Existing base: computers and control cable,base,controls,colours to look at,207,63,281,62,5,50,6,0,0
+wire1-base-controls-build,Existing base: computers and control cable,base,controls,real blocks,207,63,281,62,5,50,6,0,0
+wire1-base-turtle-lanes,Existing base: turtle lanes,base,turtle-lanes,colours to look at,207,59,273,83,3,69,441,58,2
+wire1-base-turtle-lanes-build,Existing base: turtle lanes,base,turtle-lanes,real blocks,207,59,273,83,3,69,441,58,2
+wire1-spine-power,Service spine: power,spine,power,colours to look at,240,16,320,10,46,20,75,8,4
+wire1-spine-power-build,Service spine: power,spine,power,real blocks,240,16,320,10,46,20,75,8,4
+wire1-spine-me,Service spine: ME network,spine,me,colours to look at,236,17,319,14,45,19,76,12,4
+wire1-spine-me-build,Service spine: ME network,spine,me,real blocks,236,17,319,14,45,19,76,12,4
+wire1-spine-turtle-lanes,Service spine: turtle lanes,spine,turtle-lanes,colours to look at,240,15,318,8,44,22,142,11,8
+wire1-spine-turtle-lanes-build,Service spine: turtle lanes,spine,turtle-lanes,real blocks,240,15,318,8,44,22,142,11,8
+wire1-spine-spare,Service spine: spare line,spine,spare,colours to look at,241,16,319,9,45,20,72,7,4
+wire1-floor-1-power,Floor 1: power,floor-1,power,colours to look at,196,51,252,48,5,70,160,6,11
+wire1-floor-1-power-build,Floor 1: power,floor-1,power,real blocks,196,51,252,48,5,70,160,6,11
+wire1-floor-1-me,Floor 1: ME network,floor-1,me,colours to look at,198,51,252,45,4,81,168,5,6
+wire1-floor-1-me-build,Floor 1: ME network,floor-1,me,real blocks,198,51,252,45,4,81,168,5,6
+wire1-floor-1-controls,Floor 1: computers and control cable,floor-1,controls,colours to look at,202,54,262,1,1,1,1,0,0
+wire1-floor-1-turtle-lanes,Floor 1: turtle lanes,floor-1,turtle-lanes,colours to look at,202,51,263,39,2,55,98,0,0
+wire1-floor-1-turtle-lanes-build,Floor 1: turtle lanes,floor-1,turtle-lanes,real blocks,202,51,263,39,2,55,98,0,0
+wire1-floor-2-power,Floor 2: power,floor-2,power,colours to look at,167,42,237,94,5,85,353,8,18
+wire1-floor-2-power-build,Floor 2: power,floor-2,power,real blocks,167,42,237,94,5,85,353,8,18
+wire1-floor-2-me,Floor 2: ME network,floor-2,me,colours to look at,169,42,234,93,4,86,334,8,15
+wire1-floor-2-me-build,Floor 2: ME network,floor-2,me,real blocks,169,42,234,93,4,86,334,8,15
+wire1-floor-2-fluid,Floor 2: fluids,floor-2,fluid,colours to look at,168,42,245,93,4,26,55,3,3
+wire1-floor-2-fluid-build,Floor 2: fluids,floor-2,fluid,real blocks,168,42,245,93,4,26,55,3,3
+wire1-floor-2-controls,Floor 2: computers and control cable,floor-2,controls,colours to look at,166,42,245,96,5,70,146,5,12
+wire1-floor-2-controls-build,Floor 2: computers and control cable,floor-2,controls,real blocks,170,45,245,91,2,70,6,0,0
+wire1-floor-2-turtle-lanes,Floor 2: turtle lanes,floor-2,turtle-lanes,colours to look at,170,42,245,92,2,75,214,14,0
+wire1-floor-2-turtle-lanes-build,Floor 2: turtle lanes,floor-2,turtle-lanes,real blocks,170,42,245,92,2,75,214,14,0
+wire1-floor-3-power,Floor 3: power,floor-3,power,colours to look at,144,33,191,167,5,149,873,24,47
+wire1-floor-3-power-build,Floor 3: power,floor-3,power,real blocks,144,33,191,167,5,149,873,24,47
+wire1-floor-3-me,Floor 3: ME network,floor-3,me,colours to look at,147,33,195,150,4,138,739,19,24
+wire1-floor-3-me-build,Floor 3: ME network,floor-3,me,real blocks,147,33,195,150,4,138,739,19,24
+wire1-floor-3-fluid,Floor 3: fluids,floor-3,fluid,colours to look at,162,33,196,123,4,108,168,9,10
+wire1-floor-3-fluid-build,Floor 3: fluids,floor-3,fluid,real blocks,162,33,196,123,4,108,168,9,10
+wire1-floor-3-controls,Floor 3: computers and control cable,floor-3,controls,colours to look at,145,33,197,151,5,104,236,14,20
+wire1-floor-3-controls-build,Floor 3: computers and control cable,floor-3,controls,real blocks,160,36,197,122,2,104,6,0,0
+wire1-floor-3-turtle-lanes,Floor 3: turtle lanes,floor-3,turtle-lanes,colours to look at,145,33,197,137,2,121,374,0,0
+wire1-floor-3-turtle-lanes-build,Floor 3: turtle lanes,floor-3,turtle-lanes,real blocks,145,33,197,137,2,121,374,0,0
+wire1-sky-walk-power,Sky walk: power,sky-walk,power,colours to look at,54,33,155,313,5,247,855,0,56
+wire1-sky-walk-power-build,Sky walk: power,sky-walk,power,real blocks,54,33,155,313,5,247,855,0,56
+wire1-sky-walk-me,Sky walk: ME network,sky-walk,me,colours to look at,56,33,93,313,4,340,1601,0,61
+wire1-sky-walk-me-build,Sky walk: ME network,sky-walk,me,real blocks,56,33,93,313,4,340,1601,0,61
+wire1-sky-walk-fluid,Sky walk: fluids,sky-walk,fluid,colours to look at,82,33,196,146,4,212,115,0,7
+wire1-sky-walk-fluid-build,Sky walk: fluids,sky-walk,fluid,real blocks,82,33,196,146,4,212,115,0,7
+wire1-sky-walk-controls,Sky walk: computers and control cable,sky-walk,controls,colours to look at,55,33,104,271,5,299,345,0,22
+wire1-sky-walk-controls-build,Sky walk: computers and control cable,sky-walk,controls,real blocks,84,36,156,241,2,154,6,0,0
+wire1-sky-walk-turtle-lanes,Sky walk: turtle lanes,sky-walk,turtle-lanes,colours to look at,84,33,156,241,2,247,756,0,1
+wire1-sky-walk-turtle-lanes-build,Sky walk: turtle lanes,sky-walk,turtle-lanes,real blocks,84,33,156,241,2,247,756,0,1
+wire1-floor-4-power,Floor 4: power,floor-4,power,colours to look at,120,24,173,211,5,206,1243,32,68
+wire1-floor-4-power-build,Floor 4: power,floor-4,power,real blocks,120,24,173,211,5,206,1243,32,68
+wire1-floor-4-me,Floor 4: ME network,floor-4,me,colours to look at,117,24,172,213,4,206,1293,27,45
+wire1-floor-4-me-build,Floor 4: ME network,floor-4,me,real blocks,117,24,172,213,4,206,1293,27,45
+wire1-floor-4-fluid,Floor 4: fluids,floor-4,fluid,colours to look at,117,24,178,213,4,202,287,14,18
+wire1-floor-4-fluid-build,Floor 4: fluids,floor-4,fluid,real blocks,117,24,178,213,4,202,287,14,18
+wire1-floor-4-controls,Floor 4: computers and control cable,floor-4,controls,colours to look at,119,24,172,210,5,207,521,23,31
+wire1-floor-4-controls-build,Floor 4: computers and control cable,floor-4,controls,real blocks,158,27,178,171,2,200,14,0,0
+wire1-floor-4-turtle-lanes,Floor 4: turtle lanes,floor-4,turtle-lanes,colours to look at,119,24,172,210,2,206,703,0,0
+wire1-floor-4-turtle-lanes-build,Floor 4: turtle lanes,floor-4,turtle-lanes,real blocks,119,24,172,210,2,206,703,0,0
+wire1-floor-5-power,Floor 5: power,floor-5,power,colours to look at,57,15,89,322,5,338,3040,2738,169
+wire1-floor-5-power-build,Floor 5: power,floor-5,power,real blocks,57,15,89,322,5,338,3040,2738,169
+wire1-floor-5-me,Floor 5: ME network,floor-5,me,colours to look at,58,15,136,323,4,286,2819,2515,98
+wire1-floor-5-me-build,Floor 5: ME network,floor-5,me,real blocks,58,15,136,323,4,286,2819,2515,98
+wire1-floor-5-fluid,Floor 5: fluids,floor-5,fluid,colours to look at,56,15,157,299,4,162,272,248,35
+wire1-floor-5-fluid-build,Floor 5: fluids,floor-5,fluid,real blocks,56,15,157,299,4,162,272,248,35
+wire1-floor-5-controls,Floor 5: computers and control cable,floor-5,controls,colours to look at,57,15,92,322,5,336,1464,1157,99
+wire1-floor-5-controls-build,Floor 5: computers and control cable,floor-5,controls,real blocks,71,18,180,302,2,225,32,0,0
+wire1-floor-5-turtle-lanes,Floor 5: turtle lanes,floor-5,turtle-lanes,colours to look at,71,14,92,304,2,336,1651,1626,0
+wire1-floor-5-turtle-lanes-build,Floor 5: turtle lanes,floor-5,turtle-lanes,real blocks,71,14,92,304,2,336,1651,1626,0

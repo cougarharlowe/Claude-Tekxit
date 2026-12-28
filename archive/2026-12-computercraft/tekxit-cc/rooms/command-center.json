@@ -1,0 +1,46 @@
+{
+  "name": "command-center",
+  "note": "Command center, Level -1, north of the shaft. 15 x 15, 6 tall. Cuts through an old tunnel: seal about 89 wall blocks after digging.",
+  "box": {
+    "min": [
+      245,
+      40,
+      290
+    ],
+    "max": [
+      259,
+      45,
+      304
+    ]
+  },
+  "entrance": [
+    252,
+    40,
+    305
+  ],
+  "turtles": 1,
+  "homes": [
+    [
+      252,
+      40,
+      307,
+      0
+    ]
+  ],
+  "split": "auto",
+  "noDig": [
+    {
+      "min": [
+        205,
+        49,
+        267
+      ],
+      "max": [
+        299,
+        120,
+        350
+      ]
+    }
+  ],
+  "onForeign": "stop"
+}

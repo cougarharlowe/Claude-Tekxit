@@ -1,0 +1,331 @@
+[
+ {
+  "id": "c-art-mid",
+  "room": "Arteries, continued",
+  "name": "Middle artery south",
+  "kind": "path",
+  "geom": {
+   "pts": [
+    [
+     240,
+     342
+    ],
+    [
+     240,
+     354
+    ]
+   ],
+   "w": 3
+  },
+  "floor": 62,
+  "height": 3,
+  "use": "hall",
+  "note": "Your x 240 artery carries on south into the Brain. Basalt Bricks edges, Shale glass centre, windows at y 64 like the rest."
+ },
+ {
+  "id": "c-art-252",
+  "room": "Arteries, continued",
+  "name": "Stub x 252 south",
+  "kind": "path",
+  "geom": {
+   "pts": [
+    [
+     252,
+     340
+    ],
+    [
+     252,
+     355
+    ]
+   ],
+   "w": 3
+  },
+  "floor": 62,
+  "height": 3,
+  "use": "hall",
+  "note": "The x 252 stub off your south artery carries on south and turns into the Assembler arc."
+ },
+ {
+  "id": "c-art-west",
+  "room": "Arteries, continued",
+  "name": "West artery south",
+  "kind": "path",
+  "geom": {
+   "pts": [
+    [
+     224,
+     353
+    ],
+    [
+     224,
+     360
+    ]
+   ],
+   "w": 3
+  },
+  "floor": 62,
+  "height": 3,
+  "use": "hall",
+  "note": "Your west artery leaves its end cap and drops into the Crafting spire."
+ },
+ {
+  "id": "c-brain",
+  "room": "The Brain",
+  "name": "Rotunda floor",
+  "kind": "ellipse",
+  "geom": {
+   "cx": 240,
+   "cz": 366,
+   "rx": 12,
+   "rz": 12
+  },
+  "floor": 62,
+  "height": 6,
+  "use": "room",
+  "note": "Round hall, 25 across. Floor y 62 like the hallways, ceiling steps up toward the middle like a dome."
+ },
+ {
+  "id": "c-lobe1",
+  "room": "The Brain",
+  "name": "Drive lobe 1",
+  "kind": "ellipse",
+  "geom": {
+   "cx": 246,
+   "cz": 377,
+   "rx": 3,
+   "rz": 3
+  },
+  "floor": 62,
+  "height": 4,
+  "use": "room",
+  "note": "Bay for a wall of ME drives (2 high, 3 wide). Four lobes make the rotunda read as a flower, not a box."
+ },
+ {
+  "id": "c-lobe2",
+  "room": "The Brain",
+  "name": "Drive lobe 2",
+  "kind": "ellipse",
+  "geom": {
+   "cx": 234,
+   "cz": 377,
+   "rx": 3,
+   "rz": 3
+  },
+  "floor": 62,
+  "height": 4,
+  "use": "room",
+  "note": "Bay for a wall of ME drives (2 high, 3 wide). Four lobes make the rotunda read as a flower, not a box."
+ },
+ {
+  "id": "c-lobe3",
+  "room": "The Brain",
+  "name": "Drive lobe 3",
+  "kind": "ellipse",
+  "geom": {
+   "cx": 234,
+   "cz": 355,
+   "rx": 3,
+   "rz": 3
+  },
+  "floor": 62,
+  "height": 4,
+  "use": "room",
+  "note": "Bay for a wall of ME drives (2 high, 3 wide). Four lobes make the rotunda read as a flower, not a box."
+ },
+ {
+  "id": "c-lobe4",
+  "room": "The Brain",
+  "name": "Drive lobe 4",
+  "kind": "ellipse",
+  "geom": {
+   "cx": 246,
+   "cz": 355,
+   "rx": 3,
+   "rz": 3
+  },
+  "floor": 62,
+  "height": 4,
+  "use": "room",
+  "note": "Bay for a wall of ME drives (2 high, 3 wide). Four lobes make the rotunda read as a flower, not a box."
+ },
+ {
+  "id": "c-eastlobe",
+  "room": "The Brain",
+  "name": "East door lobe",
+  "kind": "ellipse",
+  "geom": {
+   "cx": 253,
+   "cz": 366,
+   "rx": 3,
+   "rz": 3
+  },
+  "floor": 62,
+  "height": 4,
+  "use": "room",
+  "note": "Same lobe shape, used as a doorway."
+ },
+ {
+  "id": "c-westlobe",
+  "room": "The Brain",
+  "name": "West door lobe",
+  "kind": "ellipse",
+  "geom": {
+   "cx": 227,
+   "cz": 366,
+   "rx": 3,
+   "rz": 3
+  },
+  "floor": 62,
+  "height": 4,
+  "use": "room",
+  "note": "Same lobe shape, used as a doorway."
+ },
+ {
+  "id": "c-dome",
+  "room": "The Brain",
+  "name": "Dome step",
+  "kind": "ellipse",
+  "geom": {
+   "cx": 240,
+   "cz": 366,
+   "rx": 8,
+   "rz": 8
+  },
+  "floor": 62,
+  "height": 8,
+  "use": "room",
+  "note": "Inner ring rises to y 70."
+ },
+ {
+  "id": "c-core",
+  "room": "The Brain",
+  "name": "Core pit",
+  "kind": "ellipse",
+  "geom": {
+   "cx": 240,
+   "cz": 366,
+   "rx": 4,
+   "rz": 4
+  },
+  "floor": 58,
+  "height": 14,
+  "use": "room",
+  "note": "Sunken pit 4 below the floor with the ME controller column standing in it up to y 72. Glass railing round the edge."
+ },
+ {
+  "id": "c-ring",
+  "room": "The Brain",
+  "name": "Shale ring",
+  "kind": "arc",
+  "geom": {
+   "cx": 240,
+   "cz": 366,
+   "r": 9,
+   "w": 1,
+   "a1": 0,
+   "a2": 0
+  },
+  "floor": 62,
+  "height": 0,
+  "use": "glass",
+  "note": "Shale glass ring set into the floor, same glass as your arteries."
+ },
+ {
+  "id": "c-arc",
+  "room": "Assembler arc",
+  "name": "Assembler arc",
+  "kind": "arc",
+  "geom": {
+   "cx": 240,
+   "cz": 366,
+   "r": 16,
+   "w": 3,
+   "a1": 315,
+   "a2": 45
+  },
+  "floor": 62,
+  "height": 4,
+  "use": "hall",
+  "note": "Curved hall hugging the Brain. Molecular assemblers with interfaces line the outer wall."
+ },
+ {
+  "id": "c-hex",
+  "room": "Command hex",
+  "name": "Command hex",
+  "kind": "ngon",
+  "geom": {
+   "cx": 266,
+   "cz": 384,
+   "r": 10,
+   "n": 6,
+   "rot": 0
+  },
+  "floor": 62,
+  "height": 5,
+  "use": "room",
+  "note": "Hexagon, 21 across. Computers, monitors and the Energy Control panel wall on the three south faces."
+ },
+ {
+  "id": "c-hexlink",
+  "room": "Command hex",
+  "name": "Link from the arc",
+  "kind": "path",
+  "geom": {
+   "pts": [
+    [
+     252,
+     378
+    ],
+    [
+     257,
+     383
+    ]
+   ],
+   "w": 3
+  },
+  "floor": 62,
+  "height": 3,
+  "use": "hall",
+  "note": "Short diagonal, like your diagonal artery by the pods."
+ },
+ {
+  "id": "c-spire",
+  "room": "Crafting spire",
+  "name": "Crafting spire",
+  "kind": "ngon",
+  "geom": {
+   "cx": 222,
+   "cz": 366,
+   "r": 5.5,
+   "n": 8,
+   "rot": 22.5
+  },
+  "floor": 62,
+  "height": 9,
+  "use": "room",
+  "note": "Octagon 11 across, 9 tall, for a stacked crafting CPU."
+ },
+ {
+  "id": "c-future",
+  "room": "Arteries, continued",
+  "name": "Room to grow",
+  "kind": "path",
+  "geom": {
+   "pts": [
+    [
+     240,
+     380
+    ],
+    [
+     240,
+     398
+    ]
+   ],
+   "w": 3
+  },
+  "floor": 62,
+  "height": 3,
+  "use": "idea",
+  "note": "Where the middle artery could carry on later."
+ }
+]
