@@ -16,7 +16,10 @@ import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import tekxit.projectbench.ProjectBench;
 import tekxit.projectbench.Tags;
+import tekxit.projectbench.client.MaterialList;
 import tekxit.projectbench.network.PacketPlacedPlans;
+import tekxit.projectbench.survey.BuildCheck;
+import tekxit.projectbench.survey.PartIdentity;
 import tekxit.projectbench.survey.Survey;
 import tekxit.projectbench.survey.SurveyStore;
 
@@ -65,6 +68,7 @@ public final class PlanControl {
         public int wrongFacing;
         public int shouldBeEmpty;
         public int unloaded;
+        public int unverified;
     }
 
     private static final Map<String, Survey> SURVEYS = new HashMap<>();
@@ -241,7 +245,7 @@ public final class PlanControl {
         } catch (PlanException e) {
             return;
         }
-        if (r.unloaded > 0) {
+        if (r.unloaded > 0 || r.unverified > 0) {
             return; // can't tell; try again when its chunks are loaded
         }
         int bad = r.total - r.done;
@@ -309,46 +313,22 @@ public final class PlanControl {
                         r.unloaded++;
                         continue;
                     }
-                    classify(w, at, want, s.paletteFaces.get(s.blocks[s.index(x, y, z)]), r);
+                    classify(w, at, s, s.blocks[s.index(x, y, z)], r);
                 }
             }
         }
         return r;
     }
 
-    /** A lever, button or pressure plate switched off: on/off is not part of what a plan asks for. */
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private static IBlockState unpowered(IBlockState st) {
-        net.minecraft.block.properties.IProperty p = tekxit.projectbench.util.BlockStateHelper.getProperty(st, "powered");
-        return p != null && p.getAllowedValues().contains(Boolean.FALSE) ? st.withProperty(p, Boolean.FALSE) : st;
-    }
-
-    /** Returns the job kind for one cell, or null when the cell is right; counts it in r if given. */
+    /** Returns the job kind for one cell, or null when right or unverified; counts it in r if given. */
     @Nullable
-    private static String classify(World w, BlockPos at, IBlockState want, @Nullable String wantFace, @Nullable Progress r) {
-        boolean wantAir = want.getBlock() == Blocks.AIR;
-        boolean isAir = w.isAirBlock(at) || tekxit.projectbench.PBConfig.isExtraAirBlock(w.getBlockState(at).getBlock());
-        String kind = null;
-        if (isAir) {
-            if (!wantAir) {
-                kind = "place";
-            }
-        } else if (wantAir) {
-            kind = "dig";
-        } else {
-            IBlockState have = w.getBlockState(at);
-            if (have.getBlock() != want.getBlock()) {
-                kind = "replace";
-            } else if (have.getBlock().getMetaFromState(unpowered(have)) != want.getBlock().getMetaFromState(unpowered(want))) {
-                kind = "turn";
-            } else if (wantFace != null) {
-                // Machines that keep their facing in their own data (IC2, Thermal, Ender IO, AE2).
-                String haveFace = tekxit.projectbench.survey.ModCompat.facingAt(w, at);
-                if (haveFace != null && !haveFace.equals(wantFace)) {
-                    kind = "turn";
-                }
-            }
+    private static String classify(World w, BlockPos at, Survey s, int idx, @Nullable Progress r) {
+        BuildCheck check = BuildCheck.at(w, at, s.palette.get(idx), s.paletteFaces.get(idx), s, idx);
+        if (check == BuildCheck.UNKNOWN) {
+            if (r != null) r.unverified++;
+            return null;
         }
+        String kind = check.job;
         if (r != null) {
             if (kind == null) {
                 r.done++;
@@ -393,7 +373,7 @@ public final class PlanControl {
                     if (!w.isBlockLoaded(at)) {
                         continue;
                     }
-                    String kind = classify(w, at, want, s.paletteFaces.get(s.blocks[s.index(x, y, z)]), null);
+                    String kind = classify(w, at, s, s.blocks[s.index(x, y, z)], null);
                     if (kind != null) {
                         out.add(new Job(at.toImmutable(), kind, nameOf(want), want.getBlock().getMetaFromState(want)));
                     }
@@ -425,7 +405,7 @@ public final class PlanControl {
                     if (!w.isBlockLoaded(at)) {
                         continue;
                     }
-                    String kind = classify(w, at, want, null, null);
+                    String kind = classify(w, at, s, s.blocks[s.index(x, y, z)], null);
                     if ("place".equals(kind) || "replace".equals(kind)) {
                         out.merge(nameOf(want) + ":" + want.getBlock().getMetaFromState(want), 1, Integer::sum);
                     }
@@ -449,35 +429,63 @@ public final class PlanControl {
         return st.getItem().getRegistryName() + "@" + st.getItemDamage();
     }
 
-    /** Items still needed for the whole shown plan (empty cells and wrong blocks), by "mod:item@damage". */
+    public static final class OrderPreview {
+        public int unidentified;
+        public final Map<String, Integer> confirmed = new java.util.TreeMap<>();
+        public final Map<String, Integer> unchecked = new java.util.TreeMap<>();
+
+        private void count(String key, int units, BuildCheck check) {
+            if (check == BuildCheck.UNKNOWN) unchecked.merge(key, units, Integer::sum);
+            else if (check == BuildCheck.PLACE || check == BuildCheck.REPLACE) confirmed.merge(key, units, Integer::sum);
+        }
+
+        public Map<String, Integer> combined() {
+            Map<String, Integer> items = new java.util.TreeMap<>(confirmed);
+            unchecked.forEach((key, count) -> items.merge(key, count, Integer::sum));
+            return items;
+        }
+    }
+
+    /** Preserve the conservative flat map used by existing ComputerCraft scripts. */
     public static Map<String, Integer> itemsNeeded(String raw) throws PlanException {
+        return orderPreview(raw).combined();
+    }
+
+    public static OrderPreview orderPreview(String raw) throws PlanException {
         String name = existing(raw);
         PlacedPlan p = data().get(name);
         if (p == null) {
             throw new PlanException("Plan '" + name + "' is not shown");
         }
-        Survey s = survey(name);
-        World w = world(p.dimension);
+        return orderPreview(survey(name), world(p.dimension), p.anchor);
+    }
+
+    public static OrderPreview orderPreview(Survey s, World w, BlockPos anchor) {
         String[] keys = new String[s.palette.size()];
         for (int i = 0; i < keys.length; i++) {
             IBlockState st = s.palette.get(i);
             keys[i] = Survey.isIgnored(st) || st.getBlock() == Blocks.AIR ? null : itemKey(s.itemFor(i));
         }
-        Map<String, Integer> out = new java.util.TreeMap<>();
+        OrderPreview out = new OrderPreview();
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (int y = 0; y < s.sizeY; y++) {
             for (int z = 0; z < s.sizeZ; z++) {
                 for (int x = 0; x < s.sizeX; x++) {
                     int idx = s.blocks[s.index(x, y, z)];
                     if (keys[idx] == null) {
+                        IBlockState state = s.palette.get(idx);
+                        if (state.getBlock().hasTileEntity(state) && PartIdentity.supports(state)) out.unidentified++;
                         continue;
                     }
-                    at.setPos(p.anchor.getX() + x, p.anchor.getY() + y, p.anchor.getZ() + z);
-                    // Chunks that aren't loaded count as still to do.
-                    String kind = w.isBlockLoaded(at) ? classify(w, at, s.palette.get(idx), null, null) : "place";
-                    if ("place".equals(kind) || "replace".equals(kind)) {
-                        out.merge(keys[idx], 1, Integer::sum);
+                    at.setPos(anchor.getX() + x, anchor.getY() + y, anchor.getZ() + z);
+                    boolean loaded = BuildCheck.canInspect(w, at);
+                    if (s.paletteParts.containsKey(idx)) {
+                        PartIdentity.materials(s, idx, w, at, true, loaded, (key, check) -> out.count(key, 1, check));
+                        continue;
                     }
+                    IBlockState want = s.palette.get(idx);
+                    BuildCheck check = loaded ? BuildCheck.at(w, at, want, s.paletteFaces.get(idx), s, idx) : BuildCheck.UNKNOWN;
+                    out.count(keys[idx], MaterialList.unitsFor(want), check);
                 }
             }
         }

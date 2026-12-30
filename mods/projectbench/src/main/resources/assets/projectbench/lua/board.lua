@@ -70,6 +70,7 @@ local function draw()
     if (pr.missing or 0) > 0 then parts[#parts + 1] = pr.missing .. " to place" end
     if (pr.wrong or 0) + (pr.wrongFacing or 0) > 0 then parts[#parts + 1] = (pr.wrong or 0) + (pr.wrongFacing or 0) .. " wrong" end
     if (pr.shouldBeEmpty or 0) > 0 then parts[#parts + 1] = pr.shouldBeEmpty .. " to dig" end
+    if (pr.unverified or 0) > 0 then parts[#parts + 1] = pr.unverified .. " unverified" end
     if (pr.unloaded or 0) > 0 then parts[#parts + 1] = pr.unloaded .. " not loaded" end
     if #parts == 0 then parts[1] = "complete" end
     line(y, "  " .. table.concat(parts, ", ") .. (p.top and #p.top > 0 and ("  needs: " .. table.concat(p.top, ", ")) or ""),

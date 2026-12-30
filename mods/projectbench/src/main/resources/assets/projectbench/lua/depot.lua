@@ -3,6 +3,7 @@
 --   * a wired modem on an ME Interface (or any AE2 block with a network connection) and a wired modem on the
 --     "supply" ender chest (same colours as the chest in the turtles' slot 16), all on one cable;
 --   * a wireless or ender modem on the computer, to hear the turtles.
+-- "planserver preview <plan>" only reads stock and pattern availability.
 -- Orders: a turtle starting "build bench <plan>", or "planserver order <plan>", sends the whole list a plan
 --   still needs; the depot has AE2 craft whatever it is short of (always, "craft" or not) and answers
 --   with what is in stock, what is being crafted and what it can't get.
@@ -86,6 +87,33 @@ local function send(it, target)
   return sent, id
 end
 
+-- This path never calls craft, export or pushItems. A failed lookup remains unknown.
+local function preview(from, m)
+  if type(m.ids) ~= "table" or type(m.request) ~= "string" then return end
+  local rows, counts = {}, {}
+  local available = me or pcall(function()
+    for _, stack in pairs(stock.list()) do
+      local key = stack.name .. "@" .. (stack.damage or 0)
+      counts[key] = (counts[key] or 0) + stack.count
+    end
+  end)
+  for _, id in ipairs(m.ids) do
+    if type(id) == "string" and available then
+      local ok, row = pcall(function()
+        if not me then return {have = counts[id] or 0, craftable = false} end
+        local ref = me.findItem(id)
+        if not ref then return {have = 0, craftable = false} end
+        local meta = ref.getMetadata()
+        if meta and type(meta.count) == "number" then
+          return {have = meta.count, craftable = meta.isCraftable == true}
+        end
+      end)
+      if ok then rows[id] = row end
+    end
+  end
+  rednet.send(from, {type = "previewed", job = m.job, request = m.request, rows = rows}, "build")
+end
+
 local function order(from, m)
   local crafting, missing, stocked = {}, {}, 0
   for _, it in ipairs(m.items or {}) do
@@ -113,9 +141,11 @@ end
 while true do
   local from, m = rednet.receive("build")
   if type(m) == "table" then
-    if m.type == "order" then
+    if m.type == "preview" then
+      preview(from, m)
+    elseif m.type == "order" then
       order(from, m)
-    elseif m.type == "ordered" then
+    elseif m.type == "ordered" or m.type == "previewed" then
       -- another depot's answer: nothing to do
     elseif m.type == "need" then
       local short = {}

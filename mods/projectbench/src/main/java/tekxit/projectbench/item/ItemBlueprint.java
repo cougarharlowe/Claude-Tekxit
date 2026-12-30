@@ -17,6 +17,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import tekxit.projectbench.ProjectBench;
 import tekxit.projectbench.survey.Placement;
+import tekxit.projectbench.survey.SurveySummary;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -169,7 +170,8 @@ public class ItemBlueprint extends Item {
         }
         NBTTagCompound tag = stack.getTagCompound();
         tag.setBoolean(MIRROR, !tag.getBoolean(MIRROR));
-        if (zAxis) {
+        // The saved mirror runs before rotation. After a quarter turn its world axis swaps.
+        if (zAxis != ((tag.getInteger(ROT) & 1) != 0)) {
             tag.setInteger(ROT, (tag.getInteger(ROT) + 2) & 3);
         }
         player.sendStatusMessage(new TextComponentString(zAxis ? "Blueprint flipped north-south" : "Blueprint flipped east-west"), true);
@@ -189,7 +191,7 @@ public class ItemBlueprint extends Item {
             player.sendStatusMessage(new TextComponentString("Survey " + name + " could not be read"), true);
             return;
         }
-        tekxit.projectbench.survey.Survey t = rotate ? tekxit.projectbench.survey.SurveyTransform.rotate(s, axis)
+        tekxit.projectbench.survey.Survey t = rotate ? tekxit.projectbench.survey.SurveyTransform.rotate(s, getPlacement(stack).surveyRotationAxis(axis))
                 : tekxit.projectbench.survey.SurveyTransform.flip(s, axis);
         String base = name.replaceFirst("_t[0-9]+$", "");
         if (base.length() > 42) {
@@ -215,11 +217,22 @@ public class ItemBlueprint extends Item {
             return;
         }
         NBTTagCompound tag = stack.getTagCompound();
-        tag.setString(SURVEY, newName);
+        setSurvey(tag, SurveySummary.of(t));
         if (tag.getInteger(LAYER) >= t.sizeY) {
             tag.setInteger(LAYER, t.sizeY - 1);
         }
         player.sendStatusMessage(new TextComponentString((rotate ? "Turned around " : "Flipped across ") + axis.getName() + ": now " + newName), true);
+    }
+
+    /** Printing and turning a blueprint must update the same dimensions and layer bounds. */
+    public static void setSurvey(NBTTagCompound tag, SurveySummary summary) {
+        tag.setString(SURVEY, summary.name);
+        tag.setString("Author", summary.author);
+        tag.setInteger("SizeX", summary.sizeX);
+        tag.setInteger("SizeY", summary.sizeY);
+        tag.setInteger("SizeZ", summary.sizeZ);
+        tag.setInteger("Blocks", summary.blocks);
+        tag.setInteger("Machines", summary.machines);
     }
 
     public static void toggleMirror(ItemStack stack, EntityPlayer player) {
@@ -296,6 +309,7 @@ public class ItemBlueprint extends Item {
             return;
         }
         tag.setBoolean(PLACED, false);
+        tag.removeTag(HIDDEN);
         player.sendStatusMessage(new TextComponentString("Blueprint picked up"), true);
     }
 

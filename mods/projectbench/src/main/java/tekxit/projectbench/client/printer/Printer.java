@@ -31,6 +31,7 @@ import tekxit.projectbench.PBConfig;
 import tekxit.projectbench.ProjectBench;
 import tekxit.projectbench.Tags;
 import tekxit.projectbench.client.ClientSurveyCache;
+import tekxit.projectbench.client.ActivePlans;
 import tekxit.projectbench.client.GhostRenderer;
 import tekxit.projectbench.client.MaterialList;
 import tekxit.projectbench.survey.Placement;
@@ -136,22 +137,20 @@ public final class Printer {
         }
     }
 
+    // Distinguish a disputed target from open terrain, where vanilla placement is fine.
+    private static final Target CONFLICT = new Target(null, null, null);
+
     private static void print(WorldClient world, EntityPlayerSP player) {
         double px = player.posX;
         double py = player.posY + player.getEyeHeight();
         double pz = player.posZ;
         int range = PBConfig.placeDistance;
-        int dim = world.provider.getDimension();
         List<Target> targets = new ArrayList<>();
         for (GhostRenderer.Ghost g : GhostRenderer.all()) {
             Survey s = ClientSurveyCache.get(g.getSurvey());
-            if (s == null) {
-                continue;
-            }
             Placement p = g.getPlacement();
-            if (p.sizeX != s.sizeX || p.sizeY != s.sizeY || p.sizeZ != s.sizeZ) {
-                continue;
-            }
+            // A second plan that is still downloading could claim this same spot.
+            if (s == null || p.sizeX != s.sizeX || p.sizeY != s.sizeY || p.sizeZ != s.sizeZ) return;
             if (p.worldBox().grow(range + 1).contains(new Vec3d(px, py, pz))) {
                 targets.add(new Target(s, p, g));
             }
@@ -182,15 +181,8 @@ public final class Printer {
                             continue;
                         }
                         at.setPos(x, y, z);
-                        for (Target t : targets) {
-                            int[] local = t.placement.fromWorld(at);
-                            if (local == null || !t.ghost.showLayer(local[1])) {
-                                continue;
-                            }
-                            if (placeBlock(world, player, t, local, at.toImmutable())) {
-                                return;
-                            }
-                        }
+                        Target t = select(targets, at);
+                        if (t != null && t != CONFLICT && placeBlock(world, player, t, t.placement.fromWorld(at), at.toImmutable())) return;
                     }
                 }
             }
@@ -202,11 +194,12 @@ public final class Printer {
 
     /**
      * What a ghost wants at this spot: null when no ghost covers it (or the plan leaves it alone),
-     * else the wanted state (air included).
+     * else the wanted state. Treat a conflict as protected air for Easy Place.
      */
     @javax.annotation.Nullable
     public static IBlockState ghostWants(BlockPos pos) {
         Target t = targetAt(pos);
+        if (t == CONFLICT) return Blocks.AIR.getDefaultState();
         if (t == null) {
             return null;
         }
@@ -217,21 +210,40 @@ public final class Printer {
 
     @javax.annotation.Nullable
     private static Target targetAt(BlockPos pos) {
+        List<Target> matches = new ArrayList<>();
         for (GhostRenderer.Ghost g : GhostRenderer.all()) {
             Survey s = ClientSurveyCache.get(g.getSurvey());
-            if (s == null) {
-                continue;
-            }
             Placement p = g.getPlacement();
-            if (p.sizeX != s.sizeX || p.sizeY != s.sizeY || p.sizeZ != s.sizeZ) {
-                continue;
-            }
-            int[] local = p.fromWorld(pos);
-            if (local != null && g.showLayer(local[1])) {
-                return new Target(s, p, g);
+            if (s == null || p.sizeX != s.sizeX || p.sizeY != s.sizeY || p.sizeZ != s.sizeZ) return null;
+            if (p.contains(pos)) matches.add(new Target(s, p, g));
+        }
+        return select(matches, pos);
+    }
+
+    @javax.annotation.Nullable
+    private static Target select(List<Target> candidates, BlockPos pos) {
+        Target first = null;
+        int firstIndex = -1;
+        for (Target t : candidates) {
+            int[] local = t.placement.fromWorld(pos);
+            if (local == null || !t.ghost.showLayer(local[1])) continue;
+            int i = t.survey.blocks[t.survey.index(local[0], local[1], local[2])];
+            if (Survey.isIgnored(t.survey.palette.get(i))) continue;
+            if (first == null) {
+                first = t;
+                firstIndex = i;
+            } else if (!BuildIntent.agree(first.survey, firstIndex, first.placement, t.survey, i, t.placement)
+                    || !java.util.Objects.equals(atTile(first, pos), atTile(t, pos))) {
+                ActivePlans.conflict();
+                return CONFLICT;
             }
         }
-        return null;
+        return first;
+    }
+
+    private static NBTTagCompound atTile(Target t, BlockPos pos) {
+        int[] xyz = t.placement.fromWorld(pos);
+        return t.survey.tileAt(xyz[0], xyz[1], xyz[2]);
     }
 
     /**
@@ -245,7 +257,7 @@ public final class Printer {
             return false;
         }
         Target t = targetAt(pos);
-        if (t == null) {
+        if (t == null || t == CONFLICT) {
             return false;
         }
         int[] local = t.placement.fromWorld(pos);
@@ -427,12 +439,19 @@ public final class Printer {
     private static boolean click(final WorldClient world, final EntityPlayerSP player, final BlockPos pos, final EnumFacing side, final Vec3d hitVec, final EnumHand hand) {
         // Without an adjacent block, click the air block itself from the far side (air is replaceable).
         final BlockPos actualPos = PBConfig.placeAdjacent ? pos : pos.offset(side);
-        final EnumActionResult result = MC.playerController.processRightClickBlock(player, world, actualPos, side, hitVec, hand);
-        if (result != EnumActionResult.SUCCESS) {
-            return false;
+        // The local player's isSneaking() reads movementInput, not the flag set by setSneaking.
+        boolean wasSneaking = player.movementInput.sneak;
+        try {
+            player.movementInput.sneak = true;
+            Vec3d hit = PBConfig.placeAdjacent ? hitVec : hitVec.add(side.getXOffset(), side.getYOffset(), side.getZOffset());
+            if (MC.playerController.processRightClickBlock(player, world, actualPos, side, hit, hand) != EnumActionResult.SUCCESS) {
+                return false;
+            }
+            player.swingArm(hand);
+            return true;
+        } finally {
+            player.movementInput.sneak = wasSneaking;
         }
-        player.swingArm(hand);
-        return true;
     }
 
     private static void syncSneaking(final EntityPlayerSP player, final boolean isSneaking) {

@@ -5,6 +5,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockRendererDispatcher;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GLAllocation;
+import net.minecraft.client.renderer.culling.Frustum;
+import tekxit.projectbench.client.GhostSections.Section;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -30,11 +32,13 @@ import tekxit.projectbench.PBConfig;
 import tekxit.projectbench.Tags;
 import tekxit.projectbench.item.ItemBlueprint;
 import tekxit.projectbench.plan.PlacedPlan;
+import tekxit.projectbench.survey.BuildCheck;
 import tekxit.projectbench.survey.Placement;
 import tekxit.projectbench.survey.Survey;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -62,25 +66,43 @@ public final class GhostRenderer {
     private static final int OVERLAY_ALPHA = 0x3F;
     private static final int FRAME = 0x7FBF00BF;
 
-    private static final int REBUILD_EVERY_TICKS = 10;
+    private static final int SECTIONS_PER_TICK = 4;
+    private static int nextGhost;
     private static final int MAX_MODELS = 40000;
     private static final double MAX_DISTANCE = 256.0D;
 
     /** One placed blueprint. */
     public static final class Ghost {
         final String survey;
+        String source;
+        boolean shared;
         Placement placement;
         final int layerMode;
         final int layer;
-        int lists = -1;
+        GhostSections sections;
+        Survey cachedSurvey;
+        IBlockState[] want;
+        String[] faces;
+        IBakedModel[] modelsById;
+        int models;
         boolean built;
         boolean dirty = true;
-        int lastBuild = -1000;
+        int lastBuild = -1000; // Materials uses this to refresh after changes.
         public int toBuild;
         public int wrong;
         public int wrongFacing;
         public int shouldBeEmpty;
         public int done;
+        public int unchecked;
+        final BitSet repairs = new BitSet();
+        final BitSet missing = new BitSet();
+
+        String progressLabel() {
+            int total = done + toBuild + wrong + wrongFacing + shouldBeEmpty + unchecked;
+            if (sections != null && sections.remaining > 0) return " §7(scanning)";
+            if (!built || total == 0) return "";
+            return " " + (int) (100L * done / total) + "%" + (unchecked == 0 ? "" : " §7(" + unchecked + " unchecked)");
+        }
 
         Ghost(String survey, Placement placement, int layerMode, int layer) {
             this.survey = survey;
@@ -115,7 +137,18 @@ public final class GhostRenderer {
     private static final WorldListener LISTENER = new WorldListener();
     private static World listenedWorld;
     private static int ticks;
+    private static boolean muted;
     private static String settingsKey = "";
+
+    static boolean isMuted() {
+        return muted;
+    }
+
+    static boolean toggleAll() {
+        muted = !muted;
+        if (muted) clearAll();
+        return muted;
+    }
 
     private GhostRenderer() {
     }
@@ -129,11 +162,13 @@ public final class GhostRenderer {
     /** The ghost of this blueprint, if it's placed and drawn. */
     @Nullable
     public static Ghost find(ItemStack stack) {
-        return ItemBlueprint.isPlaced(stack) ? GHOSTS.get(key(stack)) : null;
+        Minecraft mc = Minecraft.getMinecraft();
+        return ItemBlueprint.isPlaced(stack) && !ItemBlueprint.isHidden(stack) && mc.world != null
+                && ItemBlueprint.getDimension(stack) == mc.world.provider.getDimension() ? GHOSTS.get(key(stack)) : null;
     }
 
     public static Iterable<Ghost> all() {
-        return GHOSTS.values();
+        return ActivePlans.active();
     }
 
     public static void markAllDirty() {
@@ -142,36 +177,45 @@ public final class GhostRenderer {
         }
     }
 
+    static void markSurveyDirty(String name) {
+        for (Ghost g : GHOSTS.values()) if (g.survey.equals(name)) g.dirty = true;
+    }
+
     static void markDirty(int x1, int y1, int z1, int x2, int y2, int z2) {
         for (Ghost g : GHOSTS.values()) {
-            Placement p = g.placement;
-            // One block of margin: a neighbour change can change which coloured faces show.
-            if (x2 >= p.anchor.getX() - 1 && x1 <= p.anchor.getX() + p.worldSizeX()
-                    && y2 >= p.anchor.getY() - 1 && y1 <= p.anchor.getY() + p.sizeY
-                    && z2 >= p.anchor.getZ() - 1 && z1 <= p.anchor.getZ() + p.worldSizeZ()) {
-                g.dirty = true;
-            }
+            if (g.sections != null) g.sections.dirty(x1, y1, z1, x2, y2, z2);
         }
     }
 
     private static void free(Ghost g) {
-        if (g.lists >= 0) {
-            GL11.glDeleteLists(g.lists, 2);
-            g.lists = -1;
+        BuildGuide.clearTarget();
+        if (g.sections != null) for (Section section : g.sections.all) {
+            if (section.lists >= 0) GL11.glDeleteLists(section.lists, 2);
         }
+        g.sections = null;
+        g.cachedSurvey = null;
+        g.built = false;
+        g.done = g.toBuild = g.wrong = g.wrongFacing = g.shouldBeEmpty = g.unchecked = g.models = 0;
+        g.repairs.clear();
+        g.missing.clear();
     }
 
     private static void clearAll() {
+        BuildGuide.clearTarget();
         for (Ghost g : GHOSTS.values()) {
             free(g);
         }
         GHOSTS.clear();
+        ActivePlans.update(GHOSTS.values());
     }
 
     @SubscribeEvent
     public static void onDisconnect(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
         Minecraft.getMinecraft().addScheduledTask(() -> {
             clearAll();
+            muted = false;
+            BuildGuide.reset();
+            ActivePlans.reset();
             placedPlans = new ArrayList<>();
             ClientSurveyCache.clear();
         });
@@ -197,23 +241,27 @@ public final class GhostRenderer {
         }
         ticks++;
 
-        String settings = PBConfig.highlight + "/" + PBConfig.highlightAir + "/" + PBConfig.blockDelta;
+        String settings = PBConfig.highlight + "/" + PBConfig.highlightAir + "/" + PBConfig.blockDelta
+                + "/" + java.util.Arrays.hashCode(PBConfig.extraAirBlocks);
         if (!settings.equals(settingsKey)) {
             settingsKey = settings;
             markAllDirty();
         }
 
         int dim = mc.world.provider.getDimension();
+        if (muted) return;
         Set<String> seen = new HashSet<>();
         List<ItemStack> stacks = new ArrayList<>(mc.player.inventory.mainInventory);
         stacks.addAll(mc.player.inventory.offHandInventory);
-        for (ItemStack stack : stacks) {
+        for (int slot = 0; slot < stacks.size(); slot++) {
+            ItemStack stack = stacks.get(slot);
             if (stack.getItem() instanceof ItemBlueprint && ItemBlueprint.isPlaced(stack) && !ItemBlueprint.isHidden(stack)
                     && ItemBlueprint.getDimension(stack) == dim) {
                 String k = key(stack);
-                if (seen.add(k) && !GHOSTS.containsKey(k)) {
-                    GHOSTS.put(k, new Ghost(ItemBlueprint.getSurveyName(stack), ItemBlueprint.getPlacement(stack),
+                if (seen.add(k)) {
+                    Ghost g = GHOSTS.computeIfAbsent(k, ignored -> new Ghost(ItemBlueprint.getSurveyName(stack), ItemBlueprint.getPlacement(stack),
                             ItemBlueprint.getLayerMode(stack), ItemBlueprint.getLayer(stack)));
+                    g.source = "item|" + dim + "|" + slot + "|" + g.survey;
                 }
             }
         }
@@ -222,7 +270,10 @@ public final class GhostRenderer {
                 String k = plan.key();
                 if (seen.add(k) && !GHOSTS.containsKey(k)) {
                     // Size 0 until the survey arrives; build() fills in the real size.
-                    GHOSTS.put(k, new Ghost(plan.survey, new Placement(plan.anchor, 0, false, 0, 0, 0), plan.layerMode, plan.layer));
+                    Ghost g = new Ghost(plan.survey, new Placement(plan.anchor, 0, false, 0, 0, 0), plan.layerMode, plan.layer);
+                    g.source = "shared|" + dim + "|" + plan.survey;
+                    g.shared = true;
+                    GHOSTS.put(k, g);
                 }
             }
         }
@@ -234,113 +285,143 @@ public final class GhostRenderer {
                 it.remove();
             }
         }
-        for (Ghost g : GHOSTS.values()) {
-            if (g.dirty && ticks - g.lastBuild >= REBUILD_EVERY_TICKS) {
-                Survey s = ClientSurveyCache.get(g.survey);
-                if (s != null) {
-                    build(g, s, mc.world);
-                    g.lastBuild = ticks;
-                    g.dirty = false;
-                    break;
-                }
+        ActivePlans.update(GHOSTS.values());
+        List<Ghost> active = ActivePlans.active();
+        // Fair round-robin, with both a count cap and a soft six millisecond budget.
+        long deadline = System.nanoTime() + 6000000L;
+        int idle = 0;
+        for (int count = 0; count < SECTIONS_PER_TICK && idle < active.size();) {
+            if (nextGhost >= active.size()) nextGhost = 0;
+            Ghost g = active.get(nextGhost++);
+            Survey s = ClientSurveyCache.get(g.survey);
+            if (s == null) {
+                if (g.built) free(g);
+                idle++;
+                continue;
+            }
+            if (g.dirty || g.cachedSurvey != s) prepare(g, s);
+            if (g.sections.pending.isEmpty()) {
+                idle++;
+                continue;
+            }
+            idle = 0;
+            build(g, s, mc.world, g.sections.take());
+            g.lastBuild = ticks;
+            count++;
+            if (System.nanoTime() >= deadline) break;
+        }
+        BuildGuide.update(mc, ticks);
+    }
+
+    private static void prepare(Ghost g, Survey s) {
+        free(g);
+        g.dirty = false;
+        g.cachedSurvey = s;
+        BlockRendererDispatcher brd = Minecraft.getMinecraft().getBlockRendererDispatcher();
+        Placement old = g.placement;
+        Placement p = new Placement(old.anchor, old.rotation, old.mirror, s.sizeX, s.sizeY, s.sizeZ);
+        g.placement = p;
+        g.sections = new GhostSections(p);
+        int n = s.palette.size();
+        g.want = new IBlockState[n];
+        g.faces = new String[n];
+        g.modelsById = new IBakedModel[n];
+        for (int i = 0; i < n; i++) {
+            g.want[i] = p.transform(s.palette.get(i));
+            g.faces[i] = p.transformFace(s.paletteFaces.get(i));
+            if (g.want[i].getBlock() != Blocks.AIR && !Survey.isIgnored(g.want[i])) {
+                g.modelsById[i] = modelFor(brd, g.want[i]);
             }
         }
     }
 
-    private static void build(Ghost g, Survey s, World world) {
+    private static void build(Ghost g, Survey s, World world, Section sec) {
         Minecraft mc = Minecraft.getMinecraft();
-        BlockRendererDispatcher brd = mc.getBlockRendererDispatcher();
         Placement p = g.placement;
-        if (p.sizeX != s.sizeX || p.sizeY != s.sizeY || p.sizeZ != s.sizeZ) {
-            p = new Placement(p.anchor, p.rotation, p.mirror, s.sizeX, s.sizeY, s.sizeZ);
-            g.placement = p;
-        }
-        int n = s.palette.size();
-        IBlockState[] want = new IBlockState[n];
-        boolean[] air = new boolean[n];
-        boolean[] ignored = new boolean[n];
-        IBakedModel[] models = new IBakedModel[n];
-        for (int i = 0; i < n; i++) {
-            want[i] = p.transform(s.palette.get(i));
-            ignored[i] = Survey.isIgnored(want[i]);
-            air[i] = want[i].getBlock() == Blocks.AIR || ignored[i];
-            models[i] = air[i] ? null : modelFor(brd, want[i]);
-        }
-
-        // Classify every position, in placed (world-facing) coordinates, with a 1-block border.
-        int wx = p.worldSizeX();
-        int wy = p.sizeY;
-        int wz = p.worldSizeZ();
+        IBlockState[] want = g.want;
+        IBakedModel[] models = g.modelsById;
+        int wx = sec.x1 - sec.x0, wy = sec.y1 - sec.y0, wz = sec.z1 - sec.z0;
         int[] types = new int[(wx + 2) * (wy + 2) * (wz + 2)];
         List<int[]> ghosts = new ArrayList<>();
-        int done = 0;
-        int toBuild = 0;
-        int wrong = 0;
-        int wrongMeta = 0;
-        int extra = 0;
+        sec.apply(g, -1);
+        sec.done = sec.missing = sec.wrong = sec.turn = sec.extra = sec.unchecked = 0;
+        boolean colored = false;
         BlockPos.MutableBlockPos wp = new BlockPos.MutableBlockPos();
-        for (int y = 0; y < s.sizeY; y++) {
-            if (!g.showLayer(y)) {
-                continue;
-            }
-            for (int z = 0; z < s.sizeZ; z++) {
-                for (int x = 0; x < s.sizeX; x++) {
-                    int idx = s.blocks[s.index(x, y, z)];
-                    if (ignored[idx]) {
+        // Sample a halo, but count cells and emit models only inside the section.
+        for (int y = Math.max(0, sec.y0 - 1); y <= Math.min(p.sizeY - 1, sec.y1); y++) {
+            if (!g.showLayer(y)) continue;
+            for (int z = Math.max(0, sec.z0 - 1); z <= Math.min(p.worldSizeZ() - 1, sec.z1); z++) {
+                for (int x = Math.max(0, sec.x0 - 1); x <= Math.min(p.worldSizeX() - 1, sec.x1); x++) {
+                    boolean inside = x >= sec.x0 && x < sec.x1 && y >= sec.y0 && y < sec.y1 && z >= sec.z0 && z < sec.z1;
+                    int idx = s.blocks[p.surveyIndex(x, y, z)];
+                    if (Survey.isIgnored(want[idx])) continue;
+                    wp.setPos(p.anchor.getX() + x, p.anchor.getY() + y, p.anchor.getZ() + z);
+                    int index = (y * p.worldSizeZ() + z) * p.worldSizeX() + x;
+                    if (inside) {
+                        g.repairs.clear(index);
+                        g.missing.clear(index);
+                    }
+                    if (!BuildCheck.canInspect(world, wp)) {
+                        if (inside) sec.unchecked++;
                         continue;
                     }
-                    BlockPos local = p.toLocal(x, y, z);
-                    wp.setPos(p.anchor.getX() + local.getX(), p.anchor.getY() + local.getY(), p.anchor.getZ() + local.getZ());
-                    if (!world.isBlockLoaded(wp)) {
-                        continue;
-                    }
-                    IBlockState have = world.getBlockState(wp);
-                    boolean mcAir = world.isAirBlock(wp) || PBConfig.isExtraAirBlock(have.getBlock());
+                    BuildCheck check = BuildCheck.at(world, wp, want[idx], g.faces[idx], s, idx);
                     int type = 0;
-                    if (!mcAir && air[idx]) {
-                        extra++;
-                        type = PBConfig.highlightAir ? EXTRA_BLOCK : 0;
-                    } else if (!mcAir) {
-                        if (have.getBlock() != want[idx].getBlock()) {
-                            wrong++;
+                    switch (check) {
+                        case UNKNOWN:
+                            if (inside) sec.unchecked++;
+                            break;
+                        case DIG:
+                            if (inside) sec.extra++;
+                            type = PBConfig.highlightAir ? EXTRA_BLOCK : 0;
+                            break;
+                        case REPLACE:
+                            if (inside) sec.wrong++;
                             type = WRONG_BLOCK;
-                        } else if (have.getBlock().getMetaFromState(have) != want[idx].getBlock().getMetaFromState(want[idx])) {
-                            wrongMeta++;
+                            break;
+                        case TURN:
+                            if (inside) sec.turn++;
                             type = WRONG_META;
-                        } else {
-                            done++;
-                        }
-                    } else if (!air[idx]) {
-                        toBuild++;
-                        type = MISSING_BLOCK;
-                        if (ghosts.size() < MAX_MODELS) {
-                            ghosts.add(new int[]{local.getX(), local.getY(), local.getZ(), idx});
-                        }
-                    } else {
-                        // the plan wants this cell empty and it is: done (clearing plans are all such cells)
-                        done++;
+                            break;
+                        case PLACE:
+                            type = MISSING_BLOCK;
+                            if (inside) {
+                                sec.missing++;
+                                g.missing.set(index);
+                                if (models[idx] != null) {
+                                    if (g.models + ghosts.size() < MAX_MODELS) ghosts.add(new int[]{x, y, z, idx});
+                                    else g.sections.limited.add(sec);
+                                }
+                            }
+                            break;
+                        case DONE:
+                            if (inside) sec.done++;
+                            break;
                     }
-                    if (!PBConfig.highlight && type != EXTRA_BLOCK) {
-                        type = 0;
-                    }
-                    types[cell(local.getX() + 1, local.getY() + 1, local.getZ() + 1, wx, wy)] = type;
+                    if (inside && check.job != null && check != BuildCheck.PLACE) g.repairs.set(index);
+                    if (!PBConfig.highlight && type != EXTRA_BLOCK) type = 0;
+                    if (inside && type != 0) colored = true;
+                    types[cell(x - sec.x0 + 1, y - sec.y0 + 1, z - sec.z0 + 1, wx, wy)] = type;
                 }
             }
         }
-        g.toBuild = toBuild;
-        g.wrong = wrong;
-        g.wrongFacing = wrongMeta;
-        g.shouldBeEmpty = extra;
-        g.done = done;
-
-        if (g.lists < 0) {
-            g.lists = GLAllocation.generateDisplayLists(2);
+        sec.models = ghosts.size();
+        sec.apply(g, 1);
+        g.built = true;
+        if (g.models < MAX_MODELS && !g.sections.limited.isEmpty()) {
+            g.sections.pending.add(g.sections.limited.iterator().next());
         }
+        if (!colored && ghosts.isEmpty()) {
+            if (sec.lists >= 0) GL11.glDeleteLists(sec.lists, 2);
+            sec.lists = -1;
+            return;
+        }
+        if (sec.lists < 0) sec.lists = GLAllocation.generateDisplayLists(2);
         Tessellator tess = Tessellator.getInstance();
         BufferBuilder buf = tess.getBuffer();
 
         // List 1: ghost blocks, the real block models with vanilla-style face shading.
-        GlStateManager.glNewList(g.lists, GL11.GL_COMPILE);
+        GlStateManager.glNewList(sec.lists, GL11.GL_COMPILE);
         buf.begin(GL11.GL_QUADS, DefaultVertexFormats.ITEM);
         for (int[] at : ghosts) {
             IBakedModel model = models[at[3]];
@@ -358,9 +439,9 @@ public final class GhostRenderer {
         tess.draw();
         GlStateManager.glEndList();
 
-        // List 2: the coloured faces (only where the neighbour has another colour) and the frame.
+        // List 2: the coloured faces (only where the neighbour has another colour) in this section.
         double d = PBConfig.blockDelta;
-        GlStateManager.glNewList(g.lists + 1, GL11.GL_COMPILE);
+        GlStateManager.glNewList(sec.lists + 1, GL11.GL_COMPILE);
         buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
         for (int y = 0; y < wy; y++) {
             for (int z = 0; z < wz; z++) {
@@ -372,12 +453,12 @@ public final class GhostRenderer {
                     int r = type >> 16 & 0xFF;
                     int gr = type >> 8 & 0xFF;
                     int b = type & 0xFF;
-                    double x0 = x - d;
-                    double y0 = y - d;
-                    double z0 = z - d;
-                    double x1 = x + 1 + d;
-                    double y1 = y + 1 + d;
-                    double z1 = z + 1 + d;
+                    double x0 = sec.x0 + x - d;
+                    double y0 = sec.y0 + y - d;
+                    double z0 = sec.z0 + z - d;
+                    double x1 = sec.x0 + x + 1 + d;
+                    double y1 = sec.y0 + y + 1 + d;
+                    double z1 = sec.z0 + z + 1 + d;
                     if (types[cell(x + 1, y, z + 1, wx, wy)] != type) {
                         quad(buf, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, r, gr, b);
                     }
@@ -400,11 +481,7 @@ public final class GhostRenderer {
             }
         }
         tess.draw();
-        buf.begin(GL11.GL_LINES, DefaultVertexFormats.POSITION_COLOR);
-        lineBox(buf, 0, 0, 0, wx, wy, wz, FRAME);
-        tess.draw();
         GlStateManager.glEndList();
-        g.built = true;
     }
 
     private static int cell(int x, int y, int z, int wx, int wy) {
@@ -517,8 +594,11 @@ public final class GhostRenderer {
         GlStateManager.disableLighting();
         GlStateManager.enableAlpha();
         GlStateManager.alphaFunc(GL11.GL_GREATER, 0.1F);
-        for (Ghost g : GHOSTS.values()) {
-            if (!g.built || g.lists < 0) {
+        Frustum frustum = new Frustum();
+        frustum.setPosition(px, py, pz);
+        List<Section> visible = new ArrayList<>();
+        for (Ghost g : all()) {
+            if (!g.built) {
                 continue;
             }
             BlockPos a = g.placement.anchor;
@@ -544,7 +624,13 @@ public final class GhostRenderer {
                 GlStateManager.disableBlend();
                 GlStateManager.depthMask(true);
             }
-            GlStateManager.callList(g.lists);
+            visible.clear();
+            for (Section sec : g.sections.all) {
+                if (sec.lists >= 0 && frustum.isBoundingBoxInFrustum(sec.box)) {
+                    visible.add(sec);
+                    if (sec.models > 0) GlStateManager.callList(sec.lists);
+                }
+            }
 
             // Coloured faces and frame.
             GlStateManager.enableBlend();
@@ -553,12 +639,18 @@ public final class GhostRenderer {
             GlStateManager.disableTexture2D();
             GlStateManager.disableCull();
             GlStateManager.glLineWidth(1.5F);
-            GlStateManager.callList(g.lists + 1);
+            for (Section sec : visible) GlStateManager.callList(sec.lists + 1);
+            Tessellator tess = Tessellator.getInstance();
+            BufferBuilder frame = tess.getBuffer();
+            frame.begin(GL11.GL_LINES, DefaultVertexFormats.POSITION_COLOR);
+            lineBox(frame, 0, 0, 0, g.placement.worldSizeX(), g.placement.sizeY, g.placement.worldSizeZ(), FRAME);
+            tess.draw();
             GlStateManager.enableCull();
             GlStateManager.enableTexture2D();
 
             GlStateManager.popMatrix();
         }
+        BuildGuide.draw(px, py, pz);
         GL14.glBlendColor(0.0F, 0.0F, 0.0F, 0.0F);
         GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         GlStateManager.glLineWidth(1.0F);

@@ -91,13 +91,7 @@ public class PacketBenchPrint implements IMessage {
 
             ItemStack out = new ItemStack(ModContent.BLUEPRINT);
             NBTTagCompound tag = new NBTTagCompound();
-            tag.setString(ItemBlueprint.SURVEY, summary.name);
-            tag.setString("Author", summary.author);
-            tag.setInteger("SizeX", summary.sizeX);
-            tag.setInteger("SizeY", summary.sizeY);
-            tag.setInteger("SizeZ", summary.sizeZ);
-            tag.setInteger("Blocks", summary.blocks);
-            tag.setInteger("Machines", summary.machines);
+            ItemBlueprint.setSurvey(tag, summary);
             out.setTagCompound(tag);
             inv.setStackInSlot(TileProjectBench.SLOT_OUTPUT, out);
             tile.setSelectedSurvey(summary.name);

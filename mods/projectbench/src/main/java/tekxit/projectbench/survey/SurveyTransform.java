@@ -5,6 +5,9 @@ package tekxit.projectbench.survey;
 import net.minecraft.block.BlockLever;
 import net.minecraft.block.BlockLog;
 import net.minecraft.block.BlockQuartz;
+import net.minecraft.block.BlockSlab;
+import net.minecraft.block.BlockStairs;
+import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.properties.PropertyDirection;
 import net.minecraft.block.properties.PropertyEnum;
@@ -106,6 +109,7 @@ public final class SurveyTransform {
             IBlockState t = rotate ? rotateBlock(st, axis) : flipBlock(st, axis);
             // Keep which item places it (a pipe's type) and turn a facing kept in the machine's data.
             String item = s.paletteItems.get(i);
+            String parts = s.paletteParts.get(i);
             String face = s.paletteFaces.get(i);
             if (face != null) {
                 EnumFacing f = EnumFacing.byName(face);
@@ -114,7 +118,7 @@ public final class SurveyTransform {
                     face = g.getAxis().isHorizontal() ? g.getName() : null;
                 }
             }
-            Object key = item == null && face == null ? t : java.util.Arrays.asList(t, item, face);
+            Object key = item == null && face == null ? t : java.util.Arrays.asList(t, item, face, parts);
             Integer id = index.get(key);
             if (id == null) {
                 id = out.palette.size();
@@ -125,6 +129,7 @@ public final class SurveyTransform {
                 if (face != null) {
                     out.paletteFaces.put(id, face);
                 }
+                if (parts != null) out.paletteParts.put(id, parts);
                 index.put(key, id);
             }
             remap[i] = id;
@@ -210,6 +215,13 @@ public final class SurveyTransform {
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     static IBlockState flipBlock(IBlockState blockState, EnumFacing axis) {
+        if (axis.getAxis() == EnumFacing.Axis.Y) {
+            if (blockState.getBlock() instanceof BlockStairs) return blockState.cycleProperty(BlockStairs.HALF);
+            if (blockState.getBlock() instanceof BlockTrapDoor) return blockState.cycleProperty(BlockTrapDoor.HALF);
+            if (blockState.getBlock() instanceof BlockSlab && !((BlockSlab) blockState.getBlock()).isDouble()) {
+                return blockState.cycleProperty(BlockSlab.HALF);
+            }
+        }
         IProperty propertyFacing = BlockStateHelper.getProperty(blockState, "facing");
         if (propertyFacing instanceof PropertyDirection) {
             Comparable value = blockState.getValue(propertyFacing);

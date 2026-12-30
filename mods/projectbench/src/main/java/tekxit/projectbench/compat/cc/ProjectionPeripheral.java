@@ -29,11 +29,12 @@ import java.util.Map;
  * pb.show("brain", x, y, z)      -- or with its low corner somewhere else
  * pb.shown()                     -- what is shown, where, and which layers
  * pb.layer("brain", "single", 3) -- "all", "single" or "below", layer counted from the plan's bottom
- * pb.progress("brain")           -- {total, done, missing, wrong, wrongFacing, shouldBeEmpty, unloaded}
+ * pb.progress("brain")           -- {total, done, missing, wrong, wrongFacing, shouldBeEmpty, unloaded, unverified}
  * pb.next("brain", 16)           -- up to 16 cells still to do: {x, y, z, kind, block, meta}
  * pb.hide("brain")   pb.hideAll()
  * pb.project("brain")            -- the bench's own small hologram
  * pb.materials("brain")          -- {["mod:block:meta"] = count} still to place
+ * pb.preview("brain")            -- {confirmed = {...}, unchecked = {...}} by item key
  * pb.items("brain")              -- {["mod:item@damage"] = count} items still needed, ready for AE2 (Plethora findItem)
  * pb.export("brain")             -- the shown plan as a turtle build job for build.lua
  * pb.snapshot("brain")  pb.snapshots("brain")  pb.undo("brain" [, snapshot]) -- undo a build
@@ -57,7 +58,7 @@ public class ProjectionPeripheral implements IPeripheral {
     private static final String[] METHODS = {"list", "info", "show", "hide", "hideAll", "shown", "layer", "progress", "next", "project",
             "materials", "save", "rotate", "flip", "replace", "items", "export",
             "snapshot", "snapshots", "undo", "watch", "ghost", "status", "marks", "addZone", "addWaypoint", "addLabel", "removeMark",
-            "fromLayout", "layouts", "edit", "takeEdits", "history"};
+            "fromLayout", "layouts", "edit", "takeEdits", "history", "preview"};
 
     private final TileProjectionBench bench;
 
@@ -133,6 +134,7 @@ public class ProjectionPeripheral implements IPeripheral {
         t.put("wrongFacing", r.wrongFacing);
         t.put("shouldBeEmpty", r.shouldBeEmpty);
         t.put("unloaded", r.unloaded);
+        t.put("unverified", r.unverified);
         return t;
     }
 
@@ -251,18 +253,7 @@ public class ProjectionPeripheral implements IPeripheral {
             }
             case 7: {
                 String name = str(a, 0);
-                return context.executeMainThreadTask(() -> run(() -> {
-                    PlanControl.Progress r = PlanControl.progress(name);
-                    Map<Object, Object> t = new HashMap<>();
-                    t.put("total", r.total);
-                    t.put("done", r.done);
-                    t.put("missing", r.missing);
-                    t.put("wrong", r.wrong);
-                    t.put("wrongFacing", r.wrongFacing);
-                    t.put("shouldBeEmpty", r.shouldBeEmpty);
-                    t.put("unloaded", r.unloaded);
-                    return t;
-                }));
+                return context.executeMainThreadTask(() -> run(() -> progressTable(PlanControl.progress(name))));
             }
             case 8: {
                 String name = str(a, 0);
@@ -488,6 +479,17 @@ public class ProjectionPeripheral implements IPeripheral {
             case 32: {
                 String name = str(a, 0);
                 return context.executeMainThreadTask(() -> run(() -> list(tekxit.projectbench.plan.PlanEdits.history(name))));
+            }
+            case 33: {
+                String name = str(a, 0);
+                return context.executeMainThreadTask(() -> run(() -> {
+                    PlanControl.OrderPreview preview = PlanControl.orderPreview(name);
+                    Map<Object, Object> t = new HashMap<>();
+                    t.put("confirmed", preview.confirmed);
+                    t.put("unchecked", preview.unchecked);
+                    t.put("unidentified", preview.unidentified);
+                    return t;
+                }));
             }
             default:
                 return null;

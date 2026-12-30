@@ -34,6 +34,8 @@ public final class DebugOverlay {
     @SubscribeEvent
     public static void onText(RenderGameOverlayEvent.Text event) {
         Minecraft mc = Minecraft.getMinecraft();
+        ActivePlans.hud(event.getLeft());
+        BuildGuide.addHud(event.getLeft());
         if (!mc.gameSettings.showDebugInfo || !PBConfig.showDebugInfo) {
             return;
         }
@@ -46,17 +48,20 @@ public final class DebugOverlay {
             left.add(PREFIX + g.getSurvey() + ": " + p.worldSizeX() + " x " + p.sizeY + " x " + p.worldSizeZ()
                     + " at " + p.anchor.getX() + " " + p.anchor.getY() + " " + p.anchor.getZ());
             left.add(PREFIX + g.toBuild + " to place, " + g.wrong + " wrong, " + g.wrongFacing + " wrong state, "
-                    + g.shouldBeEmpty + " should be air, " + g.done + " done");
+                    + g.shouldBeEmpty + " should be air, " + g.done + " done, " + g.unchecked + " unchecked");
             if (rtr == null || rtr.typeOfHit != RayTraceResult.Type.BLOCK) {
                 continue;
             }
             Survey s = ClientSurveyCache.get(g.getSurvey());
             for (BlockPos pos : new BlockPos[]{rtr.getBlockPos(), rtr.getBlockPos().offset(rtr.sideHit)}) {
                 int[] at = s == null ? null : p.fromWorld(pos);
-                if (at == null || at[0] >= s.sizeX || at[2] >= s.sizeZ) {
+                if (at == null || at[0] >= s.sizeX || at[1] >= s.sizeY || at[2] >= s.sizeZ || !g.showLayer(at[1])) {
                     continue;
                 }
                 IBlockState state = p.transform(s.getState(at[0], at[1], at[2]));
+                if (Survey.isIgnored(state)) {
+                    continue;
+                }
                 right.add("");
                 right.add(String.valueOf(Block.REGISTRY.getNameForObject(state.getBlock())) + SUFFIX);
                 right.add("meta " + state.getBlock().getMetaFromState(state) + SUFFIX);

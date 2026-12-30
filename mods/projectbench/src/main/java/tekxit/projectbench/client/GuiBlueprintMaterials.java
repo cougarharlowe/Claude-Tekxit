@@ -5,6 +5,7 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiSlot;
+import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
@@ -30,6 +31,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Formatter;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * The material list, laid out like Schematica's (GuiSchematicMaterials, MIT, Jadran "Lunatrius"
@@ -42,7 +44,8 @@ public class GuiBlueprintMaterials extends GuiScreenBase {
         NAME_ASC("name", "↑", Comparator.comparing(MaterialList.Line::getItemStackDisplayName)),
         NAME_DESC("name", "↓", Comparator.comparing(MaterialList.Line::getItemStackDisplayName).reversed()),
         SIZE_ASC("amount", "↑", Comparator.comparingInt(l -> l.total)),
-        SIZE_DESC("amount", "↓", Comparator.comparingInt((MaterialList.Line l) -> l.total).reversed());
+        SIZE_DESC("amount", "↓", Comparator.comparingInt((MaterialList.Line l) -> l.total).reversed()),
+        MISSING_DESC("missing", "↓", Comparator.comparingInt(MaterialList.Line::missing).reversed());
 
         final String label;
         final String glyph;
@@ -70,23 +73,83 @@ public class GuiBlueprintMaterials extends GuiScreenBase {
     private GuiUnicodeGlyphButton btnSort;
     private GuiButton btnDump;
     private GuiButton btnDone;
+    private GuiButton btnFilter;
+    private GuiButton btnRefresh;
+    private GuiTextField search;
+    private boolean shortages;
+    private int unchecked;
+    private int ticks;
+    private int scannedAt;
+    private Survey survey;
+    private ItemStack scannedStack = ItemStack.EMPTY;
+    private List<MaterialList.Line> allLines = new ArrayList<>();
 
     private final String strMaterialName = I18n.format("projectbench.gui.materialname");
     private final String strMaterialAmount = I18n.format("projectbench.gui.materialamount");
     final String strAvailable = I18n.format("projectbench.gui.materialavailable");
     final String strMissing = I18n.format("projectbench.gui.materialmissing");
 
-    List<MaterialList.Line> blockList = new ArrayList<>();
+    private final List<MaterialList.Line> blockList = new ArrayList<>();
 
     public GuiBlueprintMaterials(GuiScreen parent) {
         super(parent);
-        Minecraft mc = Minecraft.getMinecraft();
+    }
+
+    @Override
+    public void updateScreen() {
+        super.updateScreen();
+        ticks++;
+        refresh(false);
+    }
+
+    private void refresh(boolean force) {
         ItemStack stack = mc.player.getHeldItemMainhand();
         String name = ItemBlueprint.getSurveyName(stack);
-        Survey s = name == null ? null : ClientSurveyCache.get(name);
-        if (s != null) {
-            blockList = MaterialList.compute(s, ItemBlueprint.getPlacement(stack), stack, mc.world, mc.player);
-            sort();
+        if (name == null || !(stack.getItem() instanceof ItemBlueprint)) {
+            mc.displayGuiScreen(null);
+            return;
+        }
+        Survey current = ClientSurveyCache.get(name);
+        GhostRenderer.Ghost ghost = GhostRenderer.find(stack);
+        if (force || current != survey || !ItemStack.areItemStackTagsEqual(stack, scannedStack)
+                || (ticks % 40 == 0 && ghost != null && ghost.lastBuild != scannedAt)) {
+            survey = current;
+            scannedStack = stack.copy();
+            scannedAt = ghost == null ? -1 : ghost.lastBuild;
+            allLines = survey == null ? new ArrayList<>()
+                    : MaterialList.compute(survey, ItemBlueprint.getPlacement(stack), stack, mc.world, mc.player);
+            unchecked = 0;
+            for (MaterialList.Line line : allLines) unchecked += line.unchecked;
+            filter();
+        } else if (ticks % 10 == 0 && MaterialList.refreshInventory(allLines, mc.player)) {
+            filter();
+        }
+    }
+
+    private void filter() {
+        String query = search.getText().trim().toLowerCase(Locale.ROOT);
+        blockList.clear();
+        for (MaterialList.Line line : allLines) {
+            if (shortages && line.missing() == 0) continue;
+            if (query.isEmpty() || line.getItemStackDisplayName().toLowerCase(Locale.ROOT).contains(query)
+                    || String.valueOf(line.itemStack.getItem().getRegistryName()).contains(query)) {
+                blockList.add(line);
+            }
+        }
+        btnDump.enabled = !blockList.isEmpty();
+        btnDump.displayString = I18n.format(shortages ? "projectbench.gui.saveShort" : "projectbench.gui.materialdump");
+        btnFilter.displayString = I18n.format(shortages ? "projectbench.gui.shortages" : "projectbench.gui.allitems", blockList.size());
+        slot.selectedIndex = -1;
+        sort();
+    }
+
+    @Override
+    protected void keyTyped(char character, int code) throws IOException {
+        String before = search.getText();
+        super.keyTyped(character, code);
+        if (!before.equals(search.getText())) {
+            slot.scrollBy(-slot.getAmountScrolled());
+            filter();
         }
     }
 
@@ -102,6 +165,12 @@ public class GuiBlueprintMaterials extends GuiScreenBase {
     public void initGui() {
         super.initGui();
         int id = 0;
+        String previous = search == null ? "" : search.getText();
+        search = new GuiTextField(++id, fontRenderer, width / 2 - 152, 20, 126, 16);
+        search.setText(previous);
+        textFields.add(search);
+        btnFilter = addButton(new GuiButton(++id, width / 2 - 20, 18, 100, 20, ""));
+        btnRefresh = addButton(new GuiButton(++id, width / 2 + 84, 18, 70, 20, I18n.format("projectbench.gui.refresh")));
         btnSort = new GuiUnicodeGlyphButton(++id, width / 2 - 154, height - 30, 100, 20,
                 " " + I18n.format("projectbench.gui.sortby", I18n.format("projectbench.gui.sort." + sortType.label)), sortType.glyph, 2.0f);
         buttonList.add(btnSort);
@@ -110,6 +179,7 @@ public class GuiBlueprintMaterials extends GuiScreenBase {
         btnDone = new GuiButton(++id, width / 2 + 54, height - 30, 100, 20, I18n.format("projectbench.gui.done"));
         buttonList.add(btnDone);
         slot = new Slot(this);
+        refresh(true);
     }
 
     @Override
@@ -123,12 +193,19 @@ public class GuiBlueprintMaterials extends GuiScreenBase {
         if (!guiButton.enabled) {
             return;
         }
-        if (guiButton.id == btnSort.id) {
+        if (guiButton == btnFilter) {
+            shortages = !shortages;
+            slot.scrollBy(-slot.getAmountScrolled());
+            filter();
+        } else if (guiButton == btnRefresh) {
+            refresh(true);
+        } else if (guiButton.id == btnSort.id) {
             Sort[] all = Sort.values();
             sortType = all[(sortType.ordinal() + 1) % all.length];
             tekxit.projectbench.PBConfig.sortType = sortType.name();
             tekxit.projectbench.PBConfig.save();
-            sort();
+            slot.scrollBy(-slot.getAmountScrolled());
+            filter();
             btnSort.displayString = " " + I18n.format("projectbench.gui.sortby", I18n.format("projectbench.gui.sort." + sortType.label));
             btnSort.glyph = sortType.glyph;
         } else if (guiButton.id == btnDump.id) {
@@ -141,21 +218,32 @@ public class GuiBlueprintMaterials extends GuiScreenBase {
     @Override
     public void drawScreen(int x, int y, float partialTicks) {
         slot.drawScreen(x, y, partialTicks);
-        drawString(fontRenderer, strMaterialName, width / 2 - 108, 4, 0x00FFFFFF);
-        drawString(fontRenderer, strMaterialAmount, width / 2 + 108 - fontRenderer.getStringWidth(strMaterialAmount), 4, 0x00FFFFFF);
+        String note = unchecked == 0 ? "" : "  §7" + I18n.format("projectbench.gui.unchecked", unchecked);
+        String title = survey == null ? I18n.format("projectbench.gui.loading")
+                : fontRenderer.trimStringToWidth(survey.name, 304 - fontRenderer.getStringWidth(note)) + note;
+        drawCenteredString(fontRenderer, title, width / 2, 5, 0xFFCC66);
+        if (survey != null && blockList.isEmpty()) {
+            String key = !search.getText().trim().isEmpty() ? "nomatches" : shortages ? "noshortages" : "noitems";
+            drawCenteredString(fontRenderer, I18n.format("projectbench.gui." + key), width / 2, 72, 0xDDDDDD);
+        }
+        drawString(fontRenderer, strMaterialName, width / 2 - 147, 46, 0xFFFFFF);
+        drawString(fontRenderer, strMaterialAmount, width / 2 + 147 - fontRenderer.getStringWidth(strMaterialAmount), 46, 0xFFFFFF);
         super.drawScreen(x, y, partialTicks);
+        if (!search.isFocused() && search.getText().isEmpty()) {
+            drawString(fontRenderer, I18n.format("projectbench.gui.search"), search.x + 4, search.y + 4, 0xAAAAAA);
+        }
     }
 
     void tooltip(ItemStack stack, int x, int y) {
         renderToolTip(stack, x, y);
     }
 
-    /** Writes the list to .minecraft/projectbench/dumps/projectbench-materials.txt, like Schematica's dump. */
+    /** Keep the traditional totals file separate from the filtered shopping list. */
     private void dump() {
         if (blockList.isEmpty()) {
             return;
         }
-        int maxName = 0;
+        int maxName = 1;
         int maxSize = 0;
         for (MaterialList.Line l : blockList) {
             maxName = Math.max(maxName, l.getItemStackDisplayName().length());
@@ -168,14 +256,14 @@ public class GuiBlueprintMaterials extends GuiScreenBase {
         for (MaterialList.Line l : blockList) {
             f.format(formatName, l.getItemStackDisplayName());
             sb.append(' ');
-            f.format(formatSize, l.total);
+            f.format(formatSize, shortages ? l.missing() : l.total);
             sb.append(System.lineSeparator());
         }
         File dir = new File(new File(mc.gameDir, "projectbench"), "dumps");
         if (!dir.isDirectory() && !dir.mkdirs()) {
             return;
         }
-        File out = new File(dir, "projectbench-materials.txt");
+        File out = new File(dir, shortages ? "projectbench-missing.txt" : "projectbench-materials.txt");
         try (Writer w = new OutputStreamWriter(new FileOutputStream(out), StandardCharsets.UTF_8)) {
             w.write(sb.toString());
             mc.player.sendStatusMessage(new net.minecraft.util.text.TextComponentString("Saved to " + out.getPath()), true);
@@ -190,7 +278,7 @@ public class GuiBlueprintMaterials extends GuiScreenBase {
         private int selectedIndex = -1;
 
         Slot(GuiBlueprintMaterials parent) {
-            super(Minecraft.getMinecraft(), parent.width, parent.height, 16, parent.height - 34, 24);
+            super(Minecraft.getMinecraft(), parent.width, parent.height, 58, parent.height - 34, 26);
             this.parent = parent;
         }
 
@@ -218,24 +306,37 @@ public class GuiBlueprintMaterials extends GuiScreenBase {
         }
 
         @Override
+        public int getListWidth() {
+            return 298;
+        }
+
+        @Override
         protected int getScrollBarX() {
             return width / 2 + getListWidth() / 2 + 2;
         }
 
         @Override
         protected void drawSlot(int index, int x, int y, int height, int mouseX, int mouseY, float partialTicks) {
+            if (y + height < top || y > bottom) return;
             MaterialList.Line line = parent.blockList.get(index);
             ItemStack itemStack = line.itemStack;
-            String itemName = line.getItemStackDisplayName();
             String amount = line.getFormattedAmount();
-            String amountMissing = line.getFormattedAmountMissing(parent.strAvailable, parent.strMissing);
+            String status = line.missing() > 0 ? "§c" + parent.strMissing + " " + line.missing()
+                    : line.unchecked > 0 ? "§7?" : "§a" + parent.strAvailable;
+            String detail = line.inventory < 0 ? I18n.format("projectbench.gui.creative") : I18n.format("projectbench.gui.carried", line.inventory);
+            if (line.adjust > 0) detail += "  §6" + I18n.format("projectbench.gui.adjust", line.adjust);
+            if (line.unchecked > 0) detail += "  §7" + I18n.format("projectbench.gui.unchecked", line.unchecked);
 
             drawItemStackWithSlot(itemStack, x, y);
-            parent.drawString(mc.fontRenderer, itemName, x + 24, y + 6, 0xFFFFFF);
-            parent.drawString(mc.fontRenderer, amount, x + 215 - mc.fontRenderer.getStringWidth(amount), y + 1, 0xFFFFFF);
-            parent.drawString(mc.fontRenderer, amountMissing, x + 215 - mc.fontRenderer.getStringWidth(amountMissing), y + 11, 0xFFFFFF);
+            int right = x + getListWidth() - 5;
+            int a = right - mc.fontRenderer.getStringWidth(amount);
+            int b = right - mc.fontRenderer.getStringWidth(status);
+            parent.drawString(mc.fontRenderer, mc.fontRenderer.trimStringToWidth(line.getItemStackDisplayName(), a - x - 29), x + 24, y + 1, 0xFFFFFF);
+            parent.drawString(mc.fontRenderer, mc.fontRenderer.trimStringToWidth(detail, b - x - 29), x + 24, y + 12, 0xBBBBBB);
+            parent.drawString(mc.fontRenderer, amount, a, y + 1, 0xFFFFFF);
+            parent.drawString(mc.fontRenderer, status, b, y + 12, 0xFFFFFF);
 
-            if (mouseX > x && mouseY > y && mouseX <= x + 18 && mouseY <= y + 18) {
+            if (mouseY >= top && mouseY < bottom && mouseX > x && mouseY > y && mouseX <= x + 18 && mouseY <= y + 18) {
                 parent.tooltip(itemStack, mouseX, mouseY);
                 GlStateManager.disableLighting();
             }

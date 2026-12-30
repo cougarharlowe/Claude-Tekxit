@@ -32,10 +32,13 @@ public final class KeyHandler {
 
     private static KeyBinding save;
     private static KeyBinding control;
+    private static KeyBinding materials;
+    private static KeyBinding guide;
+    private static KeyBinding activePlan;
     private static KeyBinding layerInc;
     private static KeyBinding layerDec;
     private static KeyBinding layerToggle;
-    private static KeyBinding renderToggle;
+    private static KeyBinding renderToggle, toggleAll;
     private static KeyBinding moveHere;
     private static KeyBinding forward;
     private static KeyBinding back;
@@ -55,9 +58,13 @@ public final class KeyHandler {
     static void register() {
         save = key("save", Keyboard.KEY_MULTIPLY);
         control = key("control", Keyboard.KEY_SUBTRACT);
+        materials = key("materials", Keyboard.KEY_NONE);
+        activePlan = key("activePlan", Keyboard.KEY_NONE);
+        guide = key("guide", Keyboard.KEY_NONE);
         layerInc = key("layerInc", Keyboard.KEY_NONE);
         layerDec = key("layerDec", Keyboard.KEY_NONE);
         layerToggle = key("layerToggle", Keyboard.KEY_NONE);
+        toggleAll = key("toggleAll", Keyboard.KEY_NONE);
         renderToggle = key("renderToggle", Keyboard.KEY_NONE);
         moveHere = key("moveHere", Keyboard.KEY_NONE);
         forward = key("forward", Keyboard.KEY_NONE);
@@ -80,7 +87,7 @@ public final class KeyHandler {
     }
 
     @SubscribeEvent
-    public static void onKey(InputEvent.KeyInputEvent event) {
+    public static void onKey(InputEvent event) {
         Minecraft mc = Minecraft.getMinecraft();
         if (save == null || mc.player == null || mc.currentScreen != null) {
             return;
@@ -101,6 +108,20 @@ public final class KeyHandler {
                 return;
             }
         }
+        while (materials.isPressed()) {
+            if (blueprint) {
+                mc.displayGuiScreen(new GuiBlueprintMaterials(null));
+                return;
+            }
+        }
+        if (activePlan.isPressed()) {
+            mc.displayGuiScreen(new GuiActivePlan(null));
+            return;
+        }
+        while (guide.isPressed()) {
+            BuildGuide.cycle();
+            mc.player.sendStatusMessage(new net.minecraft.util.text.TextComponentString(BuildGuide.label()), true);
+        }
         while (layerInc.isPressed()) {
             if (blueprint) {
                 send(Action.LAYER_UP, 0);
@@ -115,6 +136,11 @@ public final class KeyHandler {
             if (blueprint) {
                 send(Action.LAYER_MODE, 0);
             }
+        }
+        while (toggleAll.isPressed()) {
+            boolean hidden = GhostRenderer.toggleAll();
+            mc.player.sendStatusMessage(new net.minecraft.util.text.TextComponentString(
+                    hidden ? "Project Bench previews hidden" : "Project Bench previews enabled"), true);
         }
         while (renderToggle.isPressed()) {
             if (placed) {

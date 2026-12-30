@@ -49,7 +49,7 @@ public class PBConfig {
     @Config.Comment("Blocks counted as air when comparing a build with its plan, e.g. 'minecraft:tallgrass' (Schematica's 'extraAirBlocks').")
     public static String[] extraAirBlocks = {};
 
-    @Config.Comment("Material list sort: NAME_ASC, NAME_DESC, SIZE_ASC or SIZE_DESC; remembered between sessions.")
+    @Config.Comment("Material list sort: NAME_ASC, NAME_DESC, SIZE_ASC, SIZE_DESC or MISSING_DESC.")
     public static String sortType = "";
 
     @Config.Comment("Printer: ticks between placements (Schematica's 'placeDelay').")

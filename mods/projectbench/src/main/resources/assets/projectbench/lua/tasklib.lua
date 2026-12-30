@@ -692,7 +692,12 @@ function T.run(body, opts)
     T.turnTo(HOME.d)
   end)
   T.flushMap()
-  if not hok then T.log("could not get home: " .. tostring(herr) .. " - I am at " .. P.x .. "," .. P.y .. "," .. P.z) end
+  if not hok then
+    local failure = "could not get home: " .. tostring(herr) .. " - I am at " .. P.x .. "," .. P.y .. "," .. P.z
+    T.log(failure)
+    text = (ok and "task completed: " or "task failed: ") .. text .. " - " .. failure
+    ok = false
+  end
   local summary = string.format("%s - moved %d, dug %d, ores %d, unloads %d, fuel %s", text, stats.moved, stats.dug, stats.ores,
     stats.unloads, tostring(turtle.getFuelLevel()))
   T.log((ok and "finished: " or "stopped: ") .. summary)

@@ -13,7 +13,7 @@ import net.minecraft.nbt.NBTUtil;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.common.util.Constants;
-import tekxit.projectbench.ProjectBench;
+import tekxit.projectbench.PBConfig;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -44,10 +44,23 @@ public final class SchematicFormats {
             throw new IOException("Not a schematic, structure or Project Bench plan");
         }
         s.name = name;
+        if (tag.hasKey("ProjectBenchOrigin", Constants.NBT.TAG_LONG)) {
+            s.origin = BlockPos.fromLong(tag.getLong("ProjectBenchOrigin"));
+        }
         if (s.created == 0L) {
             s.created = System.currentTimeMillis();
         }
         return s;
+    }
+
+    private static int importVolume(Survey s) throws IOException {
+        if (s.sizeX <= 0 || s.sizeY <= 0 || s.sizeZ <= 0) {
+            throw new IOException("Invalid schematic dimensions");
+        }
+        if ((long) s.sizeX * s.sizeY > PBConfig.maxSurveyVolume * 16L / s.sizeZ) {
+            throw new IOException("That schematic is too big for this server");
+        }
+        return s.volume();
     }
 
     private static int add(Survey s, Map<IBlockState, Integer> index, IBlockState state) {
@@ -79,8 +92,8 @@ public final class SchematicFormats {
         s.sizeX = tag.getShort("Width");
         s.sizeY = tag.getShort("Height");
         s.sizeZ = tag.getShort("Length");
-        int volume = s.sizeX * s.sizeY * s.sizeZ;
-        if (volume <= 0 || localBlocks.length < volume || localMetadata.length < volume) {
+        int volume = importVolume(s);
+        if (localBlocks.length < volume || localMetadata.length < volume) {
             throw new IOException("Schematic is damaged");
         }
         s.author = tag.getString("Author");
@@ -143,11 +156,8 @@ public final class SchematicFormats {
         s.sizeX = size.getIntAt(0);
         s.sizeY = size.getIntAt(1);
         s.sizeZ = size.getIntAt(2);
-        if (s.sizeX <= 0 || s.sizeY <= 0 || s.sizeZ <= 0) {
-            throw new IOException("Structure is empty");
-        }
         s.author = tag.getString("author");
-        s.blocks = new int[s.sizeX * s.sizeY * s.sizeZ];
+        s.blocks = new int[importVolume(s)];
         s.palette.add(Blocks.STRUCTURE_VOID.getDefaultState());
         Map<IBlockState, Integer> index = new HashMap<>();
         index.put(Blocks.STRUCTURE_VOID.getDefaultState(), 0);
@@ -261,17 +271,8 @@ public final class SchematicFormats {
         return out.toByteArray();
     }
 
-    /** Read a file and keep its origin if we wrote it. */
+    /** Kept for callers using the original file API. */
     public static Survey readFile(byte[] bytes, String name) throws IOException {
-        Survey s = read(bytes, name);
-        try {
-            NBTTagCompound tag = CompressedStreamTools.readCompressed(new ByteArrayInputStream(bytes));
-            if (tag.hasKey("ProjectBenchOrigin")) {
-                s.origin = BlockPos.fromLong(tag.getLong("ProjectBenchOrigin"));
-            }
-        } catch (IOException e) {
-            ProjectBench.LOGGER.debug("No origin in {}", name);
-        }
-        return s;
+        return read(bytes, name);
     }
 }

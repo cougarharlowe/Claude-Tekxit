@@ -54,7 +54,7 @@ public final class MarkerRenderer {
         }
         float pt = event.getPartialTicks();
         double px = view.lastTickPosX + (view.posX - view.lastTickPosX) * pt;
-        double py = view.lastTickPosY + (view.posY - view.lastTickPosY) * pt + view.getEyeHeight();
+        double py = view.lastTickPosY + (view.posY - view.lastTickPosY) * pt;
         double pz = view.lastTickPosZ + (view.posZ - view.lastTickPosZ) * pt;
         int dim = mc.world.provider.getDimension();
 
@@ -65,7 +65,6 @@ public final class MarkerRenderer {
         GlStateManager.enableBlend();
         GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         GlStateManager.depthMask(false);
-        double eyeY = py - view.getEyeHeight();
         for (Markers.Mark m : marks) {
             if (m.dimension != dim) {
                 continue;
@@ -75,7 +74,7 @@ public final class MarkerRenderer {
             double dist = Math.sqrt((cx - px) * (cx - px) + (cz - pz) * (cz - pz));
             if (Markers.ZONE.equals(m.kind) && dist < ZONE_RANGE + Math.max(m.x1 - m.x0, m.z1 - m.z0)) {
                 GlStateManager.glLineWidth(2.0F);
-                box(m.x0 - px, m.y0 - eyeY - view.getEyeHeight(), m.z0 - pz, m.x1 + 1 - px, m.y1 + 1 - eyeY - view.getEyeHeight(), m.z1 + 1 - pz, m.colour, 0.8F);
+                box(m.x0 - px, m.y0 - py, m.z0 - pz, m.x1 + 1 - px, m.y1 + 1 - py, m.z1 + 1 - pz, m.colour, 0.8F);
             } else if (Markers.WAYPOINT.equals(m.kind) && dist < WAYPOINT_RANGE) {
                 GlStateManager.glLineWidth(3.0F);
                 double bx = m.x0 + 0.5D - px;
@@ -125,9 +124,7 @@ public final class MarkerRenderer {
             if (d > PLAN_RANGE) {
                 continue;
             }
-            int total = gh.done + gh.toBuild + gh.wrong + gh.wrongFacing + gh.shouldBeEmpty;
-            String pct = total == 0 ? "" : " " + (int) Math.floor(100.0D * gh.done / total) + "%";
-            text(rm, fr, gh.getSurvey() + pct, x - px, y - py, z - pz, d, 0xBF7FFF);
+            text(rm, fr, gh.getSurvey() + gh.progressLabel(), x - px, y - py, z - pz, d, 0xBF7FFF);
         }
         GlStateManager.enableDepth();
         GlStateManager.depthMask(true);

@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiSlot;
+import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.Util;
@@ -30,6 +31,7 @@ public class GuiSchematicLoad extends GuiScreen {
     private final List<File> entries = new ArrayList<>();
     private int selected = -1;
     private Slot slot;
+    private GuiTextField search;
     private GuiButton btnOpenDir;
     private GuiButton btnLoad;
     private GuiButton btnDone;
@@ -42,6 +44,7 @@ public class GuiSchematicLoad extends GuiScreen {
     private void reload() {
         entries.clear();
         selected = -1;
+        if (btnLoad != null) btnLoad.enabled = false;
         if (!dir.equals(SchematicFiles.folder())) {
             entries.add(new File(dir, ".."));
         }
@@ -54,7 +57,7 @@ public class GuiSchematicLoad extends GuiScreen {
                 }
             }
             for (File f : all) {
-                if (SchematicFiles.isSchematic(f)) {
+                if (SchematicFiles.isSchematic(f) && f.getName().toLowerCase(java.util.Locale.ROOT).contains(search.getText().trim().toLowerCase(java.util.Locale.ROOT))) {
                     entries.add(f);
                 }
             }
@@ -63,13 +66,37 @@ public class GuiSchematicLoad extends GuiScreen {
 
     @Override
     public void initGui() {
+        String query = search == null ? "" : search.getText();
+        search = new GuiTextField(10, fontRenderer, width / 2 - 106, 17, 212, 16);
+        search.setMaxStringLength(96);
+        search.setText(query);
         reload();
         slot = new Slot(mc);
         int id = 0;
         btnOpenDir = addButton(new GuiButton(id++, width / 2 - 154, height - 36, 100, 20, I18n.format("projectbench.gui.openFolder")));
-        btnLoad = addButton(new GuiButton(id++, width / 2 - 50, height - 36, 100, 20, I18n.format("projectbench.gui.load")));
+        btnLoad = addButton(new GuiButton(id++, width / 2 - 50, height - 36, 100, 20, I18n.format("projectbench.preview.3d")));
         btnDone = addButton(new GuiButton(id++, width / 2 + 54, height - 36, 100, 20, I18n.format("gui.done")));
-        btnLoad.enabled = ClientProxy.canLoad;
+        btnLoad.enabled = false;
+    }
+
+    @Override
+    public void updateScreen() {
+        super.updateScreen();
+        search.updateCursorCounter();
+    }
+
+    @Override
+    protected void mouseClicked(int x, int y, int button) throws IOException {
+        search.mouseClicked(x, y, button);
+        super.mouseClicked(x, y, button);
+    }
+
+    @Override
+    protected void keyTyped(char c, int key) throws IOException {
+        if (search.textboxKeyTyped(c, key)) {
+            reload();
+            slot.scrollBy(-slot.getAmountScrolled());
+        } else super.keyTyped(c, key);
     }
 
     @Override
@@ -106,14 +133,17 @@ public class GuiSchematicLoad extends GuiScreen {
             dir = f;
             reload();
         } else {
-            SchematicFiles.upload(f);
-            mc.displayGuiScreen(parent);
+            mc.displayGuiScreen(new GuiLocalPreview(this, f));
         }
     }
 
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         slot.drawScreen(mouseX, mouseY, partialTicks);
+        search.drawTextBox();
+        if (!search.isFocused() && search.getText().isEmpty()) {
+            fontRenderer.drawString(I18n.format("projectbench.preview.files"), width / 2 - 102, 21, 0xAAAAAA);
+        }
         drawCenteredString(fontRenderer, I18n.format("projectbench.gui.load.title"), width / 2, 4, 0xFFFFFF);
         drawCenteredString(fontRenderer, I18n.format("projectbench.gui.load.folder", dir.getName()), width / 2, height - 48, 0x808080);
         super.drawScreen(mouseX, mouseY, partialTicks);
@@ -121,7 +151,7 @@ public class GuiSchematicLoad extends GuiScreen {
 
     private class Slot extends GuiSlot {
         Slot(Minecraft mc) {
-            super(mc, GuiSchematicLoad.this.width, GuiSchematicLoad.this.height, 16, GuiSchematicLoad.this.height - 50, 18);
+            super(mc, GuiSchematicLoad.this.width, GuiSchematicLoad.this.height, 38, GuiSchematicLoad.this.height - 50, 18);
         }
 
         @Override
@@ -131,7 +161,9 @@ public class GuiSchematicLoad extends GuiScreen {
 
         @Override
         protected void elementClicked(int index, boolean doubleClick, int mouseX, int mouseY) {
+            if (index < 0 || index >= entries.size()) return;
             selected = index;
+            btnLoad.enabled = true;
             if (doubleClick) {
                 loadSelected();
             }
@@ -151,7 +183,7 @@ public class GuiSchematicLoad extends GuiScreen {
             File f = entries.get(index);
             String label = f.getName().equals("..") ? "[..]" : f.isDirectory() ? "[" + f.getName() + "]" : f.getName();
             String size = f.isFile() ? (f.length() / 1024 + 1) + " KB" : "";
-            fontRenderer.drawString(label, x + 2, y + 3, f.isDirectory() ? 0x80C0FF : 0xFFFFFF);
+            fontRenderer.drawString(fontRenderer.trimStringToWidth(label, 165), x + 2, y + 3, f.isDirectory() ? 0x80C0FF : 0xFFFFFF);
             fontRenderer.drawString(size, x + 215 - fontRenderer.getStringWidth(size), y + 3, 0x808080);
         }
     }

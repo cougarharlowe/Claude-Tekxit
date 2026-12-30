@@ -13,6 +13,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.ByteArrayOutputStream;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -164,18 +167,29 @@ public final class SurveyStore {
         return new File(folder(), name + EXTENSION).isFile();
     }
 
+    /** Give an uploaded file a distinct name without losing the suffix to cleanName's limit. */
+    public static String availableName(String name, java.util.function.Predicate<String> exists) throws IOException {
+        if (!exists.test(name)) return name;
+        for (int i = 2; i <= 9999; i++) {
+            String suffix = "-" + i;
+            String candidate = name.substring(0, Math.min(name.length(), 48 - suffix.length())).trim() + suffix;
+            if (!exists.test(candidate)) return candidate;
+        }
+        throw new IOException("Too many copies of " + name);
+    }
+
     public static void save(Survey survey) throws IOException {
         File target = new File(folder(), survey.name + EXTENSION);
         File tmp = new File(folder(), survey.name + EXTENSION + ".tmp");
         try (OutputStream out = new FileOutputStream(tmp)) {
             CompressedStreamTools.writeCompressed(survey.writeToNBT(), out);
         }
-        if (target.exists() && !target.delete()) {
-            throw new IOException("Can't replace " + target);
+        try {
+            Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } catch (AtomicMoveNotSupportedException e) {
+            Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
         }
-        if (!tmp.renameTo(target)) {
-            throw new IOException("Can't rename " + tmp + " to " + target);
-        }
+        CACHE.remove(survey.name);
     }
 
     @Nullable
@@ -204,15 +218,12 @@ public final class SurveyStore {
         }
         for (File f : dropped) {
             String name = cleanName(f.getName().replaceFirst("(?i)\\.(schematic|nbt)$", ""));
-            if (name == null) {
+            if (name == null || exists(name)) {
                 continue;
             }
             try {
                 byte[] bytes = java.nio.file.Files.readAllBytes(f.toPath());
                 Survey s = SchematicFormats.readFile(bytes, name);
-                if (exists(name)) {
-                    continue;
-                }
                 save(s);
                 File dir = new File(folder(), "imported");
                 dir.mkdirs();

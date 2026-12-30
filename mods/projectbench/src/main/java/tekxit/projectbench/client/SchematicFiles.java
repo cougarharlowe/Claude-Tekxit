@@ -25,7 +25,7 @@ public final class SchematicFiles {
     }
 
     public static boolean isSchematic(File f) {
-        String n = f.getName().toLowerCase();
+        String n = f.getName().toLowerCase(java.util.Locale.ROOT);
         return f.isFile() && (n.endsWith(".schematic") || n.endsWith(".nbt") || n.endsWith(".pbs"));
     }
 
@@ -35,25 +35,20 @@ public final class SchematicFiles {
         }
     }
 
-    /** Send a file to the server, where it becomes a plan and shows in the world. */
-    public static void upload(File f) {
-        try {
-            byte[] bytes = Files.readAllBytes(f.toPath());
-            String name = f.getName().replaceFirst("\\.(schematic|nbt|pbs)$", "");
-            int total = Math.max(1, (bytes.length + PacketUpload.PART_SIZE - 1) / PacketUpload.PART_SIZE);
-            if (total > PacketUpload.MAX_PARTS) {
-                say("That file is too big to send (" + bytes.length / 1024 + " KB)");
-                return;
-            }
-            for (int i = 0; i < total; i++) {
-                int from = i * PacketUpload.PART_SIZE;
-                int to = Math.min(bytes.length, from + PacketUpload.PART_SIZE);
-                ProjectBench.NETWORK.sendToServer(new PacketUpload(name, i, total, Arrays.copyOfRange(bytes, from, to)));
-            }
-            say("Sending " + f.getName() + "...");
-        } catch (IOException e) {
-            say("Could not read " + f.getName() + ": " + e.getMessage());
+    /** Share exactly the bytes the player previewed, even if the file changes on disk. */
+    static void upload(File f, byte[] bytes) {
+        String name = f.getName().replaceFirst("(?i)\\.(schematic|nbt|pbs)$", "");
+        int total = Math.max(1, (bytes.length + PacketUpload.PART_SIZE - 1) / PacketUpload.PART_SIZE);
+        if (total > PacketUpload.MAX_PARTS) {
+            say("That file is too big to send (" + bytes.length / 1024 + " KB)");
+            return;
         }
+        for (int i = 0; i < total; i++) {
+            int from = i * PacketUpload.PART_SIZE;
+            int to = Math.min(bytes.length, from + PacketUpload.PART_SIZE);
+            ProjectBench.NETWORK.sendToServer(new PacketUpload(name, i, total, Arrays.copyOfRange(bytes, from, to)));
+        }
+        say("Sending " + f.getName() + "...");
     }
 
     /** A plan the server sent us: save it as NAME.schematic (NAME-2.schematic... if it exists). */

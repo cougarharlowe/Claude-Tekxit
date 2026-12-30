@@ -3,3 +3,22 @@
 
 // If you wish to use the default helper methods, uncomment the line below
 // apply from: 'gradle/scripts/helpers.gradle'
+
+// Run blueprint checks with the same Java 8 / patched Minecraft classes as the mod.
+// They need neither a game window nor a separate test framework download.
+sourceSets {
+    blueprintChecks {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+tasks.register('checkBlueprints', JavaExec) {
+    group = 'verification'
+    dependsOn blueprintChecksClasses
+    classpath = sourceSets.blueprintChecks.runtimeClasspath
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(8) })
+    mainClass = 'tekxit.projectbench.client.BlueprintChecks'
+    workingDir = layout.buildDirectory.get().asFile
+}
+tasks.named('check') { dependsOn 'checkBlueprints' }

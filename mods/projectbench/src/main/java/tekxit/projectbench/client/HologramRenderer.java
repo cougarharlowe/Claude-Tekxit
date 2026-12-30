@@ -166,7 +166,7 @@ public class HologramRenderer extends TileEntitySpecialRenderer<TileProjectionBe
         return list;
     }
 
-    private static int compile(Survey s, int topLayer, boolean blockColours) {
+    static int compile(Survey s, int topLayer, boolean blockColours) {
         int n = s.palette.size();
         boolean[] air = new boolean[n];
         int[] colour = new int[n];

@@ -1,10 +1,13 @@
 package tekxit.projectbench.survey;
 
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.Mirror;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
+
+import javax.annotation.Nullable;
 
 /**
  * Where a blueprint sits in the world: the low corner of the placed box, quarter turns clockwise
@@ -66,37 +69,27 @@ public final class Placement {
         return new BlockPos(wx, y, wz);
     }
 
+    /** Allocation-free inverse for section scans. Inputs are offsets inside the placed box. */
+    public int surveyIndex(int wx, int y, int wz) {
+        int x, z;
+        switch (rotation) {
+            case 1: x = wz; z = sizeZ - 1 - wx; break;
+            case 2: x = sizeX - 1 - wx; z = sizeZ - 1 - wz; break;
+            case 3: x = sizeX - 1 - wz; z = wx; break;
+            default: x = wx; z = wz;
+        }
+        if (mirror) x = sizeX - 1 - x;
+        return (y * sizeZ + z) * sizeX + x;
+    }
+
     /** The survey position at a world position inside the placed box (inverse of toLocal), or null. */
     public int[] fromWorld(BlockPos pos) {
         if (!contains(pos)) {
             return null;
         }
-        int wx = pos.getX() - anchor.getX();
         int y = pos.getY() - anchor.getY();
-        int wz = pos.getZ() - anchor.getZ();
-        int x;
-        int z;
-        switch (rotation) {
-            case 1:
-                x = wz;
-                z = sizeZ - 1 - wx;
-                break;
-            case 2:
-                x = sizeX - 1 - wx;
-                z = sizeZ - 1 - wz;
-                break;
-            case 3:
-                z = wx;
-                x = sizeX - 1 - wz;
-                break;
-            default:
-                x = wx;
-                z = wz;
-        }
-        if (mirror) {
-            x = sizeX - 1 - x;
-        }
-        return new int[]{x, y, z};
+        int i = surveyIndex(pos.getX() - anchor.getX(), y, pos.getZ() - anchor.getZ());
+        return new int[]{i % sizeX, y, i / sizeX % sizeZ};
     }
 
     public BlockPos toWorld(int x, int y, int z) {
@@ -113,6 +106,20 @@ public final class Placement {
         } catch (RuntimeException e) {
             return state;
         }
+    }
+
+    @Nullable
+    public String transformFace(@Nullable String face) {
+        EnumFacing f = face == null ? null : EnumFacing.byName(face);
+        if (f == null) return null;
+        if (mirror && f.getAxis() == EnumFacing.Axis.X) f = f.getOpposite();
+        return ROTATIONS[rotation].rotate(f).getName();
+    }
+
+    /** Convert a world-space turn to the survey's axes. Reflection reverses handedness. */
+    public EnumFacing surveyRotationAxis(EnumFacing axis) {
+        EnumFacing local = ROTATIONS[(4 - rotation) & 3].rotate(axis);
+        return mirror && local.getAxis() != EnumFacing.Axis.X ? local.getOpposite() : local;
     }
 
     public AxisAlignedBB worldBox() {

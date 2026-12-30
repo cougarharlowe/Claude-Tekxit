@@ -2,6 +2,8 @@
 -- blocks from AE2. Run it on a computer next to a Projection Bench, with a wireless modem.
 --
 --   planserver               keep answering turtles ("build bench <plan>") until you stop it
+--   planserver preview <plan>  check confirmed needs against stock and patterns without ordering
+--   planserver order <plan> confirmed  order only verified needs, ignoring unchecked cells
 --   planserver order <plan>  ask the depot (depot.lua next to AE2) to make what <plan> still needs, and show its answer
 --   planserver need <plan>   just list what <plan> still needs
 --
@@ -23,8 +25,16 @@ local function log(msg)
   local h = fs.open("planserver.log", "a"); h.writeLine(line); h.close()
 end
 
-local function needList(name)
-  local items, err = pb.items(name)
+local function needList(name, confirmed)
+  local items, err
+  if confirmed then
+    if not pb.preview then return nil, "Update Project Bench for confirmed orders" end
+    local result
+    result, err = pb.preview(name)
+    items = result and result.confirmed
+  else
+    items, err = pb.items(name)
+  end
   if not items then return nil, err end
   local list, total = {}, 0
   for k, n in pairs(items) do
@@ -36,10 +46,60 @@ local function needList(name)
   return list, total
 end
 
-local function order(name, wait)
-  local list, total = needList(name)
+-- Keep the quantities on this computer. The depot only needs the item IDs for a quote.
+local function preview(name)
+  if not pb.preview then print("Update Project Bench for order previews") return end
+  local q, err = pb.preview(name)
+  if not q then print(tostring(err)) return end
+  local ids, total, unchecked = {}, 0, 0
+  for id, n in pairs(q.confirmed) do ids[#ids + 1] = id; total = total + n end
+  for id, n in pairs(q.unchecked) do
+    if not q.confirmed[id] then ids[#ids + 1] = id end
+    unchecked = unchecked + n
+  end
+  if (q.unidentified or 0) > 0 then
+    print(("%d cells with unidentified parts, inspect manually"):format(q.unidentified))
+  end
+  if #ids == 0 then print("No item quantities to preview") return end
+  table.sort(ids)
+  local request = os.getComputerID() .. "-" .. os.epoch("utc")
+  rednet.broadcast({type = "preview", job = name, request = request, ids = ids}, "build")
+  local deadline, rows = os.clock() + 15, {}
+  while os.clock() < deadline do
+    local from, reply = rednet.receive("build", math.max(0, deadline - os.clock()))
+    if not from then break end
+    if type(reply) == "table" and reply.type == "previewed" and reply.request == request
+       and reply.job == name and type(reply.rows) == "table" then
+      rows = reply.rows
+      print("Stock from depot " .. from)
+      break
+    end
+  end
+  if not next(rows) then print("No depot quote. Check depot.lua and modem.") end
+  local craft, short, unknown = 0, 0, 0
+  for _, id in ipairs(ids) do
+    local n, row = q.confirmed[id] or 0, rows[id]
+    print(("%s  need %d, unchecked %d"):format(id, n, q.unchecked[id] or 0))
+    if type(row) == "table" and type(row.have) == "number" then
+      local gap = math.max(0, n - row.have)
+      local action = row.craftable and "would craft" or "short"
+      print(("  stock %d, %s %d"):format(row.have, action, gap))
+      if row.craftable then craft = craft + gap else short = short + gap end
+    else
+      print("  stock unknown")
+      unknown = unknown + n
+    end
+  end
+  print(("%d confirmed, %d unchecked"):format(total, unchecked))
+  print(("Would craft %d, short %d, unknown %d"):format(craft, short, unknown))
+  print("No order sent. To order confirmed items run")
+  print("planserver order " .. name .. " confirmed")
+end
+
+local function order(name, wait, confirmed)
+  local list, total = needList(name, confirmed)
   if not list then print("Can't: " .. tostring(total)) return end
-  if #list == 0 then print(name .. " needs nothing more") return end
+  if #list == 0 then print(confirmed and "No confirmed shortages" or name .. " needs nothing more") return end
   rednet.broadcast({ type = "order", job = name, items = list }, "build")
   log(("ordered %d items (%d kinds) for %s"):format(total, #list, name))
   if not wait then return end
@@ -53,8 +113,12 @@ local function order(name, wait)
   for _, l in ipairs(r.missing or {}) do print("  MISSING " .. l) end
 end
 
-if args[1] == "order" then
-  order(assert(args[2], "usage: planserver order <plan>"), true)
+if args[1] == "preview" then
+  preview(assert(args[2], "usage: planserver preview <plan>"))
+  return
+elseif args[1] == "order" then
+  assert(args[2] and (not args[3] or args[3] == "confirmed") and not args[4], "usage: planserver order <plan> [confirmed]")
+  order(args[2], true, args[3] == "confirmed")
   return
 elseif args[1] == "need" then
   local list, total = needList(assert(args[2], "usage: planserver need <plan>"))

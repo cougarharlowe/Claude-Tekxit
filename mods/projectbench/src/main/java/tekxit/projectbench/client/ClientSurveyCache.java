@@ -49,7 +49,7 @@ public final class ClientSurveyCache {
         if (had != null && had != stamp) {
             SURVEYS.remove(name);
             REQUESTED.remove(name);
-            GhostRenderer.markAllDirty();
+            GhostRenderer.markSurveyDirty(name);
             HologramRenderer.clearAll();
         }
     }
@@ -78,7 +78,7 @@ public final class ClientSurveyCache {
             NBTTagCompound tag = CompressedStreamTools.readCompressed(new ByteArrayInputStream(all.toByteArray()));
             Survey s = Survey.readFromNBT(tag);
             SURVEYS.put(part.name, s);
-            GhostRenderer.markAllDirty();
+            GhostRenderer.markSurveyDirty(part.name);
             HologramRenderer.clearAll();
         } catch (Exception e) {
             ProjectBench.LOGGER.error("Could not read survey {} from the server", part.name, e);

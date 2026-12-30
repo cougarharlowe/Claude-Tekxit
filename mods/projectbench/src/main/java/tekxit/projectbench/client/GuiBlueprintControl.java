@@ -47,6 +47,8 @@ public class GuiBlueprintControl extends GuiScreenBase {
     private GuiButton btnRotateDirection;
     private GuiButton btnRotate;
     private GuiButton btnMaterials;
+    private GuiButton btnGuide;
+    private GuiButton btnActive;
     private GuiButton btnPrint;
 
     private final String strMoveSchematic = I18n.format("projectbench.gui.moveschematic");
@@ -87,6 +89,8 @@ public class GuiBlueprintControl extends GuiScreenBase {
         btnFlip = add(new GuiUnicodeGlyphButton(id++, width - 90, height - 55, 80, 20, " " + I18n.format("projectbench.gui.flip"), "↔", 2.0f));
         btnRotateDirection = add(new GuiButton(id++, width - 180, height - 30, 80, 20, I18n.format(ROTATE_AXES[rotateAxis])));
         btnRotate = add(new GuiUnicodeGlyphButton(id++, width - 90, height - 30, 80, 20, " " + I18n.format("projectbench.gui.rotate"), "↻", 2.0f));
+        btnActive = add(new GuiButton(id++, 10, height - 120, 80, 20, I18n.format("projectbench.active.button")));
+        btnGuide = add(new GuiButton(id++, 10, height - 95, 80, 20, BuildGuide.label()));
         btnMaterials = add(new GuiButton(id++, 10, height - 70, 80, 20, strMaterials));
         btnPrint = add(new GuiButton(id++, 10, height - 30, 80, 20, I18n.format(
                 tekxit.projectbench.client.printer.Printer.isPrinting() ? "projectbench.gui.on" : "projectbench.gui.off")));
@@ -112,7 +116,8 @@ public class GuiBlueprintControl extends GuiScreenBase {
         Placement p = ItemBlueprint.getPlacement(stack);
         boolean placed = p != null;
         int mode = ItemBlueprint.getLayerMode(stack);
-        String key = (p == null ? "-" : p.key()) + "|" + mode + "|" + ItemBlueprint.getLayer(stack) + "|" + ItemBlueprint.isHidden(stack);
+        String key = ItemBlueprint.getSurveyName(stack) + "|" + (p == null ? "-" : p.key()) + "|" + mode
+                + "|" + ItemBlueprint.getLayer(stack) + "|" + ItemBlueprint.isHidden(stack);
         if (key.equals(lastKey)) {
             return;
         }
@@ -200,6 +205,11 @@ public class GuiBlueprintControl extends GuiScreenBase {
             } else {
                 KeyHandler.send(Action.ROTATE, reverse ? -1 : 1);
             }
+        } else if (guiButton == btnActive) {
+            mc.displayGuiScreen(new GuiActivePlan(this));
+        } else if (guiButton == btnGuide) {
+            BuildGuide.cycle();
+            btnGuide.displayString = BuildGuide.label();
         } else if (guiButton.id == btnMaterials.id) {
             mc.displayGuiScreen(new GuiBlueprintMaterials(this));
         }
@@ -252,7 +262,6 @@ public class GuiBlueprintControl extends GuiScreenBase {
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         // No dark background: the world stays visible, as in Schematica.
         drawCenteredString(fontRenderer, strMoveSchematic, centerX, centerY - 45, 0xFFFFFF);
-        drawCenteredString(fontRenderer, strMaterials, 50, height - 85, 0xFFFFFF);
         drawCenteredString(fontRenderer, strPrinter, 50, height - 45, 0xFFFFFF);
         drawCenteredString(fontRenderer, strOperations, width - 50, height - 120, 0xFFFFFF);
         drawString(fontRenderer, strX, centerX - 65, centerY - 24, 0xFFFFFF);
@@ -261,13 +270,23 @@ public class GuiBlueprintControl extends GuiScreenBase {
 
         ItemStack stack = held();
         String name = ItemBlueprint.getSurveyName(stack);
-        drawString(fontRenderer, "§6" + (name == null ? "" : name), 10, 10, 0xFFFFFF);
+        drawString(fontRenderer, "§6" + (name == null ? "" : fontRenderer.trimStringToWidth(name, width - 110)), 10, 10, 0xFFFFFF);
         GhostRenderer.Ghost g = GhostRenderer.find(stack);
-        if (g != null) {
+        if (g != null && !ActivePlans.active().contains(g)) {
+            drawString(fontRenderer, I18n.format("projectbench.active.other"), 10, 22, 0xFFCC66);
+        } else if (g != null && g.built) {
             drawString(fontRenderer, "§b" + g.toBuild + " to place  §c" + g.wrong + " wrong  §6" + g.wrongFacing
-                    + " wrong state  §5" + g.shouldBeEmpty + " should be air  §a" + g.done + " done", 10, 22, 0xFFFFFF);
+                    + " wrong state", 10, 22, 0xFFFFFF);
+            drawString(fontRenderer, "§5" + g.shouldBeEmpty + " should be air  §a" + g.done + " done"
+                    + (g.unchecked == 0 ? "" : "  §7" + g.unchecked + " unchecked"), 10, 33, 0xFFFFFF);
         } else if (!ItemBlueprint.isPlaced(stack)) {
             drawString(fontRenderer, "Not placed yet: right-click a block, or set X, Y, Z / Move here", 10, 22, 0xAAAAAA);
+        } else if (ItemBlueprint.getDimension(stack) != mc.world.provider.getDimension()) {
+            drawString(fontRenderer, I18n.format("projectbench.gui.otherdim", ItemBlueprint.getDimension(stack)), 10, 22, 0xFFCC66);
+        } else if (ItemBlueprint.isHidden(stack) || GhostRenderer.isMuted()) {
+            drawString(fontRenderer, I18n.format(ItemBlueprint.isHidden(stack) ? "projectbench.gui.heldhidden" : "projectbench.gui.muted"), 10, 22, 0xAAAAAA);
+        } else {
+            drawString(fontRenderer, I18n.format("projectbench.gui.loading"), 10, 22, 0xAAAAAA);
         }
         super.drawScreen(mouseX, mouseY, partialTicks);
     }

@@ -60,6 +60,14 @@ public class BlockStateHelper {
         final Block blockA = blockStateA.getBlock();
         final Block blockB = blockStateB.getBlock();
 
-        return blockA == blockB && blockA.getMetaFromState(blockStateA) == blockB.getMetaFromState(blockStateB);
+        return blockA == blockB && blockA.getMetaFromState(unpowered(blockStateA)) == blockB.getMetaFromState(unpowered(blockStateB));
+    }
+
+    /** Power is a live signal. Keep orientation and other build state when comparing. */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static IBlockState unpowered(IBlockState state) {
+        IProperty powered = getProperty(state, "powered");
+        return powered != null && powered.getAllowedValues().contains(Boolean.FALSE)
+                ? state.withProperty(powered, Boolean.FALSE) : state;
     }
 }

@@ -19,10 +19,10 @@ import java.util.List;
  */
 public class CommandPlan extends CommandBase {
 
-    private static final List<String> SUB = Arrays.asList("list", "shown", "show", "hide", "layer", "progress", "next", "materials", "items", "job",
+    private static final List<String> SUB = Arrays.asList("list", "shown", "show", "hide", "layer", "progress", "next", "materials", "items", "preview", "job",
             "save", "delete", "replace", "rotate", "flip", "download", "snapshot", "snapshots", "undo", "watch", "ghost", "fromdoc", "layouts", "edit", "takeedits", "history");
     /** Anyone may use these; the rest need operator rights (level 2). */
-    private static final List<String> OPEN = Arrays.asList("list", "shown", "progress", "next", "materials", "items", "job", "download", "snapshots", "layouts", "history");
+    private static final List<String> OPEN = Arrays.asList("list", "shown", "progress", "next", "materials", "items", "preview", "job", "download", "snapshots", "layouts", "history");
 
     @Override
     public String getName() {
@@ -32,7 +32,7 @@ public class CommandPlan extends CommandBase {
     @Override
     public String getUsage(ICommandSender sender) {
         return "/pbplan list | shown | show <plan> [x y z] | hide <plan|all> | layer <plan> all|single|below [n] | progress <plan> | next <plan> [n]"
-                + " | materials <plan> | items <plan> | job <plan> | save <name> x1 y1 z1 x2 y2 z2 | delete <plan> | replace <plan> <from> <to> | rotate <plan> <up|down|north|south|east|west>"
+                + " | materials <plan> | items <plan> | preview <plan> | job <plan> | save <name> x1 y1 z1 x2 y2 z2 | delete <plan> | replace <plan> <from> <to> | rotate <plan> <up|down|north|south|east|west>"
                 + " | flip <plan> <up|north|west> | download <plan> | snapshot <plan> | snapshots <plan> | undo <plan> [snapshot]"
                 + " | watch <plan> on|off | ghost <plan> on|off | fromdoc <name> [layout] | layouts"
                 + " | edit <plan> on|off | takeedits <plan> [save-as] | history <plan>";
@@ -112,7 +112,7 @@ public class CommandPlan extends CommandBase {
                     need(args, 2, sender);
                     PlanControl.Progress r = PlanControl.progress(args[1]);
                     say(sender, args[1] + ": " + r.done + "/" + r.total + " right, " + r.missing + " to place, " + r.wrong + " wrong, "
-                            + r.wrongFacing + " facing wrong, " + r.shouldBeEmpty + " to dig, " + r.unloaded + " in unloaded chunks");
+                            + r.wrongFacing + " facing wrong, " + r.shouldBeEmpty + " to dig, " + r.unloaded + " in unloaded chunks, " + r.unverified + " unverified");
                     break;
                 }
                 case "next": {
@@ -136,6 +136,18 @@ public class CommandPlan extends CommandBase {
                     for (java.util.Map.Entry<String, Integer> e : m.entrySet()) {
                         say(sender, e.getValue() + " x " + e.getKey());
                     }
+                    break;
+                }
+                case "preview": {
+                    need(args, 2, sender);
+                    PlanControl.OrderPreview preview = PlanControl.orderPreview(args[1]);
+                    if (preview.unidentified > 0) say(sender, preview.unidentified + " cells with no identifiable part item");
+                    for (String key : preview.combined().keySet()) {
+                        say(sender, key + "  " + preview.confirmed.getOrDefault(key, 0) + " confirmed, "
+                                + preview.unchecked.getOrDefault(key, 0) + " unchecked");
+                    }
+                    say(sender, args[1] + " needs " + preview.confirmed.values().stream().mapToInt(Integer::intValue).sum()
+                            + " confirmed, " + preview.unchecked.values().stream().mapToInt(Integer::intValue).sum() + " unchecked");
                     break;
                 }
                 case "items": {

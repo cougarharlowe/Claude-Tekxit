@@ -7,6 +7,80 @@ colours, keys and F3 lines are ported from Schematica's MIT-licensed source (see
 
 Plan: https://claude.ai/artifact/QGqMohwqTNWLTMzAUPDEqY
 
+## Building with Project Bench 0.13.0
+
+1. **Choose a plan.** Hold a blueprint, press **Numpad -** and click **Active plan**. You can
+   also bind **Choose active plan** under Options → Controls → Project Bench. Select a shared
+   plan or personal blueprint by name and coordinates. Only that ghost is shown locally.
+   The guide, pick block, Easy Place and printer follow the selection. Under **All visible plans**
+   the printer and Easy Place skip conflicting cells, including air against a block. A personal
+   pin follows its inventory slot and survey within that dimension. Moving it to a different
+   slot pauses assistance until you reselect it or clear the pin. Disconnecting clears pins.
+2. **Check the parts.** New surveys record BuildCraft pipes, AE2 cables and bus parts, and
+   Ender IO conduit bundles by item and damage. The material list counts individual components,
+   including repeated ones, and credits installed parts. The comparison checks machine facing
+   and item variants when exposed by the mod. Unreadable matches are unchecked and create
+   no repair job. The system compares component counts. Side assignments, network settings,
+   upgrades and facades still need manual inspection. Re-survey older builds for full bundle
+   counts. A legacy survey can only check the item it recorded. Keep the native `.pbs` for
+   the extra part information.
+3. **Preview before printing or sharing.** Search the bench by survey name or author. Hover
+   over a result for its full name and dimensions. Select it for a rotating miniature, or
+   click **Details** for counts. The **Load** screen filters local files by name. **Preview**
+   opens a local copy. Only **Share plan** sends the previewed file to the server.
+4. **Follow large builds.** The initial scan works in 16 × 16 × 16 sections. The ghost label says
+   *scanning* until all sections are counted. Changes queue the affected sections and shared
+   edges. The detailed model limit is 40,000 per ghost. Error highlighting and progress
+   checking continue past that limit.
+5. **Preview a materials order.** Use `/pbplan preview mill` for a shown plan named
+   `mill`. The command covers all layers. It separates confirmed needs from unchecked
+   quantities. Load the build area to verify distant cells. For a stock check, run
+   `planserver preview mill` on a computer next to a Projection Bench with a wireless
+   modem and a running depot. This reads stock and pattern availability without exporting
+   items or starting crafts. It estimates the craftable shortfall for confirmed amounts.
+   It cannot predict ingredient availability, busy CPUs or subsequent changes to stock.
+   `planserver order mill confirmed` rescans and orders only verified needs. The existing
+   `planserver order mill` and turtle workflow continue to include unchecked quantities.
+
+Install the same jar on client and server. Update copied programs on your computers,
+especially `planserver.lua`, `depot.lua` and `board.lua`, then restart the running programs.
+The Projection Bench mounts the new copies under `projectbench/`. Back up custom edits
+before using `projectbench/install`, which overwrites installed copies.
+
+For ComputerCraft, `pb.preview("mill")` returns `confirmed` and `unchecked` maps keyed by
+`mod:item@damage`. The `unidentified` field counts part holders with no usable item key.
+The original `pb.items("mill")` still returns one combined map.
+`pb.progress("mill").unverified` counts loaded positions where part identity or a required
+facing could not be checked. `unloaded` counts positions outside loaded chunks.
+
+## Finishing a build
+
+1. Hold a printed Blueprint and press **Numpad -**. Click **Guide off** once for **Find errors**,
+   again for **Find missing**, and again to switch it off. The guide looks across the visible
+   layers of the active plans. It outlines one nearby target through
+   walls and shows the survey, coordinates and action in the HUD. Gold marks a repair or an
+   extra block. Cyan marks an empty spot. It rechecks twice a second within 128 blocks or
+   your configured preview range, whichever is smaller. It never modifies the build.
+2. Choose **Materials**. Search for an item name or registry ID, or type a mod name such as
+   `minecraft`. Click **All items** to show **Shortages**. The sort button cycles through
+   name, total amount and largest shortage first. **Recount** refreshes immediately.
+3. **Correct / Total** counts material units in your selected layers. **Held** includes the
+   offhand. **Adjust** means an installed item can be reused, such as a stair facing the
+   wrong way. **Unchecked** covers unloaded cells, positions outside build height, another
+   dimension or unreadable part and facing data. Missing quantities exclude unchecked units. An unplaced blueprint lists the
+   supplies for the whole selected area. Creative players have no shortages.
+4. **Save to file** writes the displayed totals to `projectbench/dumps/projectbench-materials.txt`.
+   In Shortages mode **Save shortages** writes the displayed shopping quantities to
+   `projectbench/dumps/projectbench-missing.txt`. Both respect your search and replace the
+   previous export of that type.
+
+Bind **Cycle guide** and **Open held blueprint materials** in Options → Controls → Project Bench.
+The guide also works without a blueprint in hand, including on server-shared builds. The
+preview toggle hides all local ghosts and pauses their placement assistance until restored.
+The guide starts off when you join a server.
+
+See [the review and test notes](REVIEW.md) for known limits and validation details.
+
 ## Items
 
 | Item | Recipe (ore dictionary names, change with CraftTweaker) | What it does |
@@ -108,14 +182,15 @@ Operators can do the same with `/pbplan list | shown | show | hide | layer | pro
 
 ### Everything else from Schematica (0.8.0)
 
-- **Printer** (control screen button or the Toggle Printer key): places the blocks of every ghost in
+- **Printer** (control screen button or the Toggle Printer key): places blocks from active ghosts in
   reach from your inventory, facing the right way (Schematica's placement rules), copies sign text
   and command block commands, swaps items into the allowed hotbar slots, and in creative can break
   blocks in the way. Settings as in Schematica: placeDelay, timeout, placeDistance, placeInstantly,
   destroyBlocks, destroyInstantly, placeAdjacent, swapSlots.
 - **Load** (Numpad /): pick a `.schematic` (Schematica, MCEdit, WorldEdit), a structure block `.nbt`
-  or a `.pbs` from `.minecraft/schematics`; it goes to the server and shows where you stand (or at its
-  own corner). Server limits: loadEnabled, playerQuotaKilobytes. Files dropped into the server's
+  or a `.pbs` from `.minecraft/schematics`. Preview it and choose **Share plan** to show it
+  on the server where you stand or at its own corner. Uploads keep existing surveys and add a suffix such as `-2` to the new copy.
+  Server limits: loadEnabled, playerQuotaKilobytes. Files dropped into the server's
   `world/projectbench/surveys/` are imported too (originals go to `surveys/imported/`).
 - **Download**: `/pbplan download NAME` saves the plan as `NAME.schematic` in your schematics folder.
 - **Rotate around any axis and flip across any axis** (control screen, or `/pbplan rotate|flip`):
@@ -131,10 +206,9 @@ Operators can do the same with `/pbplan list | shown | show | hide | layer | pro
 - **Save** (Surveyor's Tool): Red point / Blue point buttons move a point to where you stand, X Y Z
   fields set them exactly, ON/OFF shows or hides the selection box, name + Save stores the survey.
 - **Control** (Blueprint): Move blueprint X Y Z fields; Unload; ALL / Layers / All below with the
-  layer number; Hide / Show; Move here; Flip (West or North axis); Rotate (Up or Down; Shift turns
-  the other way); Materials; Printer (off, for a later stage).
-- **Materials**: every block the build needs with placed/total, Available and Missing from your
-  inventory, Sort by name or amount, Save to file (`.minecraft/projectbench/dumps`).
+  layer number, Hide / Show, Move here, Flip, Rotate (hold Shift to reverse), Materials,
+  Guide and Printer.
+- **Materials** shows selected layers, supplies and shortages. See the 0.12.0 instructions above.
 
 ### The map screen (Planning Document, Planning Bench, Simulation Station)
 
@@ -224,6 +298,7 @@ Gradle 9.7 with RetroFuturaGradle 2.0.3 needs Java 25 to run; it compiles the mo
 ```
 cd mods\projectbench
 gradlew.bat build          # jar in build\libs\projectbench-<version>.jar (needs libs\cc-tweaked-1.12.2-1.89.2.jar from the pack)
+gradlew.bat checkBlueprints # Java 8 regression checks, also run as part of build
 gradlew.bat runClient      # dev game with only this mod
 gradlew.bat runServer      # dev server with only this mod
 ```

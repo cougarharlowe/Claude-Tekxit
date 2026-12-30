@@ -17,6 +17,7 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 import tekxit.projectbench.ProjectBench;
 import tekxit.projectbench.Tags;
 import tekxit.projectbench.survey.Survey;
+import tekxit.projectbench.survey.PartIdentity;
 import tekxit.projectbench.survey.SurveyStore;
 
 import java.io.File;
@@ -149,7 +150,8 @@ public final class PlanEdits {
                 continue;
             }
             IBlockState old = s.getState(x, y, z);
-            if (old == now) {
+            String parts = PartIdentity.read(world, pos, now);
+            if (old == now && (parts == null || parts.equals(s.paletteParts.get(s.blocks[s.index(x, y, z)])))) {
                 continue;
             }
             try {
@@ -162,7 +164,7 @@ public final class PlanEdits {
             }
             boolean tile = now.getBlock().hasTileEntity(now);
             set(s, x, y, z, now, tile ? tekxit.projectbench.survey.ModCompat.pickItem(world, pos, now) : null,
-                    tile ? tekxit.projectbench.survey.ModCompat.tileFacing(world, pos, now) : null);
+                    tile ? tekxit.projectbench.survey.ModCompat.tileFacing(world, pos, now) : null, parts);
             DIRTY.add(p.survey);
             log(p.survey, who + " " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " " + describe(old) + " -> " + describe(now));
         }
@@ -170,10 +172,12 @@ public final class PlanEdits {
 
     /** Sets one cell, keeping which item placed it (a pipe's type) and a machine's facing. */
     private static void set(Survey s, int x, int y, int z, IBlockState st, @javax.annotation.Nullable String item,
-                            @javax.annotation.Nullable String face) {
+                            @javax.annotation.Nullable String face, @javax.annotation.Nullable String parts) {
+        item = PartIdentity.primary(item, parts);
         int i = -1;
         for (int k = 0; k < s.palette.size() && i < 0; k++) {
             if (s.palette.get(k) == st && java.util.Objects.equals(s.paletteItems.get(k), item)
+                    && java.util.Objects.equals(s.paletteParts.get(k), parts)
                     && java.util.Objects.equals(s.paletteFaces.get(k), face)) {
                 i = k;
             }
@@ -181,6 +185,7 @@ public final class PlanEdits {
         if (i < 0) {
             i = s.palette.size();
             s.palette.add(st);
+            if (parts != null) s.paletteParts.put(i, parts);
             if (item != null) {
                 s.paletteItems.put(i, item);
             }
@@ -307,13 +312,15 @@ public final class PlanEdits {
                     IBlockState was = before.getState(x, y, z);
                     boolean same = now.getBlock() == was.getBlock() && now.getBlock().getMetaFromState(now) == was.getBlock().getMetaFromState(was);
                     IBlockState planned = s.getState(x, y, z);
-                    if (!same && planned != now) {
+                    String parts = now.getBlock().hasTileEntity(now) ? PartIdentity.read(w, at, now) : null;
+                    if (parts != null && !parts.equals(before.paletteParts.get(before.blocks[before.index(x, y, z)]))) same = false;
+                    if (!same && (planned != now || (parts != null && !parts.equals(s.paletteParts.get(s.blocks[s.index(x, y, z)]))))) {
                         changed.add(new int[]{x, y, z});
                         states.add(now);
                         boolean tile = now.getBlock().hasTileEntity(now);
                         BlockPos here = at.toImmutable();
                         extra.add(new String[]{tile ? tekxit.projectbench.survey.ModCompat.pickItem(w, here, now) : null,
-                                tile ? tekxit.projectbench.survey.ModCompat.tileFacing(w, here, now) : null});
+                                tile ? tekxit.projectbench.survey.ModCompat.tileFacing(w, here, now) : null, parts});
                     }
                 }
             }
@@ -339,7 +346,7 @@ public final class PlanEdits {
         out.name = target;
         for (int i = 0; i < changed.size(); i++) {
             int[] c = changed.get(i);
-            set(out, c[0], c[1], c[2], states.get(i), extra.get(i)[0], extra.get(i)[1]);
+            set(out, c[0], c[1], c[2], states.get(i), extra.get(i)[0], extra.get(i)[1], extra.get(i)[2]);
             log(target, "take-edits " + (p.anchor.getX() + c[0]) + " " + (p.anchor.getY() + c[1]) + " " + (p.anchor.getZ() + c[2]) + " -> " + describe(states.get(i)));
         }
         try {

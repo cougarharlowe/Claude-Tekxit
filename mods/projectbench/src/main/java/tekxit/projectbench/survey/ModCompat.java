@@ -33,13 +33,10 @@ public final class ModCompat {
      */
     @Nullable
     public static String pickItem(World world, BlockPos pos, IBlockState state) {
-        if (!(world instanceof WorldServer)) {
-            return null;
-        }
         ItemStack picked;
         try {
             RayTraceResult hit = new RayTraceResult(new Vec3d(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5), EnumFacing.UP, pos);
-            picked = state.getBlock().getPickBlock(state, hit, world, pos, FakePlayerFactory.getMinecraft((WorldServer) world));
+            picked = state.getBlock().getPickBlock(state, hit, world, pos, world instanceof WorldServer ? FakePlayerFactory.getMinecraft((WorldServer) world) : null);
         } catch (Throwable t) {
             return null; // some blocks want a real client player: keep the state's own item
         }
@@ -64,7 +61,7 @@ public final class ModCompat {
 
     /**
      * Ender IO conduit bundles only pick an item when the player looks at one conduit; take the
-     * first conduit's own drop instead (a bundle of several still needs the rest added by hand).
+     * first conduit's own drop as the legacy primary item. PartIdentity records the full bundle.
      */
     private static ItemStack conduitItem(@Nullable TileEntity te) {
         if (te == null) {

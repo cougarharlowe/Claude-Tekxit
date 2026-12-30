@@ -119,6 +119,7 @@ public class PacketUpload implements IMessage {
                 say(player, "Your uploaded plans are over this server's limit of " + PBConfig.playerQuotaKilobytes + " KB; remove some first");
                 return;
             }
+            name = SurveyStore.availableName(name, SurveyStore::exists);
             Survey s = SchematicFormats.readFile(bytes, name);
             if (s.volume() > PBConfig.maxSurveyVolume * 16L) {
                 say(player, "That schematic is too big for this server");
@@ -126,9 +127,20 @@ public class PacketUpload implements IMessage {
             }
             boolean hasOrigin = !s.origin.equals(BlockPos.ORIGIN);
             s.author = player.getName();
-            SurveyStore.save(s);
             BlockPos at = hasOrigin ? null : new BlockPos(player.posX, player.posY, player.posZ);
-            PlacedPlan p = PlanControl.show(name, at, player.dimension);
+            int y = hasOrigin ? s.origin.getY() : at.getY();
+            if (y < 0 || s.sizeY > 256 - y) {
+                say(player, "The schematic won't fit at Y " + y + " (height " + s.sizeY + ")");
+                return;
+            }
+            SurveyStore.save(s);
+            PlacedPlan p;
+            try {
+                p = PlanControl.show(name, at, player.dimension);
+            } catch (PlanControl.PlanException e) {
+                say(player, "Saved " + name + " but could not show it. " + e.getMessage());
+                return;
+            }
             say(player, "Loaded " + name + " (" + s.sizeX + " x " + s.sizeY + " x " + s.sizeZ + ", " + s.countNonAir() + " blocks) at "
                     + p.anchor.getX() + " " + p.anchor.getY() + " " + p.anchor.getZ()
                     + (s.missingBlocks.isEmpty() ? "" : "; blocks from mods that aren't here: " + String.join(", ", s.missingBlocks)));

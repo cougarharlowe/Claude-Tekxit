@@ -54,18 +54,26 @@ public class Survey {
      */
     public final Map<Integer, String> paletteFaces = new HashMap<>();
 
+    /** Optional comma-separated sorted item keys for multi-part hosts, including duplicates. */
+    public final Map<Integer, String> paletteParts = new HashMap<>();
+
     /** The item that places this palette entry: its override if it has one, else the block's own item. */
     public net.minecraft.item.ItemStack itemFor(int paletteIndex) {
         String o = paletteItems.get(paletteIndex);
-        if (o != null) {
-            String[] p = o.split("@");
-            net.minecraft.item.Item it = net.minecraft.item.Item.getByNameOrId(p[0]);
-            if (it == null) {
-                return net.minecraft.item.ItemStack.EMPTY;
-            }
-            return new net.minecraft.item.ItemStack(it, 1, p.length > 1 ? Integer.parseInt(p[1]) : 0);
+        return o == null ? tekxit.projectbench.client.MaterialList.itemFor(palette.get(paletteIndex)) : itemByKey(o);
+    }
+
+    public static net.minecraft.item.ItemStack itemByKey(String o) {
+        String[] p = o.split("@", 2);
+        net.minecraft.item.Item it = net.minecraft.item.Item.getByNameOrId(p[0]);
+        if (it == null) {
+            return net.minecraft.item.ItemStack.EMPTY;
         }
-        return tekxit.projectbench.client.MaterialList.itemFor(palette.get(paletteIndex));
+        try {
+            return new net.minecraft.item.ItemStack(it, 1, p.length > 1 ? Integer.parseInt(p[1]) : 0);
+        } catch (NumberFormatException e) {
+            return net.minecraft.item.ItemStack.EMPTY;
+        }
     }
 
     public net.minecraft.item.ItemStack itemAt(int x, int y, int z) {
@@ -100,8 +108,10 @@ public class Survey {
                     // Machines and pipes: the item that really places this one (a BuildCraft pipe's
                     // type, an AE2 cable's colour, an Ender IO conduit) and a facing kept in its data.
                     String item = hasTile ? ModCompat.pickItem(world, p.toImmutable(), state) : null;
+                    String parts = hasTile ? PartIdentity.read(world, p.toImmutable(), state) : null;
+                    item = PartIdentity.primary(item, parts);
                     String face = hasTile ? ModCompat.tileFacing(world, p.toImmutable(), state) : null;
-                    Object key = item == null && face == null ? state : java.util.Arrays.asList(state, item, face);
+                    Object key = item == null && face == null ? state : java.util.Arrays.asList(state, item, face, parts);
                     Integer id = index.get(key);
                     if (id == null) {
                         id = s.palette.size();
@@ -112,6 +122,7 @@ public class Survey {
                         if (face != null) {
                             s.paletteFaces.put(id, face);
                         }
+                        if (parts != null) s.paletteParts.put(id, parts);
                         index.put(key, id);
                     }
                     s.blocks[s.index(x, y, z)] = id;
@@ -232,6 +243,7 @@ public class Survey {
             ResourceLocation rl = state.getBlock().getRegistryName();
             e.setString("Name", rl == null ? "minecraft:air" : rl.toString());
             e.setInteger("Meta", state.getBlock().getMetaFromState(state));
+            if (paletteParts.containsKey(i)) e.setString("Parts", paletteParts.get(i));
             if (paletteItems.containsKey(i)) {
                 e.setString("Item", paletteItems.get(i));
             }
@@ -271,13 +283,17 @@ public class Survey {
             }
             if (e.hasKey("Item")) {
                 s.paletteItems.put(i, e.getString("Item"));
+                if (e.hasKey("Parts") && !e.getString("Parts").isEmpty()) s.paletteParts.put(i, e.getString("Parts"));
             }
             if (e.hasKey("Face")) {
                 s.paletteFaces.put(i, e.getString("Face"));
             }
         }
         s.blocks = tag.getIntArray("Blocks");
-        int expected = s.sizeX * s.sizeY * s.sizeZ;
+        if (s.sizeX <= 0 || s.sizeY <= 0 || s.sizeZ <= 0 || (long) s.sizeX * s.sizeY > Integer.MAX_VALUE / s.sizeZ) {
+            throw new IllegalArgumentException("Survey " + s.name + " has invalid dimensions");
+        }
+        int expected = s.volume();
         if (s.blocks.length != expected) {
             throw new IllegalArgumentException("Survey " + s.name + " is damaged: " + s.blocks.length + " blocks, expected " + expected);
         }
