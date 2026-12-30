@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base Level −1 Plan</title>
+<meta name="claude:search" content="An interactive blueprint of an underground Minecraft base: a top-down layer viewer and a side section built from a block scan, with two proposed rooms drawn in. It includes the room layouts, mining-turtle dig jobs with estimates, and the Lua dig program to copy. It looks like an architect's blueprint sheet with a pixel map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a plan to agree on, precise and calm
+   IDEA an architect's blueprint sheet for a dig: plan view, section, room details, work orders
+   PICTURE the scanned base as a pixel plan you can step through by y-level, new rooms drawn on it, with a section below
+   COLOUR blueprint blue field, white linework, stone greys, redstone red for machines, cyan for the proposal
+   TYPE Barlow Semi Condensed for labels and titles, Barlow for text
+   LAYOUT title and key figures across the top; plan large with controls beside it; section full width; rooms in two columns; jobs and code below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#0e1b2c,#e6edf5);--mute:light-dark(#4a5a6e,#9fb0c4);--rule:light-dark(#d5dde7,#23354d);--bp:#123a66;--bp2:#0d2c4f;--line:#e8f1fb;--new:#49d2ff;--red:#e2365b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+h3{font-size:20px;margin-bottom:6px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sheet{background:var(--bp);color:var(--line);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px}
+.sheet p{color:#c9dcf0}
+.lead{font-size:18px;max-width:68ch;margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin-top:22px}
+.fg{border-top:1px solid rgba(232,241,251,.4);padding-top:8px}
+.fg b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Barlow Semi Condensed",sans-serif;white-space:nowrap}
+.fg span{font-size:14px;color:#c9dcf0}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;margin-top:26px}
+.cv{position:relative;width:100%;background:var(--bp2);border:1px solid rgba(232,241,251,.35)}
+.cv canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}
+.side{display:flex;flex-direction:column;gap:14px;font-size:15px}
+.side label{font:600 15px "Barlow Semi Condensed",sans-serif}
+input[type=range]{width:100%;height:44px;accent-color:var(--new)}
+.yv{font:700 40px/1 "Barlow Semi Condensed",sans-serif}
+.pre{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 15px "Barlow Semi Condensed",sans-serif;min-height:44px;padding:0 14px;border-radius:4px;border:1px solid rgba(232,241,251,.5);background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover{background:rgba(73,210,255,.18);border-color:var(--new)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--new);outline-offset:2px}
+.chk{display:flex;gap:8px;align-items:center;min-height:32px}
+.chk input{width:20px;height:20px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;font-size:14px}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid rgba(255,255,255,.3)}
+.hover{min-height:3.2em;font-size:14px;color:#c9dcf0}
+.cap{font-size:14px;color:#c9dcf0;margin:8px 0 0}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.bp{background:var(--bp);border-radius:6px;padding:14px}
+.bp svg{display:block;width:100%;height:auto}
+ul{padding-left:1.2em;margin:8px 0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 15px "Barlow Semi Condensed",sans-serif;color:var(--mute)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+pre{overflow-x:auto;background:light-dark(#f2f5f9,#0f1e33);border:1px solid var(--rule);padding:14px;font-size:13px;line-height:1.45;max-height:460px}
+code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.code-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.code-h button{border-color:var(--rule);color:var(--ink)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding-left:2.2em;position:relative;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.6em;height:1.6em;border-radius:50%;background:var(--bp);color:#fff;text-align:center;font:700 14px/1.6em "Barlow Semi Condensed",sans-serif}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.note{border-left:3px solid var(--red);padding:2px 0 2px 12px}
+@media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}.rooms,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);text-align:left;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band sheet">
+<div class="wrap">
+<h1>Level −1: brain room and command center, dug from the shaft you already have</h1>
+<p class="lead">Both rooms fit in solid rock at y 40–48, either side of the 3×3 shaft at 251–253, 306–308 that already reaches y 40. The scan shows no lava, water, machines or cables within 2 blocks of either room. One mining turtle clears both in about 50 minutes, and a test run of the program on the scanned blocks finished with nothing touched outside the rooms.</p>
+<div class="figs">
+<div class="fg"><b>21×21×9</b><span>brain room, x 245–265, z 310–330</span></div>
+<div class="fg"><b>15×15×6</b><span>command center, x 245–259, z 290–304</span></div>
+<div class="fg"><b>4,982</b><span>blocks to dig (about 330 already open)</span></div>
+<div class="fg"><b>≈ 26 coal</b><span>turtle fuel for both jobs</span></div>
+<div class="fg"><b>≈ 50 min</b><span>one turtle, both rooms</span></div>
+</div>
+<div class="plan">
+<div>
+<div class="cv"><canvas id="map" width="702" height="630" aria-label="Top-down plan of the base at the chosen y level"></canvas></div>
+<p class="cap" id="mapcap">Plan view, north up. Each pixel is one block of the live world scan, copied 9 Dec 06:12. Click the plan to move the section line.</p>
+</div>
+<div class="side">
+<div><label for="y">Y level</label><div class="yv" id="yv">41</div><input type="range" id="y" min="28" max="84" value="41"></div>
+<div class="pre" role="group" aria-label="Preset levels">
+<button data-y="41" aria-pressed="true">New level y 41</button><button data-y="63">Machine floor y 63</button><button data-y="70">Upper y 70</button><button data-y="52">Gap y 52</button><button data-y="30">Caves y 30</button>
+</div>
+<label class="chk"><input type="checkbox" id="tA" checked> Existing areas</label>
+<label class="chk"><input type="checkbox" id="tC" checked> Chunk grid and loaders</label>
+<div class="legend" id="leg"></div>
+<div class="hover" id="hov" aria-live="polite">Point at the plan to read a block.</div>
+</div>
+</div>
+<h3 style="margin-top:26px">Section through z = <span id="zv">320</span>, looking north</h3>
+<div class="cv"><canvas id="sec" width="702" height="342" aria-label="Side section of the base"></canvas></div>
+<p class="cap">The new rooms (cyan) sit 10–20 blocks under today's machine floors and 5+ blocks above the cave system at y 15–34. Lava starts at y 2–10.</p>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>The two rooms</h2>
+<p style="max-width:70ch">These are starting layouts to agree on before anything is dug. The turtle only empties the box; you place the blocks. Numbers on the drawings match the lists.</p>
+<div class="rooms">
+<div><div class="bp"><svg id="pb" role="img" aria-label="Brain room plan"></svg></div>
+<h3 style="margin-top:14px">Brain room: AE2 core</h3>
+<ol id="lb"></ol></div>
+<div><div class="bp"><svg id="pc" role="img" aria-label="Command center plan"></svg></div>
+<h3 style="margin-top:14px">Command center</h3>
+<ol id="lc"></ol></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:light-dark(#f4f7fb,#0e1c30)">
+<div class="wrap">
+<h2>Turtle work orders</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Job</th><th>Start</th><th>Clears</th><th class="n">Blocks</th><th class="n">Moves</th><th class="n">Coal</th><th class="n">Time</th></tr></thead>
+<tbody>
+<tr><td data-l="Job">brain.job</td><td data-l="Start">252,40,307 facing south</td><td data-l="Clears">south door 251–253,40–42,309, then 245–265,40–48,310–330</td><td class="n" data-l="Blocks">3,962</td><td class="n" data-l="Moves">1,464</td><td class="n" data-l="Coal">≈ 19</td><td class="n" data-l="Time">≈ 38 min</td></tr>
+<tr><td data-l="Job">command.job</td><td data-l="Start">252,40,307 facing north</td><td data-l="Clears">north door (already open), then 245–259,40–45,290–304</td><td class="n" data-l="Blocks">1,020</td><td class="n" data-l="Moves">522</td><td class="n" data-l="Coal">≈ 7</td><td class="n" data-l="Time">≈ 11 min</td></tr>
+</tbody></table></div>
+<p class="cap" style="color:var(--mute)">The block, move and coal counts come from running the real program against the scanned blocks (offline, in the same Lua engine ComputerCraft uses). Times assume about 0.4 s per dig, move or turn. Expect about 3,800 stone (it drops as cobblestone), 630 marble and limestone, 360 dirt and clay, and around 140 ores: coal, iron, redstone, lapis, 5 diamond, 4 emerald, IC2 and Galacticraft ores, and certus quartz.</p>
+<div class="two" style="margin-top:20px">
+<div>
+<h3>How a run goes</h3>
+<ol class="steps">
+<li>Put an ender chest in slot 16. Give it the colours of an ender chest that feeds an ME Interface or Import Bus, so loot lands in AE2. Put a stack of cobblestone in slot 15 and coal in slot 1.</li>
+<li>Copy <code>digroom.lua</code> and the job file onto the turtle (floppy disk, or <code>edit</code> and paste).</li>
+<li>Stand the turtle on the shaft floor at 252,40,307, facing the way the job says, and run <code>digroom brain.job</code>.</li>
+<li>It clears 3 layers per pass and empties into the ender chest when nearly full. Afterwards it returns to the start block and writes <code>brain.log</code>.</li>
+</ol>
+</div>
+<div>
+<h3>What it refuses to do</h3>
+<ul>
+<li>It never digs outside the listed boxes. Every move is checked before the turtle goes.</li>
+<li>It only digs blocks on its natural list: stone, dirt, gravel, ores, marble and the like. Any chest, cable, machine or other unknown block stops the job, and the turtle goes home and logs what it hit.</li>
+<li>It plugs water or lava with cobblestone, digs the plug, and logs the spot.</li>
+<li>Test run with a lava block and a chest dropped into the brain room: the turtle plugged the lava, stopped at the chest, and came home.</li>
+</ul>
+</div>
+</div>
+<div class="code-h"><h3>digroom.lua</h3><button data-copy="lua">Copy program</button></div>
+<pre id="lua"><code>-- digroom.lua: clears the boxes listed in a job file, layer by layer, 3 blocks high per pass.
+-- For a CC: Tweaked 1.89 mining turtle. Usage: digroom &lt;jobfile&gt;   (example: digroom brain.job)
+-- Slot 16: an EnderStorage ender chest (its colours = the chest that feeds your AE2 import).
+-- Slot 15: cobblestone (filler for fluids). Slots 1-14: loot. Put coal in any loot slot for fuel.
+-- The turtle never digs outside the boxes in the job, and stops at any block it does not know is natural.
+
+local args = {...}
+local job = assert(args[1], &quot;usage: digroom &lt;jobfile&gt;&quot;)
+local f = assert(fs.open(job, &quot;r&quot;), &quot;no job file &quot; .. job)
+local J = textutils.unserialize(f.readAll()); f.close()
+local LOG = (J.name or &quot;job&quot;) .. &quot;.log&quot;
+
+local function log(msg)
+  local line = string.format(&quot;[day %d %s] %s&quot;, os.day(), textutils.formatTime(os.time(), true), msg)
+  print(line)
+  local h = fs.open(LOG, &quot;a&quot;); h.writeLine(line); h.close()
+end
+
+-- position tracking: dir 0 = south (+z), 1 = west (-x), 2 = north (-z), 3 = east (+x)
+local DIRS = {south = 0, west = 1, north = 2, east = 3}
+local DX = {[0] = 0, -1, 0, 1}
+local DZ = {[0] = 1, 0, -1, 0}
+local P = {x = J.start.x, y = J.start.y, z = J.start.z, d = DIRS[J.start.facing]}
+
+local function inside(b, x, y, z) return x &gt;= b.x0 and x &lt;= b.x1 and y &gt;= b.y0 and y &lt;= b.y1 and z &gt;= b.z0 and z &lt;= b.z1 end
+local function allowedCell(x, y, z)
+  if x == J.start.x and z == J.start.z and y == J.start.y then return true end
+  for _, b in ipairs(J.boxes) do if inside(b, x, y, z) then return true end end
+  for _, b in ipairs(J.travel or {}) do if inside(b, x, y, z) then return true end end
+  return false
+end
+
+local NATURAL = {&quot;minecraft:stone&quot;, &quot;minecraft:dirt&quot;, &quot;minecraft:grass&quot;, &quot;minecraft:gravel&quot;, &quot;minecraft:sand&quot;,
+  &quot;minecraft:clay&quot;, &quot;minecraft:cobblestone&quot;, &quot;minecraft:mossy_cobblestone&quot;, &quot;minecraft:monster_egg&quot;, &quot;minecraft:tallgrass&quot;,
+  &quot;minecraft:vine&quot;, &quot;minecraft:brown_mushroom&quot;, &quot;minecraft:red_mushroom&quot;, &quot;minecraft:torch&quot;, &quot;_ore&quot;, &quot;:ore&quot;,
+  &quot;chisel:marble&quot;, &quot;chisel:limestone&quot;, &quot;chisel:basalt&quot;, &quot;speleothem&quot;, &quot;quark:basalt&quot;, &quot;quark:slate&quot;, &quot;quark:jasper&quot;,
+  &quot;quark:marble&quot;, &quot;quark:limestone&quot;, &quot;quark:roots&quot;, &quot;quark:crystal&quot;, &quot;quark:biome_cobblestone&quot;, &quot;railcraft:abyssal_stone&quot;,
+  &quot;railcraft:quarried_stone&quot;, &quot;railcraft:ore&quot;, &quot;galacticraftcore:basic_block_core&quot;, &quot;thermalfoundation:ore&quot;,
+  &quot;appliedenergistics2:quartz_ore&quot;, &quot;appliedenergistics2:charged_quartz_ore&quot;, &quot;appliedenergistics2:sky_stone_block&quot;,
+  &quot;draconicevolution:draconium_ore&quot;, &quot;minecraft:magma&quot;, &quot;minecraft:obsidian&quot;}
+local function isNatural(data)
+  if data.name == &quot;ic2:blockmetal&quot; then return (data.metadata or 0) &lt;= 3 end -- IC2 Classic ores; 4+ are metal blocks
+  for _, p in ipairs(NATURAL) do if data.name:find(p, 1, true) then return true end end
+  return false
+end
+local function isFluid(n) return n:find(&quot;water&quot;, 1, true) or n:find(&quot;lava&quot;, 1, true) or n:find(&quot;fluid&quot;, 1, true) or n:find(&quot;oil&quot;, 1, true) end
+
+local stats = {dug = 0, fluids = 0}
+local INSPECT = {fwd = turtle.inspect, up = turtle.inspectUp, down = turtle.inspectDown}
+local DIG = {fwd = turtle.dig, up = turtle.digUp, down = turtle.digDown}
+local PLACE = {fwd = turtle.place, up = turtle.placeUp, down = turtle.placeDown}
+
+-- clear one neighbouring cell; returns false + reason if it must not be dug
+local function clear(side)
+  for _ = 1, 30 do -- loop for falling gravel/sand
+    local ok, data = INSPECT[side]()
+    if not ok then return true end
+    if isFluid(data.name) then
+      turtle.select(15)
+      if turtle.getItemCount(15) &lt; 2 then return false, &quot;out of cobblestone filler next to &quot; .. data.name end
+      PLACE[side](); stats.fluids = stats.fluids + 1
+      log(&quot;fluid &quot; .. data.name .. &quot; plugged at side &quot; .. side .. &quot; near &quot; .. P.x .. &quot;,&quot; .. P.y .. &quot;,&quot; .. P.z)
+    elseif not isNatural(data) then
+      return false, &quot;protected block &quot; .. data.name .. &quot; (side &quot; .. side .. &quot;)&quot;
+    end
+    turtle.select(1)
+    if DIG[side]() then stats.dug = stats.dug + 1 end
+    sleep(0.05)
+  end
+  return false, &quot;block keeps falling&quot;
+end
+
+local function emptySlots() local n = 0 for s = 1, 14 do if turtle.getItemCount(s) == 0 then n = n + 1 end end return n end
+local function refuel()
+  if turtle.getFuelLevel() == &quot;unlimited&quot; then return end
+  for s = 1, 14 do
+    if turtle.getFuelLevel() &gt; 2000 then break end
+    turtle.select(s); turtle.refuel()
+  end
+  turtle.select(1)
+end
+local function dump()
+  if turtle.getItemCount(16) == 0 then return false, &quot;no ender chest in slot 16&quot; end
+  turtle.select(16)
+  local placed, put = turtle.placeUp(), turtle.dropUp
+  local dig = turtle.digUp
+  if not placed then placed, put, dig = turtle.placeDown(), turtle.dropDown, turtle.digDown end
+  if not placed then return false, &quot;no room to place the ender chest&quot; end
+  refuel()
+  for s = 1, 14 do
+    local d = turtle.getItemDetail(s)
+    if not (d and (d.name == &quot;minecraft:coal&quot; or d.name == &quot;minecraft:coal_block&quot;)) then turtle.select(s); put() end
+  end
+  turtle.select(16); dig()
+  turtle.select(1)
+  return true
+end
+
+local function face(d) while P.d ~= d do turtle.turnRight(); P.d = (P.d + 1) % 4 end end
+local function step(dx, dy, dz)
+  local nx, ny, nz = P.x + dx, P.y + dy, P.z + dz
+  if not allowedCell(nx, ny, nz) then return false, &quot;path leaves the planned boxes at &quot; .. nx .. &quot;,&quot; .. ny .. &quot;,&quot; .. nz end
+  if emptySlots() &lt; 2 then local ok, why = dump(); if not ok then return false, why end end
+  if turtle.getFuelLevel() ~= &quot;unlimited&quot; and turtle.getFuelLevel() &lt; 100 then refuel()
+    if turtle.getFuelLevel() &lt; 100 then return false, &quot;out of fuel&quot; end end
+  local side, move = &quot;fwd&quot;, turtle.forward
+  if dy &gt; 0 then side, move = &quot;up&quot;, turtle.up elseif dy &lt; 0 then side, move = &quot;down&quot;, turtle.down
+  else for d = 0, 3 do if DX[d] == dx and DZ[d] == dz then face(d) end end end
+  for _ = 1, 10 do
+    local ok, why = clear(side); if not ok then return false, why end
+    if move() then P.x, P.y, P.z = nx, ny, nz return true end
+    sleep(0.5) -- a mob in the way
+  end
+  return false, &quot;cannot move (mob or entity) at &quot; .. nx .. &quot;,&quot; .. ny .. &quot;,&quot; .. nz
+end
+
+-- straight-line move along one axis
+local function run(axis, target)
+  while P[axis] ~= target do
+    local s = target &gt; P[axis] and 1 or -1
+    local ok, why = step(axis == &quot;x&quot; and s or 0, axis == &quot;y&quot; and s or 0, axis == &quot;z&quot; and s or 0)
+    if not ok then return false, why end
+  end
+  return true
+end
+local ORDERS = {{&quot;y&quot;, &quot;z&quot;, &quot;x&quot;}, {&quot;y&quot;, &quot;x&quot;, &quot;z&quot;}, {&quot;z&quot;, &quot;x&quot;, &quot;y&quot;}, {&quot;x&quot;, &quot;z&quot;, &quot;y&quot;}, {&quot;z&quot;, &quot;y&quot;, &quot;x&quot;}, {&quot;x&quot;, &quot;y&quot;, &quot;z&quot;}}
+local function pathOk(order, tx, ty, tz)
+  local c = {x = P.x, y = P.y, z = P.z}; local t = {x = tx, y = ty, z = tz}
+  for _, a in ipairs(order) do
+    while c[a] ~= t[a] do c[a] = c[a] + (t[a] &gt; c[a] and 1 or -1); if not allowedCell(c.x, c.y, c.z) then return false end end
+  end
+  return true
+end
+local function goTo(tx, ty, tz)
+  for _, o in ipairs(ORDERS) do
+    if pathOk(o, tx, ty, tz) then
+      for _, a in ipairs(o) do local ok, why = run(a, ({x = tx, y = ty, z = tz})[a]); if not ok then return false, why end end
+      return true
+    end
+  end
+  return false, &quot;no straight path to &quot; .. tx .. &quot;,&quot; .. ty .. &quot;,&quot; .. tz
+end
+
+local function clearBox(b)
+  log(string.format(&quot;box %s: %d,%d,%d to %d,%d,%d&quot;, b.name, b.x0, b.y0, b.z0, b.x1, b.y1, b.z1))
+  local c = b.y0 + 1
+  while true do
+    local cy = math.min(c, b.y1)
+    local flip = false
+    for x = b.x0, b.x1 do
+      local zs, ze, zst = b.z0, b.z1, 1
+      if flip then zs, ze, zst = b.z1, b.z0, -1 end
+      for z = zs, ze, zst do
+        local ok, why = goTo(x, cy, z); if not ok then return false, why end
+        if cy + 1 &lt;= b.y1 then ok, why = clear(&quot;up&quot;); if not ok then return false, why end end
+        if cy - 1 &gt;= b.y0 then ok, why = clear(&quot;down&quot;); if not ok then return false, why end end
+      end
+      flip = not flip
+    end
+    if cy + 1 &gt;= b.y1 then break end
+    c = c + 3
+  end
+  return true
+end
+
+log(&quot;start &quot; .. (J.name or &quot;?&quot;) .. &quot; fuel &quot; .. tostring(turtle.getFuelLevel()))
+refuel()
+local okAll, reason = true, nil
+for _, b in ipairs(J.boxes) do
+  local ok, why = clearBox(b)
+  if not ok then okAll, reason = false, why break end
+end
+log((okAll and &quot;finished&quot; or (&quot;STOPPED: &quot; .. tostring(reason))) .. string.format(&quot; - dug %d blocks, plugged %d fluids&quot;, stats.dug, stats.fluids))
+local ok, why = goTo(J.start.x, J.start.y, J.start.z)
+if ok then face(DIRS[J.start.facing]); dump(); log(&quot;back home&quot;)
+else log(&quot;could not return home: &quot; .. tostring(why) .. &quot; - turtle is at &quot; .. P.x .. &quot;,&quot; .. P.y .. &quot;,&quot; .. P.z) end
+</code></pre>
+<pre id="jb"><code>{
+  name = &quot;brain&quot;,
+  -- place the turtle on the floor of your 3x3 shaft, centre block 252,40,307, facing south (+z)
+  start = { x = 252, y = 40, z = 307, facing = &quot;south&quot; },
+  travel = { { x0 = 251, y0 = 40, z0 = 306, x1 = 253, y1 = 42, z1 = 308 } },
+  boxes = {
+    { name = &quot;door_south&quot;, x0 = 251, y0 = 40, z0 = 309, x1 = 253, y1 = 42, z1 = 309 },
+    { name = &quot;brain_room&quot;, x0 = 245, y0 = 40, z0 = 310, x1 = 265, y1 = 48, z1 = 330 },
+  },
+}
+</code></pre>
+<pre id="jc"><code>{
+  name = &quot;command&quot;,
+  -- place the turtle on the floor of your 3x3 shaft, centre block 252,40,307, facing north (-z)
+  start = { x = 252, y = 40, z = 307, facing = &quot;north&quot; },
+  travel = { { x0 = 251, y0 = 40, z0 = 306, x1 = 253, y1 = 42, z1 = 308 } },
+  boxes = {
+    { name = &quot;door_north&quot;, x0 = 251, y0 = 40, z0 = 305, x1 = 253, y1 = 42, z1 = 305 },
+    { name = &quot;command_center&quot;, x0 = 245, y0 = 40, z0 = 290, x1 = 259, y1 = 45, z1 = 304 },
+  },
+}
+</code></pre>
+
+<div class="code-h" style="margin-top:6px"><span></span><button data-copy="jb">Copy brain.job</button></div>
+<div class="code-h" style="margin-top:6px"><span></span><button data-copy="jc">Copy command.job</button></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>Before the turtle starts</h2>
+<ul>
+<li class="note"><b>Chunk loading.</b> On the staging copy today, your AE2 core chunk (14,19) was not loaded with nobody online. Turtles also stop in unloaded chunks. A worldspike at 246,40,329 in the brain room's corner covers chunks 14–16 × 19–21: the whole brain room plus today's AE2 core.</li>
+<li><b>Holes in the walls.</b> The command center box crosses an old tunnel (330 open blocks). After digging, about 89 wall blocks of the command center and 36 of the brain room open into air. Seal them, or mobs walk in.</li>
+<li><b>Getting down.</b> The shaft has no ladder in the scan. Add one, or use a jetpack.</li>
+<li><b>Linking AE2.</b> One P2P tunnel pair (32 channels) up the shaft to the drive area at 236–237,61,324 joins the brain room to today's network. You can then move the controllers, CPUs and assemblers down one at a time.</li>
+</ul>
+</div>
+<div>
+<h2>Where this runs</h2>
+<p>Nothing has been placed in your real world. The program and jobs are saved on your PC in <code>homebrew\analysis\base-design-20261209\turtle\</code>. I can first run both jobs with a real turtle on the staging copy and send you the result. Putting turtles, a worldspike or Plethora into the live server needs your OK naming that change.</p>
+<p>Tell me what to change: room sizes, positions, more rooms (storage, farms, a reactor hall), or a different layout inside. I'll re-check the rock, update the jobs, and re-run the test.</p>
+</div>
+</div>
+</section>
+<script>
+{
+const CAT = [
+  ['Air / cave', '#0b2340'], ['Stone', '#6d7c8d'], ['Dirt, grass', '#8b6a48'], ['Ore', '#e3b53a'], ['Water', '#2f7fe0'],
+  ['Lava', '#ff6a1a'], ['Other fluid', '#a35ad9'], ['Plants', '#3f8f4a'], ['Built', '#e9eff6'], ['Machine, storage', '#e2365b']];
+const RGB = CAT.map(c => [1, 3, 5].map(i => parseInt(c[1].slice(i, i + 2), 16)));
+const leg = document.getElementById('leg');
+leg.innerHTML = CAT.map(c => '<span><i style="background:' + c[1] + '"></i>' + c[0] + '</span>').join('') +
+  '<span><i style="background:transparent;border:2px dashed #49d2ff"></i>New rooms</span><span><i style="background:#fff;border-radius:50%"></i>You</span>';
+const map = document.getElementById('map'), sec = document.getElementById('sec');
+const ys = document.getElementById('y'), yv = document.getElementById('yv'), zv = document.getElementById('zv'), hov = document.getElementById('hov');
+const tA = document.getElementById('tA'), tC = document.getElementById('tC');
+let M = null, L = [], secZ = 320;
+
+function decode(s, n) {
+  const a = new Uint8Array(n); let i = 0;
+  for (const t of s.split(',')) { const c = +t.slice(-1); const k = t.length > 1 ? +t.slice(0, -1) : 1; a.fill(c, i, i + k); i += k; }
+  return a;
+}
+function inR(r, y) { return y >= r.y[0] && y <= r.y[1]; }
+
+function drawMap() {
+  if (!M) return;
+  const y = +ys.value, W = M.w, D = M.d, S = 6;
+  yv.textContent = y;
+  const g = map.getContext('2d');
+  const img = g.createImageData(W, D), a = L[y - M.y0];
+  for (let i = 0; i < a.length; i++) { const c = RGB[a[i]]; img.data.set([c[0], c[1], c[2], 255], i * 4); }
+  const off = document.createElement('canvas'); off.width = W; off.height = D; off.getContext('2d').putImageData(img, 0, 0);
+  g.imageSmoothingEnabled = false; g.drawImage(off, 0, 0, W * S, D * S);
+  const px = x => (x - M.x0) * S, pz = z => (z - M.z0) * S;
+  g.font = '600 13px "Barlow Semi Condensed",sans-serif'; g.lineJoin = 'round';
+  function label(t, x, y2, col) { g.lineWidth = 4; g.strokeStyle = '#0d2c4f'; g.strokeText(t, x, y2); g.fillStyle = col; g.fillText(t, x, y2); }
+  if (tC.checked) {
+    g.strokeStyle = 'rgba(232,241,251,.13)'; g.lineWidth = 1;
+    for (let x = M.x0; x <= M.x0 + W; x++) if (x % 16 === 0) { g.beginPath(); g.moveTo(px(x), 0); g.lineTo(px(x), D * S); g.stroke(); }
+    for (let z = M.z0; z <= M.z0 + D; z++) if (z % 16 === 0) { g.beginPath(); g.moveTo(0, pz(z)); g.lineTo(W * S, pz(z)); g.stroke(); }
+    g.fillStyle = 'rgba(226,54,91,.18)';
+    for (const [cx, cz] of M.unloaded_chunks) g.fillRect(px(cx * 16), pz(cz * 16), 16 * S, 16 * S);
+    for (const l of M.loaders) {
+      const cx = Math.floor(l.x / 16), cz = Math.floor(l.z / 16);
+      g.setLineDash(l.new ? [6, 4] : []); g.strokeStyle = l.new ? '#49d2ff' : 'rgba(255,214,90,.75)'; g.lineWidth = 2;
+      g.strokeRect(px((cx - 1) * 16) + 1, pz((cz - 1) * 16) + 1, 48 * S - 2, 48 * S - 2); g.setLineDash([]);
+      g.fillStyle = l.new ? '#49d2ff' : '#ffd65a'; g.beginPath(); g.arc(px(l.x + .5), pz(l.z + .5), 5, 0, 7); g.fill();
+    }
+  }
+  if (tA.checked) for (const r of M.areas) {
+    const on = inR(r, y); g.strokeStyle = on ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.35)'; g.lineWidth = on ? 2 : 1;
+    g.strokeRect(px(r.x[0]), pz(r.z[0]), (r.x[1] - r.x[0] + 1) * S, (r.z[1] - r.z[0] + 1) * S);
+    label(r.name, px(r.x[0]) + 4, pz(r.z[0]) + 14, on ? '#fff' : 'rgba(255,255,255,.6)');
+  }
+  for (const r of M.rooms) {
+    const on = inR(r, y);
+    g.fillStyle = on ? 'rgba(73,210,255,.38)' : 'rgba(73,210,255,.08)';
+    g.fillRect(px(r.x[0]), pz(r.z[0]), (r.x[1] - r.x[0] + 1) * S, (r.z[1] - r.z[0] + 1) * S);
+    g.setLineDash([7, 5]); g.strokeStyle = '#49d2ff'; g.lineWidth = 2.5;
+    g.strokeRect(px(r.x[0]), pz(r.z[0]), (r.x[1] - r.x[0] + 1) * S, (r.z[1] - r.z[0] + 1) * S); g.setLineDash([]);
+    if (r.id !== 'shaft') label(r.name + ' y ' + r.y[0] + '–' + r.y[1], px(r.x[0]) + 4, pz(r.z[1] + 1) - 6, '#bff0ff');
+  }
+  g.strokeStyle = 'rgba(255,255,255,.7)'; g.setLineDash([3, 4]); g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(0, pz(secZ + .5)); g.lineTo(W * S, pz(secZ + .5)); g.stroke(); g.setLineDash([]);
+  const p = M.player; g.fillStyle = '#fff'; g.beginPath(); g.arc(px(p.x), pz(p.z), 6, 0, 7); g.fill();
+  label('You (y 65)', px(p.x) + 9, pz(p.z) + 4, '#fff');
+}
+
+function drawSec() {
+  if (!M) return;
+  zv.textContent = secZ;
+  const W = M.w, H = M.y1 - M.y0 + 1, S = 6, zi = secZ - M.z0;
+  const g = sec.getContext('2d');
+  const img = g.createImageData(W, H);
+  for (let yy = 0; yy < H; yy++) {
+    const a = L[M.y1 - M.y0 - yy];
+    for (let x = 0; x < W; x++) { const c = RGB[a[zi * W + x]]; img.data.set([c[0], c[1], c[2], 255], (yy * W + x) * 4); }
+  }
+  const off = document.createElement('canvas'); off.width = W; off.height = H; off.getContext('2d').putImageData(img, 0, 0);
+  g.imageSmoothingEnabled = false; g.drawImage(off, 0, 0, W * S, H * S);
+  const px = x => (x - M.x0) * S, py = y => (M.y1 - y) * S;
+  g.font = '600 13px "Barlow Semi Condensed",sans-serif';
+  for (const r of M.rooms) {
+    if (secZ < r.z[0] || secZ > r.z[1]) continue;
+    g.fillStyle = 'rgba(73,210,255,.4)'; g.fillRect(px(r.x[0]), py(r.y[1]), (r.x[1] - r.x[0] + 1) * S, (r.y[1] - r.y[0] + 1) * S);
+    g.setLineDash([7, 5]); g.strokeStyle = '#49d2ff'; g.lineWidth = 2;
+    g.strokeRect(px(r.x[0]), py(r.y[1]), (r.x[1] - r.x[0] + 1) * S, (r.y[1] - r.y[0] + 1) * S); g.setLineDash([]);
+  }
+  g.fillStyle = '#c9dcf0';
+  for (const y of [40, 50, 60, 70, 80]) { g.fillRect(0, py(y) + S - 1, 8, 1); g.lineWidth = 4; g.strokeStyle = '#0d2c4f'; g.strokeText('y ' + y, 10, py(y) + S + 4); g.fillText('y ' + y, 10, py(y) + S + 4); }
+}
+
+function setY(v) { ys.value = v; for (const b of document.querySelectorAll('[data-y]')) b.setAttribute('aria-pressed', String(+b.dataset.y === +v)); drawMap(); }
+ys.addEventListener('input', () => setY(ys.value));
+for (const b of document.querySelectorAll('[data-y]')) b.addEventListener('click', () => setY(b.dataset.y));
+tA.addEventListener('change', drawMap); tC.addEventListener('change', drawMap);
+function cellAt(e) { const r = map.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / r.width * M.w), Math.floor((e.clientY - r.top) / r.height * M.d)]; }
+map.addEventListener('click', e => { if (!M) return; const [, z] = cellAt(e); secZ = M.z0 + Math.max(0, Math.min(M.d - 1, z)); drawMap(); drawSec(); });
+map.addEventListener('mousemove', e => {
+  if (!M) return; const [x, z] = cellAt(e); if (x < 0 || z < 0 || x >= M.w || z >= M.d) return;
+  const y = +ys.value, c = L[y - M.y0][z * M.w + x];
+  const wx = M.x0 + x, wz = M.z0 + z;
+  const rs = M.rooms.filter(r => wx >= r.x[0] && wx <= r.x[1] && wz >= r.z[0] && wz <= r.z[1]).map(r => r.name);
+  const as = M.areas.filter(r => wx >= r.x[0] && wx <= r.x[1] && wz >= r.z[0] && wz <= r.z[1]).map(r => r.name);
+  hov.textContent = wx + ', ' + y + ', ' + wz + ': ' + CAT[c][0] + ([...rs, ...as].length ? ' · ' + [...rs, ...as].join(', ') : '') + ' · chunk ' + Math.floor(wx / 16) + ',' + Math.floor(wz / 16);
+});
+
+// room drawings
+function plan(svg, list, room, zones, door) {
+  const S = 22, w = room.w, d = room.d, pad = 26;
+  svg.setAttribute('viewBox', '0 0 ' + (w * S + pad * 2) + ' ' + (d * S + pad * 2 + 10));
+  let s = '<defs><pattern id="g' + svg.id + '" width="' + S + '" height="' + S + '" patternUnits="userSpaceOnUse"><path d="M' + S + ' 0H0V' + S + '" fill="none" stroke="rgba(255,255,255,.12)"/></pattern></defs>';
+  s += '<rect x="' + pad + '" y="' + pad + '" width="' + w * S + '" height="' + d * S + '" fill="url(#g' + svg.id + ')" stroke="#e8f1fb" stroke-width="3"/>';
+  s += '<rect x="' + (pad + door[0] * S) + '" y="' + (pad + door[1] * S - 4) + '" width="' + 3 * S + '" height="8" fill="#123a66" stroke="#49d2ff" stroke-width="2"/>';
+  s += '<text x="' + (pad + (door[0] + 1.5) * S) + '" y="' + (door[1] ? pad + d * S + 26 : pad - 9) + '" fill="#bff0ff" font-size="15" text-anchor="middle" font-family="Barlow Semi Condensed">to shaft</text>';
+  zones.forEach((z, i) => {
+    const x = pad + z.x[0] * S, y = pad + z.z[0] * S, ww = (z.x[1] - z.x[0] + 1) * S, hh = (z.z[1] - z.z[0] + 1) * S;
+    s += '<rect x="' + x + '" y="' + y + '" width="' + ww + '" height="' + hh + '" fill="' + z.c + '" fill-opacity=".85" stroke="#fff" stroke-width="1.5" rx="2"/>';
+    s += '<circle cx="' + (x + ww / 2) + '" cy="' + (y + hh / 2) + '" r="11" fill="#0d2c4f" stroke="#fff"/><text x="' + (x + ww / 2) + '" y="' + (y + hh / 2 + 5) + '" fill="#fff" font-size="14" font-weight="700" text-anchor="middle" font-family="Barlow Semi Condensed">' + (i + 1) + '</text>';
+  });
+  s += '<text x="' + (pad + w * S) + '" y="' + (pad - 9) + '" fill="#c9dcf0" font-size="14" text-anchor="end" font-family="Barlow Semi Condensed">N ↑ · 1 square = 1 block</text>';
+  svg.innerHTML = s;
+  list.innerHTML = zones.map(z => '<li>' + z.t + '</li>').join('');
+}
+plan(document.getElementById('pb'), document.getElementById('lb'), {w: 21, d: 21}, [
+  {x: [8, 12], z: [8, 12], c: '#e2365b', t: '<b>ME controller core</b>, 5×5×5 at 253–257, 40–44, 318–322. It is the centre of the room, so cables reach every wall within 8 blocks.'},
+  {x: [1, 3], z: [2, 6], c: '#e3b53a', t: '<b>Crafting CPU 1</b>, 3×5×4: your 64k storage plus 8 co-processors moved here from 233,49–57,311.'},
+  {x: [1, 3], z: [8, 12], c: '#e3b53a', t: '<b>Crafting CPU 2</b>, room for a second CPU, so two crafts run at once.'},
+  {x: [1, 3], z: [14, 18], c: '#e3b53a', t: '<b>Crafting CPU 3</b>, for big jobs (a reserved slot).'},
+  {x: [16, 19], z: [2, 5], c: '#49d2ff', t: '<b>Assembler pod A</b>: molecular assemblers stacked between ME Interfaces (each interface holds 9 patterns).'},
+  {x: [16, 19], z: [7, 10], c: '#49d2ff', t: '<b>Assembler pod B</b>.'},
+  {x: [16, 19], z: [12, 15], c: '#49d2ff', t: '<b>Assembler pod C</b>: your current assembler and its 4 pattern interfaces move here.'},
+  {x: [16, 19], z: [17, 18], c: '#49d2ff', t: '<b>Processing interfaces</b> for machine recipes (pulverizer, smelter and so on) via P2P.'},
+  {x: [4, 15], z: [19, 20], c: '#e9eff6', t: '<b>ME drive wall</b>, 2 high × 12 wide, x 249–260 on the south wall: room for 24 drives.'},
+  {x: [9, 14], z: [1, 2], c: '#9fd36a', t: '<b>Terminals and the CC console</b> by the door: crafting, pattern and interface terminals, plus an advanced computer on an ME Interface (Plethora) with a 3×2 monitor above it.'},
+  {x: [0, 0], z: [19, 20], c: '#ffd65a', t: '<b>Worldspike</b> at 246,40,329. It keeps chunks 14–16 × 19–21 loaded: this room and today\'s AE2 core.'}
+], [6, 0]);
+plan(document.getElementById('pc'), document.getElementById('lc'), {w: 15, d: 15}, [
+  {x: [3, 11], z: [0, 0], c: '#49d2ff', t: '<b>Monitor wall</b>, 9×4 advanced monitors on the north wall: AE2 stock, energy, crafting queue, turtle jobs.'},
+  {x: [5, 9], z: [5, 8], c: '#e2365b', t: '<b>Main computer desk</b>: advanced computer, wireless modem, and a Plethora manipulator with block scanner, entity sensor and chat recorder, so you can type orders in chat.'},
+  {x: [0, 1], z: [3, 5], c: '#a35ad9', t: '<b>Delivery ender chest</b>: the colours of your pouch. The computer crafts with AE2 and sends results here (tested on staging today).'},
+  {x: [0, 1], z: [8, 10], c: '#a35ad9', t: '<b>Drop-off ender chest</b>: the colours of your second pouch, on an ME Import Bus, so anything you drop goes into storage.'},
+  {x: [12, 14], z: [3, 11], c: '#e3b53a', t: '<b>Turtle dock</b>: fuel chest, disk drive with the programs, and parking for 4 turtles with their own ender chests.'},
+  {x: [3, 11], z: [12, 13], c: '#e9eff6', t: '<b>Walkway to the shaft</b>, kept clear. ME cable comes in under the floor from the brain room.'}
+], [6, 15]);
+
+for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); b.textContent = 'Copied'; }
+  catch (e) { b.textContent = 'Select the text and copy'; }
+});
+
+(async () => {
+  const cap = document.getElementById('mapcap'), keep = cap.textContent;
+  try {
+    const r = await fetch('map.json'); const rd = r.body.getReader(); const parts = []; let got = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; cap.textContent = 'Loading block scan… ' + Math.round(got / 1024) + ' KB'; }
+    const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+    M = JSON.parse(new TextDecoder().decode(buf));
+    L = M.layers.map(s => decode(s, M.w * M.d));
+    cap.textContent = keep; drawMap(); drawSec();
+  } catch (e) { cap.textContent = 'The block scan could not load (' + e.message + ').'; }
+})();
+}
+</script>
+</body>
+</html>

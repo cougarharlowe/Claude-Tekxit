@@ -1,0 +1,129 @@
+﻿Design,Mod,Zone,Purpose,Local X,Local Z,World X,World Z,Whole building channels
+ow-01-manta,Galacticraft,A,Inbound rocket crates,-26,-12,,,6
+ow-01-manta,Galacticraft,B,Circuit fabricator,-10,-6,,,6
+ow-01-manta,Galacticraft,C,NASA workbench,7,5,,,6
+ow-01-manta,Galacticraft,D,Fuel and oxygen lockers,26,-12,,,6
+ow-02-peregrine,Railcraft,A,Inbound siding,-30,-11,253,284,6
+ow-02-peregrine,Railcraft,B,Unloader buffer,-13,-5,270,290,6
+ow-02-peregrine,Railcraft,C,Route desk,10,5,293,300,6
+ow-02-peregrine,Railcraft,D,Outbound loader,31,11,314,306,6
+ow-03-nautilus,Applied Energistics 2,A,Pattern library,0,-26,,,7
+ow-03-nautilus,Applied Energistics 2,B,Assembler bank,-26,0,,,7
+ow-03-nautilus,Applied Energistics 2,C,Drive vault,0,0,,,7
+ow-03-nautilus,Applied Energistics 2,D,Remote terminal,26,0,,,7
+ow-04-longbow,CC: Tweaked + Plethora,A,Kit buffer,-14,17,218,378,7
+ow-04-longbow,CC: Tweaked + Plethora,B,Ten west docks,-14,-12,218,349,7
+ow-04-longbow,CC: Tweaked + Plethora,C,Ten east docks,14,-12,246,349,7
+ow-04-longbow,CC: Tweaked + Plethora,D,Unload sorter,14,17,246,378,7
+ow-05-eden-lantern,Botania,A,Petal stores,-12,0,,,4
+ow-05-eden-lantern,Botania,B,Apothecary bench,0,-11,,,4
+ow-05-eden-lantern,Botania,C,Mana pool court,12,0,,,4
+ow-05-eden-lantern,Botania,D,Flower returns,0,12,,,4
+ow-06-sunken-orchard,Pamâ€™s HarvestCraft,A,Sapling bank,-24,0,,,6
+ow-06-sunken-orchard,Pamâ€™s HarvestCraft,B,Fruit harvest,-8,-6,,,6
+ow-06-sunken-orchard,Pamâ€™s HarvestCraft,C,Seed selection,9,-6,,,6
+ow-06-sunken-orchard,Pamâ€™s HarvestCraft,D,Produce cooler,24,0,,,6
+ow-07-trillium,Industrial Foregoing,A,Plant sower,0,19,163,229,6
+ow-07-trillium,Industrial Foregoing,B,Plant gatherer,-16,-9,147,201,6
+ow-07-trillium,Industrial Foregoing,C,Sorted harvest,0,0,163,210,6
+ow-07-trillium,Industrial Foregoing,D,Tree fluid extractor,16,-9,179,201,6
+ow-08-tidal-lens,Growthcraft + Animania,A,Vineyard,-25,-4,,,5
+ow-08-tidal-lens,Growthcraft + Animania,B,Press and barrels,-14,6,,,5
+ow-08-tidal-lens,Growthcraft + Animania,C,Bottling counter,0,0,,,5
+ow-08-tidal-lens,Growthcraft + Animania,D,Feed stores,23,1,,,5
+ow-09-heat-harrier,Thermal Expansion,A,Ore buffer,-26,-12,176,305,8
+ow-09-heat-harrier,Thermal Expansion,B,Pulverizer row,-6,-12,176,285,8
+ow-09-heat-harrier,Thermal Expansion,C,Furnace row,6,12,200,273,8
+ow-09-heat-harrier,Thermal Expansion,D,Ingot and dust split,26,12,200,253,8
+ow-10-violet-ray,Ender IO,A,Grinding media,-26,-12,254,304,8
+ow-10-violet-ray,Ender IO,B,SAG mill bank,-8,-4,272,312,8
+ow-10-violet-ray,Ender IO,C,Alloy smelters,8,-4,288,312,8
+ow-10-violet-ray,Ender IO,D,Alloy returns,26,-12,306,304,8
+ow-11-stillwater,BuildCraft,A,Crude tanks,-22,-17,,,4
+ow-11-stillwater,BuildCraft,B,Heat exchange,-10,0,,,4
+ow-11-stillwater,BuildCraft,C,Distiller bench,12,0,,,4
+ow-11-stillwater,BuildCraft,D,Fuel dispatch,22,17,,,4
+ow-12-crucible,Tinkersâ€™ Construct,A,Ore staging,-20,0,,,6
+ow-12-crucible,Tinkersâ€™ Construct,B,Alloy selection,0,-20,,,6
+ow-12-crucible,Tinkersâ€™ Construct,C,Casting tables,20,0,,,6
+ow-12-crucible,Tinkersâ€™ Construct,D,Smeltery pit,0,0,,,6
+ow-13-helios,Extreme Reactors,A,West turbine,-26,0,,,5
+ow-13-helios,Extreme Reactors,B,Reactor fuel port,-8,0,,,5
+ow-13-helios,Extreme Reactors,C,Waste port,8,0,,,5
+ow-13-helios,Extreme Reactors,D,East turbine,26,0,,,5
+ow-14-ion-keel,IC2 Classic,A,Macerators,-24,-12,86,233,7
+ow-14-ion-keel,IC2 Classic,B,Electric furnaces,-8,12,102,257,7
+ow-14-ion-keel,IC2 Classic,C,Compressors,8,-12,118,233,7
+ow-14-ion-keel,IC2 Classic,D,Transformer service,24,12,134,257,7
+ow-15-event-horizon,Draconic Evolution,A,Core parts,0,-29,,,3
+ow-15-event-horizon,Draconic Evolution,B,West service pod,-29,0,,,3
+ow-15-event-horizon,Draconic Evolution,C,East service pod,29,0,,,3
+ow-15-event-horizon,Draconic Evolution,D,Control station,0,29,,,3
+ow-16-dynamo-reef,Extra Utilities 2,A,Fuel sorting,-24,0,297,226,6
+ow-16-dynamo-reef,Extra Utilities 2,B,Generator bank A,0,-24,321,202,6
+ow-16-dynamo-reef,Extra Utilities 2,C,Generator bank B,24,0,345,226,6
+ow-16-dynamo-reef,Extra Utilities 2,D,Maintenance,0,24,321,250,6
+ow-17-switchyard,Railcraft + Thermal Dynamics,A,Bulk arrival,-31,-17,192,196,7
+ow-17-switchyard,Railcraft + Thermal Dynamics,B,Buffer and filter,-14,-8,209,205,7
+ow-17-switchyard,Railcraft + Thermal Dynamics,C,Parcel sorting,13,8,236,221,7
+ow-17-switchyard,Railcraft + Thermal Dynamics,D,Outbound freight,31,17,254,230,7
+ow-18-fold-gate,EnderStorage,A,Inbound colors,-31,-10,,,5
+ow-18-fold-gate,EnderStorage,B,Quarantine,-13,0,,,5
+ow-18-fold-gate,EnderStorage,C,Packing bench,13,0,,,5
+ow-18-fold-gate,EnderStorage,D,Outbound colors,31,10,,,5
+ow-19-stack-array,YABBA + Iron Chests,A,Stone barrel bank,-27,0,144,299,7
+ow-19-stack-array,YABBA + Iron Chests,B,Metal bank,-9,0,162,299,7
+ow-19-stack-array,YABBA + Iron Chests,C,Wood bank,9,0,180,299,7
+ow-19-stack-array,YABBA + Iron Chests,D,Overflow chests,27,0,198,299,7
+ow-20-signal-crown,ProjectRed + WR-CBE,A,Signal cable bench,0,26,,,5
+ow-20-signal-crown,ProjectRed + WR-CBE,B,Logic assembly,-23,-13,,,5
+ow-20-signal-crown,ProjectRed + WR-CBE,C,Frequency desk,0,0,,,5
+ow-20-signal-crown,ProjectRed + WR-CBE,D,Lamp returns,23,-13,,,5
+ow-21-prism-lab,Alchemistry,A,Dissolver feed,-24,0,240,288,8
+ow-21-prism-lab,Alchemistry,B,Element storage,-10,-20,254,268,8
+ow-21-prism-lab,Alchemistry,C,Combiner bench,12,-20,276,268,8
+ow-21-prism-lab,Alchemistry,D,Product return,24,0,288,288,8
+ow-22-echo-vault,Deep Mob Learning,A,Polymer feed,-20,6,,,7
+ow-22-echo-vault,Deep Mob Learning,B,Simulation chambers,-12,-17,,,7
+ow-22-echo-vault,Deep Mob Learning,C,Pristine matter sort,12,-17,,,7
+ow-22-echo-vault,Deep Mob Learning,D,Loot fabricators,20,6,,,7
+ow-23-atlas-loom,Extended Crafting + Avaritia,A,Ingredient staging,-19,19,,,7
+ow-23-atlas-loom,Extended Crafting + Avaritia,B,Package queue,-19,-19,,,7
+ow-23-atlas-loom,Extended Crafting + Avaritia,C,Crafting floor,0,0,,,7
+ow-23-atlas-loom,Extended Crafting + Avaritia,D,Finished output,19,19,,,7
+ow-24-night-ferry,Dimensional Doors + Twilight Forest,A,Door arrival,-23,0,,,5
+ow-24-night-ferry,Dimensional Doors + Twilight Forest,B,Return lockers,-9,0,,,5
+ow-24-night-ferry,Dimensional Doors + Twilight Forest,C,Travel kits,9,0,,,5
+ow-24-night-ferry,Dimensional Doors + Twilight Forest,D,Forest arrival,23,0,,,5
+ow-25-glasswing,Galacticraft + EnderStorage,A,Inbound color chest,-25,-13,130,356,7
+ow-25-glasswing,Galacticraft + EnderStorage,B,Ore processing buffer,-25,12,130,381,7
+ow-25-glasswing,Galacticraft + EnderStorage,C,Mission control,0,5,155,374,7
+ow-25-glasswing,Galacticraft + EnderStorage,D,Kit assembly,25,12,180,381,7
+ow-26-calyx,Botania + HarvestCraft,A,Seed library,-22,1,251,205,7
+ow-26-calyx,Botania + HarvestCraft,B,Plant nursery,-5,-11,268,193,7
+ow-26-calyx,Botania + HarvestCraft,C,Petal station,6,8,279,212,7
+ow-26-calyx,Botania + HarvestCraft,D,Harvest storage,22,0,295,204,7
+ow-27-parallax,Railcraft + BuildCraft,A,Inbound track,-31,-12,165,235,7
+ow-27-parallax,Railcraft + BuildCraft,B,Unloading annex,-11,-24,153,215,7
+ow-27-parallax,Railcraft + BuildCraft,C,Tank cart siding,12,12,189,192,7
+ow-27-parallax,Railcraft + BuildCraft,D,Dispatch room,30,23,200,174,7
+ow-28-meridian,AE2 + ProjectRed,A,West service rack,-13,0,204,291,5
+ow-28-meridian,AE2 + ProjectRed,B,ME terminal,-4,0,204,282,5
+ow-28-meridian,AE2 + ProjectRed,C,Signal desk,4,0,204,274,5
+ow-28-meridian,AE2 + ProjectRed,D,East service rack,13,0,204,265,5
+ow-29-hammerhead,Modular Machinery,A,Prototype cell,-31,-14,,,8
+ow-29-hammerhead,Modular Machinery,B,Input hatches,-8,-14,,,8
+ow-29-hammerhead,Modular Machinery,C,Output hatches,8,-14,,,8
+ow-29-hammerhead,Modular Machinery,D,Service depot,0,25,,,8
+ow-30-horizon,Industrial Foregoing,A,West crop court,-20,6,145,336,7
+ow-30-horizon,Industrial Foregoing,B,Seed sorter,0,-19,165,311,7
+ow-30-horizon,Industrial Foregoing,C,East crop court,20,-6,185,324,7
+ow-30-horizon,Industrial Foregoing,D,Packing room,0,20,165,350,7
+ow-31-tessera,PackagedAuto + Extended Crafting,A,Pattern archive,-18,-18,280,341,7
+ow-31-tessera,PackagedAuto + Extended Crafting,B,Packager,18,-18,316,341,7
+ow-31-tessera,PackagedAuto + Extended Crafting,C,Package crafter,18,18,316,377,7
+ow-31-tessera,PackagedAuto + Extended Crafting,D,Returns and rework,-18,18,280,377,7
+ow-32-aurora,Galacticraft + Botania,A,Leaf harvest,-27,-15,,,7
+ow-32-aurora,Galacticraft + Botania,B,Docking terminal,0,0,,,7
+ow-32-aurora,Galacticraft + Botania,C,Oxygen supplies,27,-15,,,7
+ow-32-aurora,Galacticraft + Botania,D,Food garden,0,31,,,7

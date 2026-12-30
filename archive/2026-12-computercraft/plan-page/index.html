@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base plan table</title>
+<meta name="claude:search" content="A drawing table over a block-by-block map of one underground level of a Minecraft base. You pick a height level, then draw rooms, halls, round and hexagonal shapes, curved halls, painted blocks and notes on a block grid, and see how many blocks each plan would dig. Looks like a mine surveyor's plan: stone paper, dark hallway outlines with a teal glass stripe, plans in coloured pencil. Also a floor planner, level editor or blueprint sketcher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday work tool: a drafting table you come back to
+   IDEA a mine surveyor's plan: existing works inked in basalt and shale, new plans in coloured pencil
+   PICTURE the block map of the hallway layer, filling the stage, with plans drawn on it
+   COLOUR stone paper, basalt ink, shale teal; your pencil vermilion, Claude's pencil ochre
+   TYPE Pixelify Sans for names on the plan + IBM Plex Sans for the controls
+   LAYOUT laptop: tool rail | map | side panel; phone: map, tool strip, panel stacked */
+:root{color-scheme:light dark;--bg:light-dark(#efe9dd,#14161a);--panel:light-dark(#faf7f0,#1c1f25);--ink:light-dark(#1d1c1a,#ece8df);--soft:light-dark(#6b655b,#a39d92);--line:light-dark(#d8cfbf,#33373f);--basalt:light-dark(#2f3138,#8b909c);--shale:light-dark(#1f9bb0,#3ccbe0);--mine:light-dark(#d9482a,#ff7a57);--claude:light-dark(#b37908,#e9b53f);--focus:light-dark(#1f9bb0,#3ccbe0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top h1{font:700 26px/1.05 "Pixelify Sans",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.top .sub{color:var(--soft);font-size:14px}
+.top .status{margin-left:auto;font-size:13px;color:var(--soft);text-align:right}
+.top .status b{color:var(--ink);font-weight:600}
+.app{display:grid;grid-template-columns:64px minmax(0,1fr) 340px;height:calc(100% - 59px)}
+.rail{display:flex;flex-direction:column;gap:4px;padding:8px;border-right:1px solid var(--line);background:var(--panel);overflow-y:auto}
+.rail button{width:46px;height:44px;border:1px solid transparent;border-radius:8px;background:none;display:grid;place-items:center;cursor:pointer}
+.rail button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.rail button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.rail hr{width:100%;border:0;border-top:1px solid var(--line);margin:4px 0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.stage{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel);font-size:14px}
+.opts label{display:flex;align-items:center;gap:6px;color:var(--soft)}
+.opts input[type=number]{width:62px;height:34px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+.opts select{height:34px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 6px;font-size:15px}
+.opts .tname{font-weight:600;color:var(--ink)}
+.opts .hint{color:var(--soft)}
+.mapbox{position:relative;overflow:hidden;background:var(--bg);touch-action:none}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:20px;cursor:pointer}
+.read{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);font-size:13px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.levels{display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel);overflow-x:auto}
+.levels span{color:var(--soft);font-size:14px;margin-right:4px;flex:none}
+.levels button{flex:none;min-width:44px;height:40px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;line-height:1.1}
+.levels button small{display:block;font-size:11px;color:var(--soft)}
+.levels button[aria-pressed=true]{background:var(--basalt);color:var(--panel);border-color:var(--basalt)}
+.levels button[aria-pressed=true] small{color:inherit}
+.side{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:14px 16px 28px}
+.side h2{font:700 19px/1.1 "Pixelify Sans",system-ui,sans-serif;margin:18px 0 8px}
+.side h2:first-child{margin-top:0}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:14px}
+.layers label{display:flex;align-items:center;gap:8px;min-height:32px}
+.layers input{width:18px;height:18px}
+.key{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.form{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;font-size:14px}
+.form label{color:var(--soft)}
+.form input,.form select,.form textarea{width:100%;min-height:36px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+.form textarea{min-height:64px;resize:vertical}
+.form .wide{grid-column:1/-1}
+.who{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;color:#fff;margin-left:6px;vertical-align:2px}
+.who.me{background:var(--mine)}.who.cl{background:var(--claude);color:#1d1c1a}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.btn.main{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn.warn{color:var(--mine)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.list li:hover .nm{text-decoration:underline}
+.list .nm{font-weight:600}
+.list .meta{color:var(--soft);font-size:13px;grid-column:1/-1}
+.list .num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:14px}
+.tot{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:2px solid var(--ink);font-weight:600}
+.empty{color:var(--soft);font-size:14px;margin:6px 0}
+.tips{color:var(--soft);font-size:14px;margin:0;padding-left:18px}
+.tips li{margin:3px 0}
+.copybox{width:100%;height:120px;margin-top:8px;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;background:var(--bg);display:none}
+claude-header{display:flex}
+.cmt{border-top:1px solid var(--line);padding:10px 0;cursor:pointer}
+.cmt.done{opacity:.6}
+.cmt .hd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.cmt .pin{flex:none;width:22px;height:22px;border-radius:99px;color:#fff;font:700 12px/22px "IBM Plex Sans",sans-serif;text-align:center}
+.cmt .kd{font-weight:600;color:var(--ink)}
+.cmt .tx{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmt .rp{margin:6px 0 0 30px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmt .rp.cl{background:color-mix(in srgb,var(--claude) 16%,transparent)}
+.cmt .rp b{font-weight:600;margin-right:6px}
+.cmt .acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 30px}
+.cmt .acts .btn{min-height:32px;padding:2px 10px;font-size:13px}
+.cmt .reply{display:flex;gap:6px;margin:8px 0 0 30px}
+.cmt .reply input{flex:1;min-height:36px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}
+.kinds button{min-height:36px;padding:4px 12px;border-radius:99px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.kinds button[aria-pressed=true]{color:#fff;border-color:transparent}
+.composer{position:absolute;right:12px;bottom:12px;z-index:3;width:min(370px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--panel);border:2px solid var(--ink);border-radius:10px;padding:12px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.composer[hidden]{display:none}
+.composer.drawing{opacity:.15;pointer-events:none}
+.composer .crow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.composer .crow h3{margin:0}
+.composer select{min-height:36px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px;font-size:15px;font-weight:600}
+.composer .row{margin-top:8px}
+.composer .row .btn{min-height:36px;padding:4px 12px}
+.composer h3{font:700 18px/1.1 "Pixelify Sans",system-ui,sans-serif;margin:0 0 8px}
+.composer textarea{width:100%;min-height:58px;margin:8px 0 0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;resize:vertical}
+.composer .hint{color:var(--soft);font-size:13px;margin:6px 0 0}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--soft)}
+.sch{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+.sch .nm{font-weight:600}
+.sch .meta{color:var(--soft);font-size:13px}
+@media(max-width:900px){
+ body{overflow:auto}
+ .app{grid-template-columns:minmax(0,1fr);height:auto}
+ .rail{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;order:0}
+ .rail hr{width:1px;height:auto;border-top:0;border-left:1px solid var(--line);margin:0 4px}
+ .rail button{flex:none}
+ .stage{height:68svh;order:1}
+ .side{border-left:0;border-top:1px solid var(--line);order:2}
+ .top .sub{display:none}
+}
+@media(max-width:600px){.composer textarea{min-height:52px}.composer .kinds button{min-height:32px;padding:2px 10px;font-size:13px}.top h1{font-size:22px}.top .status{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div><h1>Base plan table</h1><div class="sub">Hallway layer from the 9 Dec scan, now west to x 100 and north to z 180. Draw on top; each square is one block.</div></div>
+ <div class="status" id="status"><b>Loading the map…</b></div>
+ <claude-header></claude-header>
+</header>
+<main class="app">
+ <nav class="rail" id="rail" aria-label="Drawing tools"></nav>
+ <section class="stage">
+  <div class="opts" id="opts"></div>
+  <div class="mapbox" id="box">
+   <canvas id="map" aria-label="Block map of the base with plans drawn on it"></canvas>
+   <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit the map" style="font-size:14px">Fit</button></div>
+   <div class="read" id="read">Move over the map to read a block.</div>
+   <div class="composer" id="composer" hidden aria-label="New comment"></div>
+  </div>
+  <div class="levels" id="levels"><span>Height (y)</span></div>
+ </section>
+ <aside class="side" id="side">
+  <h2>Show</h2>
+  <div class="layers">
+   <label><input type="checkbox" id="lMine" checked> Your plan</label>
+   <label><input type="checkbox" id="lDraft" checked> Claude's draft</label>
+   <label><input type="checkbox" id="lAreas" checked> Area names</label>
+   <label><input type="checkbox" id="lTiles"> Machines, all levels</label>
+   <label><input type="checkbox" id="lGrid" checked> Chunk lines</label>
+   <label><input type="checkbox" id="lCmts" checked> Comments</label>
+   <label><input type="checkbox" id="lDone"> Resolved comments</label>
+  </div>
+  <div class="key"><span><i style="background:#2f3138"></i>Basalt bricks</span><span><i style="background:#1f9bb0"></i>Shale glass</span><span><i style="background:#a8d8e4"></i>Other glass</span><span><i style="background:#e0708a"></i>Machine, pipe</span><span><i style="background:#b5a9b8"></i>Other built</span><span><i style="background:#d6ccb9"></i>Rock</span><span><i style="background:#5b8ee6"></i>Water</span></div>
+  <div id="selbox"></div>
+  <h2>Comments <span class="chip" id="cmtCount"></span></h2>
+  <p class="empty" id="cmtNote">Pick the pen (K), highlight an area on the map, then say what works and what doesn't. Claude answers here. Comments from the game (/lens plan) show up here too.</p>
+  <div id="cmtList"></div>
+  <h2>Your plan</h2>
+  <ul class="list" id="mineList"></ul>
+  <h2>Claude's draft <span class="who cl">Claude</span></h2>
+  <p class="empty" id="draftNote">My first draft sat inside the area you marked off limits, so I took it off. New rooms will grow north and west of your hallways, around your internal plans.</p>
+  <ul class="list" id="draftList"></ul>
+  <h2>Schematics for your world <span class="who cl">Claude</span></h2>
+  <p class="empty" id="schNote">When a room is ready, Claude makes a schematic of it: ghost blocks at its real spot in your world (Project Bench) and the room lit up in colour (Turtle Lens). They are listed here.</p>
+  <div id="schList"></div>
+  <h2>Send it to Claude</h2>
+  <p class="empty" id="sendNote">Your drawings save on this page and Claude reads them from here. Copy is a backup if saving is off.</p>
+  <div class="row"><button class="btn" id="copy">Copy plan as text</button></div>
+  <textarea class="copybox" id="copybox" readonly aria-label="Plan as text"></textarea>
+ </aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cv=$('#map'),ctx=cv.getContext('2d'),box=$('#box');
+const AREAS=[["Refinery hall",[256,289],[297,341]],["Steel tank",[267,280],[319,332]],["AE2 network (now)",[214,238],[304,344]],["Reactor",[210,218],[280,287]],["Ore line",[205,218],[298,310]],["IC2 power",[239,264],[286,333]],["Rubber / latex",[276,281],[275,289]],["Thermal machines",[277,291],[288,306]],["EnderIO workshop",[287,299],[285,302]],["Storage room",[217,237],[319,343]]];
+const NAMES={"minecraft:air":"Air","chisel:glass:8":"Shale glass","quark:world_stone_bricks:3":"Basalt bricks","quark:basalt:1":"Polished basalt","minecraft:stone:0":"Stone","minecraft:stone:1":"Granite","minecraft:stone:3":"Diorite","minecraft:stone:5":"Andesite","chisel:marble2:15":"Marble","chisel:limestone2:15":"Limestone","chisel:basalt2:15":"Basalt (natural)","minecraft:water":"Water","minecraft:lava":"Lava","chisel:glass:6":"Ornate steel glass","chisel:glass:9":"Steel-framed glass"};
+const LEVELS={60:'',61:'',62:'floor',63:'walk',64:'windows',65:'',66:'ceiling',67:'',68:''};
+const TOOLS=[
+ ['select','Select and move (V)','V','<path d="M5 3l14 8-6 1.5L10 19z"/>'],
+ ['pan','Move the map (M)','M','<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>'],0,
+ ['rect','Box room (R)','R','<rect x="4" y="6" width="16" height="12" rx="1"/>'],
+ ['ellipse','Round room, Shift for a circle (C)','C','<ellipse cx="12" cy="12" rx="9" ry="7"/>'],
+ ['ngon','Hexagon or octagon (H)','H','<path d="M8 4h8l4 8-4 8H8l-4-8z"/>'],
+ ['poly','Any shape: click corners, double-click to close (P)','P','<path d="M4 18l3-12 7 3 6-4-2 13z"/>'],
+ ['path','Hall: click points, double-click to end (L)','L','<path d="M3 18l6-6 4 4 8-8"/><path d="M3 14l6-6 4 4 8-8" opacity=".4"/>'],
+ ['arc','Curved hall: centre, start, end (A)','A','<path d="M4 18a10 10 0 0 1 16-12"/><circle cx="12" cy="18" r="1.3"/>'],
+ ['paint','Paint blocks (B)','B','<path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 6l3 3"/>'],
+ ['erase','Erase (E)','E','<path d="M8 20h12M5 15l8-9 6 6-6 7H9z"/>'],
+ ['pen','Pen: highlight an area and comment on it (K)','K','<path d="M4 20l3.5-.8L18 8.7 15.3 6 4.8 16.5z"/><path d="M13.5 7.8l2.7 2.7"/><path d="M3 23h18" stroke-width="3.2" opacity=".45"/>'],
+ ['note','Note (N)','N','<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.3"/>'],0,
+ ['undo','Undo (Ctrl+Z)','','<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-3" transform="translate(0 -5)"/>'],
+ ['redo','Redo (Ctrl+Shift+Z)','','<path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 0 0 0 12h3" transform="translate(0 -5)"/>']];
+const S={y:62,scale:5,ox:0,oy:0,tool:'select',use:'room',floor:62,height:4,width:3,sides:6,brush:1,sel:null,penW:3,kind:'change',cmt:null,show:{mine:true,draft:true,areas:true,tiles:false,grid:true,cmts:true,done:false}};
+const mine=new Map(),draft=new Map(),cellCache=new Map(),cmts=new Map(),schems=new Map();
+let LY=null,bases={},tiles=new Map(),tileList=[],db=null,saving='local',draftSrc='file';
+const undo=[],redo=[];let dirty=true;
+const uid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const K=(x,z)=>x+','+z;
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);let cssCache={};
+const css=n=>cssCache[n]||(probe.style.color=`var(${n})`,cssCache[n]=getComputedStyle(probe).color);
+
+/* ---------- geometry: the same rules the turtle planner uses ---------- */
+function pip(pts,px,pz){let ins=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,zi]=pts[i],[xj,zj]=pts[j];if((zi>pz)!==(zj>pz)&&px<(xj-xi)*(pz-zi)/(zj-zi)+xi)ins=!ins}return ins}
+function polyCells(pts,out){const xs=pts.map(p=>p[0]),zs=pts.map(p=>p[1]);for(let x=Math.floor(Math.min(...xs));x<=Math.ceil(Math.max(...xs));x++)for(let z=Math.floor(Math.min(...zs));z<=Math.ceil(Math.max(...zs));z++)if(pip(pts,x+.5,z+.5))out.add(K(x,z))}
+function pathCells(pts,w,out){const h=(w-1)/2,c=Math.ceil(h);for(let i=0;i+1<pts.length;i++){const[x1,z1]=pts[i],[x2,z2]=pts[i+1];const n=Math.max(Math.abs(x2-x1),Math.abs(z2-z1))*2+1;for(let k=0;k<=n;k++){const t=k/n,x=x1+(x2-x1)*t,z=z1+(z2-z1)*t;for(let dx=-c;dx<=c;dx++)for(let dz=-c;dz<=c;dz++)if(Math.max(Math.abs(dx),Math.abs(dz))<=h+.01)out.add(K(Math.round(x+dx),Math.round(z+dz)))}}if(pts.length===1)out.add(K(pts[0][0],pts[0][1]))}
+function angIn(a,a1,a2){return a1===a2||(a1<=a2?(a>=a1&&a<=a2):(a>=a1||a<=a2))}
+function ngonPts(g){const p=[];for(let i=0;i<g.n;i++){const a=(g.rot||0)+360*i/g.n;p.push([g.cx+.5+g.r*Math.cos(a*Math.PI/180),g.cz+.5+g.r*Math.sin(a*Math.PI/180)])}return p}
+function cellsOf(s){const key=s.kind+JSON.stringify(s.geom);let c=cellCache.get(key);if(c)return c;c=new Set();const g=s.geom;
+ if(s.kind==='rect'){for(let x=Math.min(g.x1,g.x2);x<=Math.max(g.x1,g.x2);x++)for(let z=Math.min(g.z1,g.z2);z<=Math.max(g.z1,g.z2);z++)c.add(K(x,z))}
+ else if(s.kind==='ellipse'){for(let x=g.cx-g.rx;x<=g.cx+g.rx;x++)for(let z=g.cz-g.rz;z<=g.cz+g.rz;z++)if(((x-g.cx)/(g.rx+.5))**2+((z-g.cz)/(g.rz+.5))**2<=1)c.add(K(x,z))}
+ else if(s.kind==='ngon')polyCells(ngonPts(g),c);
+ else if(s.kind==='poly'){polyCells(g.pts.map(p=>[p[0]+.5,p[1]+.5]),c);pathCells(g.pts.concat([g.pts[0]]),1,c)}
+ else if(s.kind==='path')pathCells(g.pts,g.w||3,c);
+ else if(s.kind==='arc'){const h=(g.w-1)/2+.5,R=Math.ceil(g.r+h)+1;for(let x=g.cx-R;x<=g.cx+R;x++)for(let z=g.cz-R;z<=g.cz+R;z++){const d=Math.hypot(x-g.cx,z-g.cz);if(Math.abs(d-g.r)<=h){const a=((Math.atan2(z-g.cz,x-g.cx)*180/Math.PI)%360+360)%360;if(angIn(a,g.a1,g.a2))c.add(K(x,z))}}}
+ else if(s.kind==='paint')for(const k of g.cells||[])c.add(k);
+ if(cellCache.size>400)cellCache.clear();cellCache.set(key,c);return c}
+function move(g,kind,dx,dz){g=JSON.parse(JSON.stringify(g));
+ if(kind==='rect'){g.x1+=dx;g.x2+=dx;g.z1+=dz;g.z2+=dz}
+ else if(kind==='paint')g.cells=g.cells.map(k=>{const[x,z]=k.split(',').map(Number);return K(x+dx,z+dz)});
+ else if(g.pts)g.pts=g.pts.map(p=>[p[0]+dx,p[1]+dz]);
+ else if('cx' in g){g.cx+=dx;g.cz+=dz}
+ else if('x' in g){g.x+=dx;g.z+=dz}
+ return g}
+
+/* ---------- map ---------- */
+function decode(s,n){const a=new Uint16Array(n);let i=0;for(const t of s.split(',')){if(!t)continue;const k=t.indexOf(':');const c=+t.slice(0,k);a.fill(+t.slice(k+1),i,i+c);i+=c}return a}
+function catOf(n){
+ if(n==='minecraft:air')return'air';if(n==='chisel:glass:8')return'shale';
+ if(/^quark:(world_stone_bricks:3|basalt|stone_basalt)|^chisel:basalt:/.test(n))return'basalt';
+ if(n.includes('glass'))return'glass';if(n==='minecraft:water')return'water';if(n==='minecraft:lava'||n==='minecraft:magma')return'lava';
+ if(/^minecraft:(dirt|grass|gravel|sand|clay|mycelium)$/.test(n))return'soil';
+ if(/^minecraft:stone(:\d+)?$|^minecraft:sandstone$|^chisel:(basalt2|marble2:15|limestone2:15)|_ore$|^thermalfoundation:ore|^railcraft:ore_metal|^tconstruct:ore|quartz_ore$|^galacticraftcore:basic_block_core$/.test(n))return'rock';
+ if(/leaves|log|sapling|flower|tallgrass|double_plant|mushroom|wart|seeds|bush/.test(n))return'plant';
+ return'built'}
+const PAL={light:{air:'#fbf8f1',rock:'#d6ccb9',soil:'#c4ae86',shale:'#1f9bb0',basalt:'#2f3138',glass:'#a8d8e4',water:'#5b8ee6',lava:'#ff7a1a',plant:'#93bf72',built:'#b5a9b8',machine:'#e0708a'},
+ dark:{air:'#111317',rock:'#3e3a32',soil:'#54472f',shale:'#3ccbe0',basalt:'#9da2ad',glass:'#4f8d9c',water:'#3e6cc4',lava:'#ff7a1a',plant:'#4f7a3a',built:'#6e6378',machine:'#c4566f'}};
+const VAR={'minecraft:stone:1':-10,'minecraft:stone:3':12,'minecraft:stone:5':-6,'chisel:marble2:15':16,'chisel:limestone2:15':8};
+function hex2(c,d){const n=parseInt(c.slice(1),16);const f=v=>Math.max(0,Math.min(255,v+d));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
+function buildBase(y){const P=dark()?PAL.dark:PAL.light;const{w,d,x0,z0}=LY;const oc=document.createElement('canvas');oc.width=w;oc.height=d;const c2=oc.getContext('2d');const img=c2.createImageData(w,d);const arr=LY.L[y];const cache={};
+ for(let i=0;i<arr.length;i++){const pi=arr[i];const x=i%w+x0,z=(i/w|0)+z0;const name=LY.pal[pi];let cat=LY.cat[pi];if(cat==='built'&&tiles.has(x+','+y+','+z))cat='machine';const ck=cat+pi;let rgb=cache[ck];
+  if(!rgb){let col=P[cat];if(cat==='rock'&&VAR[name])col=hex2(col,VAR[name]*(dark()?.5:1));if(col.startsWith('#')){const n=parseInt(col.slice(1),16);rgb=[n>>16,n>>8&255,n&255]}else rgb=col.match(/\d+/g).map(Number);cache[ck]=rgb}
+  img.data[i*4]=rgb[0];img.data[i*4+1]=rgb[1];img.data[i*4+2]=rgb[2];img.data[i*4+3]=255}
+ c2.putImageData(img,0,0);return oc}
+function base(y){return bases[y]||(bases[y]=buildBase(y))}
+function blockAt(x,y,z){if(!LY||!LY.L[y])return null;const{w,d,x0,z0}=LY;if(x<x0||z<z0||x>=x0+w||z>=z0+d)return null;return LY.pal[LY.L[y][(z-z0)*w+(x-x0)]]}
+
+/* ---------- view ---------- */
+let W=0,H=0,dpr=1;
+function resize(){const r=box.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);dirty=true}
+const rob=new ResizeObserver(()=>{const first=!W;resize();if(first&&LY)fit()});rob.observe(box);
+function fit(){if(!LY||!W)return;const s=Math.min(W/LY.w,H/LY.d)*.96;S.scale=Math.max(1.5,s);S.ox=(W-LY.w*S.scale)/2-LY.x0*S.scale;S.oy=(H-LY.d*S.scale)/2-LY.z0*S.scale;dirty=true}
+const sx=x=>x*S.scale+S.ox,sz=z=>z*S.scale+S.oy;
+const wx=px=>(px-S.ox)/S.scale,wz=py=>(py-S.oy)/S.scale;
+function zoomAt(f,px,py){const ns=Math.max(1.5,Math.min(48,S.scale*f));const x=wx(px),z=wz(py);S.scale=ns;S.ox=px-x*ns;S.oy=py-z*ns;dirty=true}
+
+/* ---------- drawing ---------- */
+function colFor(s,who){const u=s.use;if(u==='off')return'#d33b3b';if(u==='glass')return css('--shale');if(u==='idea')return who==='me'?css('--soft'):css('--claude');return who==='me'?css('--mine'):css('--claude')}
+let hatch=null;function hatchFill(){if(!hatch){const c=document.createElement('canvas');c.width=c.height=10;const g=c.getContext('2d');g.strokeStyle='rgba(211,59,59,.55)';g.lineWidth=2;g.beginPath();g.moveTo(-2,12);g.lineTo(12,-2);g.moveTo(-2,2);g.lineTo(2,-2);g.moveTo(8,12);g.lineTo(12,8);g.stroke();hatch=ctx.createPattern(c,'repeat')}return hatch}
+function drawCells(cells,col,alpha,dash,width,fill){const sc=S.scale;ctx.globalAlpha=alpha;ctx.fillStyle=fill||col;for(const k of cells){const[x,z]=k.split(',').map(Number);ctx.fillRect(sx(x),sz(z),sc+.5,sc+.5)}ctx.globalAlpha=1;ctx.beginPath();for(const k of cells){const[x,z]=k.split(',').map(Number);const X=sx(x),Z=sz(z);if(!cells.has(K(x,z-1))){ctx.moveTo(X,Z);ctx.lineTo(X+sc,Z)}if(!cells.has(K(x,z+1))){ctx.moveTo(X,Z+sc);ctx.lineTo(X+sc,Z+sc)}if(!cells.has(K(x-1,z))){ctx.moveTo(X,Z);ctx.lineTo(X,Z+sc)}if(!cells.has(K(x+1,z))){ctx.moveTo(X+sc,Z);ctx.lineTo(X+sc,Z+sc)}}ctx.strokeStyle=col;ctx.lineWidth=width;ctx.setLineDash(dash?[5,4]:[]);ctx.stroke();ctx.setLineDash([])}
+function label(text,x,z,col,size){ctx.font=`700 ${size}px "Pixelify Sans",system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle=css('--panel');ctx.strokeText(text,x,z);ctx.fillStyle=col;ctx.fillText(text,x,z)}
+function drawShapes(map,who){const groups=new Map();const alpha=who==='me'?.38:.28;const gone=who==='me'?new Set():taken();
+ const list=[...map.values()].filter(s=>!gone.has(s.room||s.name)).sort((a,b)=>(b.use==='off')-(a.use==='off')||(a.use==='glass')-(b.use==='glass'));
+ for(const s of list){if(s.kind==='note')continue;const cells=cellsOf(s);const col=colFor(s,who);if(s.use==='off'){drawCells(cells,col,1,true,2,hatchFill())}else drawCells(cells,col,s.use==='glass'?.75:alpha,who!=='me'||s.use==='idea',S.sel&&S.sel.id===s.id?3:1.6);
+  const g=s.room||s.name||'';if(s.use!=='glass'&&g&&(!groups.has(g)||groups.get(g).cells.size<cells.size))groups.set(g,{cells,col})}
+ if(S.scale>=3)for(const[g,G]of groups){let X=0,Z=0,n=0;for(const k of G.cells){const[x,z]=k.split(',').map(Number);X+=x;Z+=z;n++}if(!n)continue;X/=n;Z/=n;let best=null,bd=1e9;for(const k of G.cells){const[x,z]=k.split(',').map(Number);const dd=(x-X)**2+(z-Z)**2;if(dd<bd){bd=dd;best=[x,z]}}label(g,sx(best[0]+.5),sz(best[1]+.5),G.col,Math.max(12,Math.min(17,S.scale*2.2)))}
+ for(const s of map.values())if(s.kind==='note'&&!gone.has(s.room||s.name)){const X=sx(s.geom.x+.5),Z=sz(s.geom.z+.5);const col=who==='me'?css('--mine'):css('--claude');ctx.fillStyle=col;ctx.beginPath();ctx.arc(X,Z-8,6,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(X-4,Z-5);ctx.lineTo(X,Z+1);ctx.lineTo(X+4,Z-5);ctx.fill();ctx.font='600 13px "IBM Plex Sans",sans-serif';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle=css('--panel');ctx.strokeText(s.name||'Note',X+9,Z-8);ctx.fillStyle=css('--ink');ctx.fillText(s.name||'Note',X+9,Z-8)}}
+function handlesOf(s){const g=s.geom;if(s.kind==='rect')return[[g.x1,g.z1,'a'],[g.x2,g.z2,'b'],[g.x1,g.z2,'c'],[g.x2,g.z1,'d']];if(s.kind==='ellipse')return[[g.cx+g.rx,g.cz,'rx'],[g.cx,g.cz+g.rz,'rz']];if(s.kind==='ngon'){const p=ngonPts(g)[0];return[[p[0]-.5,p[1]-.5,'r']]}if(s.kind==='poly'||s.kind==='path')return g.pts.map((p,i)=>[p[0],p[1],i]);if(s.kind==='arc'){const P=a=>[g.cx+g.r*Math.cos(a*Math.PI/180),g.cz+g.r*Math.sin(a*Math.PI/180)];return[[...P(g.a1),'a1'],[...P(g.a2),'a2']]}return[]}
+function draw(){if(!dirty)return;dirty=false;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=css('--bg');ctx.fillRect(0,0,W,H);if(!LY)return;
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(base(S.y),sx(LY.x0),sz(LY.z0),LY.w*S.scale,LY.d*S.scale);
+ const x1=Math.max(LY.x0,Math.floor(wx(0))),x2=Math.min(LY.x0+LY.w,Math.ceil(wx(W))),z1=Math.max(LY.z0,Math.floor(wz(0))),z2=Math.min(LY.z0+LY.d,Math.ceil(wz(H)));
+ if(S.scale>=12){ctx.strokeStyle=dark()?'rgba(255,255,255,.06)':'rgba(0,0,0,.07)';ctx.lineWidth=1;ctx.beginPath();for(let x=x1;x<=x2;x++){ctx.moveTo(sx(x),sz(z1));ctx.lineTo(sx(x),sz(z2))}for(let z=z1;z<=z2;z++){ctx.moveTo(sx(x1),sz(z));ctx.lineTo(sx(x2),sz(z))}ctx.stroke()}
+ if(S.show.grid){ctx.strokeStyle=dark()?'rgba(255,255,255,.22)':'rgba(40,30,20,.25)';ctx.setLineDash([4,4]);ctx.beginPath();for(let x=Math.ceil(x1/16)*16;x<=x2;x+=16){ctx.moveTo(sx(x),sz(z1));ctx.lineTo(sx(x),sz(z2))}for(let z=Math.ceil(z1/16)*16;z<=z2;z+=16){ctx.moveTo(sx(x1),sz(z));ctx.lineTo(sx(x2),sz(z))}ctx.stroke();ctx.setLineDash([])}
+ if(S.show.tiles&&S.scale>=3){ctx.fillStyle=css('--mine');for(const t of tileList){if(t.x<x1||t.x>x2||t.z<z1||t.z>z2)continue;ctx.globalAlpha=t.y===S.y?.9:.35;ctx.fillRect(sx(t.x+.3),sz(t.z+.3),Math.max(1.5,S.scale*.4),Math.max(1.5,S.scale*.4))}ctx.globalAlpha=1}
+ if(S.show.areas&&S.scale>=2.5)for(const[n,ax,az]of AREAS)label(n,sx((ax[0]+ax[1]+1)/2),sz((az[0]+az[1]+1)/2),css('--soft'),12);
+ if(S.show.draft)drawShapes(draft,'cl');if(S.show.mine)drawShapes(mine,'me');if(S.show.cmts)drawComments();
+ if(preview){const s=preview;drawCells(cellsOf(s),css('--mine'),.3,true,2)}
+ if(pts.length){ctx.strokeStyle=css('--mine');ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();pts.forEach((p,i)=>{const X=sx(p[0]+.5),Z=sz(p[1]+.5);i?ctx.lineTo(X,Z):ctx.moveTo(X,Z)});if(hover)ctx.lineTo(sx(hover[0]+.5),sz(hover[1]+.5));ctx.stroke();ctx.setLineDash([])}
+ const sel=S.sel&&(S.sel.who==='me'?mine:draft).get(S.sel.id);if(sel&&S.sel.who==='me')for(const h of handlesOf(sel)){ctx.fillStyle=css('--panel');ctx.strokeStyle=css('--mine');ctx.lineWidth=2;ctx.beginPath();ctx.rect(sx(h[0]+.5)-5,sz(h[1]+.5)-5,10,10);ctx.fill();ctx.stroke()}
+ if(hover&&S.tool==='pen'&&!(drag&&drag.mode==='pen')){ctx.save();ctx.strokeStyle=(KINDS[S.cmt?S.cmt.kind:S.kind]||KINDS.change)[1];ctx.lineWidth=2;ctx.beginPath();ctx.arc(sx(hover[0]+.5),sz(hover[1]+.5),Math.max(3,S.penW*S.scale/2),0,7);ctx.stroke();ctx.restore()}
+ if(hover&&['rect','ellipse','ngon','poly','path','arc','paint','erase','note'].includes(S.tool)){ctx.strokeStyle=css('--ink');ctx.lineWidth=1.5;const b=S.tool==='paint'||S.tool==='erase'?S.brush:1,o=(b-1)/2;ctx.strokeRect(sx(hover[0]-o),sz(hover[1]-o),S.scale*b,S.scale*b)}}
+function loop(){draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+
+/* ---------- shapes, undo, saving ---------- */
+function put(id,s,rec=true){const before=mine.has(id)?JSON.parse(JSON.stringify(mine.get(id))):null;if(s&&!before&&rec)named(s);if(s){s.id=id;s.t=Date.now();mine.set(id,s)}else mine.delete(id);if(rec){undo.push({id,before,after:s?JSON.parse(JSON.stringify(s)):null});redo.length=0}persist(id,s);dirty=true;renderSide()}
+function doUndo(st,other){const op=st.pop();if(!op)return;other.push(op);const v=st===undo?op.before:op.after;put(op.id,v?JSON.parse(JSON.stringify(v)):null,false);if(S.sel&&S.sel.id===op.id&&!v)S.sel=null;renderSide()}
+const pending=new Set();let lsTimer=0;
+async function persist(id,s){if(db){pending.add(id);try{const ref=db.collection('shapes').doc(id);if(s)await ref.set(clean(s));else await ref.delete();setStatus()}catch(e){setStatus('Could not save just now. Your drawing stays on screen; try again or use Copy.')}finally{pending.delete(id)}}else{clearTimeout(lsTimer);lsTimer=setTimeout(()=>{try{localStorage.setItem('baseplan.v1.shapes',JSON.stringify([...mine.values()]))}catch(e){}},300);setStatus()}}
+function clean(s){return JSON.parse(JSON.stringify({id:s.id,kind:s.kind,name:s.name||'',room:s.room||'',use:s.use||'room',floor:+s.floor||62,height:+s.height||0,note:s.note||'',from:s.from||'',geom:s.geom,t:s.t||Date.now()}))}
+function setStatus(err){const el=$('#status');if(err){el.innerHTML='<b>Not saved</b><br>'+esc(err);return}el.innerHTML=db?'<b>Saved on this page</b><br>Claude can read your plan here':'<b>Saving on this device only</b><br>Sign in to share it with Claude, or use Copy'}
+function newShape(kind,geom){const use=S.use;return{kind,geom,use:kind==='note'?'idea':use,floor:S.floor,height:use==='glass'?0:S.height,name:'',room:'',note:''}}
+function named(s){if(s.name)return s;if(s.kind==='note'){s.name='Note';return s}const base={room:'Room',hall:'Hall',glass:'Glass',idea:'Idea',off:'Off limits'}[s.use]||'Room';let n=1;const used=new Set([...mine.values()].map(x=>x.name));while(used.has(base+' '+n))n++;s.name=s.room=base+' '+n;return s}
+
+/* ---------- pointer input ---------- */
+let preview=null,pts=[],hover=null,drag=null,arcStage=0;const touches=new Map();let pinch=null;
+function cellAt(e){const r=cv.getBoundingClientRect();return[Math.floor(wx(e.clientX-r.left)),Math.floor(wz(e.clientY-r.top))]}
+function hitShape(x,z){if(S.show.mine)for(const s of [...mine.values()].reverse()){if(s.kind==='note'?Math.hypot(s.geom.x-x,s.geom.z-z)<=1.5:cellsOf(s).has(K(x,z)))return{who:'me',id:s.id}}if(S.show.draft){const gone=taken();for(const s of [...draft.values()].reverse()){if(gone.has(s.room||s.name))continue;if(s.kind==='note'?Math.hypot(s.geom.x-x,s.geom.z-z)<=1.5:cellsOf(s).has(K(x,z))&&s.use!=='glass'&&s.use!=='off')return{who:'cl',id:s.id}}}return null}
+function hitHandle(e){if(!S.sel||S.sel.who!=='me')return null;const s=mine.get(S.sel.id);if(!s)return null;const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;for(const h of handlesOf(s))if(Math.abs(sx(h[0]+.5)-px)<=9&&Math.abs(sz(h[1]+.5)-py)<=9)return h[2];return null}
+function finishMulti(){if(S.tool==='poly'&&pts.length>=3)put(uid(),newShape('poly',{pts:pts.slice()}));if(S.tool==='path'&&pts.length>=2)put(uid(),newShape('path',{pts:pts.slice(),w:S.width}));pts=[];preview=null;dirty=true}
+function paintAt(s,x,z,add){const set=new Set(s.geom.cells);const o=(S.brush-1)/2;for(let dx=-o;dx<=o;dx++)for(let dz=-o;dz<=o;dz++){const k=K(x+dx,z+dz);add?set.add(k):set.delete(k)}s.geom.cells=[...set];cellCache.clear()}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY]);
+ if(touches.size===2){const[a,b]=[...touches.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2};drag=null;preview=null;return}
+ const[x,z]=cellAt(e);const panBtn=e.button===1||e.button===2||S.tool==='pan'||space;
+ if(panBtn){drag={mode:'pan',px:e.clientX,py:e.clientY};return}
+ const t=S.tool;
+ if(t==='pen'){$('#composer').classList.add('drawing');const r=cv.getBoundingClientRect();drag={mode:'pen',pts:[[r2(wx(e.clientX-r.left)),r2(wz(e.clientY-r.top))]]};if(!S.cmt)S.cmt=newComment(null);dirty=true;return}
+ if(t==='select'){const h=hitHandle(e);if(h!==null){drag={mode:'handle',h,orig:JSON.parse(JSON.stringify(mine.get(S.sel.id)))};return}const hit=hitShape(x,z);S.sel=hit;renderSide();dirty=true;if(hit&&hit.who==='me')drag={mode:'move',x,z,orig:JSON.parse(JSON.stringify(mine.get(hit.id)))};else drag={mode:'pan',px:e.clientX,py:e.clientY};return}
+ if(t==='rect'||t==='ellipse'||t==='ngon'){drag={mode:'make',x,z};return}
+ if(t==='poly'||t==='path'){if(e.detail>=2){finishMulti();return}const last=pts[pts.length-1];if(t==='poly'&&pts.length>=3&&pts[0][0]===x&&pts[0][1]===z){finishMulti();return}if(!last||last[0]!==x||last[1]!==z)pts.push([x,z]);dirty=true;return}
+ if(t==='arc'){if(arcStage===0){pts=[[x,z]];arcStage=1}else if(arcStage===1){pts.push([x,z]);arcStage=2}else{const[c,a]=pts;const r=Math.max(1,Math.round(Math.hypot(a[0]-c[0],a[1]-c[1])));const ang=(p)=>Math.round((((Math.atan2(p[1]-c[1],p[0]-c[0])*180/Math.PI)%360)+360)%360);put(uid(),newShape('arc',{cx:c[0],cz:c[1],r,w:S.width,a1:ang(a),a2:ang([x,z])}));pts=[];arcStage=0;preview=null}dirty=true;return}
+ if(t==='paint'){let s=S.sel&&S.sel.who==='me'&&mine.get(S.sel.id);if(!s||s.kind!=='paint'){s=newShape('paint',{cells:[]});s.id=uid();drag={mode:'paint',orig:null,s}}else drag={mode:'paint',orig:JSON.parse(JSON.stringify(s)),s};paintAt(drag.s,x,z,true);mine.set(drag.s.id,drag.s);dirty=true;return}
+ if(t==='erase'){drag={mode:'erase'};eraseAt(x,z);return}
+ if(t==='note'){const id=uid();put(id,newShape('note',{x,z}));S.sel={who:'me',id};renderSide();setTimeout(()=>{const f=$('#fName');if(f){f.focus();f.select()}},30)}});
+function eraseAt(x,z){const hit=hitShape(x,z);if(!hit||hit.who!=='me')return;const s=mine.get(hit.id);if(s.kind==='paint'){const c=JSON.parse(JSON.stringify(s));paintAt(c,x,z,false);put(s.id,c.geom.cells.length?c:null)}else{put(s.id,null);if(S.sel&&S.sel.id===s.id)S.sel=null}}
+cv.addEventListener('pointermove',e=>{if(touches.has(e.pointerId))touches.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pinch&&touches.size===2){const[a,b]=[...touches.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const r=cv.getBoundingClientRect();S.ox+=mx-pinch.mx;S.oy+=my-pinch.my;zoomAt(d/pinch.d,mx-r.left,my-r.top);pinch={d,mx,my};return}
+ const[x,z]=cellAt(e);if(!hover||hover[0]!==x||hover[1]!==z){hover=[x,z];readout(x,z);dirty=true}
+ if(!drag){if(S.tool==='arc'&&arcStage)arcPreview(x,z);if(S.tool==='path'&&pts.length)preview=newShape('path',{pts:pts.concat([[x,z]]),w:S.width});return}
+ if(drag.mode==='pen'){const r=cv.getBoundingClientRect();const p=[r2(wx(e.clientX-r.left)),r2(wz(e.clientY-r.top))];const l=drag.pts[drag.pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>=.35){drag.pts.push(p);dirty=true}return}
+ if(drag.mode==='pan'){S.ox+=e.clientX-drag.px;S.oy+=e.clientY-drag.py;drag.px=e.clientX;drag.py=e.clientY;dirty=true;return}
+ if(drag.mode==='make'){const a=drag.x,b=drag.z;let g,k=S.tool;if(k==='rect')g={x1:a,z1:b,x2:x,z2:z};else if(k==='ellipse'){let rx=Math.abs(x-a)/2,rz=Math.abs(z-b)/2;if(e.shiftKey)rx=rz=Math.max(rx,rz);g={cx:Math.round(Math.min(a,x)+rx),cz:Math.round(Math.min(b,z)+rz),rx:Math.round(rx),rz:Math.round(rz)};if(e.shiftKey){g.cx=a+Math.sign(x-a||1)*Math.round(rx);g.cz=b+Math.sign(z-b||1)*Math.round(rz)}}else{const r=Math.max(1,Math.hypot(x-a,z-b));const rot=Math.round(Math.atan2(z-b,x-a)*180/Math.PI/15)*15;g={cx:a,cz:b,r:Math.round(r*2)/2,n:S.sides,rot}}preview=newShape(k,g);dirty=true;return}
+ if(drag.mode==='move'){const s=mine.get(drag.orig.id);if(!s)return;s.geom=move(drag.orig.geom,s.kind,x-drag.x,z-drag.z);dirty=true;return}
+ if(drag.mode==='handle'){const s=mine.get(S.sel.id),g=JSON.parse(JSON.stringify(drag.orig.geom)),h=drag.h;
+  if(s.kind==='rect'){if(h==='a'){g.x1=x;g.z1=z}if(h==='b'){g.x2=x;g.z2=z}if(h==='c'){g.x1=x;g.z2=z}if(h==='d'){g.x2=x;g.z1=z}}
+  else if(s.kind==='ellipse'){if(h==='rx')g.rx=Math.max(0,Math.abs(x-g.cx));else g.rz=Math.max(0,Math.abs(z-g.cz))}
+  else if(s.kind==='ngon'){g.r=Math.max(1,Math.round(Math.hypot(x-g.cx,z-g.cz)*2)/2);g.rot=Math.round(Math.atan2(z-g.cz,x-g.cx)*180/Math.PI/15)*15}
+  else if(s.kind==='arc'){const a=Math.round(((Math.atan2(z-g.cz,x-g.cx)*180/Math.PI)%360+360)%360);g[h]=a;g.r=Math.max(1,Math.round(Math.hypot(x-g.cx,z-g.cz)))}
+  else g.pts[h]=[x,z];
+  s.geom=g;dirty=true;return}
+ if(drag.mode==='paint'){paintAt(drag.s,x,z,true);dirty=true;return}
+ if(drag.mode==='erase')eraseAt(x,z)});
+function arcPreview(x,z){if(arcStage===1){const c=pts[0];const r=Math.max(1,Math.round(Math.hypot(x-c[0],z-c[1])));preview=newShape('arc',{cx:c[0],cz:c[1],r,w:S.width,a1:0,a2:0})}else{const[c,a]=pts;const r=Math.max(1,Math.round(Math.hypot(a[0]-c[0],a[1]-c[1])));const ang=p=>Math.round((((Math.atan2(p[1]-c[1],p[0]-c[0])*180/Math.PI)%360)+360)%360);preview=newShape('arc',{cx:c[0],cz:c[1],r,w:S.width,a1:ang(a),a2:ang([x,z])})}dirty=true}
+function endPointer(e){touches.delete(e.pointerId);if(touches.size<2)pinch=null;if(!drag)return;const d=drag;drag=null;
+ if(d.mode==='pen'){$('#composer').classList.remove('drawing');if(S.cmt){S.cmt.strokes.push({pts:simplify(d.pts),w:S.penW});S.cmt.y=S.y}renderSide();setTimeout(()=>{const f=$('#cText');if(f&&!f.value&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true})},30)}
+ else if(d.mode==='make'&&preview){put(uid(),preview);S.sel=null;preview=null}
+ else if(d.mode==='move'||d.mode==='handle'){const s=mine.get(d.orig.id||S.sel.id);if(s&&JSON.stringify(s.geom)!==JSON.stringify(d.orig.geom)){const after=JSON.parse(JSON.stringify(s));mine.set(s.id,d.orig);put(s.id,after)}}
+ else if(d.mode==='paint'){const after=JSON.parse(JSON.stringify(d.s));if(d.orig)mine.set(d.s.id,d.orig);else mine.delete(d.s.id);put(d.s.id,after);S.sel={who:'me',id:d.s.id}}
+ dirty=true;renderSide()}
+cv.addEventListener('pointerup',endPointer);cv.addEventListener('pointercancel',endPointer);
+cv.addEventListener('pointerleave',()=>{hover=null;dirty=true});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+cv.addEventListener('dblclick',e=>{if(S.tool==='poly'||S.tool==='path')finishMulti()});
+let space=false;
+addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea'||tag==='select')return;
+ if(e.code==='Space'){space=true;e.preventDefault();return}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?doUndo(redo,undo):doUndo(undo,redo);return}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();doUndo(redo,undo);return}
+ if(e.key==='Escape'){pts=[];arcStage=0;preview=null;S.sel=null;if(S.cmt&&!S.cmt.strokes.length&&!S.cmt.target)S.cmt=null;dirty=true;renderSide();return}
+ if(e.key==='Enter'){finishMulti();return}
+ if((e.key==='Delete'||e.key==='Backspace')&&S.sel&&S.sel.who==='me'){put(S.sel.id,null);S.sel=null;renderSide();return}
+ if(e.key.startsWith('Arrow')&&S.sel&&S.sel.who==='me'){e.preventDefault();const s=mine.get(S.sel.id);const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];const c=JSON.parse(JSON.stringify(s));c.geom=move(c.geom,c.kind,d[0],d[1]);put(s.id,c);return}
+ if(e.key==='['){setY(Math.max(60,S.y-1));return}if(e.key===']'){setY(Math.min(68,S.y+1));return}
+ const t=TOOLS.find(t=>t&&t[2]&&t[2].toLowerCase()===e.key.toLowerCase());if(t&&!e.ctrlKey&&!e.metaKey)setTool(t[0])});
+addEventListener('keyup',e=>{if(e.code==='Space')space=false});
+
+function readout(x,z){const b=blockAt(x,S.y,z);if(b===null){$('#read').textContent=`x ${x} · z ${z} · outside the scan`;return}const tile=tiles.get(x+','+S.y+','+z);const hit=hitShape(x,z);let s=`x ${x} · z ${z} · y ${S.y}: ${NAMES[b]||b}`;if(tile&&tile!==b)s+=` (${tile})`;if(hit){const sh=(hit.who==='me'?mine:draft).get(hit.id);s+=` · ${hit.who==='me'?'Your':"Claude's"} ${sh.room||sh.name}`}$('#read').textContent=s}
+
+/* ---------- tools, options, levels ---------- */
+function setTool(t){if(t==='undo'){doUndo(undo,redo);return}if(t==='redo'){doUndo(redo,undo);return}if(pts.length&&t!==S.tool)finishMulti();S.tool=t;arcStage=0;pts=[];preview=null;for(const b of document.querySelectorAll('#rail button'))b.setAttribute('aria-pressed',b.dataset.t===t);cv.style.cursor=t==='pan'?'grab':t==='select'?'default':'crosshair';renderOpts();dirty=true}
+$('#rail').innerHTML=TOOLS.map(t=>t?`<button data-t="${t[0]}" title="${esc(t[1])}" aria-label="${esc(t[1])}" aria-pressed="false"><svg viewBox="0 0 24 24">${t[3]}</svg></button>`:'<hr>').join('');
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.t)});
+const HINT={select:'Click a shape to pick it, drag to move it, drag the small squares to resize. Drag empty space to move the map.',pan:'Drag to move the map. Scroll or pinch to zoom.',rect:'Drag from corner to corner.',ellipse:'Drag a box around the room. Hold Shift for a circle.',ngon:'Press at the centre and drag out to a corner.',poly:'Click each corner. Double-click, Enter or click the first corner to close.',path:'Click along the route. Double-click or Enter to end.',arc:'Click the centre, then where the hall starts, then where it ends (clockwise).',paint:'Paint single blocks. Pick a painted shape first to add to it.',erase:'Erase painted blocks, or click one of your shapes to remove it.',note:'Click to drop a note, then type it in the panel.'};
+function renderOpts(){const t=S.tool,mk=['rect','ellipse','ngon','poly','path','arc','paint'].includes(t);let h=`<span class="tname">${esc((TOOLS.find(x=>x&&x[0]===t)||[])[1]||'')}</span>`;
+ if(mk)h+=`<label>Use <select id="oUse"><option value="room">Room (dig)</option><option value="hall">Hall (dig)</option><option value="glass">Glass floor</option><option value="idea">Idea only</option><option value="off">Off limits</option></select></label><label>Floor y <input type="number" id="oFloor" min="0" max="250" value="${S.floor}"></label><label>Height <input type="number" id="oHeight" min="0" max="40" value="${S.height}"></label>`;
+ if(t==='path'||t==='arc')h+=`<label>Width <input type="number" id="oWidth" min="1" max="15" value="${S.width}"></label>`;
+ if(t==='ngon')h+=`<label>Sides <select id="oSides">${[3,4,5,6,7,8,10,12].map(n=>`<option${n===S.sides?' selected':''}>${n}</option>`).join('')}</select></label>`;
+ if(t==='pen')h+=`<label>Pen <select id="oPen">${[[1,'Thin (1 block)'],[3,'Marker (3 blocks)'],[6,'Wide (6 blocks)']].map(([v,l])=>`<option value="${v}"${S.penW===v?' selected':''}>${l}</option>`).join('')}</select></label><span class="hint">Highlight an area, then say what you think in the box on the map. Keep drawing to add more to the same comment.</span>`;
+ if(t==='paint'||t==='erase')h+=`<label>Brush <select id="oBrush"><option value="1">1 block</option><option value="3"${S.brush===3?' selected':''}>3 blocks</option></select></label>`;
+ h+=`<span class="hint">${esc(HINT[t]||'')}</span>`;$('#opts').innerHTML=h;const u=$('#oUse');if(u)u.value=S.use}
+$('#opts').addEventListener('input',e=>{const id=e.target.id,v=e.target.value;if(id==='oUse'){S.use=v;if(v==='glass'||v==='off')S.height=0;else if(S.height===0)S.height=v==='hall'?3:4;renderOpts()}if(id==='oFloor')S.floor=+v;if(id==='oHeight')S.height=+v;if(id==='oWidth')S.width=Math.max(1,+v);if(id==='oSides')S.sides=+v;if(id==='oBrush')S.brush=+v;if(id==='oPen')S.penW=+v});
+for(const[id,k]of[['lCmts','cmts'],['lDone','done']]){const el=document.getElementById(id);el.addEventListener('change',()=>{S.show[k]=el.checked;dirty=true;renderSide()})}
+function setY(y){S.y=y;for(const b of document.querySelectorAll('#levels button'))b.setAttribute('aria-pressed',+b.dataset.y===y);dirty=true;if(hover)readout(hover[0],hover[1])}
+$('#levels').insertAdjacentHTML('beforeend',Object.entries(LEVELS).map(([y,l])=>`<button data-y="${y}" aria-pressed="${+y===S.y}">${y}${l?`<small>${l}</small>`:''}</button>`).join(''));
+$('#levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setY(+b.dataset.y)});
+$('#zin').onclick=()=>zoomAt(1.4,W/2,H/2);$('#zout').onclick=()=>zoomAt(1/1.4,W/2,H/2);$('#zfit').onclick=fit;
+for(const[id,k]of[['lMine','mine'],['lDraft','draft'],['lAreas','areas'],['lTiles','tiles'],['lGrid','grid']])$('#'+id).addEventListener('change',e=>{S.show[k]=e.target.checked;dirty=true});
+
+/* ---------- side panel ---------- */
+function volume(map){const v=new Map();for(const s of map.values()){if(s.use!=='room'&&s.use!=='hall')continue;const lo=(+s.floor)+1,hi=(+s.floor)+(+s.height);if(hi<lo)continue;for(const k of cellsOf(s)){const o=v.get(k);v.set(k,o?[Math.min(o[0],lo),Math.max(o[1],hi)]:[lo,hi])}}let n=0,air=0;for(const[k,[lo,hi]]of v){n+=hi-lo+1;const[x,z]=k.split(',').map(Number);for(let y=Math.max(lo,60);y<=Math.min(hi,68);y++)if(blockAt(x,y,z)==='minecraft:air')air++}return{cols:v.size,blocks:n-air}}
+const mins=b=>{const m=Math.round(b*1.15/2/60);return m<60?`about ${m} min`:`about ${(m/60).toFixed(1)} h`};
+function roomRows(map,who){const g=new Map();for(const s of map.values()){const r=s.room||s.name||'Unnamed';if(!g.has(r))g.set(r,new Map());g.get(r).set(s.id,s)}return[...g].map(([r,m])=>{const first=[...m.values()][0];if([...m.values()].every(s=>s.use==='off'))return`<li data-who="${who}" data-id="${esc(first.id)}"><span class="nm" style="color:#d33b3b">${esc(r)}</span><span class="num"></span><span class="meta">${who==='cl'?'From your comment: nothing is planned or dug here.':'Nothing is planned or dug here.'}</span></li>`;const v=volume(m);const ys=[...m.values()].filter(s=>s.use!=='glass'&&s.kind!=='note');const fl=ys.length?Math.min(...ys.map(s=>+s.floor)):'';const top=ys.length?Math.max(...ys.map(s=>(+s.floor)+(+s.height))):'';return`<li data-who="${who}" data-id="${esc(first.id)}"><span class="nm">${esc(r)}</span><span class="num">${v.blocks?v.blocks.toLocaleString()+' blocks':''}</span><span class="meta">${m.size} part${m.size>1?'s':''}${ys.length?` · floor y ${fl}, up to y ${top}`:''}${who==='cl'?(taken().has(r)?' · <span class="chip">you are changing this</span>':` · <button class="btn" data-copy="${esc(r)}" style="min-height:32px;padding:2px 10px">Change this room</button>`):''}</span></li>`}).join('')}
+function renderSide(){const mv=volume(mine),dv=volume(draft);
+ $('#mineList').innerHTML=mine.size?roomRows(mine,'me')+`<li class="tot" style="cursor:default"><span>All your rooms</span><span class="num">${mv.blocks.toLocaleString()} blocks · ${mins(mv.blocks)}</span></li>`:'<li class="empty" style="cursor:default;border:0">Nothing drawn yet. Pick a tool on the left and draw on the map.</li>';
+ $('#draftList').innerHTML=draft.size?roomRows(draft,'cl')+`<li class="tot" style="cursor:default"><span>Whole draft</span><span class="num">${dv.blocks.toLocaleString()} blocks · ${mins(dv.blocks)}</span></li>`:'<li class="empty" style="cursor:default;border:0">Loading the draft…</li>';
+ renderComments();renderSchems();
+ const sel=S.sel&&(S.sel.who==='me'?mine:draft).get(S.sel.id);const el=$('#selbox');
+ renderComposer();
+ if(!sel){el.innerHTML=`<h2>How to draw</h2><ul class="tips"><li>Pick a tool on the left, draw on the map. Every square is one block.</li><li>Use the height buttons under the map to see other levels. 62 is the hallway floor.</li><li>Give shapes the same room name to make one room from several shapes.</li><li>Pen (K): highlight an area and tell Claude what works and what doesn't.</li><li>To change one of Claude's rooms, click it and press Change this room.</li><li>Times assume 2 turtles at about 1.2 s a block.</li></ul>`;return}
+ const me=S.sel.who==='me',dis=me?'':' disabled',g=sel.geom;const v=volume(new Map([[sel.id,sel]]));
+ let extra='';if(sel.kind==='path'||sel.kind==='arc')extra+=`<label for="fW">Width</label><input id="fW" type="number" min="1" max="15" value="${g.w}"${dis}>`;if(sel.kind==='ngon')extra+=`<label for="fN">Sides</label><input id="fN" type="number" min="3" max="12" value="${g.n}"${dis}><label for="fR">Size</label><input id="fR" type="number" min="1" max="60" step=".5" value="${g.r}"${dis}>`;if(sel.kind==='ellipse')extra+=`<label for="fRx">Across x</label><input id="fRx" type="number" min="1" max="121" value="${g.rx*2+1}"${dis}><label for="fRz">Across z</label><input id="fRz" type="number" min="1" max="121" value="${g.rz*2+1}"${dis}>`;
+ el.innerHTML=`<h2>${me?'Your shape':"Claude's shape"} <span class="who ${me?'me':'cl'}">${me?'You':'Claude'}</span></h2><div class="form">
+ <label for="fName">${sel.kind==='note'?'Note':'Name'}</label><input id="fName" value="${esc(sel.name)}"${dis}>
+ ${sel.kind==='note'?'':`<label for="fRoom">Room</label><input id="fRoom" value="${esc(sel.room)}" list="roomNames"${dis}><datalist id="roomNames">${[...new Set([...mine.values()].map(s=>s.room).filter(Boolean))].map(r=>`<option value="${esc(r)}">`).join('')}</datalist>
+ <label for="fUse">Use</label><select id="fUse"${dis}>${[['room','Room (dig)'],['hall','Hall (dig)'],['glass','Glass floor'],['idea','Idea only'],['off','Off limits']].map(([k,l])=>`<option value="${k}"${sel.use===k?' selected':''}>${l}</option>`).join('')}</select>
+ <label for="fFloor">Floor y</label><input id="fFloor" type="number" value="${sel.floor}"${dis}>
+ <label for="fH">Height</label><input id="fH" type="number" min="0" max="40" value="${sel.height}"${dis}>${extra}
+ <span class="wide" style="color:var(--soft)">${cellsOf(sel).size} blocks across${sel.use==='room'||sel.use==='hall'?`, clear from y ${+sel.floor+1} to y ${+sel.floor+(+sel.height)}, about ${v.blocks.toLocaleString()} blocks to dig`:''}.</span>`}
+ <label for="fNote" class="wide">Notes</label><textarea id="fNote" class="wide"${dis}>${esc(sel.note)}</textarea></div>
+ <div class="row">${me?'<button class="btn warn" id="bDel">Delete</button><button class="btn" id="bDup">Duplicate</button>':`<button class="btn main" data-copy="${esc(sel.room||sel.name)}">Change this room</button>`}<button class="btn" id="bCmt">Comment on this room</button></div>`}
+$('#side').addEventListener('change',e=>{if(e.target.closest('.composer,.cmt'))return;if(!S.sel||S.sel.who!=='me')return;const s=mine.get(S.sel.id);if(!s)return;const c=JSON.parse(JSON.stringify(s)),v=e.target.value,id=e.target.id;
+ if(id==='fName'){c.name=v;if(c.kind==='note')c.room=''}if(id==='fRoom')c.room=v;if(id==='fUse'){c.use=v;if(v==='glass'||v==='off')c.height=0}if(id==='fFloor')c.floor=+v;if(id==='fH')c.height=+v;if(id==='fNote')c.note=v;
+ if(id==='fW')c.geom.w=Math.max(1,+v);if(id==='fN')c.geom.n=Math.max(3,+v);if(id==='fR')c.geom.r=Math.max(1,+v);if(id==='fRx')c.geom.rx=Math.max(0,Math.floor((+v-1)/2));if(id==='fRz')c.geom.rz=Math.max(0,Math.floor((+v-1)/2));
+ put(s.id,c)});
+$('#side').addEventListener('click',e=>{if(cmtClick(e))return;const cp=e.target.closest('[data-copy]');if(cp){e.stopPropagation();copyRoom(cp.dataset.copy);return}
+ if(e.target.id==='bCmt'&&S.sel){const s=(S.sel.who==='me'?mine:draft).get(S.sel.id);if(s){S.cmt=newComment({who:S.sel.who==='me'?'you':'claude',room:s.room||s.name,id:s.id});S.cmt.y=+s.floor||S.y;renderSide();box.scrollIntoView({block:'nearest'});setTimeout(()=>{const f=$('#cText');if(f)f.focus({preventScroll:true})},30)}return}
+ if(e.target.id==='bDel'&&S.sel){put(S.sel.id,null);S.sel=null;renderSide();return}
+ if(e.target.id==='bDup'&&S.sel){const s=mine.get(S.sel.id);const c=JSON.parse(JSON.stringify(s));c.geom=move(c.geom,c.kind,3,3);c.name=(c.name||'')+' copy';const id=uid();put(id,c);S.sel={who:'me',id};renderSide();return}
+ const li=e.target.closest('li[data-id]');if(li){S.sel={who:li.dataset.who,id:li.dataset.id};const s=(li.dataset.who==='me'?mine:draft).get(li.dataset.id);if(s)centreOn(s);renderSide();dirty=true}});
+function centreOn(s){const c=s.kind==='note'?new Set([K(s.geom.x,s.geom.z)]):cellsOf(s);let n=0,X=0,Z=0;for(const k of c){const[x,z]=k.split(',').map(Number);X+=x;Z+=z;n++}if(!n)return;S.ox=W/2-(X/n+.5)*S.scale;S.oy=H/2-(Z/n+.5)*S.scale;dirty=true}
+function copyRoom(room){if(taken().has(room)){const m=[...mine.values()].find(s=>s.from===room);if(m){S.sel={who:'me',id:m.id};centreOn(m);renderSide()}return}const parts=[...draft.values()].filter(s=>(s.room||s.name)===room);let first=null;for(const s of parts){const c=JSON.parse(JSON.stringify(s));delete c.id;c.from=room;const id=uid();put(id,c);if(!first)first=id}if(first){S.sel={who:'me',id:first};S.show.draft=true;renderSide()}}
+$('#copy').addEventListener('click',async()=>{const out={page:'Base plan table',layer:{x0:LY&&LY.x0,z0:LY&&LY.z0,w:LY&&LY.w,d:LY&&LY.d,hallway_floor_y:62},your_shapes:[...mine.values()].map(clean),comments:[...cmts.values()].map(cleanC),totals:volume(mine)};const txt=JSON.stringify(out);const ta=$('#copybox');try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Copied. Paste it to Claude'}catch(e){ta.style.display='block';ta.value=txt;ta.select();$('#copy').textContent='Select all in the box and copy'}});
+
+/* ---------- loading ---------- */
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);const len=+r.headers.get('content-length')||0;const rd=r.body.getReader();let got=0,chunks=[];for(;;){const{done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;if(u.includes('layer'))$('#status').innerHTML=`<b>Loading the map…</b><br>${Math.round(got/1024)} KB${len?` of ${Math.round(len/1024)} KB`:''}`}const b=new Uint8Array(got);let o=0;for(const c of chunks){b.set(c,o);o+=c.length}return JSON.parse(new TextDecoder().decode(b))}
+async function start(){
+ try{const d=await getJSON('layer.json');const n=d.w*d.d;LY={x0:d.x0,z0:d.z0,w:d.w,d:d.d,pal:d.palette,cat:d.palette.map(catOf),L:{}};for(const[y,s]of Object.entries(d.layers))LY.L[+y]=decode(s,n);tileList=(d.tiles||[]).map(t=>({id:String(t.id),x:+t.x,y:+t.y,z:+t.z}));for(const t of tileList)tiles.set(t.x+','+t.y+','+t.z,t.id);fit();dirty=true}catch(e){$('#status').innerHTML='<b>The map did not load</b><br>Reload the page to try again';return}
+ try{const ls=JSON.parse(localStorage.getItem('baseplan.v1.shapes')||'[]');for(const s of ls)if(s&&s.id)mine.set(s.id,s)}catch(e){}
+ try{const lc=JSON.parse(localStorage.getItem('baseplan.v1.comments')||'[]');for(const c of lc)if(c&&c.id){cmts.set(c.id,c);cLocal.add(c.id)}}catch(e){}
+ try{const dr=await getJSON('draft.json');if(draftSrc==='file')for(const s of dr)draft.set(s.id,s)}catch(e){}
+ setStatus();renderSide();dirty=true;connect()}
+async function connect(){if(!window.claude||!window.claude.use)return;let to=setTimeout(()=>setStatus(),10000);
+ try{db=await window.claude.use('db')}catch(e){db=null}clearTimeout(to);if(!db){setStatus();return}
+ const local=[...mine.values()];
+ db.collection('shapes').onSnapshot(snap=>{const ids=new Set();for(const d of snap.docs){const v=d.data();const id=d.id||v.id;ids.add(id);if(!pending.has(id)&&!(drag&&drag.orig&&drag.orig.id===id))mine.set(id,{...v,id})}if(!(snap.metadata&&snap.metadata.fromCache))for(const id of [...mine.keys()])if(!ids.has(id)&&!pending.has(id)&&!local.find(s=>s.id===id))mine.delete(id);
+  if(local.length&&!(snap.metadata&&snap.metadata.fromCache)){for(const s of local)if(!ids.has(s.id))persist(s.id,s);local.length=0;try{localStorage.removeItem('baseplan.v1.shapes')}catch(e){}}
+  cellCache.clear();dirty=true;renderSide();setStatus()},()=>setStatus('Saving is off right now. Use Copy to send your plan.'));
+ db.collection('comments').onSnapshot(snap=>{const ids=new Set();for(const d of snap.docs){const v=d.data();const id=d.id||v.id;ids.add(id);if(!cPending.has(id))cmts.set(id,{...v,id})}if(!(snap.metadata&&snap.metadata.fromCache)){for(const id of [...cmts.keys()])if(!ids.has(id)&&!cPending.has(id)&&!cLocal.has(id))cmts.delete(id);for(const id of cLocal)if(!ids.has(id)&&cmts.has(id))persistC(cmts.get(id));cLocal.clear();try{localStorage.removeItem('baseplan.v1.comments')}catch(e){}}dirty=true;renderSide()},()=>{});
+ db.collection('schematics').onSnapshot(snap=>{schems.clear();for(const d of snap.docs){const v=d.data();schems.set(d.id||v.id,{...v,id:d.id||v.id})}renderSide()},()=>{});
+ db.collection('draft').onSnapshot(snap=>{if(!snap.docs.length)return;draftSrc='db';draft.clear();for(const d of snap.docs){const v=d.data();draft.set(d.id||v.id,{...v,id:d.id||v.id})}dirty=true;renderSide()},()=>{})}
+
+/* ---------- comments: pen highlights + words, answered by Claude ---------- */
+const KINDS={change:['Change this','#e0731e'],wont:["Won't work",'#d33b3b'],works:['Works','#2e9e5b'],question:['Question','#3a78d8'],idea:['Idea','#a98a00'],plan:['My internal plan','#8a4fd0']};
+const cPending=new Set(),cLocal=new Set();let cTimer=0;
+const r2=v=>Math.round(v*4)/4;
+function taken(){const t=new Set();for(const s of mine.values())if(s.from)t.add(s.from);return t}
+function simplify(p){if(p.length<3)return p;const out=[p[0]];for(let i=1;i<p.length-1;i++){const a=out[out.length-1],b=p[i],c=p[i+1];const cr=Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));if(cr>.08||Math.hypot(b[0]-a[0],b[1]-a[1])>6)out.push(b)}out.push(p[p.length-1]);return out}
+function newComment(target){return{id:null,by:'you',kind:S.kind,text:'',y:S.y,strokes:[],target,t:0,resolved:false,replies:[]}}
+function cleanC(c){return JSON.parse(JSON.stringify({id:c.id,by:c.by||'you',author:c.author||'',kind:c.kind||'change',text:c.text||'',y:+c.y||62,strokes:(c.strokes||[]).map(s=>({pts:s.pts,w:+s.w||3})),target:c.target||null,where:c.where||null,t:c.t||Date.now(),resolved:!!c.resolved,replies:(c.replies||[]).map(r=>({by:r.by,text:r.text,t:r.t}))}))}
+function cmtOrder(){return[...cmts.values()].sort((a,b)=>(a.t||0)-(b.t||0))}
+function cmtNum(id){return cmtOrder().findIndex(c=>c.id===id)+1}
+function cmtCentre(c){let X=0,Z=0,n=0;for(const s of c.strokes||[])for(const p of s.pts){X+=p[0];Z+=p[1];n++}if(n)return[X/n,Z/n];if(c.where)return[c.where.x+.5,c.where.z+.5];if(c.target){const s=(c.target.who==='you'?mine:draft).get(c.target.id)||[...mine.values(),...draft.values()].find(s=>(s.room||s.name)===c.target.room);if(s){const cs=s.kind==='note'?new Set([K(s.geom.x,s.geom.z)]):cellsOf(s);for(const k of cs){const[x,z]=k.split(',').map(Number);X+=x+.5;Z+=z+.5;n++}if(n)return[X/n,Z/n]}}return null}
+function persistC(c){const doc=cleanC(c);if(db){cPending.add(doc.id);db.collection('comments').doc(doc.id).set(doc).then(()=>setStatus()).catch(()=>setStatus('Could not save the comment just now. It stays on screen; try again or use Copy.')).finally(()=>cPending.delete(doc.id))}else{cLocal.add(doc.id);clearTimeout(cTimer);cTimer=setTimeout(()=>{try{localStorage.setItem('baseplan.v1.comments',JSON.stringify([...cmts.values()].map(cleanC)))}catch(e){}},300);setStatus()}}
+function dropC(id){cmts.delete(id);if(db)db.collection('comments').doc(id).delete().catch(()=>{});else{try{localStorage.setItem('baseplan.v1.comments',JSON.stringify([...cmts.values()].map(cleanC)))}catch(e){}}dirty=true;renderSide()}
+function strokePath(pts){ctx.beginPath();pts.forEach((p,i)=>{const X=sx(p[0]),Z=sz(p[1]);i?ctx.lineTo(X,Z):ctx.moveTo(X,Z)});if(pts.length===1)ctx.lineTo(sx(pts[0][0])+.01,sz(pts[0][1]))}
+function drawStrokes(c,col,alpha){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=col;ctx.globalAlpha=alpha;for(const s of c.strokes||[]){ctx.lineWidth=Math.max(3,(s.w||3)*S.scale);strokePath(s.pts);ctx.stroke()}ctx.restore()}
+function drawPin(n,X,Z,col,ring){ctx.save();ctx.fillStyle=col;ctx.strokeStyle=css('--panel');ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(X,Z,11,0,7);ctx.fill();ctx.stroke();if(ring){ctx.strokeStyle=css('--ink');ctx.lineWidth=2;ctx.beginPath();ctx.arc(X,Z,15,0,7);ctx.stroke()}ctx.fillStyle='#fff';ctx.font='700 12px "IBM Plex Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(n),X,Z+.5);ctx.restore()}
+function drawComments(){const list=cmtOrder();list.forEach((c,i)=>{if(c.resolved&&!S.show.done)return;const col=(KINDS[c.kind]||KINDS.change)[1];const other=Math.abs((+c.y||62)-S.y)>3;drawStrokes(c,col,other?.12:.33);const ce=cmtCentre(c);if(!ce)return;const f=(c.strokes&&c.strokes[0]&&c.strokes[0].pts[0])||ce;drawPin(i+1,sx(f[0]),sz(f[1]),col,S.focusC===c.id)});
+ if(S.cmt){const col=(KINDS[S.cmt.kind]||KINDS.change)[1];drawStrokes(S.cmt,col,.42);if(drag&&drag.mode==='pen'){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=col;ctx.globalAlpha=.42;ctx.lineWidth=Math.max(3,S.penW*S.scale);strokePath(drag.pts);ctx.stroke();ctx.restore()}}}
+function kindButtons(cur){return`<div class="kinds" role="group" aria-label="What kind of comment">${Object.entries(KINDS).map(([k,[l,c]])=>`<button data-kind="${k}" aria-pressed="${k===cur}" style="${k===cur?`background:${c}`:`color:${c}`}">${esc(l)}</button>`).join('')}</div>`}
+function composerHTML(){const c=S.cmt;const tg=c.target?`On ${c.target.who==='you'?'your':"Claude's"} room <b>${esc(c.target.room)}</b>`:c.strokes.length?`${c.strokes.length} highlight${c.strokes.length>1?'s':''} at y ${c.y}. Draw more to add to it.`:'Draw on the map with the pen to highlight an area.';const col=(KINDS[c.kind]||KINDS.change)[1];
+ return`<div class="crow"><h3>New comment</h3><select id="cKind" aria-label="What kind of comment" style="color:${col};border-color:${col}">${Object.entries(KINDS).map(([k,[l]])=>`<option value="${k}"${k===c.kind?' selected':''}>${esc(l)}</option>`).join('')}</select></div><p class="hint">${tg}</p><textarea id="cText" rows="2" aria-label="Your comment" placeholder="What works here, what doesn't, what you have planned for this spot">${esc(c.text)}</textarea><div class="row"><button class="btn main" id="cSave">Save</button><button class="btn" id="cUndo"${c.strokes.length?'':' disabled'}>Undo highlight</button><button class="btn warn" id="cDrop">Discard</button></div>`}
+function renderComposer(){const el=$('#composer');if(!S.cmt){el.hidden=true;el.innerHTML='';$('#read').style.display='';return}const ta=$('#cText');const had=ta&&document.activeElement===ta;const a=ta?ta.selectionStart:0,b=ta?ta.selectionEnd:0;el.innerHTML=composerHTML();el.hidden=false;$('#read').style.display='none';if(had){const t=$('#cText');t.focus({preventScroll:true});try{t.setSelectionRange(a,b)}catch(e){}}}
+function whereTxt(c){const ce=cmtCentre(c);const parts=[];if(c.target)parts.push(`on ${c.target.who==='you'?'your':"Claude's"} ${esc(c.target.room)}`);if(ce)parts.push(`near x ${Math.floor(ce[0])}, z ${Math.floor(ce[1])}`);parts.push(`y ${c.y}`);if(c.by==='game')parts.push('<span class="chip">from the game</span>');return parts.join(' · ')}
+function renderComments(){const list=cmtOrder();const open=list.filter(c=>!c.resolved).length;$('#cmtCount').textContent=list.length?`${open} open${list.length-open?`, ${list.length-open} resolved`:''}`:'';$('#cmtNote').style.display=list.length?'none':'';
+ $('#cmtList').innerHTML=list.map((c,i)=>{if(c.resolved&&!S.show.done)return'';const[kl,col]=KINDS[c.kind]||KINDS.change;const who=c.by==='claude'?'Claude':c.by==='game'?(c.author||'In game'):'You';
+  return`<div class="cmt${c.resolved?' done':''}" data-cid="${esc(c.id)}"><div class="hd"><span class="pin" style="background:${col}">${i+1}</span><span class="kd">${esc(kl)}</span><span>${esc(who)}</span><span style="margin-left:auto">${c.resolved?'resolved':''}</span></div><p class="tx">${esc(c.text)||'<i>(no words yet)</i>'}</p><div class="hd" style="margin-left:30px">${whereTxt(c)}</div>${(c.replies||[]).map(r=>`<div class="rp${r.by==='claude'?' cl':''}"><b>${r.by==='claude'?'Claude':'You'}</b>${esc(r.text)}</div>`).join('')}<div class="reply"><input data-reply="${esc(c.id)}" aria-label="Reply to comment ${i+1}" placeholder="Reply"><button class="btn" data-send="${esc(c.id)}" style="min-height:36px">Send</button></div><div class="acts"><button class="btn" data-goto="${esc(c.id)}">Show on map</button><button class="btn" data-res="${esc(c.id)}">${c.resolved?'Reopen':'Resolve'}</button>${c.by!=='claude'?`<button class="btn warn" data-del="${esc(c.id)}">Delete</button>`:''}</div></div>`}).join('')}
+function renderSchems(){const list=[...schems.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name)));$('#schNote').style.display=list.length?'none':'';$('#schList').innerHTML=list.map(s=>`<div class="sch"><div class="nm">${esc(s.name)}${s.status?` <span class="chip">${esc(s.status)}</span>`:''}</div><div class="meta">${s.origin?`low corner ${s.origin.join(', ')}`:''}${s.size?` · ${s.size.join(' × ')} blocks`:''}${s.place?` · ${(+s.place).toLocaleString()} to place`:''}${s.dig?` · ${(+s.dig).toLocaleString()} to dig`:''}</div>${s.file?`<div class="meta">File: ${esc(s.file)}</div>`:''}${s.note?`<div class="meta">${esc(s.note)}</div>`:''}</div>`).join('')}
+function goToC(c){const ce=cmtCentre(c);if(!ce)return;setY(Math.max(60,Math.min(68,+c.y||62)));if(S.scale<5)zoomAt(5/S.scale,W/2,H/2);S.ox=W/2-ce[0]*S.scale;S.oy=H/2-ce[1]*S.scale;S.focusC=c.id;dirty=true;const r=box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)box.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function sendReply(id){const inp=document.querySelector(`[data-reply="${CSS.escape(id)}"]`);const c=cmts.get(id);if(!inp||!c||!inp.value.trim())return;const n=cleanC(c);n.replies.push({by:'you',text:inp.value.trim(),t:Date.now()});n.resolved=false;cmts.set(id,n);persistC(n);renderSide()}
+function cmtClick(e){const t=e.target;
+ const kb=t.closest('[data-kind]');if(kb&&S.cmt){S.kind=S.cmt.kind=kb.dataset.kind;const tx=$('#cText');if(tx)S.cmt.text=tx.value;renderSide();dirty=true;return true}
+ if(t.id==='cSave'&&S.cmt){const tx=$('#cText');S.cmt.text=tx?tx.value.trim():S.cmt.text;if(!S.cmt.text&&!S.cmt.strokes.length&&!S.cmt.target){tx&&tx.focus();return true}const c=cleanC({...S.cmt,id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()});cmts.set(c.id,c);persistC(c);S.cmt=null;S.focusC=c.id;dirty=true;renderSide();return true}
+ if(t.id==='cDrop'){S.cmt=null;dirty=true;renderSide();return true}
+ if(t.id==='cUndo'&&S.cmt){S.cmt.strokes.pop();const tx=$('#cText');if(tx)S.cmt.text=tx.value;dirty=true;renderSide();return true}
+ const sd=t.closest('[data-send]');if(sd){sendReply(sd.dataset.send);return true}
+ const g=t.closest('[data-goto]');if(g){const c=cmts.get(g.dataset.goto);if(c)goToC(c);return true}
+ const rs=t.closest('[data-res]');if(rs){const c=cmts.get(rs.dataset.res);if(c){const n=cleanC(c);n.resolved=!n.resolved;cmts.set(n.id,n);persistC(n);dirty=true;renderSide()}return true}
+ const dl=t.closest('[data-del]');if(dl){dropC(dl.dataset.del);return true}
+ if(t.closest('.reply'))return true;
+ const card=t.closest('.cmt[data-cid]');if(card){const c=cmts.get(card.dataset.cid);if(c)goToC(c);return true}
+ return false}
+$('#side').addEventListener('input',e=>{if(e.target.id==='cText'&&S.cmt)S.cmt.text=e.target.value});
+$('#composer').addEventListener('click',e=>{cmtClick(e)});
+$('#composer').addEventListener('input',e=>{if(e.target.id==='cText'&&S.cmt)S.cmt.text=e.target.value});
+$('#composer').addEventListener('change',e=>{if(e.target.id==='cKind'&&S.cmt){S.kind=S.cmt.kind=e.target.value;renderComposer();dirty=true}});
+$('#composer').addEventListener('pointerdown',e=>e.stopPropagation());
+$('#side').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.reply){e.preventDefault();sendReply(e.target.dataset.reply)}});
+const mo=new MutationObserver(()=>{bases={};cssCache={};dirty=true});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{bases={};cssCache={};dirty=true});
+setTool('select');renderSide();start();
+}
+</script>
+</body>
+</html>

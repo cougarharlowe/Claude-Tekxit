@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base hallway layer data</title>
+<meta name="claude:search" content="A plain data page describing layer.json, a block-by-block export of a Minecraft base's hallway layer. It lists the file's format, the box it covers and the marker blocks. Data file for a room-planning drawing page.">
+<style>
+/* VOICE plain memo · IDEA a data sheet · PICTURE none, the file is the point · COLOUR black on white · TYPE system sans + mono for keys · LAYOUT one column */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#151515,#eee);--rule:light-dark(#ddd,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,56px) 16px}
+h1{font-size:34px;line-height:1.1;margin:0 0 12px}h2{font-size:20px;margin:28px 0 8px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+a{color:inherit}
+</style></head><body><main>
+<h1>Base hallway layer data</h1>
+<p>This artifact holds <a href="layer.json"><code>layer.json</code></a>: every block in the base's hallway layer (the Shale glass and Basalt Brick hallways), read from the 2026-12-09 06:12 PST read-only scan of the overworld. It is input for the room-planning drawing page.</p>
+<h2>Box</h2>
+<table>
+<tr><th>x</th><td>176 to 318 (<code>x0</code> 176, <code>w</code> 143)</td></tr>
+<tr><th>z</th><td>234 to 400 (<code>z0</code> 234, <code>d</code> 167); north is −z</td></tr>
+<tr><th>y</th><td>60 to 68. The hallway floor is y 62, you walk at y 63, the ceiling is y 66.</td></tr>
+</table>
+<h2>Format</h2>
+<p><code>{"x0","z0","w","d","ys":[…],"palette":[…],"layers":{"&lt;y&gt;":"&lt;RLE&gt;"},"tiles":[…],"notes":{…}}</code></p>
+<p>Each layer is row-major, z then x: index = (z−z0)·w + (x−x0). RLE runs are comma-separated <code>count:paletteIndex</code>. Palette entries are registry names; glass, basalt and stone-type blocks add <code>:meta</code>. <code>tiles</code> lists the 3,573 tile entities (machines, chests, pipes, cables) in the box as id, x, y, z.</p>
+<h2>Marker blocks</h2>
+<table>
+<tr><td><code>chisel:glass:8</code></td><td>Chisel Shale glass: the centre strip of the hallway floor, and windows at y 64</td></tr>
+<tr><td><code>quark:world_stone_bricks:3</code></td><td>Quark Basalt Bricks: the floor edges and the ceiling</td></tr>
+</table>
+</main></body></html>

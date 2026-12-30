@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BuildCraft oil chart with timings</title>
+<meta name="claude:search" content="A BuildCraft 1.12 oil processing chart showing every heating, cooling and distilling step, with the time each distiller and heat exchanger takes and the max rate at every junction for the machines you set. Enter a crude oil rate and heat exchanger size to see flows, machine counts, lava, water and power for each route, laid out as yellow flow-chart boxes like the classic refinery diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a refinery engineer's worksheet: exact, plain, numbers first.
+   IDEA: the player's own yellow-box oil chart, now with a timing tag on every machine step.
+   PICTURE: three route trees in the chart's gold boxes, red/orange split lines, dark machine pills.
+   COLOUR and TYPE: BuildCraft gold boxes on white or oil-black; red bottom, orange top, blue cooling. Barlow family.
+   LAYOUT: controls and verdict up top, route trees, comparison table, timing tables, your refinery, rules, sources. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#1b1a17,#ece8df);--mut:light-dark(#5b584f,#aaa598);--line:light-dark(#e2ded4,#2e2b27);--card:light-dark(#faf9f6,#1a1917);
+--gold:#f5c400;--gink:#1a1400;--red:light-dark(#cf2129,#ff5d62);--org:light-dark(#d97200,#ffa62b);--blue:light-dark(#1f6fd1,#6cb0ff);--pill:light-dark(#1d1c1a,#2c2a26);--ok:light-dark(#18794e,#4cc38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,34px);margin-top:.2em}
+h3{font:700 19px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 4px}
+p{max-width:72ch;margin:.4em 0 .8em}.mut{color:var(--mut)}
+.top{border-bottom:1px solid var(--line)}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:18px 0}
+.v{border-left:4px solid var(--gold);padding:6px 12px}.v b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.ctl label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.ctl input[type=number],.ctl select{font:16px Barlow,sans-serif;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:120px}
+.ctl input[type=range]{width:200px;height:44px;accent-color:#c99a00}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--gink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mut);margin:14px 0 4px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px}
+.routes{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.route{overflow-x:auto;border:1px solid var(--line);border-radius:10px;padding:14px 14px 6px;background:var(--card);flex:1 1 auto;max-width:100%}
+.route.now{border:2px solid var(--gold)}
+.route svg{display:block;max-width:100%;height:auto;color:var(--ink);margin-top:8px}
+.lim{margin:10px 0 0;font-size:15px}.fill,.pm{font:600 14px Barlow,sans-serif;min-height:36px;min-width:36px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;margin:0 4px}.fill{padding:0 10px;margin:6px 0 0}.steps{margin:6px 0 10px}.steps summary{cursor:pointer;font-weight:600;min-height:36px;padding-top:6px}.steps input{width:70px;font:16px Barlow,sans-serif;height:36px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 6px}tr.bn td{color:var(--red);font-weight:600}.tag{display:inline-block;background:var(--gold);color:var(--gink);font:700 13px Barlow,sans-serif;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:600 14px "Barlow Semi Condensed",sans-serif;color:var(--mut)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.now td{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.best{color:var(--ok);font-weight:700}
+.grid2{display:grid;gap:28px}.grid2 table{max-width:980px}
+.src{font-size:14px}code{font-size:14px;overflow-wrap:anywhere}
+ul{padding-left:1.2em;max-width:76ch}li{margin:.35em 0}
+.badge{font:600 12px Barlow,sans-serif;border-radius:3px;padding:0 5px;border:1px solid currentColor;margin-left:4px;white-space:nowrap}
+.code{color:var(--blue)}.meas{color:var(--org)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.ctl input[type=range]{width:150px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band top">
+<h1>BuildCraft oil chart, with how long every machine takes</h1>
+<p>Your chart, redrawn with a timing tag on every distiller and heat exchanger. Set your crude oil rate and heat exchanger size, and each route shows its flows and how many machines each step needs. Every rate here is from BuildCraft 8's code <span class="badge code">code</span>; your refinery's 3 mB/t is from your world save <span class="badge meas">measured</span>.</p>
+<div class="ctl" role="group" aria-label="Plan settings">
+ <label for="x">Crude oil in (mB/t)<input id="x" type="number" min="0.25" max="40" step="0.25" value="3"></label>
+ <label for="xr" class="mut" style="font-weight:500">drag<input id="xr" type="range" min="0.5" max="20" step="0.5" value="3"></label>
+ <div><div style="font-weight:600;font-size:15px;margin-bottom:4px">Heat exchanger length</div>
+ <div class="seg" id="len"><button data-l="3">3 blocks · 5</button><button data-l="4">4 · 10</button><button data-l="5">5 · 20 mB/t</button></div></div>
+ <div><div style="font-weight:600;font-size:15px;margin-bottom:4px">Route A heavy oil</div>
+ <div class="seg" id="alt"><button data-a="1">Distil it hot</button><button data-a="2">Heat to searing</button></div></div>
+</div>
+<div class="verdict" id="verdict"></div>
+</header>
+
+<section class="band">
+<h2>The chart, step by step</h2>
+<p>Each route assumes all of your crude goes down it. Gold boxes are fluids with their flow. Dark tags are machines: distillers show their top speed, time per bucket (1,000 mB) of input, and how many you need; heat exchangers show the same plus the lava or water they use up.</p>
+<div class="legend"><span><i style="background:var(--org)"></i>top product (gas side)</span><span><i style="background:var(--red)"></i>bottom product (liquid side)</span><span><i style="background:var(--ink)"></i>heating, with lava</span><span><i style="background:var(--blue)"></i>cooling, with water</span></div>
+<div class="routes" id="routes"></div>
+</section>
+
+<section class="band">
+<h2 id="cmpT">Same fuel out of every route; the cost differs</h2>
+<p id="cmpP"></p>
+<div class="scroll"><table id="cmp"></table></div>
+<p class="mut" style="font-size:14px">Coolers include bringing hot fuel down to cool, because BuildCraft engines only burn cool fuel. Engines: one iron engine on cool gaseous fuel (8 MJ/t) per distiller covers its 6 MJ/t. Gas burned = power ÷ 15 MJ per mB of gaseous fuel.</p>
+</section>
+
+<section class="band grid2">
+<div>
+<h2>Distiller timings</h2>
+<p>A distiller uses up to 6 MJ/t, so its speed is set by the recipe's power cost. Which recipe runs depends only on the heat of the oil you feed it.</p>
+<table class="stack" id="dt"></table>
+</div>
+<div>
+<h2>Heat exchanger timings</h2>
+<p>One exchanger moves one fluid one heat step (cool → hot, or hot → searing), 1 mB of lava or water per mB of oil.</p>
+<table class="stack" id="ht"></table>
+<ul>
+<li><b>6 second warm-up.</b> From off, it takes 120 ticks before any fluid moves.</li>
+<li><b>Never let it run dry.</b> If either input empties or an output fills, it winds down (up to 6 s) and must stop fully before warming up again, so a starved exchanger can lose 12 s each time. Keep a tank before it and pull its outputs away.</li>
+</ul>
+</div>
+</section>
+
+<section class="band">
+<h2>Your refinery: what this means for it</h2>
+<div id="mine"></div>
+</section>
+
+<section class="band">
+<h2>Rules that change the timings</h2>
+<ul>
+<li><b>Distillers need a half-full battery for full speed.</b> Speed is 6 × (stored + 6) ÷ 512 MJ/t, capped at 6, from a 1,024 MJ battery. One engine fills it; a second engine on the same distiller just waits.</li>
+<li><b>Distiller outputs are not pushed.</b> Each needs a wooden pipe pulling it out. A full output stops the distiller (that is what your full residue tanks did).</li>
+<li><b>Only cool fuel burns in engines.</b> Hot and searing fuels are separate fluids, so they need coolers first.</li>
+<li><b>Hot products can heat other oil.</b> An exchanger only needs the cooling fluid to be hotter than the one being heated, so searing distilled oil (route C) can heat cool crude one step, saving 1 mB of lava and 1 mB of water per mB of crude. It deadlocks on a cold start (no distilled oil yet), so keep a lava heater as a bypass.</li>
+<li><b>A shortcut not on your chart:</b> distilled oil cooled only once (hot) distils into 5 mixed light fuel + 1 dense fuel per 4 mB at 3 mB/t. Compared with route C it gives the same fuel with 5 exchangers instead of 7 and 2 mB of lava per mB of crude instead of 2.6, though route B still uses less.</li>
+</ul>
+</section>
+
+<section class="band src mut">
+<h2 style="font-size:24px">Where the numbers come from</h2>
+<p><span class="badge code">code</span> BuildCraft 8.0.x for 1.12.2 (your pack's BuildCraft 8.0.0): recipes and power costs in <a href="https://github.com/BuildCraft/BuildCraft/blob/8.0.x-1.12.2/common/buildcraft/energy/BCEnergyRecipes.java">BCEnergyRecipes.java</a>, distiller speed and battery in <a href="https://github.com/BuildCraft/BuildCraft/blob/8.0.x-1.12.2/common/buildcraft/factory/tile/TileDistiller_BC8.java">TileDistiller_BC8.java</a>, heat exchanger rates (5/10/20 mB/t) and 120-tick warm-up in <a href="https://github.com/BuildCraft/BuildCraft/blob/8.0.x-1.12.2/common/buildcraft/factory/tile/TileHeatExchange.java">TileHeatExchange.java</a>. Times assume 20 ticks per second and a powered, unblocked machine.</p>
+<p><span class="badge meas">measured</span> Your refinery runs about 3 mB/t of crude, capped by Distiller B at 1.875 mB/t of mixed heavy fuel, and the lava line refills about 10 mB/t; both from the Dec 7 reading of your world save (the refinery map).</p>
+</section>
+
+<script>
+{
+const NW=140,NH=58,RH=164;
+const R={crude0:['Crude oil, cool',8,32,'16 gaseous + 3 heavy oil'],crude1:['Crude oil, hot',4,8,'5 mixed light + 1 dense oil'],crude2:['Crude oil, searing',8,12,'8 distilled + 1 residue'],
+dist0:['Distilled oil, cool',8,24,'16 gaseous + 5 mixed heavy'],dist1:['Distilled oil, hot (not on chart)',4,8,'5 mixed light + 1 dense fuel'],ml0:['Mixed light fuels, cool',5,12,'8 gaseous + 2 light fuel'],
+heavy1:['Heavy oil, hot',3,16,'4 light fuel + 2 dense oil'],heavy2:['Heavy oil, searing',3,12,'5 mixed heavy + 1 residue'],mh1:['Mixed heavy fuels, hot',5,16,'4 light fuel + 2 dense fuel'],dense2:['Dense oil, searing',2,12,'2 dense fuel + 1 residue']};
+const rate=k=>R[k][1]*6/R[k][2],mjpm=k=>R[k][2]/R[k][1];
+const HC={3:5,4:10,5:20};
+const f=v=>{if(!isFinite(v))return '∞';const a=Math.abs(v);return String(+v.toFixed(a<10?2:a<100?1:0))};
+const s1=v=>String(+v.toFixed(1));
+const need=(fl,c)=>fl<=0?0:Math.ceil(fl/c-1e-9);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* route trees: nodes [id,name,heat,x,row,flowPerCrude,part] ; steps */
+const T=[
+{id:'A',t:'Route A: distil it cool',d:'No heating before the first distiller. Uses the most power, the least lava.',w:780,rows:6,nodes:[
+['oc','Oil','cool',350,0,1,0],['hc','Heavy oil','cool',220,1,.375,0],['gc','Gaseous fuel','cool',530,1,2,0],['hh','Heavy oil','hot',220,2,.375,0],['hs','Heavy oil','searing',530,2,.375,2],
+['do','Dense oil','hot',110,3,.25,1],['fh','Fuel','hot',270,3,.5,1],['rs','Residue','searing',450,3,.125,2],['ms','Mixed heavy fuels','searing',610,3,.625,2],
+['ds','Dense oil','searing',110,4,.25,1],['mh','Mixed heavy fuels','hot',610,4,.625,2],['r2','Residue','searing',110,5,.125,1],['df','Dense fuel','searing',270,5,.25,1],['dh','Dense fuel','hot',530,5,.25,2],['f2','Fuel','hot',690,5,.5,2]],
+st:[['D','oc','crude0',[['hc','b','×0.375'],['gc','t','×2']]],['H','hc','hh'],['D','hh','heavy1',[['do','b','×2/3'],['fh','t','×4/3']],1],['H','hh','hs',2],['D','hs','heavy2',[['rs','b','×1/3'],['ms','t','×5/3']],2],
+['H','do','ds',1],['D','ds','dense2',[['r2','b','×0.5'],['df','t','×1']],1],['C','ms','mh',2],['D','mh','mh1',[['dh','b','×0.4'],['f2','t','×0.8']],2]]},
+{id:'B',t:'Route B: heat it once',d:'One lava step, then the hot-crude split. Least power and lava together.',w:640,rows:5,nodes:[
+['oc','Oil','cool',300,0,1],['oh','Oil','hot',300,1,1],['do','Dense oil','hot',160,2,.25],['ml','Mixed light fuels','hot',470,2,1.25],['ds','Dense oil','searing',160,3,.25],['mc','Mixed light fuels','cool',470,3,1.25],
+['rs','Residue','searing',80,4,.125],['df','Dense fuel','searing',240,4,.25],['fc','Fuel','cool',395,4,.5],['gc','Gaseous fuel','cool',550,4,2]],
+st:[['H','oc','oh'],['D','oh','crude1',[['do','b','×1/4'],['ml','t','×1.25']]],['H','do','ds'],['D','ds','dense2',[['rs','b','×0.5'],['df','t','×1']]],['C','ml','mc'],['D','mc','ml0',[['fc','b','×0.4'],['gc','t','×1.6']]]]},
+{id:'C',t:'Route C: heat it twice',now:1,d:'Your current refinery. Two lava steps, then cool the distilled oil twice.',w:420,rows:9,nodes:[
+['oc','Oil','cool',210,0,1],['oh','Oil','hot',210,1,1],['os','Oil','searing',210,2,1],['dS','Distilled oil','searing',130,3,1],['rs','Residue','searing',300,3,.125],['dH','Distilled oil','hot',130,4,1],['dC','Distilled oil','cool',130,5,1],
+['gc','Gaseous fuel','cool',80,6,2],['mc','Mixed heavy fuels','cool',250,6,.625],['mh','Mixed heavy fuels','hot',250,7,.625],['fh','Fuel','hot',180,8,.5],['dh','Dense fuel','hot',340,8,.25]],
+st:[['H','oc','oh'],['H','oh','os'],['D','os','crude2',[['dS','t','×1'],['rs','b','×1/8']]],['C','dS','dH'],['C','dH','dC'],['D','dC','dist0',[['gc','t','×2'],['mc','b','×0.625']]],['H','mc','mh'],['D','mh','mh1',[['fh','t','×0.8'],['dh','b','×0.4']]]]}];
+/* cost model per mB crude: [type, flow, recipe] ; H/C = one exchanger step */
+const M={A1:{n:'A · heavy oil distilled hot',s:[['D',1,'crude0'],['H',.375],['D',.375,'heavy1'],['H',.25],['D',.25,'dense2'],['C',.5],['C',.25],['C',.25]]},
+A2:{n:'A · heavy oil heated to searing',s:[['D',1,'crude0'],['H',.375],['H',.375],['D',.375,'heavy2'],['C',.625],['D',.625,'mh1'],['C',.5],['C',.25]]},
+B:{n:'B · heat once',s:[['H',1],['D',1,'crude1'],['H',.25],['D',.25,'dense2'],['C',1.25],['D',1.25,'ml0'],['C',.25],['C',.25]]},
+C:{n:'C · heat twice (yours)',s:[['H',1],['H',1],['D',1,'crude2'],['C',1],['C',1],['D',1,'dist0'],['H',.625],['D',.625,'mh1'],['C',.5],['C',.25]]}};
+function cost(k,x,L){let d=0,h=0,lava=0,water=0,mj=0;for(const [t,fl,r] of M[k].s){const q=fl*x;if(t==='D'){d+=need(q,rate(r));mj+=q*mjpm(r)}else{h+=need(q,HC[L]);if(t==='H')lava+=q;else water+=q}}
+ return {d,h,lava,water,mj,burn:mj/15,net:2*x-mj/15}}
+let st={x:3,L:3,a:1,n:{},lava:10};try{const s=JSON.parse(localStorage.getItem('bc-oil-chart'));if(s)st={...st,...s}}catch(_){}
+const save=()=>{try{localStorage.setItem('bc-oil-chart',JSON.stringify(st))}catch(_){}};
+const HEATC={cool:'#2b74d6',hot:'#ff7a00',searing:'#d1242c'};
+function pill(cx,cy,w,lines,kind,dim,bad){const col=bad?'var(--red)':kind==='D'?'#f5c400':kind==='H'?'#ff7a00':'#6cb0ff',h=lines.length*14+8;
+ return `<g opacity="${dim?.35:1}"><rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="6" fill="var(--pill)" stroke="${col}" stroke-width="${bad?3:1.5}"/>${lines.map((l,i)=>`<text x="${cx}" y="${cy-h/2+15+i*14}" text-anchor="middle" class="${i?(bad&&i===lines.length-1?'pt3':'pt2'):'pt'}">${l}</text>`).join('')}</g>`}
+const FR={'×0.375':.375,'×2':2,'×2/3':2/3,'×4/3':4/3,'×1/3':1/3,'×5/3':5/3,'×0.5':.5,'×1':1,'×0.4':.4,'×0.8':.8,'×1/4':.25,'×1.25':1.25,'×1.6':1.6,'×1/8':.125,'×0.625':.625};
+const DEF={};for(const r of T){const N={};for(const n of r.nodes)N[n[0]]=n;r.st.forEach((s,i)=>{DEF[r.id+i]=Math.max(1,need(N[s[1]][5]*3,s[0]==='D'?rate(s[2]):5))})}
+const cnt=(r,i)=>{const v=st.n?.[r.id+i];return v>0?v:DEF[r.id+i]||1};
+function solveR(r){const x=st.x,cap=HC[st.L],N={};for(const n of r.nodes)N[n[0]]=n;const on=p=>!p||p===st.a,L=[];let lava=0;
+ r.st.forEach((s,i)=>{const t=s[0],p=t==='D'?s[4]:s[3];if(!on(p))return;const A=N[s[1]],k=A[5],c=t==='D'?rate(s[2]):cap,n=cnt(r,i);if(t==='H')lava+=k;
+  L.push({i,t,k,c,n,max:n*c,crude:n*c/k,fl:k*x,name:t==='D'?`Distil ${R[s[2]][0].toLowerCase()}`:`${t==='H'?'Heat':'Cool'} ${A[1].toLowerCase()} (${A[2]} → ${N[s[2]][2]})`})});
+ if(lava&&st.lava>0)L.push({i:'lava',t:'lava',k:lava,c:st.lava,n:1,max:st.lava,crude:st.lava/lava,fl:lava*x,name:'Lava supply'});
+ const m=Math.min(...L.map(l=>l.crude));return {L,m,bind:L.filter(l=>l.crude<=m+1e-9).map(l=>l.i)}}
+function route(r){const x=st.x,L=st.L,cap=HC[L],N={};for(const n of r.nodes)N[n[0]]=n;const S=solveR(r);
+ const on=p=>!p||p===st.a,Y=row=>12+row*RH;let o='',top='';const MX={};
+ const ar=c=>`url(#a${r.id}${c})`;
+ o+=`<defs>${[['o','var(--org)'],['r','var(--red)'],['k','currentColor'],['b','var(--blue)']].map(([k,c])=>`<marker id="a${r.id}${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('')}</defs>`;
+ r.st.forEach((s,i)=>{const [t,a]=s,p=t==='D'?s[4]:s[3],dim=!on(p),A=N[a],ay=Y(A[4]),n=cnt(r,i),bad=!dim&&S.bind.includes(i);
+  const l3=n=>`${n}× · max ${f(n*(t==='D'?rate(s[2]):cap))} mB/t · crude ≤ ${f(n*(t==='D'?rate(s[2]):cap)/A[5])}`;
+  if(t==='D'){const k=s[2],fl=A[5]*x,rt=rate(k);
+   for(const [c,side,lab] of s[3]){const C=N[c],cy=Y(C[4]),my=ay+120,col=side==='t'?'var(--org)':'var(--red)';
+    o+=`<path d="M${A[3]} ${ay+NH} V${my} H${C[3]} V${cy-2}" fill="none" stroke="${col}" stroke-width="2.2" marker-end="${ar(side==='t'?'o':'r')}" opacity="${dim?.3:1}"/>`;
+    const same=C[3]===A[3],lf=C[3]<A[3],lx=same?C[3]+8:C[3]+(lf?-6:6),ly=same?my+16:my+18,an=same||!lf?'start':'end';
+    top+=`<text x="${lx}" y="${ly}" text-anchor="${an}" class="am" style="fill:${col}" opacity="${dim?.4:1}">Amount ${lab}</text>`;MX[c]=n*rt*FR[lab]}
+   top+=pill(A[3],ay+NH+30,206,[`Distiller · ${f(rt)} mB/t · ${s1(1000/rt/20)} s/bucket`,dim?`${R[k][2]} MJ per ${R[k][1]} mB batch`:`${f(fl)} mB/t in · need ${need(fl,rt)}`,l3(n)],'D',dim,bad)}
+  else{const B=N[s[2]],fl=A[5]*x,heat=t==='H',col=heat?'currentColor':'var(--blue)';
+   const ls=[`${heat?'Heat':'Cool'} · HX ${cap} mB/t · ${s1(1000/cap/20)} s/bkt`,dim?`1 mB ${heat?'lava':'water'} per mB`:`${f(fl)} ${heat?'lava':'water'} · need ${need(fl,cap)}`,l3(n)];
+   MX[s[2]]=n*cap;if(B[4]===A[4]){const x1=A[3]+NW/2,x2=B[3]-NW/2,yy=ay+NH/2;o+=`<path d="M${x1} ${yy} H${x2-2}" stroke="${col}" stroke-width="2.2" marker-end="${ar(heat?'k':'b')}" opacity="${dim?.3:1}"/>`;top+=pill((x1+x2)/2,yy,166,ls,t,dim,bad)}
+   else{o+=`<path d="M${A[3]} ${ay+NH} V${Y(B[4])-2}" stroke="${col}" stroke-width="2.2" marker-end="${ar(heat?'k':'b')}" opacity="${dim?.3:1}"/>`;top+=pill(A[3],ay+NH+(RH-NH)/2,206,ls,t,dim,bad)}}});
+ for(const [id,nm,h,nx,row,k,p] of r.nodes){const y=Y(row),dim=!on(p);
+  o+=`<g opacity="${dim?.35:1}"><rect x="${nx-NW/2}" y="${y}" width="${NW}" height="${NH}" rx="3" fill="#f5c400" stroke="#8a6d00"/><text x="${nx}" y="${y+19}" text-anchor="middle" class="nn">${nm}</text>
+  <rect x="${nx-30}" y="${y+26}" width="9" height="9" rx="2" fill="${HEATC[h]}"/><text x="${nx-17}" y="${y+35}" class="nh">${h}</text><text x="${nx}" y="${y+52}" text-anchor="middle" class="nf" style="${MX[id]!=null&&k*x>MX[id]+1e-9?'fill:#b00010':''}">${dim?'–':MX[id]!=null?f(k*x)+' of max '+f(MX[id])+' mB/t':f(k*x)+' mB/t'}</text></g>`}
+ const H=12+(r.rows-1)*RH+NH+14,bn=S.L.filter(l=>S.bind.includes(l.i));
+ const rows=S.L.map(l=>`<tr class="${S.bind.includes(l.i)?'bn':''}"><td>${esc(l.name)}</td><td class="n">${l.t==='lava'?`<input type="number" min="0" step="1" value="${st.lava}" data-lava="1" aria-label="Lava supply mB/t"> mB/t`:`<button class="pm" data-r="${r.id}" data-i="${l.i}" data-d="-1" aria-label="One fewer">−</button><b>${l.n}</b><button class="pm" data-r="${r.id}" data-i="${l.i}" data-d="1" aria-label="One more">+</button>`}</td><td class="n">${f(l.fl)}</td><td class="n">${f(l.max)}</td><td class="n">${f(l.crude)}</td></tr>`).join('');
+ return `<article class="route${r.now?' now':''}"><h3 style="position:sticky;left:0">${r.t}${r.now?'<span class="tag">yours</span>':''}</h3><p class="mut" style="margin:0;font-size:15px">${r.d}</p>
+ <p class="lim" style="position:sticky;left:0">With these machines this route tops out at <b>${f(S.m)} mB/t of crude</b>, limited by ${bn.map(l=>l.name.toLowerCase()).join(' and ')}.${S.m<x-1e-9?` Your ${f(x)} mB/t is more than that.`:''} <button class="fill" data-fill="${r.id}">Set machines to what ${f(x)} mB/t needs</button></p>
+ <svg viewBox="0 0 ${r.w} ${H}" width="${r.w}" style="min-width:${Math.round(r.w*.72)}px" role="img" aria-label="${esc(r.t)} flow chart with machine timings and max rates">${o}${top}</svg>
+ <details class="steps" style="position:sticky;left:0"><summary>Machines and max rate per step</summary><table class="stack"><thead><tr><th>Step</th><th class="n">Machines</th><th class="n">Flow now mB/t</th><th class="n">Max through step</th><th class="n">Max crude it allows</th></tr></thead><tbody>${rows}</tbody></table></details></article>`}
+const ST=`<style>.nn{font:700 13px Barlow,sans-serif;fill:#1a1400}.nh{font:500 12px Barlow,sans-serif;fill:#3a3000}.nf{font:700 13px "Barlow Semi Condensed",sans-serif;fill:#1a1400}.pt{font:600 12px "Barlow Semi Condensed",sans-serif;fill:#fff}.pt2{font:500 12px "Barlow Semi Condensed",sans-serif;fill:#e6e0cf}.pt3{font:700 12px "Barlow Semi Condensed",sans-serif;fill:#ff8a8d}.am{font:600 12px "Barlow Semi Condensed",sans-serif}</style>`;
+document.head.insertAdjacentHTML('beforeend',ST);
+function draw(){const x=st.x,L=st.L;
+ $('x').value=x;$('xr').value=Math.min(20,Math.max(.5,x));
+ for(const b of document.querySelectorAll('#len button'))b.setAttribute('aria-pressed',+b.dataset.l===L);
+ for(const b of document.querySelectorAll('#alt button'))b.setAttribute('aria-pressed',+b.dataset.a===st.a);
+ $('routes').innerHTML=T.map(route).join('');
+ const c={};for(const k in M)c[k]=cost(k,x,L);
+ const minOf=key=>Math.min(...Object.values(c).map(v=>v[key]));
+ $('verdict').innerHTML=[[`${f(2*x)} / ${f(x/2)} / ${f(x/4)}`,'mB/t gaseous / light / dense fuel from any route'],[`${f(c.C.lava)} → ${f(c.B.lava)}`,'mB/t lava: your route C vs route B'],[`${c.C.d+c.C.h} → ${c.B.d+c.B.h}`,'machines (distillers + exchangers): C vs B'],[`${f(c.C.mj)} MJ/t`,'distiller power for B or C; route A needs '+f(c.A1.mj)]].map(([b,t])=>`<div class="v"><b>${b}</b>${t}</div>`).join('');
+ $('cmpP').textContent=`At ${f(x)} mB/t of crude every route ends with ${f(2*x)} gaseous, ${f(x/2)} light fuel, ${f(x/4)} dense fuel and ${f(x/8)} residue, all in mB/t. Exchangers are ${L} blocks long (${HC[L]} mB/t each).`;
+ const cols=[['Route',''],['Distillers','d',1],['Heat exchangers','h',1],['Lava mB/t','lava'],['Water mB/t','water'],['Power MJ/t','mj'],['Gas burned','burn'],['Net gas mB/t','net']];
+ $('cmp').innerHTML=`<thead><tr>${cols.map((h,i)=>`<th class="${i?'n':''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${Object.entries(c).map(([k,v])=>`<tr class="${k==='C'?'now':''}"><td>${M[k].n}</td>${cols.slice(1).map(([_,key,int])=>{const best=key==='net'?v[key]>=Math.max(...Object.values(c).map(q=>q.net))-1e-9:v[key]<=minOf(key)+1e-9;return `<td class="n${best?' best':''}">${int?v[key]:f(v[key])}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+ $('dt').innerHTML=`<thead><tr><th>Input</th><th>Makes</th><th class="n">MJ per batch</th><th class="n">Ticks per batch</th><th class="n">Top speed mB/t</th><th class="n">Per bucket</th></tr></thead><tbody>${Object.values(R).map(([n,i,mj,out])=>`<tr><td>${n}</td><td>${i} → ${out}</td><td class="n">${mj}</td><td class="n">${f(mj/6)}</td><td class="n">${f(i*6/mj)}</td><td class="n">${s1(1000/(i*6/mj)/20)} s</td></tr>`).join('')}</tbody>`;
+ $('ht').innerHTML=`<thead><tr><th>Length</th><th class="n">mB/t</th><th class="n">Per bucket</th><th class="n">Lava or water per bucket</th></tr></thead><tbody>${[3,4,5].map(l=>`<tr class="${l===L?'now':''}"><td>${l} blocks (${l-2} middle)</td><td class="n">${HC[l]}</td><td class="n">${s1(1000/HC[l]/20)} s</td><td class="n">1,000 mB</td></tr>`).join('')}</tbody>`;
+ const c3=cost('C',3,3),c4=cost('C',4,3),b3=cost('B',3,3),b6=cost('B',6,3),b8=cost('B',8,4);
+ $('mine').innerHTML=`<p>You run route C at about <b>3 mB/t</b> of crude <span class="badge meas">measured</span>, with 3-block exchangers. The code agrees with what you built: 3 mB/t needs ${c3.d} distillers (A, C, D and B) and ${c3.h} exchangers, and Distiller B is exactly full at 1.875 mB/t. It uses ${f(c3.lava)} mB/t of lava and ${f(c3.water)} of water.</p>
+ <ul><li><b>Keep route C, add a second Distiller B.</b> Crude then goes to 4 mB/t, where Distiller A is full. That needs ${c4.d} distillers and ${f(c4.lava)} mB/t of lava, just over the ~10 mB/t your lava pipe refills, so that pipe needs an upgrade too.</li>
+ <li><b>Switch to route B (heat once).</b> Same fuel, ${b3.d} distillers and ${b3.h} exchangers at 3 mB/t, and lava drops to ${f(b3.lava)} mB/t. Your lava line could then carry ${f(10/1.25)} mB/t of crude: at 6 mB/t route B needs ${b6.d} distillers, ${b6.h} exchangers and ${f(b6.lava)} lava; at 8 mB/t with 4-block exchangers, ${b8.d} distillers and ${b8.h} exchangers.</li></ul>
+ <p>Switching means re-piping, roughly: bypass Heater B so Distiller A gets hot crude (it then makes mixed light fuel on top and dense oil underneath); send A's bottom to a dense oil heater and distiller instead of the residue tanks (your Heater C and Distiller B can take that job); cool the mixed light fuel once in Cooler 1 and skip Cooler 2, since a cool fluid blocks it; Distillers C and D then make gaseous on top and cool light fuel underneath, which goes straight to the light tanks; dense fuel comes out searing and needs two cooling steps (the spare cooler pair). Drain the pipes first, because each heat level is a separate fluid. Residue is still 1/8 of the crude and still needs a void or tanks.</p>`}
+const $=id=>document.getElementById(id);
+const setX=v=>{v=+v;if(!(v>0))return;st.x=Math.min(40,v);save();draw()};
+$('x').addEventListener('change',e=>setX(e.target.value));
+$('xr').addEventListener('input',e=>setX(e.target.value));
+$('routes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.n=st.n||{};
+ if(b.dataset.fill){const r=T.find(q=>q.id===b.dataset.fill),N={};for(const n of r.nodes)N[n[0]]=n;r.st.forEach((s,i)=>{const c=s[0]==='D'?rate(s[2]):HC[st.L];st.n[r.id+i]=Math.max(1,need(N[s[1]][5]*st.x,c))})}
+ else if(b.dataset.r){const k=b.dataset.r+b.dataset.i;st.n[k]=Math.max(1,cnt({id:b.dataset.r},b.dataset.i)+ +b.dataset.d)}else return;
+ const op=[...document.querySelectorAll('#routes details')].map(d=>d.open);save();draw();document.querySelectorAll('#routes details').forEach((d,i)=>d.open=op[i])});
+$('routes').addEventListener('change',e=>{if(e.target.dataset.lava){const v=+e.target.value;if(v>=0){st.lava=v;save();draw();document.querySelectorAll('#routes details').forEach(d=>d.open=true)}}});
+$('len').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.L=+b.dataset.l;save();draw()}});
+$('alt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.a=+b.dataset.a;save();draw()}});
+draw();
+}
+</script>
+</body></html>

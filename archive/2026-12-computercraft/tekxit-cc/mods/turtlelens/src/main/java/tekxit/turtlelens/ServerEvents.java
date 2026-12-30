@@ -1,0 +1,26 @@
+package tekxit.turtlelens;
+
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
+import tekxit.turtlelens.live.LiveFeed;
+
+/** Server tick: photo time-outs, machine watches and the fleet list. */
+public class ServerEvents {
+
+    private int ticks;
+
+    @SubscribeEvent
+    public void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        PhotoService.tick();
+        LiveFeed.tick();
+        ticks++;
+        if (LensConfig.fleetListSeconds > 0 && ticks % (LensConfig.fleetListSeconds * 20) == 0) {
+            try {
+                FleetList.write();
+            } catch (Exception e) {
+                TurtleLens.LOGGER.warn("Could not write the fleet list: {}", e.toString());
+            }
+        }
+    }
+}

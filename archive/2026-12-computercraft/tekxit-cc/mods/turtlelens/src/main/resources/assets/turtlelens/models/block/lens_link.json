@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "side": "turtlelens:blocks/lens_link_side",
+    "top": "turtlelens:blocks/lens_link_top",
+    "bottom": "turtlelens:blocks/lens_link_top"
+  }
+}

@@ -1,0 +1,176 @@
+BLOCK|Polished Andesite|H|4 andesite makes 4. Cavern floors need about 8,600|
+BLOCK|Andesite|M|1 diorite + 1 cobblestone makes 2|
+BLOCK|Diorite|M|2 cobblestone + 2 nether quartz makes 2|
+BLOCK|Granite|L|1 diorite + 1 nether quartz|
+BLOCK|Polished Diorite|L|4 diorite makes 4|
+BLOCK|Polished Granite|L|4 granite makes 4|
+BLOCK|Light Blue Stained Glass|H|8 glass + 1 dye makes 8. Cavern needs 6,689|
+BLOCK|Lime Stained Glass|M|8 glass + 1 dye makes 8. Cavern needs 3,045|
+BLOCK|Yellow Stained Glass|M|8 glass + 1 dye makes 8. Cavern needs 2,147|
+BLOCK|Orange Stained Glass|L|8 glass + 1 dye makes 8. Cavern needs 725|
+BLOCK|Cyan Stained Glass|L|8 glass + 1 dye makes 8. Cavern needs 252|
+BLOCK|Cut Sandstone|L|4 sandstone makes 4|
+BLOCK|Chiseled Sandstone|L|2 sandstone slab|
+BLOCK|Bricks|M|4 brick|
+BLOCK|Nether Brick Block|L|4 nether brick|
+BLOCK|Quartz Slab|L|3 block of quartz makes 6|
+BLOCK|Cobblestone Slab|L|3 cobblestone makes 6|
+BLOCK|Spruce Slab|L|3 spruce planks makes 6|
+BLOCK|White Wool|M|4 string|
+BLOCK|White Carpet|L|2 white wool makes 3|
+BLOCK|Framed Glass|L|5 glass + 4 iron makes 4|
+BLOCK|Iron Plate Block (Quark)|L|8 iron makes 24|
+BLOCK|Glowstone Torch|L|1 glowstone dust + 1 stick makes 4|
+BLOCK|Fancy Lamp|L|2 glass + 2 gold + 2 gold nugget + 1 glowstone|
+BLOCK|Fancy Lantern|L|4 glass pane + 2 glowstone dust + 2 gold + 1 torch|
+MC|Sign|L|6 planks + 1 stick makes 3|
+MC|Oak Button|L|1 oak planks|
+MC|Oak Pressure Plate|L|2 oak planks|
+MC|Heavy Pressure Plate|L|2 iron|
+MC|Light Pressure Plate|L|2 gold|
+MC|Minecart|L|5 iron|
+MC|Chest Cart|L|1 chest + 1 minecart|
+MC|Anvil|L|4 iron + 3 block of iron|
+MC|Enchanting Table|L|4 obsidian + 2 diamond + 1 book|
+MC|Rose Red|L|1 poppy|
+MC|Dandelion Yellow|L|1 dandelion|
+PIPE|Pipe Sealant|M|1 slimeball. Every fluid pipe needs one|
+PIPE|Cobblestone Item Pipe|M|2 cobblestone + 1 glass makes 8|
+PIPE|Stone Item Pipe|M|2 stone + 1 glass makes 8|
+PIPE|Wood Item Pipe|L|2 planks + 1 glass makes 8|
+PIPE|Iron Item Pipe|L|2 iron + 1 glass makes 8|
+PIPE|Gold Item Pipe|L|2 gold + 1 glass makes 8|
+PIPE|Quartz Item Pipe|L|2 block of quartz + 1 glass makes 8|
+PIPE|Diamond Item Pipe|L|2 diamond + 1 glass makes 8|
+PIPE|Sandstone Item Pipe|L|2 cut sandstone + 1 glass makes 8|
+PIPE|Diamond Wood Item Pipe|L|1 planks + 1 glass + 1 diamond makes 8|
+PIPE|Clay Item Pipe|L|2 clay block + 1 glass makes 8|
+PIPE|Void Item Pipe|L|1 ink sac + 1 glass + 1 redstone makes 8|
+BLOCK|Light Blue Dye|M|1 lapis + 1 bone meal makes 2. For the cavern glass|
+PIPE|Cobblestone Fluid Pipe|M|1 cobblestone item pipe + 1 sealant. 270 placed|
+PIPE|Stone Fluid Pipe|M|1 stone item pipe + 1 sealant. 228 placed|
+PIPE|Wood Fluid Pipe|L|1 wood item pipe + 1 sealant|
+PIPE|Iron Fluid Pipe|L|1 iron item pipe + 1 sealant|
+PIPE|Gold Fluid Pipe|L|1 gold item pipe + 1 sealant|
+PIPE|Quartz Fluid Pipe|L|1 quartz item pipe + 1 sealant. 48 placed|
+PIPE|Diamond Fluid Pipe|L|1 diamond item pipe + 1 sealant|
+PIPE|Sandstone Fluid Pipe|L|1 sandstone item pipe + 1 sealant|
+PIPE|Diamond Wood Fluid Pipe|L|1 diamond wood item pipe + 1 sealant|
+BLOCK|Orange Dye|M|1 rose red + 1 dandelion yellow makes 2. For the cavern glass|
+BLOCK|Cyan Dye|M|1 lapis + 1 cactus green makes 2. For the cavern glass|
+PIPE|Wood Power Pipe|L|1 wood item pipe + 1 redstone|
+PIPE|Cobblestone Power Pipe|L|1 cobblestone item pipe + 1 redstone|
+PIPE|Stone Power Pipe|L|1 stone item pipe + 1 redstone|
+PIPE|Iron Power Pipe|L|1 iron item pipe + 1 redstone|
+PIPE|Gold Power Pipe|L|1 gold item pipe + 1 redstone|
+PIPE|Quartz Power Pipe|L|1 quartz item pipe + 1 redstone|
+PIPE|Diamond Power Pipe|L|1 diamond item pipe + 1 redstone|
+PIPE|Structure Pipe|L|2 cobblestone + 1 gravel makes 8|
+PIPE|Pipe Plug|L|1 structure pipe makes 4|
+PIPE|Redstone Engine|L|3 planks + 1 glass + 2 wood gear + 1 piston. 49 placed|
+PIPE|Stirling Engine|L|3 cobblestone + 2 stone gear + 1 glass + 1 piston|
+RC|Blast Furnace Brick|M|4 soul sand + 4 nether brick + 1 magma cream makes 4. One furnace takes 34|soul sand
+RC|Coke Oven Brick|L|4 sand + 4 brick + 1 clay makes 2|
+RC|Strengthened Glass|L|6 glass + 1 tin + 1 saltpeter + 1 water bucket makes 6|water buckets or cells
+RC|Iron Tank Wall|L|4 iron plate makes 8|iron plates
+RC|Iron Tank Valve|L|4 iron bars + 4 iron plate + 1 lever makes 8|iron plates
+RC|Steel Tank Valve|L|4 iron bars + 4 steel plate + 1 lever makes 8|steel
+RC|Reinforced Concrete|L|4 bag of cement + 4 rebar + 1 water bucket makes 8. Rebar comes from the Rolling Machine|rebar, water buckets or cells
+RC|Bag of Cement|L|2 gravel + 2 nether quartz makes 2|
+RC|Gear Bushing|L|4 bronze|
+RC|Brass Ingot|L|3 copper + 1 zinc makes 4|
+PIPE|Emzuli Item Pipe|L|1 diamond wood item pipe + 1 lapis block|
+OTH|Null Chip|L|3 gold nugget + 2 paper + 2 redstone|
+PIPE|Void Fluid Pipe|L|1 void item pipe + 1 sealant|
+RC|Wooden Tie|L|3 wood slab + 1 creosote bottle, which you get back empty|creosote
+RC|Wooden Railbed|L|4 wooden tie|creosote
+RC|Strap Iron Track|L|6 wooden rail + 1 wooden railbed makes 32|creosote
+RC|Turbine Blade|L|5 steel|steel
+RC|Turbine Disk|L|8 turbine blade + 1 steel|steel
+RC|Turbine Rotor|L|3 turbine disk|steel
+RC|Void Chest|L|8 obsidian + 1 void powder|
+RC|Tank Cart|L|1 strengthened glass + 1 minecart|water buckets or cells
+GC|Tin Canister|L|7 tin makes 2|
+GC|Aluminium Wire|L|6 white wool + 3 aluminium makes 9|
+GC|Oxygen Vent|L|3 compressed tin + 1 compressed steel|compressed metals
+GC|Oxygen Fan|L|4 compressed steel + 1 basic wafer + 1 redstone|compressed metals, wafers
+GC|Oxygen Concentrator|L|4 compressed steel + 3 compressed tin + 1 tin canister + 1 oxygen vent|compressed metals
+GC|Oxygen Compressor|L|4 compressed steel + 3 compressed aluminium + 1 oxygen concentrator + 1 compressed bronze|compressed metals
+GC|Fluid Pipe (Galacticraft)|L|6 glass pane makes 6|
+GC|Compressor (Galacticraft)|L|6 aluminium + 1 anvil + 1 copper + 1 basic wafer|wafers
+GC|Advanced Compressor|L|4 compressed steel + 2 aluminium wire + 1 anvil + 1 compressed meteoric iron + 1 advanced wafer|compressed metals, wafers
+GC|Circuit Fabricator|L|2 aluminium + 2 button + 2 aluminium wire + 1 lever + 1 furnace + 1 redstone torch|
+GC|Tier 1 Rocket Engine|L|4 heavy-duty plate + 1 flint and steel + 1 button + 1 tin canister + 1 compression dynamo|compressed metals
+GC|Fuel Loader|L|5 compressed copper + 2 compressed tin + 1 tin canister + 1 basic wafer|compressed metals, wafers
+GC|Air Lock Frame|L|6 compressed aluminium + 2 compressed steel + 1 oxygen concentrator makes 4|compressed metals
+GC|Air Lock Controller|L|6 compressed steel + 2 compressed meteoric iron + 1 basic wafer|compressed metals, wafers
+GC|Beam Core|L|4 redstone + 4 compressed iron + 1 glass pane|compressed metals
+OTH|Machine Block (Extra Utilities)|L|4 iron + 4 redstone + 1 chest makes 4|
+OTH|Redstone Gear|L|4 redstone torch + 1 planks|
+OTH|Resonating Redstone Crystal|L|4 redstone + 1 ender shard|
+OTH|Transfer Pipe (XU2)|L|6 stone slab + 2 glass + 1 redstone makes 64|
+OTH|Conveyor Belt|L|6 plastic + 2 iron + 1 redstone makes 4|
+OTH|Biofuel Generator|L|3 piston + 2 plastic + 2 blaze rod + 1 furnace + 1 machine case|
+OTH|Bioreactor|L|2 plastic + 2 slimeball + 2 brick + 1 fermented spider eye + 1 machine case + 1 sugar|
+OTH|Latex Processing Unit|L|4 iron + 2 furnace + 1 redstone + 1 machine case + 1 iron gear|
+OTH|Laser Base|L|2 plastic + 2 glowstone + 2 gold gear + 2 diamond gear + 1 machine case|
+OTH|Iron Chest|L|8 iron + 1 chest|
+OTH|Copper Chest|L|8 copper + 1 chest|
+OTH|Silver Chest|L|4 silver + 4 glass + 1 iron chest|
+OTH|Gold Chest|L|4 gold + 4 glass + 1 silver chest|
+OTH|Diamond Chest|L|6 glass + 2 diamond + 1 gold chest|
+OTH|Obsidian Chest|L|8 obsidian + 1 diamond chest|
+OTH|Blank Barrel Upgrade|L|6 stone slab + 2 paper + 1 chest makes 16|
+BLOCK|Lime Dye|M|1 cactus green + 1 bone meal makes 2. For the cavern glass|
+OTH|Red Alloy Wire|L|3 red alloy makes 12|
+OTH|Battery (Project Red)|L|6 electrotine dust + 2 tin + 1 copper|
+EIO|Inventory Panel|L|4 dark steel + 2 pulsating crystal + 1 remote awareness upgrade + 1 sentient ender + 1 fluid tank|remote awareness upgrade
+EIO|Wireless Transmitter Dish|L|3 white dye + 3 electrical steel|electrical steel
+EIO|Infinity Rod|L|4 dark steel nugget + 2 grains of infinity + 1 stick|
+EIO|Wireless Charger|L|7 electrical steel + 1 ender resonator + 1 basic capacitor|electrical steel, ender resonator
+EIO|Wireless Charging Antenna|L|4 transmitter dish + 1 ender resonator + 1 industrial machine chassis + 1 double-layer capacitor|electrical steel, ender resonator, industrial machine chassis
+EIO|Simple Wired Charger|L|4 cobblestone + 4 electrical steel + 1 simple machine chassis|electrical steel
+EIO|Advanced Photovoltaic Cell|L|3 photovoltaic plate + 2 pulsating iron + 2 double-layer capacitor + 1 enlightened fused quartz + 1 daylight sensor|photovoltaic plates, pulsating iron
+EIO|Vibrant Photovoltaic Cell|L|3 photovoltaic plate + 2 vibrant alloy + 2 octadic capacitor + 1 dark fused quartz + 1 daylight sensor|photovoltaic plates, vibrant alloy
+EIO|Conductive Iron Block|L|9 conductive iron|conductive iron
+EIO|Conduit Facade|L|8 conduit binder|conduit binder
+EIO|Limited Item Filter|L|1 advanced item filter + 2 comparator|z-logic controller
+EIO|Big Item Filter|L|4 obsidian dust + 4 paper + 1 skeletal contractor|skeletal contractor
+EIO|Dimensional Transceiver|L|2 electrical steel + 2 fused quartz + 2 fiery ingot + 1 ender resonator + 1 ender crystal + 1 octadic capacitor|electrical steel, ender resonator, ender crystal, fiery ingots
+IC2|Heat Vent|M|4 steel + 4 iron bars|steel
+IC2|Component Heat Vent|L|4 iron bars + 4 tin + 1 heat vent|steel
+IC2|Heat Exchanger|L|1 electronic circuit + 3 tin + 1 dense plate|steel, dense plates
+IC2|Reactor Chamber|L|4 dense plate + 1 machine block|steel, dense plates
+IC2|Reactor Plating|L|1 lead + 1 advanced alloy|
+IC2|Nuclear Reactor|L|1 advanced circuit + 3 reactor chamber + 1 generator|steel, dense plates
+PIPE|Clay Fluid Pipe|L|1 clay item pipe + 1 sealant|
+IC2|Frequency Transmitter|L|1 electronic circuit + 1 copper cable|steel
+IC2|Teleporter|L|4 advanced circuit + 2 glass fibre cable + 1 frequency transmitter + 1 advanced machine block + 1 diamond|steel
+IC2|Tesla Coil|L|5 redstone + 2 steel + 1 MV-transformer + 1 electronic circuit|steel
+IC2|Insulated Bronze Cable|L|6 rubber + 3 bronze makes 6|
+IC2|Ultra-Low-Current Cable|L|3 tin makes 9|
+IC2|EU-Splitter Cable|L|2 redstone + 2 4x insulated HV cable + 1 lever|steel
+IC2|EU-Detector Cable|L|1 electronic circuit + 3 redstone + 1 4x insulated HV cable|steel
+IC2|Plasma Cable|L|6 carbon plate + 2 steel + 1 plasma core makes 4|steel
+IC2|Efficiency Upgrade|L|2 2x insulated bronze cable + 1 glass fibre cable + 1 advanced circuit|steel
+IC2|Redstone Sensitivity Upgrade|L|4 bronze + 2 rubber + 1 repeater + 1 redstone torch + 1 comparator|
+IC2|Fluid Export Upgrade|L|4 copper + 2 electronic circuit + 1 piston + 1 bucket + 1 redstone torch|steel
+IC2|Fluid Import Upgrade|L|4 copper + 2 electronic circuit + 1 sticky piston + 1 bucket + 1 redstone torch|steel
+IC2|Crafting Upgrade|L|1 redstone torch + 1 electronic circuit + 1 crafting table + 1 hopper + 1 base upgrade|steel
+IC2|Small Electric Flux Generator|L|2 copper + 1 LV-transformer + 1 iron + 1 block of redstone|steel
+IC2|Medium Electric Flux Generator|L|4 electronic circuit + 2 copper + 1 MV-transformer + 1 iron + 1 block of redstone|steel
+IC2|Big Electric Flux Generator|L|4 advanced circuit + 2 copper + 1 HV-transformer + 1 iron + 1 block of redstone|steel
+IC2|Mass Fabricator|L|4 glowstone dust + 2 advanced circuit + 2 advanced machine block + 1 lapotron crystal|steel
+TE|Block of Steel|L|9 steel|steel
+TE|Aluminium Gear|L|4 aluminium + 1 iron|
+TE|Enderium Gear|L|4 enderium + 1 iron|enderium
+TE|Numismatic Dynamo|L|1 transmission coil + 2 iron + 1 constantan gear + 2 constantan + 1 redstone|constantan
+TE|Arcane Ensorcellator|L|1 enchanting table + 2 lapis block + 1 machine frame + 2 constantan gear + 1 reception coil|machine frame, constantan
+TE|Auxiliary Reception Coil|L|4 gold + 1 reception coil|
+TE|Auxiliary Transmission Coil|L|4 silver + 1 transmission coil|
+TE|Numismatic Press|L|2 electrum plate + 1 invar gear + 1 redstone servo + 1 emerald|
+TE|Turbine Conversion|L|2 copper plate + 1 iron gear + 1 conductance coil + 1 iron|
+TE|Transmission Coil Ducting|L|4 lead nugget + 1 copper|
+RC|Steel Tank Wall|L|4 steel plate makes 8|steel
+RC|Wooden Rail|L|1 iron + 1 wooden tie makes 6|creosote
+OTH|Meat Feeder|L|3 iron + 2 plastic + 2 glass bottle|

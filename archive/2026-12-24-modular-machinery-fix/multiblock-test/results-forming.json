@@ -1,0 +1,1114 @@
+{
+ "rotate": {
+  "forming": [
+   {
+    "machine": "air_separation_plant",
+    "facing": "N",
+    "pos": [
+     -72,
+     175,
+     -63
+    ],
+    "found": "modularmachinery:air_separation_plant",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "air_separation_plant",
+    "facing": "W",
+    "pos": [
+     -54,
+     175,
+     -63
+    ],
+    "found": "modularmachinery:air_separation_plant",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "air_separation_plant",
+    "facing": "S",
+    "pos": [
+     -36,
+     175,
+     -63
+    ],
+    "found": "modularmachinery:air_separation_plant",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "air_separation_plant",
+    "facing": "E",
+    "pos": [
+     -18,
+     175,
+     -63
+    ],
+    "found": "modularmachinery:air_separation_plant",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "alloy_furnace",
+    "facing": "N",
+    "pos": [
+     0,
+     175,
+     -63
+    ],
+    "found": "modularmachinery:alloy_furnace",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "alloy_furnace",
+    "facing": "W",
+    "pos": [
+     18,
+     175,
+     -63
+    ],
+    "found": "modularmachinery:alloy_furnace",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "alloy_furnace",
+    "facing": "S",
+    "pos": [
+     36,
+     175,
+     -63
+    ],
+    "found": "modularmachinery:alloy_furnace",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "alloy_furnace",
+    "facing": "E",
+    "pos": [
+     54,
+     175,
+     -63
+    ],
+    "found": "modularmachinery:alloy_furnace",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "assembly_line",
+    "facing": "N",
+    "pos": [
+     72,
+     175,
+     -63
+    ],
+    "found": "modularmachinery:assembly_line",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "assembly_line",
+    "facing": "W",
+    "pos": [
+     -72,
+     175,
+     -45
+    ],
+    "found": "modularmachinery:assembly_line",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "assembly_line",
+    "facing": "S",
+    "pos": [
+     -54,
+     175,
+     -45
+    ],
+    "found": "modularmachinery:assembly_line",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "assembly_line",
+    "facing": "E",
+    "pos": [
+     -36,
+     175,
+     -45
+    ],
+    "found": "modularmachinery:assembly_line",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "bio_reactor",
+    "facing": "N",
+    "pos": [
+     -18,
+     175,
+     -45
+    ],
+    "found": "modularmachinery:bio_reactor",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "error.modularmachinery.component.invalid",
+    "raw": null
+   },
+   {
+    "machine": "bio_reactor",
+    "facing": "W",
+    "pos": [
+     0,
+     175,
+     -45
+    ],
+    "found": "modularmachinery:bio_reactor",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "error.modularmachinery.component.invalid",
+    "raw": null
+   },
+   {
+    "machine": "bio_reactor",
+    "facing": "S",
+    "pos": [
+     18,
+     175,
+     -45
+    ],
+    "found": "modularmachinery:bio_reactor",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "error.modularmachinery.component.invalid",
+    "raw": null
+   },
+   {
+    "machine": "bio_reactor",
+    "facing": "E",
+    "pos": [
+     36,
+     175,
+     -45
+    ],
+    "found": "modularmachinery:bio_reactor",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "error.modularmachinery.component.invalid",
+    "raw": null
+   },
+   {
+    "machine": "chemical_power_plant",
+    "facing": "N",
+    "pos": [
+     54,
+     175,
+     -45
+    ],
+    "found": "modularmachinery:chemical_power_plant",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.output",
+    "raw": null
+   },
+   {
+    "machine": "chemical_power_plant",
+    "facing": "W",
+    "pos": [
+     72,
+     175,
+     -45
+    ],
+    "found": "modularmachinery:chemical_power_plant",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.output",
+    "raw": null
+   },
+   {
+    "machine": "chemical_power_plant",
+    "facing": "S",
+    "pos": [
+     -72,
+     175,
+     -27
+    ],
+    "found": "modularmachinery:chemical_power_plant",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.output",
+    "raw": null
+   },
+   {
+    "machine": "chemical_power_plant",
+    "facing": "E",
+    "pos": [
+     -54,
+     175,
+     -27
+    ],
+    "found": "modularmachinery:chemical_power_plant",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.output",
+    "raw": null
+   },
+   {
+    "machine": "chemical_reactor",
+    "facing": "N",
+    "pos": [
+     -36,
+     175,
+     -27
+    ],
+    "found": "modularmachinery:chemical_reactor",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "chemical_reactor",
+    "facing": "W",
+    "pos": [
+     -18,
+     175,
+     -27
+    ],
+    "found": "modularmachinery:chemical_reactor",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "chemical_reactor",
+    "facing": "S",
+    "pos": [
+     0,
+     175,
+     -27
+    ],
+    "found": "modularmachinery:chemical_reactor",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "chemical_reactor",
+    "facing": "E",
+    "pos": [
+     18,
+     175,
+     -27
+    ],
+    "found": "modularmachinery:chemical_reactor",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cleanroom",
+    "facing": "N",
+    "pos": [
+     36,
+     175,
+     -27
+    ],
+    "found": "modularmachinery:cleanroom",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cleanroom",
+    "facing": "W",
+    "pos": [
+     54,
+     175,
+     -27
+    ],
+    "found": "modularmachinery:cleanroom",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cleanroom",
+    "facing": "S",
+    "pos": [
+     72,
+     175,
+     -27
+    ],
+    "found": "modularmachinery:cleanroom",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cleanroom",
+    "facing": "E",
+    "pos": [
+     -72,
+     175,
+     -9
+    ],
+    "found": "modularmachinery:cleanroom",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cryogenic_liquefier",
+    "facing": "N",
+    "pos": [
+     -54,
+     175,
+     -9
+    ],
+    "found": "modularmachinery:cryogenic_liquefier",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cryogenic_liquefier",
+    "facing": "W",
+    "pos": [
+     -36,
+     175,
+     -9
+    ],
+    "found": "modularmachinery:cryogenic_liquefier",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cryogenic_liquefier",
+    "facing": "S",
+    "pos": [
+     -18,
+     175,
+     -9
+    ],
+    "found": "modularmachinery:cryogenic_liquefier",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cryogenic_liquefier",
+    "facing": "E",
+    "pos": [
+     0,
+     175,
+     -9
+    ],
+    "found": "modularmachinery:cryogenic_liquefier",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cryogenic_mixer",
+    "facing": "N",
+    "pos": [
+     18,
+     175,
+     -9
+    ],
+    "found": "modularmachinery:cryogenic_mixer",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cryogenic_mixer",
+    "facing": "W",
+    "pos": [
+     36,
+     175,
+     -9
+    ],
+    "found": "modularmachinery:cryogenic_mixer",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cryogenic_mixer",
+    "facing": "S",
+    "pos": [
+     54,
+     175,
+     -9
+    ],
+    "found": "modularmachinery:cryogenic_mixer",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "cryogenic_mixer",
+    "facing": "E",
+    "pos": [
+     72,
+     175,
+     -9
+    ],
+    "found": "modularmachinery:cryogenic_mixer",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "distillation_tower",
+    "facing": "N",
+    "pos": [
+     -72,
+     175,
+     9
+    ],
+    "found": "modularmachinery:distillation_tower",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "distillation_tower",
+    "facing": "W",
+    "pos": [
+     -54,
+     175,
+     9
+    ],
+    "found": "modularmachinery:distillation_tower",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "distillation_tower",
+    "facing": "S",
+    "pos": [
+     -36,
+     175,
+     9
+    ],
+    "found": "modularmachinery:distillation_tower",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "distillation_tower",
+    "facing": "E",
+    "pos": [
+     -18,
+     175,
+     9
+    ],
+    "found": "modularmachinery:distillation_tower",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "electrolytic_cell",
+    "facing": "N",
+    "pos": [
+     0,
+     175,
+     9
+    ],
+    "found": "modularmachinery:electrolytic_cell",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "electrolytic_cell",
+    "facing": "W",
+    "pos": [
+     18,
+     175,
+     9
+    ],
+    "found": "modularmachinery:electrolytic_cell",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "electrolytic_cell",
+    "facing": "S",
+    "pos": [
+     36,
+     175,
+     9
+    ],
+    "found": "modularmachinery:electrolytic_cell",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "electrolytic_cell",
+    "facing": "E",
+    "pos": [
+     54,
+     175,
+     9
+    ],
+    "found": "modularmachinery:electrolytic_cell",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "hyperalloy_foundry",
+    "facing": "N",
+    "pos": [
+     72,
+     175,
+     9
+    ],
+    "found": "modularmachinery:hyperalloy_foundry",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "hyperalloy_foundry",
+    "facing": "W",
+    "pos": [
+     -72,
+     175,
+     27
+    ],
+    "found": "modularmachinery:hyperalloy_foundry",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "hyperalloy_foundry",
+    "facing": "S",
+    "pos": [
+     -54,
+     175,
+     27
+    ],
+    "found": "modularmachinery:hyperalloy_foundry",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "hyperalloy_foundry",
+    "facing": "E",
+    "pos": [
+     -36,
+     175,
+     27
+    ],
+    "found": "modularmachinery:hyperalloy_foundry",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "iron_centrifuge",
+    "facing": "N",
+    "pos": [
+     -18,
+     175,
+     27
+    ],
+    "found": "modularmachinery:iron_centrifuge",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "iron_centrifuge",
+    "facing": "W",
+    "pos": [
+     0,
+     175,
+     27
+    ],
+    "found": "modularmachinery:iron_centrifuge",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "iron_centrifuge",
+    "facing": "S",
+    "pos": [
+     18,
+     175,
+     27
+    ],
+    "found": "modularmachinery:iron_centrifuge",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "iron_centrifuge",
+    "facing": "E",
+    "pos": [
+     36,
+     175,
+     27
+    ],
+    "found": "modularmachinery:iron_centrifuge",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "launch_station",
+    "facing": "N",
+    "pos": [
+     54,
+     175,
+     27
+    ],
+    "found": "modularmachinery:launch_station",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "launch_station",
+    "facing": "W",
+    "pos": [
+     72,
+     175,
+     27
+    ],
+    "found": "modularmachinery:launch_station",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "launch_station",
+    "facing": "S",
+    "pos": [
+     -72,
+     175,
+     45
+    ],
+    "found": "modularmachinery:launch_station",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "launch_station",
+    "facing": "E",
+    "pos": [
+     -54,
+     175,
+     45
+    ],
+    "found": "modularmachinery:launch_station",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "ore_leacher",
+    "facing": "N",
+    "pos": [
+     -36,
+     175,
+     45
+    ],
+    "found": "modularmachinery:ore_leacher",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "ore_leacher",
+    "facing": "W",
+    "pos": [
+     -18,
+     175,
+     45
+    ],
+    "found": "modularmachinery:ore_leacher",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "ore_leacher",
+    "facing": "S",
+    "pos": [
+     0,
+     175,
+     45
+    ],
+    "found": "modularmachinery:ore_leacher",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "ore_leacher",
+    "facing": "E",
+    "pos": [
+     18,
+     175,
+     45
+    ],
+    "found": "modularmachinery:ore_leacher",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "transformer",
+    "facing": "N",
+    "pos": [
+     36,
+     175,
+     45
+    ],
+    "found": "modularmachinery:transformer",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "transformer",
+    "facing": "W",
+    "pos": [
+     54,
+     175,
+     45
+    ],
+    "found": "modularmachinery:transformer",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "transformer",
+    "facing": "S",
+    "pos": [
+     72,
+     175,
+     45
+    ],
+    "found": "modularmachinery:transformer",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "transformer",
+    "facing": "E",
+    "pos": [
+     -72,
+     175,
+     63
+    ],
+    "found": "modularmachinery:transformer",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "gui.controller.status.no_recipe",
+    "raw": null
+   },
+   {
+    "machine": "star_forge",
+    "facing": "N",
+    "pos": [
+     -54,
+     175,
+     63
+    ],
+    "found": "modularmachinery:star_forge",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "star_forge",
+    "facing": "W",
+    "pos": [
+     -36,
+     175,
+     63
+    ],
+    "found": "modularmachinery:star_forge",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "star_forge",
+    "facing": "S",
+    "pos": [
+     -18,
+     175,
+     63
+    ],
+    "found": "modularmachinery:star_forge",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   },
+   {
+    "machine": "star_forge",
+    "facing": "E",
+    "pos": [
+     0,
+     175,
+     63
+    ],
+    "found": "modularmachinery:star_forge",
+    "ok": true,
+    "status": "NO_RECIPE",
+    "message": "component.missing.modularmachinery.energy.input",
+    "raw": null
+   }
+  ],
+  "broken_block_control": [
+   {
+    "machine": "air_separation_plant",
+    "pos": [
+     -72,
+     175,
+     -63
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "alloy_furnace",
+    "pos": [
+     0,
+     175,
+     -63
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "assembly_line",
+    "pos": [
+     72,
+     175,
+     -63
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "bio_reactor",
+    "pos": [
+     -18,
+     175,
+     -45
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "chemical_power_plant",
+    "pos": [
+     54,
+     175,
+     -45
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "chemical_reactor",
+    "pos": [
+     -36,
+     175,
+     -27
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "cleanroom",
+    "pos": [
+     36,
+     175,
+     -27
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "cryogenic_liquefier",
+    "pos": [
+     -54,
+     175,
+     -9
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "cryogenic_mixer",
+    "pos": [
+     18,
+     175,
+     -9
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "distillation_tower",
+    "pos": [
+     -72,
+     175,
+     9
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "electrolytic_cell",
+    "pos": [
+     0,
+     175,
+     9
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "hyperalloy_foundry",
+    "pos": [
+     72,
+     175,
+     9
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "iron_centrifuge",
+    "pos": [
+     -18,
+     175,
+     27
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "launch_station",
+    "pos": [
+     54,
+     175,
+     27
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "ore_leacher",
+    "pos": [
+     -36,
+     175,
+     45
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "transformer",
+    "pos": [
+     36,
+     175,
+     45
+    ],
+    "still_found": null
+   },
+   {
+    "machine": "star_forge",
+    "pos": [
+     -54,
+     175,
+     63
+    ],
+    "still_found": null
+   }
+  ]
+ },
+ "setblock_problems": []
+}

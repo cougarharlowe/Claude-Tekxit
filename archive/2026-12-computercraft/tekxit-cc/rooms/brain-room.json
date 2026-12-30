@@ -1,0 +1,52 @@
+{
+  "name": "brain-room",
+  "note": "AE2 brain room, Level -1 under the base (design from the base scan, 2026-12-09). 21 x 21, 9 tall, south of the 3x3 shaft at x 251-253, z 306-308.",
+  "box": {
+    "min": [
+      245,
+      40,
+      310
+    ],
+    "max": [
+      265,
+      48,
+      330
+    ]
+  },
+  "entrance": [
+    252,
+    40,
+    309
+  ],
+  "turtles": 2,
+  "homes": [
+    [
+      252,
+      40,
+      307,
+      2
+    ],
+    [
+      251,
+      40,
+      307,
+      2
+    ]
+  ],
+  "split": "auto",
+  "noDig": [
+    {
+      "min": [
+        205,
+        49,
+        267
+      ],
+      "max": [
+        299,
+        120,
+        350
+      ]
+    }
+  ],
+  "onForeign": "stop"
+}

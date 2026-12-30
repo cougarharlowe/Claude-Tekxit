@@ -1,0 +1,10 @@
+{
+  "name": "example-brain-room",
+  "box": {"min": [240, 50, 300], "max": [254, 55, 310]},
+  "entrance": [239, 55, 300],
+  "homes": [[239, 55, 299, 2], [238, 55, 299, 2]],
+  "turtles": 2,
+  "split": "auto",
+  "noDig": [{"min": [255, 50, 290], "max": [280, 80, 340]}],
+  "onForeign": "skip"
+}

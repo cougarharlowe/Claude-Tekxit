@@ -1,0 +1,67 @@
+IC2|Advanced Circuit|M!|4 redstone + 2 lapis + 2 glowstone dust + 1 electronic circuit|steel
+IC2|Electronic Circuit|H!|6 insulated copper cable + 2 redstone + 1 steel|steel
+IC2|Machine Block (IC2)|M!|8 steel|steel
+IC2|Copper Cable (bare)|M!|3 copper makes 6|
+IC2|RE-Battery|M!|1 insulated copper cable + 4 tin + 2 redstone|
+IC2|Iridium Plate|M|4 iridium ore + 4 advanced alloy + 1 diamond|
+IC2|Advanced Machine Block|M|4 invar plate + 2 advanced alloy + 2 carbon plate + 1 machine block|steel
+IC2|Base Upgrade|M|4 silver + 2 2x insulated bronze cable + 1 electronic circuit + 1 mining pipe makes 5|steel
+IC2|Lapotron Crystal|M|6 lapis + 2 electronic circuit + 1 energy crystal|steel
+IC2|Energy Crystal|M|8 redstone + 1 diamond|
+IC2|Crafting Hammer|L|6 refined iron + 1 stick|refined iron
+IC2|Wire Cutters|L|3 refined iron + 2 stick|refined iron
+IC2|Glass Fibre Cable|M!|6 glass + 2 silver + 1 diamond makes 6|
+IC2|Gold Cable|M!|3 gold makes 12|
+IC2|Insulated Gold Cable|L!|4 rubber + 1 gold makes 4|
+IC2|2x Insulated Gold Cable|M|8 rubber + 1 gold makes 4|
+IC2|Bronze Cable|L|3 bronze makes 6|
+IC2|2x Insulated Bronze Cable|M|2 rubber + 1 bronze makes 2|
+IC2|HV Cable|L|3 steel makes 12|steel
+IC2|Insulated HV Cable|L|1 HV cable + 1 rubber|steel
+IC2|2x Insulated HV Cable|L|1 insulated HV cable + 1 rubber|steel
+IC2|4x Insulated HV Cable|L|1 HV cable + 3 rubber|steel
+IC2|EU-Splitter Cable|L|2 redstone + 2 4x insulated HV cable + 1 lever|steel
+IC2|EU-Detector Cable|L|1 electronic circuit + 3 redstone + 1 4x insulated HV cable|steel
+IC2|Empty Cell|M|4 tin makes 16|
+IC2|Treetap|L|5 planks|
+IC2|Mining Pipe|M|6 steel + 1 treetap makes 8|steel
+IC2|Nuclear Reactor|L|1 advanced circuit + 3 reactor chamber + 1 generator|steel, dense plates
+IC2|Reactor Chamber|L|4 dense plate + 1 machine block|steel, dense plates
+IC2|Reactor Plating|L|1 lead + 1 advanced alloy|
+IC2|10k Coolant Cell|L|4 tin + 1 water bucket or cell. Gives the bucket back|water buckets or cells
+IC2|Component Heat Vent|L|4 iron bars + 4 tin + 1 heat vent|heat vents
+IC2|Heat Exchanger|L|1 electronic circuit + 3 tin + 1 dense plate|steel, dense plates
+IC2|Heat Conductor|L|6 rubber + 3 copper|
+IC2|Reinforced Glass|L|7 glass + 2 advanced alloy makes 7|
+IC2|Reinforced Stone|L|8 stone + 1 advanced alloy makes 8|
+IC2|Coil|L|8 bare copper cable + 1 steel|steel
+IC2|Generator|M|1 RE-battery + 1 machine block + 1 furnace|steel
+IC2|Geothermal Generator|L|4 glass + 2 empty cell + 2 steel + 1 generator|steel
+IC2|Water Mill|L|4 stick + 4 planks + 1 generator makes 2|steel
+IC2|Wind Mill|L|4 steel + 1 generator|steel
+IC2|Solar Panel (IC2)|L|3 coal dust + 3 glass + 2 electronic circuit + 1 generator|steel
+IC2|BatBox|L|5 planks + 1 insulated copper cable + 3 RE-battery|
+IC2|MFE|L|4 2x insulated gold cable + 4 energy crystal + 1 machine block|steel
+IC2|MFSU|L|6 lapotron crystal + 1 advanced circuit + 1 MFE + 1 advanced machine block|steel
+IC2|LV-Transformer|L|4 planks + 2 insulated copper cable + 3 copper|
+IC2|MV-Transformer|L|2 2x insulated bronze cable + 1 machine block|steel
+IC2|HV-Transformer|L|2 4x insulated HV cable + 1 electronic circuit + 1 MV-transformer + 1 energy crystal|steel
+IC2|Overclocker Upgrade|M|4 heat vent + 1 electronic circuit|steel
+IC2|Transformer Upgrade|L|7 glass + 1 MV-transformer + 1 base upgrade|steel
+IC2|Energy Storage Upgrade|L|7 planks + 1 RE-battery + 1 base upgrade|steel
+IC2|Basic Import Upgrade|L|1 sticky piston + 1 base upgrade + 1 redstone torch|steel
+IC2|Basic Export Upgrade|L|1 piston + 1 base upgrade + 1 redstone torch|steel
+IC2|Automation Upgrade|L|4 mining pipe + 1 base upgrade|steel
+IC2|Iron Furnace|L|5 iron + 1 furnace|
+IC2|Electric Furnace|L|1 electronic circuit + 2 redstone + 1 iron furnace|steel
+IC2|Induction Furnace|L|7 copper + 1 electric furnace + 1 advanced machine block|steel
+IC2|Macerator|L|3 flint + 2 cobblestone + 1 machine block + 1 electronic circuit|steel
+IC2|Extractor|L|4 treetap + 1 machine block + 1 electronic circuit|steel
+IC2|Compressor|L|6 stone + 1 machine block + 1 electronic circuit|steel
+IC2|Canning Machine|L|7 tin + 1 electronic circuit + 1 machine block|steel
+IC2|Electrolyzer|L|4 insulated copper cable + 1 electronic circuit + 2 empty cell + 1 machine block|steel
+IC2|Recycler|L|1 glowstone dust + 3 dirt + 1 compressor + 2 steel|steel
+IC2|Pump|L|4 empty cell + 1 electronic circuit + 1 machine block + 2 mining pipe + 1 treetap|steel
+IC2|Miner|L|2 electronic circuit + 1 machine block + 2 mining pipe|steel
+IC2|Mass Fabricator|L|4 glowstone dust + 2 advanced circuit + 2 advanced machine block + 1 lapotron crystal|steel
+IC2|Wrench (IC2)|L|6 bronze|

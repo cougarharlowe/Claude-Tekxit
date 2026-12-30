@@ -1,0 +1,823 @@
+plan,part,block,meta,name,count
+er01-star-forge,room,quark:basalt,1,Polished basalt,949
+er01-star-forge,room,quark:marble,1,Polished marble,633
+er01-star-forge,room,botania:altgrass,2,Vivid grass,144
+er01-star-forge,room,quark:basalt_wall,0,Basalt wall post,113
+er01-star-forge,room,tconstruct:slime_leaves,5,Purple slime leaves,99
+er01-star-forge,room,aether_legacy:crystal_leaves,0,Crystal tree leaves,97
+er01-star-forge,room,minecraft:stained_glass,11,Blue glass,83
+er01-star-forge,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,50
+er01-star-forge,room,minecraft:tallgrass,2,Fern,46
+er01-star-forge,room,minecraft:gold_block,0,Block of gold,45
+er01-star-forge,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),37
+er01-star-forge,room,nyx:chiseled_star_block,0,Chiseled star block,37
+er01-star-forge,room,quark:stone_marble_slab,0,Marble slab,36
+er01-star-forge,room,botania:shinyflower,3,Glimmering light blue flower,28
+er01-star-forge,room,minecraft:stone,6,Polished andesite,27
+er01-star-forge,room,botania:mushroom,11,Blue shimmering mushroom,27
+er01-star-forge,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,22
+er01-star-forge,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,20
+er01-star-forge,room,botania:shinyflower,10,Glimmering purple flower,20
+er01-star-forge,room,minecraft:tallgrass,1,Tall grass,19
+er01-star-forge,room,nyx:star_block,0,Fallen star block,16
+er01-star-forge,room,natura:overworld_logs,1,Silverbell log,16
+er01-star-forge,room,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,13
+er01-star-forge,room,enderio:block_enlightened_fused_glass,13,Green enlightened glass,13
+er01-star-forge,room,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,10
+er01-star-forge,room,enderio:block_enlightened_fused_glass,14,Red enlightened glass,10
+er01-star-forge,room,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,10
+er01-star-forge,room,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,9
+er01-star-forge,room,quark:stone_marble_stairs,3,Marble stairs,5
+er01-star-forge,room,quark:stone_marble_stairs,2,Marble stairs,5
+er01-star-forge,room,quark:stone_marble_stairs,1,Marble stairs,5
+er01-star-forge,room,quark:stone_marble_stairs,0,Marble stairs,5
+er01-star-forge,room,minecraft:glowstone,0,Glowstone,1
+er01-star-forge,machine,draconicevolution:draconium_block,0,Draconium block,60
+er01-star-forge,machine,appliedenergistics2:quartz_glass,0,Quartz glass,48
+er01-star-forge,machine,enderio:block_alloy,8,End steel block,25
+er01-star-forge,machine,thermalfoundation:storage_alloy,7,Block of enderium,24
+er01-star-forge,machine,galacticraftcore:basic_block_core,3,Tin decoration block,24
+er01-star-forge,machine,ic2:blockutility,5,Reinforced clear glass,24
+er01-star-forge,machine,avaritia:block_resource,0,Neutronium block,8
+er01-star-forge,machine,modularmachinery:blockinputbus,4,Big item input bus,1
+er01-star-forge,machine,modularmachinery:blockenergyinputhatch,6,Ludicrous energy input hatch,1
+er01-star-forge,machine,modularmachinery:blockfluidinputhatch,6,Ludicrous fluid input hatch,1
+er01-star-forge,machine,modularmachinery:blockoutputbus,0,Tiny item output bus,1
+er01-star-forge,machine,modularmachinery:star_forge_controller,1,Star Forge controller,1
+er01-star-forge,machine,computercraft:computer,13,Room computer (advanced),1
+er02-assembly-line,room,quark:marble,1,Polished marble,735
+er02-assembly-line,room,minecraft:glass,0,Glass,420
+er02-assembly-line,room,quark:basalt,1,Polished basalt,321
+er02-assembly-line,room,chisel:glass,8,Shale glass,310
+er02-assembly-line,room,natura:overworld_leaves,5,Silverbell leaves,176
+er02-assembly-line,room,minecraft:planks,2,Birch planks,135
+er02-assembly-line,room,minecraft:grass,0,Grass,94
+er02-assembly-line,room,enderio:block_alloy,6,Dark steel block,71
+er02-assembly-line,room,minecraft:concrete,4,Yellow concrete,50
+er02-assembly-line,room,minecraft:concrete,1,Orange concrete,41
+er02-assembly-line,room,minecraft:stone,6,Polished andesite,36
+er02-assembly-line,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),28
+er02-assembly-line,room,minecraft:stained_glass,0,White glass,28
+er02-assembly-line,room,cfm:hedge_dark_oak,0,Hedge,28
+er02-assembly-line,room,industrialforegoing:conveyor,0,Conveyor belt,26
+er02-assembly-line,room,minecraft:concrete,15,Black concrete,24
+er02-assembly-line,room,natura:overworld_logs,1,Silverbell log,24
+er02-assembly-line,room,minecraft:stained_glass_pane,0,White glass pane,21
+er02-assembly-line,room,minecraft:tallgrass,2,Fern,20
+er02-assembly-line,room,minecraft:stained_glass,5,Lime glass,20
+er02-assembly-line,room,quark:stone_marble_stairs,1,Marble stairs,15
+er02-assembly-line,room,botania:flower,0,White mystical flower,10
+er02-assembly-line,room,minecraft:tallgrass,1,Tall grass,10
+er02-assembly-line,room,minecraft:iron_bars,0,Iron bars,6
+er02-assembly-line,room,botania:shinyflower,4,Glimmering yellow flower,5
+er02-assembly-line,room,minecraft:leaves,6,Birch leaves (placed),5
+er02-assembly-line,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,3
+er02-assembly-line,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,2
+er02-assembly-line,room,minecraft:concrete,9,Cyan concrete,2
+er02-assembly-line,room,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,2
+er02-assembly-line,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,2
+er02-assembly-line,room,minecraft:concrete,5,Lime concrete,2
+er02-assembly-line,room,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,2
+er02-assembly-line,room,minecraft:concrete,11,Blue concrete,2
+er02-assembly-line,room,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,2
+er02-assembly-line,room,minecraft:concrete,13,Green concrete,2
+er02-assembly-line,room,enderio:block_enlightened_fused_glass,13,Green enlightened glass,2
+er02-assembly-line,room,minecraft:concrete,14,Red concrete,2
+er02-assembly-line,room,enderio:block_enlightened_fused_glass,14,Red enlightened glass,2
+er02-assembly-line,room,minecraft:concrete,10,Purple concrete,2
+er02-assembly-line,room,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,2
+er02-assembly-line,room,minecraft:concrete,0,White concrete,2
+er02-assembly-line,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,2
+er02-assembly-line,room,cfm:park_bench_dark_oak,2,Park bench,2
+er02-assembly-line,room,minecraft:hopper,0,Hopper,1
+er02-assembly-line,room,thermalfoundation:storage_alloy,3,Block of bronze,1
+er02-assembly-line,machine,thermalfoundation:storage_alloy,0,Block of steel,36
+er02-assembly-line,machine,thermalfoundation:glass,3,Hardened glass,13
+er02-assembly-line,machine,draconicevolution:draconium_block,0,Draconium block,8
+er02-assembly-line,machine,thermalfoundation:storage_alloy,2,Block of invar,7
+er02-assembly-line,machine,ic2:blockutility,2,Reinforced stone,6
+er02-assembly-line,machine,modularmachinery:blockinputbus,4,Big item input bus,1
+er02-assembly-line,machine,modularmachinery:blockenergyinputhatch,5,Huge energy input hatch,1
+er02-assembly-line,machine,modularmachinery:blockoutputbus,0,Tiny item output bus,1
+er02-assembly-line,machine,modularmachinery:assembly_line_controller,1,Assembly Line controller,1
+er02-assembly-line,machine,computercraft:computer,10,Room computer (advanced),1
+er03-cleanroom,room,chisel:glass,8,Shale glass,876
+er03-cleanroom,room,quark:marble,1,Polished marble,621
+er03-cleanroom,room,minecraft:concrete,0,White concrete,462
+er03-cleanroom,room,minecraft:glass,0,Glass,210
+er03-cleanroom,room,minecraft:concrete,8,Light gray concrete,117
+er03-cleanroom,room,minecraft:iron_block,0,Block of iron,91
+er03-cleanroom,room,quark:basalt,1,Polished basalt,88
+er03-cleanroom,room,minecraft:stained_glass,3,Light blue glass,73
+er03-cleanroom,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),68
+er03-cleanroom,room,minecraft:stained_glass,4,Yellow glass,36
+er03-cleanroom,room,galacticraftcore:basic_block_core,13,Silicon block,30
+er03-cleanroom,room,quark:grate,0,Grate,24
+er03-cleanroom,room,natura:overworld_leaves,5,Silverbell leaves,12
+er03-cleanroom,room,minecraft:concrete,3,Light blue concrete,10
+er03-cleanroom,room,minecraft:concrete,10,Purple concrete,10
+er03-cleanroom,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,10
+er03-cleanroom,room,minecraft:concrete,6,Pink concrete,10
+er03-cleanroom,room,minecraft:concrete,1,Orange concrete,10
+er03-cleanroom,room,minecraft:stone,6,Polished andesite,9
+er03-cleanroom,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,8
+er03-cleanroom,room,minecraft:concrete,11,Blue concrete,7
+er03-cleanroom,room,minecraft:concrete,5,Lime concrete,7
+er03-cleanroom,room,minecraft:concrete,4,Yellow concrete,6
+er03-cleanroom,room,minecraft:quartz_block,0,Block of quartz,6
+er03-cleanroom,room,minecraft:concrete,2,Magenta concrete,5
+er03-cleanroom,room,minecraft:concrete,9,Cyan concrete,4
+er03-cleanroom,room,minecraft:carpet,8,Light gray carpet,3
+er03-cleanroom,room,appliedenergistics2:smooth_sky_stone_block,0,Sky stone,3
+er03-cleanroom,room,minecraft:concrete,14,Red concrete,2
+er03-cleanroom,room,enderio:block_enlightened_fused_glass,14,Red enlightened glass,2
+er03-cleanroom,room,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,2
+er03-cleanroom,room,minecraft:stained_glass_pane,14,Red glass pane,2
+er03-cleanroom,room,minecraft:stained_glass_pane,4,Yellow glass pane,2
+er03-cleanroom,room,minecraft:stained_glass_pane,11,Blue glass pane,2
+er03-cleanroom,room,cfm:park_bench_dark_oak,2,Park bench,2
+er03-cleanroom,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,1
+er03-cleanroom,machine,thermalfoundation:storage,4,Block of aluminum,40
+er03-cleanroom,machine,enderio:block_fused_quartz,0,Fused quartz,19
+er03-cleanroom,machine,enderio:block_alloy,5,Pulsating iron block,9
+er03-cleanroom,machine,ic2:blockutility,2,Reinforced stone,8
+er03-cleanroom,machine,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,2
+er03-cleanroom,machine,modularmachinery:blockinputbus,2,Normal item input bus,1
+er03-cleanroom,machine,modularmachinery:blockenergyinputhatch,4,Big energy input hatch,1
+er03-cleanroom,machine,modularmachinery:blockoutputbus,0,Tiny item output bus,1
+er03-cleanroom,machine,modularmachinery:cleanroom_controller,0,Cleanroom controller,1
+er03-cleanroom,machine,computercraft:computer,10,Room computer (advanced),1
+er04-hyperalloy-foundry,room,quark:marble,1,Polished marble,566
+er04-hyperalloy-foundry,room,quark:basalt,1,Polished basalt,566
+er04-hyperalloy-foundry,room,bigreactors:blockgraphite,0,Graphite block,254
+er04-hyperalloy-foundry,room,minecraft:nether_brick,0,Nether brick,191
+er04-hyperalloy-foundry,room,minecraft:stained_glass,1,Orange glass,143
+er04-hyperalloy-foundry,room,enderio:block_alloy,6,Dark steel block,58
+er04-hyperalloy-foundry,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,55
+er04-hyperalloy-foundry,room,thermalfoundation:storage,0,Block of copper,54
+er04-hyperalloy-foundry,room,minecraft:glowstone,0,Glowstone,38
+er04-hyperalloy-foundry,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,17
+er04-hyperalloy-foundry,room,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,16
+er04-hyperalloy-foundry,room,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,16
+er04-hyperalloy-foundry,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,16
+er04-hyperalloy-foundry,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,16
+er04-hyperalloy-foundry,room,quark:iron_plate,1,Rusty iron plate,16
+er04-hyperalloy-foundry,room,minecraft:concrete,4,Yellow concrete,15
+er04-hyperalloy-foundry,room,enderio:block_alloy,8,End steel block,12
+er04-hyperalloy-foundry,room,thermalfoundation:storage_alloy,3,Block of bronze,12
+er04-hyperalloy-foundry,room,thermalfoundation:storage,7,Block of iridium,12
+er04-hyperalloy-foundry,room,thermalfoundation:storage_alloy,0,Block of steel,12
+er04-hyperalloy-foundry,room,thermalfoundation:storage_alloy,7,Block of enderium,12
+er04-hyperalloy-foundry,room,tconstruct:metal,2,Block of manyullyn,12
+er04-hyperalloy-foundry,room,minecraft:stone,6,Polished andesite,9
+er04-hyperalloy-foundry,room,quark:stone_andesite_slab,0,Andesite slab,6
+er04-hyperalloy-foundry,room,minecraft:iron_bars,0,Iron bars,2
+er04-hyperalloy-foundry,room,minecraft:anvil,3,Anvil,2
+er04-hyperalloy-foundry,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),1
+er04-hyperalloy-foundry,machine,enderio:block_alloy,6,Dark steel block,40
+er04-hyperalloy-foundry,machine,thermalfoundation:glass,3,Hardened glass,20
+er04-hyperalloy-foundry,machine,galacticraftcore:basic_block_core,3,Tin decoration block,9
+er04-hyperalloy-foundry,machine,ic2:blockutility,2,Reinforced stone,8
+er04-hyperalloy-foundry,machine,modularmachinery:blockinputbus,2,Normal item input bus,1
+er04-hyperalloy-foundry,machine,modularmachinery:blockenergyinputhatch,3,Reinforced energy input hatch,1
+er04-hyperalloy-foundry,machine,modularmachinery:blockfluidinputhatch,1,Small fluid input hatch,1
+er04-hyperalloy-foundry,machine,modularmachinery:blockoutputbus,0,Tiny item output bus,1
+er04-hyperalloy-foundry,machine,modularmachinery:hyperalloy_foundry_controller,0,Hyperalloy Foundry controller,1
+er04-hyperalloy-foundry,machine,computercraft:computer,11,Room computer (advanced),1
+er05-cryogenic-mixer,room,quark:basalt,1,Polished basalt,689
+er05-cryogenic-mixer,room,minecraft:packed_ice,0,Packed ice,341
+er05-cryogenic-mixer,room,quark:marble,1,Polished marble,162
+er05-cryogenic-mixer,room,netherex:rime_block,0,Rime block,133
+er05-cryogenic-mixer,room,quark:crystal,0,White cave crystal,121
+er05-cryogenic-mixer,room,minecraft:stained_glass,3,Light blue glass,106
+er05-cryogenic-mixer,room,netherex:amethyst_block,0,Amethyst block,77
+er05-cryogenic-mixer,room,galacticraftplanets:dense_ice,0,Dense ice,76
+er05-cryogenic-mixer,room,nyx:frezarite_block,0,Frezarite block,46
+er05-cryogenic-mixer,room,quark:crystal,5,Blue cave crystal,42
+er05-cryogenic-mixer,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,25
+er05-cryogenic-mixer,room,minecraft:snow,0,Snow,22
+er05-cryogenic-mixer,room,minecraft:iron_block,0,Block of iron,20
+er05-cryogenic-mixer,room,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,18
+er05-cryogenic-mixer,room,minecraft:snow_layer,2,Snow layer,17
+er05-cryogenic-mixer,room,minecraft:snow_layer,0,Snow layer,16
+er05-cryogenic-mixer,room,minecraft:glass,0,Glass,16
+er05-cryogenic-mixer,room,minecraft:snow_layer,1,Snow layer,13
+er05-cryogenic-mixer,room,quark:crystal,7,Violet cave crystal,12
+er05-cryogenic-mixer,room,minecraft:stained_glass,9,Cyan glass,11
+er05-cryogenic-mixer,room,quark:crystal,6,Indigo cave crystal,11
+er05-cryogenic-mixer,room,minecraft:stone,6,Polished andesite,9
+er05-cryogenic-mixer,room,minecraft:stained_glass_pane,3,Light blue glass pane,5
+er05-cryogenic-mixer,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,2
+er05-cryogenic-mixer,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),2
+er05-cryogenic-mixer,machine,bigreactors:blockgraphite,0,Graphite block,20
+er05-cryogenic-mixer,machine,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,2
+er05-cryogenic-mixer,machine,modularmachinery:blockenergyinputhatch,3,Reinforced energy input hatch,1
+er05-cryogenic-mixer,machine,modularmachinery:blockfluidoutputhatch,2,Normal fluid output hatch,1
+er05-cryogenic-mixer,machine,modularmachinery:blockinputbus,1,Small item input bus,1
+er05-cryogenic-mixer,machine,modularmachinery:cryogenic_mixer_controller,0,Cryogenic Mixer controller,1
+er05-cryogenic-mixer,machine,computercraft:computer,10,Room computer (advanced),1
+er06-cryogenic-liquefier,room,quark:basalt,1,Polished basalt,865
+er06-cryogenic-liquefier,room,quark:marble,1,Polished marble,711
+er06-cryogenic-liquefier,room,minecraft:stained_glass,3,Light blue glass,282
+er06-cryogenic-liquefier,room,chisel:glass,8,Shale glass,147
+er06-cryogenic-liquefier,room,thermalfoundation:storage,4,Block of aluminum,138
+er06-cryogenic-liquefier,room,enderio:block_alloy,6,Dark steel block,79
+er06-cryogenic-liquefier,room,minecraft:concrete,0,White concrete,78
+er06-cryogenic-liquefier,room,thermalfoundation:storage,2,Block of silver,57
+er06-cryogenic-liquefier,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,43
+er06-cryogenic-liquefier,room,minecraft:snow,0,Snow,35
+er06-cryogenic-liquefier,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),34
+er06-cryogenic-liquefier,room,minecraft:packed_ice,0,Packed ice,27
+er06-cryogenic-liquefier,room,thermalfoundation:storage,0,Block of copper,24
+er06-cryogenic-liquefier,room,natura:clouds,0,Cloud block,18
+er06-cryogenic-liquefier,room,minecraft:stained_glass_pane,3,Light blue glass pane,14
+er06-cryogenic-liquefier,room,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,12
+er06-cryogenic-liquefier,room,enderio:block_enlightened_fused_glass,14,Red enlightened glass,12
+er06-cryogenic-liquefier,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,12
+er06-cryogenic-liquefier,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,12
+er06-cryogenic-liquefier,room,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,12
+er06-cryogenic-liquefier,room,minecraft:stone,6,Polished andesite,9
+er06-cryogenic-liquefier,room,minecraft:iron_bars,0,Iron bars,6
+er06-cryogenic-liquefier,room,minecraft:iron_block,0,Block of iron,6
+er06-cryogenic-liquefier,room,minecraft:snow_layer,2,Snow layer,4
+er06-cryogenic-liquefier,room,minecraft:snow_layer,1,Snow layer,4
+er06-cryogenic-liquefier,room,cfm:park_bench_dark_oak,2,Park bench,2
+er06-cryogenic-liquefier,machine,thermalfoundation:storage_alloy,4,Block of constantan,20
+er06-cryogenic-liquefier,machine,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,2
+er06-cryogenic-liquefier,machine,modularmachinery:blockenergyinputhatch,4,Big energy input hatch,1
+er06-cryogenic-liquefier,machine,modularmachinery:blockfluidoutputhatch,2,Normal fluid output hatch,1
+er06-cryogenic-liquefier,machine,modularmachinery:blockinputbus,0,Tiny item input bus,1
+er06-cryogenic-liquefier,machine,modularmachinery:cryogenic_liquefier_controller,0,Cryogenic Liquefier controller,1
+er06-cryogenic-liquefier,machine,computercraft:computer,10,Room computer (advanced),1
+er07-bio-reactor,room,minecraft:glass,0,Glass,387
+er07-bio-reactor,room,botania:livingwood,1,Livingwood planks,285
+er07-bio-reactor,room,botania:altgrass,2,Vivid grass,214
+er07-bio-reactor,room,botania:livingrock,1,Livingrock brick,180
+er07-bio-reactor,room,quark:marble,1,Polished marble,149
+er07-bio-reactor,room,quark:basalt,1,Polished basalt,138
+er07-bio-reactor,room,minecraft:stained_glass,5,Lime glass,120
+er07-bio-reactor,room,natura:overworld_logs,1,Silverbell log,69
+er07-bio-reactor,room,minecraft:stained_glass,13,Green glass,53
+er07-bio-reactor,room,minecraft:tallgrass,2,Fern,49
+er07-bio-reactor,room,minecraft:mossy_cobblestone,0,Mossy cobblestone,40
+er07-bio-reactor,room,botania:mushroom,5,Lime shimmering mushroom,31
+er07-bio-reactor,room,minecraft:leaves,4,Oak leaves (placed),26
+er07-bio-reactor,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),24
+er07-bio-reactor,room,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,24
+er07-bio-reactor,room,minecraft:tallgrass,1,Tall grass,23
+er07-bio-reactor,room,cfm:hedge_dark_oak,0,Hedge,15
+er07-bio-reactor,room,minecraft:concrete,5,Lime concrete,12
+er07-bio-reactor,room,minecraft:leaves,6,Birch leaves (placed),12
+er07-bio-reactor,room,botania:flower,5,Lime mystical flower,11
+er07-bio-reactor,room,minecraft:concrete,9,Cyan concrete,10
+er07-bio-reactor,room,botania:flower,0,White mystical flower,10
+er07-bio-reactor,room,minecraft:stone,6,Polished andesite,9
+er07-bio-reactor,room,botania:shinyflower,9,Glimmering cyan flower,8
+er07-bio-reactor,room,minecraft:concrete,0,White concrete,8
+er07-bio-reactor,room,botania:shinyflower,5,Glimmering lime flower,7
+er07-bio-reactor,room,botania:pool,0,Mana pool,4
+er07-bio-reactor,room,cfm:park_bench_dark_oak,1,Park bench,2
+er07-bio-reactor,room,cfm:park_bench_dark_oak,3,Park bench,1
+er07-bio-reactor,machine,botania:livingwood,1,Livingwood planks,20
+er07-bio-reactor,machine,modularmachinery:blockinputbus,1,Small item input bus,1
+er07-bio-reactor,machine,modularmachinery:blockenergyinputhatch,3,Reinforced energy input hatch,1
+er07-bio-reactor,machine,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,1
+er07-bio-reactor,machine,modularmachinery:blockmanaproviderinput,0,Mana input,1
+er07-bio-reactor,machine,modularmachinery:blockoutputbus,0,Tiny item output bus,1
+er07-bio-reactor,machine,modularmachinery:bio_reactor_controller,0,Bio-Reactor controller,1
+er07-bio-reactor,machine,computercraft:computer,10,Room computer (advanced),1
+er08-chemical-power-plant,room,quark:basalt,1,Polished basalt,347
+er08-chemical-power-plant,room,quark:marble,1,Polished marble,204
+er08-chemical-power-plant,room,minecraft:nether_brick,0,Nether brick,156
+er08-chemical-power-plant,room,minecraft:concrete,0,White concrete,131
+er08-chemical-power-plant,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,117
+er08-chemical-power-plant,room,minecraft:stained_glass,3,Light blue glass,112
+er08-chemical-power-plant,room,enderio:block_enlightened_fused_glass,14,Red enlightened glass,81
+er08-chemical-power-plant,room,minecraft:stained_glass,1,Orange glass,43
+er08-chemical-power-plant,room,minecraft:magma,0,Magma block,37
+er08-chemical-power-plant,room,thermalfoundation:storage,0,Block of copper,32
+er08-chemical-power-plant,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,30
+er08-chemical-power-plant,room,thermalfoundation:storage,4,Block of aluminum,29
+er08-chemical-power-plant,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),26
+er08-chemical-power-plant,room,natura:clouds,0,Cloud block,26
+er08-chemical-power-plant,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,19
+er08-chemical-power-plant,room,netherex:fiery_nether_brick,0,Fiery nether brick,18
+er08-chemical-power-plant,room,minecraft:concrete,4,Yellow concrete,16
+er08-chemical-power-plant,room,minecraft:concrete,15,Black concrete,16
+er08-chemical-power-plant,room,thermalfoundation:storage_alloy,3,Block of bronze,16
+er08-chemical-power-plant,room,minecraft:concrete,14,Red concrete,16
+er08-chemical-power-plant,room,minecraft:grass,0,Grass,15
+er08-chemical-power-plant,room,minecraft:concrete,3,Light blue concrete,12
+er08-chemical-power-plant,room,enderio:block_alloy,6,Dark steel block,12
+er08-chemical-power-plant,room,cfm:hedge_dark_oak,0,Hedge,11
+er08-chemical-power-plant,room,thermalfoundation:storage_alloy,0,Block of steel,9
+er08-chemical-power-plant,room,minecraft:stone,6,Polished andesite,9
+er08-chemical-power-plant,room,minecraft:stained_glass,11,Blue glass,8
+er08-chemical-power-plant,room,minecraft:tallgrass,2,Fern,4
+er08-chemical-power-plant,room,minecraft:snow,0,Snow,3
+er08-chemical-power-plant,room,cfm:park_bench_dark_oak,1,Park bench,2
+er08-chemical-power-plant,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,1
+er08-chemical-power-plant,machine,thermalfoundation:storage_alloy,5,Block of signalum,32
+er08-chemical-power-plant,machine,thermalfoundation:glass_alloy,0,Hardened steel glass,20
+er08-chemical-power-plant,machine,bigreactors:blockgraphite,0,Graphite block,9
+er08-chemical-power-plant,machine,thermalfoundation:storage_alloy,6,Block of lumium,8
+er08-chemical-power-plant,machine,ic2:blockutility,2,Reinforced stone,8
+er08-chemical-power-plant,machine,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,2
+er08-chemical-power-plant,machine,modularmachinery:blockenergyoutputhatch,7,Ultimate energy output hatch,1
+er08-chemical-power-plant,machine,modularmachinery:blockfluidoutputhatch,2,Normal fluid output hatch,1
+er08-chemical-power-plant,machine,modularmachinery:chemical_power_plant_controller,0,Chemical Power Plant controller,1
+er08-chemical-power-plant,machine,computercraft:computer,10,Room computer (advanced),1
+er09-electrolytic-cell,room,quark:marble,1,Polished marble,514
+er09-electrolytic-cell,room,minecraft:grass,0,Grass,273
+er09-electrolytic-cell,room,minecraft:stained_glass,3,Light blue glass,216
+er09-electrolytic-cell,room,quark:basalt,1,Polished basalt,190
+er09-electrolytic-cell,room,minecraft:stained_glass,14,Red glass,82
+er09-electrolytic-cell,room,natura:overworld_leaves,5,Silverbell leaves,76
+er09-electrolytic-cell,room,minecraft:tallgrass,2,Fern,41
+er09-electrolytic-cell,room,botania:flower,9,Cyan mystical flower,36
+er09-electrolytic-cell,room,botania:shinyflower,3,Glimmering light blue flower,33
+er09-electrolytic-cell,room,minecraft:gold_block,0,Block of gold,32
+er09-electrolytic-cell,room,botania:flower,0,White mystical flower,29
+er09-electrolytic-cell,room,minecraft:tallgrass,1,Tall grass,19
+er09-electrolytic-cell,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),17
+er09-electrolytic-cell,room,enderio:block_enlightened_fused_glass,14,Red enlightened glass,14
+er09-electrolytic-cell,room,natura:overworld_logs,1,Silverbell log,12
+er09-electrolytic-cell,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,11
+er09-electrolytic-cell,room,minecraft:stone,6,Polished andesite,9
+er09-electrolytic-cell,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,3
+er09-electrolytic-cell,room,minecraft:iron_block,0,Block of iron,2
+er09-electrolytic-cell,room,cfm:park_bench_dark_oak,1,Park bench,2
+er09-electrolytic-cell,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,1
+er09-electrolytic-cell,machine,thermalfoundation:storage,3,Block of lead,20
+er09-electrolytic-cell,machine,modularmachinery:blockfluidoutputhatch,2,Normal fluid output hatch,3
+er09-electrolytic-cell,machine,modularmachinery:blockenergyinputhatch,3,Reinforced energy input hatch,1
+er09-electrolytic-cell,machine,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,1
+er09-electrolytic-cell,machine,modularmachinery:electrolytic_cell_controller,0,Electrolytic Cell controller,1
+er09-electrolytic-cell,machine,computercraft:computer,10,Room computer (advanced),1
+er10-air-separation-plant,room,quark:marble,1,Polished marble,834
+er10-air-separation-plant,room,quark:basalt,1,Polished basalt,410
+er10-air-separation-plant,room,minecraft:stained_glass,3,Light blue glass,166
+er10-air-separation-plant,room,chisel:glass,8,Shale glass,165
+er10-air-separation-plant,room,minecraft:stone,6,Polished andesite,164
+er10-air-separation-plant,room,quark:stone_basalt_slab,0,Basalt slab,138
+er10-air-separation-plant,room,minecraft:planks,2,Birch planks,72
+er10-air-separation-plant,room,minecraft:stained_glass_pane,3,Light blue glass pane,58
+er10-air-separation-plant,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),55
+er10-air-separation-plant,room,minecraft:stained_glass_pane,0,White glass pane,54
+er10-air-separation-plant,room,minecraft:iron_bars,0,Iron bars,48
+er10-air-separation-plant,room,quark:stone_marble_slab,0,Marble slab,10
+er10-air-separation-plant,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,8
+er10-air-separation-plant,room,enderio:block_alloy,6,Dark steel block,6
+er10-air-separation-plant,room,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,5
+er10-air-separation-plant,room,alchemistry:helium_light,0,Helium light,4
+er10-air-separation-plant,room,alchemistry:neon_light,0,Neon light,4
+er10-air-separation-plant,room,alchemistry:argon_light,0,Argon light,4
+er10-air-separation-plant,room,alchemistry:krypton_light,0,Krypton light,4
+er10-air-separation-plant,room,alchemistry:xenon_light,0,Xenon light,4
+er10-air-separation-plant,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,3
+er10-air-separation-plant,room,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,2
+er10-air-separation-plant,room,cfm:park_bench_dark_oak,2,Park bench,2
+er10-air-separation-plant,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,1
+er10-air-separation-plant,machine,thermalfoundation:storage,4,Block of aluminum,24
+er10-air-separation-plant,machine,modularmachinery:blockfluidoutputhatch,2,Normal fluid output hatch,4
+er10-air-separation-plant,machine,enderio:block_fused_quartz,0,Fused quartz,3
+er10-air-separation-plant,machine,modularmachinery:blockenergyinputhatch,4,Big energy input hatch,1
+er10-air-separation-plant,machine,ic2:blockutility,2,Reinforced stone,1
+er10-air-separation-plant,machine,modularmachinery:air_separation_plant_controller,0,Air Separation Plant controller,1
+er10-air-separation-plant,machine,computercraft:computer,10,Room computer (advanced),1
+er11-distillation-tower,room,minecraft:planks,5,Dark oak planks,560
+er11-distillation-tower,room,quark:marble,1,Polished marble,544
+er11-distillation-tower,room,minecraft:stained_glass,1,Orange glass,252
+er11-distillation-tower,room,thermalfoundation:storage,0,Block of copper,201
+er11-distillation-tower,room,minecraft:grass,0,Grass,112
+er11-distillation-tower,room,minecraft:glowstone,0,Glowstone,65
+er11-distillation-tower,room,quark:basalt,1,Polished basalt,53
+er11-distillation-tower,room,minecraft:stained_hardened_clay,12,Brown terracotta,46
+er11-distillation-tower,room,cfm:hedge_dark_oak,0,Hedge,43
+er11-distillation-tower,room,minecraft:concrete,15,Black concrete,30
+er11-distillation-tower,room,minecraft:tallgrass,2,Fern,27
+er11-distillation-tower,room,botania:flower,1,Orange mystical flower,24
+er11-distillation-tower,room,botania:flower,4,Yellow mystical flower,18
+er11-distillation-tower,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,17
+er11-distillation-tower,room,minecraft:concrete,1,Orange concrete,16
+er11-distillation-tower,room,minecraft:glass,0,Glass,16
+er11-distillation-tower,room,thermalfoundation:storage_alloy,3,Block of bronze,10
+er11-distillation-tower,room,minecraft:planks,1,Spruce planks,10
+er11-distillation-tower,room,minecraft:stone,6,Polished andesite,9
+er11-distillation-tower,room,quark:stone_marble_stairs,3,Marble stairs,8
+er11-distillation-tower,room,futuremc:lantern,1,Lantern,5
+er11-distillation-tower,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),3
+er11-distillation-tower,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,2
+er11-distillation-tower,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,1
+er11-distillation-tower,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,1
+er11-distillation-tower,machine,thermalfoundation:storage_alloy,0,Block of steel,36
+er11-distillation-tower,machine,thermalfoundation:glass,3,Hardened glass,14
+er11-distillation-tower,machine,modularmachinery:blockfluidoutputhatch,1,Small fluid output hatch,4
+er11-distillation-tower,machine,modularmachinery:blockenergyinputhatch,3,Reinforced energy input hatch,1
+er11-distillation-tower,machine,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,1
+er11-distillation-tower,machine,galacticraftcore:basic_block_core,3,Tin decoration block,1
+er11-distillation-tower,machine,modularmachinery:distillation_tower_controller,0,Distillation Tower controller,1
+er11-distillation-tower,machine,computercraft:computer,10,Room computer (advanced),1
+er12-chemical-reactor,room,minecraft:stained_glass,5,Lime glass,470
+er12-chemical-reactor,room,quark:basalt,1,Polished basalt,368
+er12-chemical-reactor,room,minecraft:glass,0,Glass,237
+er12-chemical-reactor,room,quark:marble,1,Polished marble,229
+er12-chemical-reactor,room,minecraft:grass,0,Grass,46
+er12-chemical-reactor,room,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,31
+er12-chemical-reactor,room,minecraft:leaves,6,Birch leaves (placed),25
+er12-chemical-reactor,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),14
+er12-chemical-reactor,room,appliedenergistics2:quartz_vibrant_glass,0,Vibrant quartz glass,13
+er12-chemical-reactor,room,enderio:block_alloy,6,Dark steel block,11
+er12-chemical-reactor,room,quark:stone_marble_slab,0,Marble slab,11
+er12-chemical-reactor,room,botania:flower,5,Lime mystical flower,11
+er12-chemical-reactor,room,minecraft:tallgrass,2,Fern,9
+er12-chemical-reactor,room,minecraft:tallgrass,1,Tall grass,9
+er12-chemical-reactor,room,minecraft:stone,6,Polished andesite,9
+er12-chemical-reactor,room,botania:shinyflower,5,Glimmering lime flower,7
+er12-chemical-reactor,room,botania:mushroom,5,Lime shimmering mushroom,7
+er12-chemical-reactor,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,3
+er12-chemical-reactor,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,3
+er12-chemical-reactor,room,enderio:block_enlightened_fused_glass,14,Red enlightened glass,3
+er12-chemical-reactor,room,enderio:block_enlightened_fused_glass,13,Green enlightened glass,3
+er12-chemical-reactor,room,enderio:block_enlightened_fused_glass,8,Light gray enlightened glass,3
+er12-chemical-reactor,room,enderio:block_enlightened_fused_glass,7,Gray enlightened glass,3
+er12-chemical-reactor,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,3
+er12-chemical-reactor,room,enderio:block_enlightened_fused_glass,6,Pink enlightened glass,3
+er12-chemical-reactor,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,3
+er12-chemical-reactor,room,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,3
+er12-chemical-reactor,room,minecraft:log,0,Oak log,3
+er12-chemical-reactor,room,cfm:park_bench_dark_oak,1,Park bench,2
+er12-chemical-reactor,room,cfm:hedge_dark_oak,0,Hedge,2
+er12-chemical-reactor,machine,enderio:block_alloy,0,Electrical steel block,20
+er12-chemical-reactor,machine,modularmachinery:blockfluidinputhatch,3,Reinforced fluid input hatch,2
+er12-chemical-reactor,machine,modularmachinery:blockenergyinputhatch,3,Reinforced energy input hatch,1
+er12-chemical-reactor,machine,modularmachinery:blockfluidoutputhatch,2,Normal fluid output hatch,1
+er12-chemical-reactor,machine,modularmachinery:blockinputbus,0,Tiny item input bus,1
+er12-chemical-reactor,machine,modularmachinery:chemical_reactor_controller,0,Chemical Reactor controller,1
+er12-chemical-reactor,machine,computercraft:computer,10,Room computer (advanced),1
+er13-ore-leacher,room,minecraft:sandstone,2,Smooth sandstone,290
+er13-ore-leacher,room,quark:marble,1,Polished marble,148
+er13-ore-leacher,room,minecraft:quartz_block,0,Block of quartz,101
+er13-ore-leacher,room,quark:basalt,1,Polished basalt,84
+er13-ore-leacher,room,minecraft:stained_glass,3,Light blue glass,63
+er13-ore-leacher,room,minecraft:stone,0,Stone,57
+er13-ore-leacher,room,minecraft:grass,0,Grass,52
+er13-ore-leacher,room,minecraft:concrete,1,Orange concrete,48
+er13-ore-leacher,room,minecraft:stained_hardened_clay,1,Orange terracotta,47
+er13-ore-leacher,room,minecraft:stained_hardened_clay,12,Brown terracotta,41
+er13-ore-leacher,room,minecraft:stained_glass,11,Blue glass,30
+er13-ore-leacher,room,minecraft:concrete,4,Yellow concrete,29
+er13-ore-leacher,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,28
+er13-ore-leacher,room,minecraft:concrete,5,Lime concrete,28
+er13-ore-leacher,room,minecraft:stained_glass,9,Cyan glass,28
+er13-ore-leacher,room,minecraft:stained_glass,4,Yellow glass,25
+er13-ore-leacher,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,22
+er13-ore-leacher,room,natura:clouds,0,Cloud block,22
+er13-ore-leacher,room,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,19
+er13-ore-leacher,room,botania:flower,4,Yellow mystical flower,16
+er13-ore-leacher,room,minecraft:tallgrass,1,Tall grass,15
+er13-ore-leacher,room,minecraft:cobblestone,0,Cobblestone,13
+er13-ore-leacher,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,12
+er13-ore-leacher,room,minecraft:rail,0,Rail,12
+er13-ore-leacher,room,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,11
+er13-ore-leacher,room,minecraft:tallgrass,2,Fern,11
+er13-ore-leacher,room,botania:flower,1,Orange mystical flower,10
+er13-ore-leacher,room,minecraft:stone,6,Polished andesite,9
+er13-ore-leacher,room,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,8
+er13-ore-leacher,room,quark:marble_wall,0,Marble wall post,8
+er13-ore-leacher,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),4
+er13-ore-leacher,room,minecraft:end_rod,1,End rod,1
+er13-ore-leacher,room,minecraft:iron_ore,0,Iron ore,1
+er13-ore-leacher,room,minecraft:gold_ore,0,Gold ore,1
+er13-ore-leacher,room,thermalfoundation:ore,0,Copper ore,1
+er13-ore-leacher,room,thermalfoundation:ore,1,Tin ore,1
+er13-ore-leacher,room,thermalfoundation:ore,2,Silver ore,1
+er13-ore-leacher,room,thermalfoundation:ore,3,Lead ore,1
+er13-ore-leacher,room,thermalfoundation:ore,4,Aluminum ore,1
+er13-ore-leacher,room,thermalfoundation:ore,5,Nickel ore,1
+er13-ore-leacher,room,thermalfoundation:ore,6,Platinum ore,1
+er13-ore-leacher,room,thermalfoundation:ore,7,Iridium ore,1
+er13-ore-leacher,room,minecraft:hopper,0,Hopper,1
+er13-ore-leacher,room,cfm:park_bench_dark_oak,1,Park bench,1
+er13-ore-leacher,machine,tconstruct:seared,3,Seared bricks,20
+er13-ore-leacher,machine,modularmachinery:blockinputbus,0,Tiny item input bus,1
+er13-ore-leacher,machine,modularmachinery:blockenergyinputhatch,4,Big energy input hatch,1
+er13-ore-leacher,machine,modularmachinery:blockfluidinputhatch,2,Normal fluid input hatch,1
+er13-ore-leacher,machine,ic2:blockutility,2,Reinforced stone,1
+er13-ore-leacher,machine,modularmachinery:blockoutputbus,1,Small item output bus,1
+er13-ore-leacher,machine,modularmachinery:ore_leacher_controller,0,Ore Leacher controller,1
+er13-ore-leacher,machine,computercraft:computer,10,Room computer (advanced),1
+er14-launch-station,room,quark:marble,1,Polished marble,337
+er14-launch-station,room,quark:basalt,1,Polished basalt,253
+er14-launch-station,room,minecraft:stone,6,Polished andesite,98
+er14-launch-station,room,minecraft:grass,0,Grass,73
+er14-launch-station,room,enderio:block_alloy,6,Dark steel block,73
+er14-launch-station,room,minecraft:nether_brick,0,Nether brick,49
+er14-launch-station,room,minecraft:concrete,4,Yellow concrete,49
+er14-launch-station,room,quark:iron_plate,0,Iron plate,32
+er14-launch-station,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),25
+er14-launch-station,room,minecraft:magma,0,Magma block,24
+er14-launch-station,room,minecraft:tallgrass,1,Tall grass,21
+er14-launch-station,room,minecraft:stained_glass,0,White glass,19
+er14-launch-station,room,quark:stone_basalt_slab,0,Basalt slab,18
+er14-launch-station,room,minecraft:concrete,7,Gray concrete,16
+er14-launch-station,room,minecraft:concrete,14,Red concrete,15
+er14-launch-station,room,minecraft:concrete,15,Black concrete,14
+er14-launch-station,room,botania:shinyflower,4,Glimmering yellow flower,13
+er14-launch-station,room,minecraft:stained_glass,3,Light blue glass,12
+er14-launch-station,room,minecraft:tallgrass,2,Fern,12
+er14-launch-station,room,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,10
+er14-launch-station,room,minecraft:concrete,1,Orange concrete,8
+er14-launch-station,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,7
+er14-launch-station,room,minecraft:ladder,3,Ladder,6
+er14-launch-station,room,botania:flower,0,White mystical flower,5
+er14-launch-station,room,draconicevolution:draconic_block,0,Awakened draconium block,4
+er14-launch-station,room,nyx:chiseled_star_block,0,Chiseled star block,4
+er14-launch-station,room,minecraft:carpet,7,Gray carpet,3
+er14-launch-station,room,minecraft:lapis_block,0,Lapis block,3
+er14-launch-station,room,tconstruct:metal,0,Block of cobalt,3
+er14-launch-station,room,draconicevolution:draconium_block,0,Draconium block,3
+er14-launch-station,room,minecraft:quartz_block,0,Block of quartz,2
+er14-launch-station,room,thermalfoundation:storage,0,Block of copper,2
+er14-launch-station,room,thermalfoundation:storage_alloy,3,Block of bronze,2
+er14-launch-station,room,minecraft:iron_block,0,Block of iron,2
+er14-launch-station,room,thermalfoundation:storage_alloy,0,Block of steel,2
+er14-launch-station,room,minecraft:gold_block,0,Block of gold,2
+er14-launch-station,room,cfm:park_bench_dark_oak,2,Park bench,2
+er14-launch-station,room,enderio:block_enlightened_fused_glass,14,Red enlightened glass,1
+er14-launch-station,room,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,1
+er14-launch-station,machine,galacticraftcore:basic_block_core,3,Tin decoration block,36
+er14-launch-station,machine,thermalfoundation:glass,3,Hardened glass,9
+er14-launch-station,machine,thermalfoundation:storage,4,Block of aluminum,9
+er14-launch-station,machine,ic2:blockutility,2,Reinforced stone,7
+er14-launch-station,machine,modularmachinery:blockinputbus,0,Tiny item input bus,1
+er14-launch-station,machine,modularmachinery:blockfluidinputhatch,6,Ludicrous fluid input hatch,1
+er14-launch-station,machine,modularmachinery:blockenergyinputhatch,6,Ludicrous energy input hatch,1
+er14-launch-station,machine,modularmachinery:blockoutputbus,4,Big item output bus,1
+er14-launch-station,machine,modularmachinery:launch_station_controller,0,Micro Miner Launch Station controller,1
+er14-launch-station,machine,computercraft:computer,10,Room computer (advanced),1
+er15-draconic-energy-core,room,quark:basalt,1,Polished basalt,560
+er15-draconic-energy-core,room,quark:marble,1,Polished marble,512
+er15-draconic-energy-core,room,botania:altgrass,2,Vivid grass,156
+er15-draconic-energy-core,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,146
+er15-draconic-energy-core,room,minecraft:stained_glass,1,Orange glass,142
+er15-draconic-energy-core,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,83
+er15-draconic-energy-core,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,81
+er15-draconic-energy-core,room,minecraft:concrete,14,Red concrete,69
+er15-draconic-energy-core,room,minecraft:concrete,15,Black concrete,61
+er15-draconic-energy-core,room,minecraft:tallgrass,2,Fern,37
+er15-draconic-energy-core,room,quark:marble_wall,0,Marble wall post,36
+er15-draconic-energy-core,room,minecraft:stone,6,Polished andesite,35
+er15-draconic-energy-core,room,botania:shinyflower,1,Glimmering orange flower,33
+er15-draconic-energy-core,room,botania:shinyflower,14,Glimmering red flower,32
+er15-draconic-energy-core,room,minecraft:stained_glass,14,Red glass,29
+er15-draconic-energy-core,room,minecraft:tallgrass,1,Tall grass,27
+er15-draconic-energy-core,room,botania:flower,14,Red mystical flower,27
+er15-draconic-energy-core,room,minecraft:stained_glass,4,Yellow glass,25
+er15-draconic-energy-core,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),21
+er15-draconic-energy-core,room,minecraft:stained_glass,0,White glass,18
+er15-draconic-energy-core,room,quark:stone_marble_stairs,3,Marble stairs,18
+er15-draconic-energy-core,room,minecraft:nether_brick,0,Nether brick,16
+er15-draconic-energy-core,room,quark:stone_marble_slab,0,Marble slab,16
+er15-draconic-energy-core,machine,draconicevolution:draconic_block,0,Awakened draconium block,672
+er15-draconic-energy-core,machine,draconicevolution:draconium_block,0,Draconium block,492
+er15-draconic-energy-core,machine,draconicevolution:particle_generator,2,Core stabilizer,36
+er15-draconic-energy-core,machine,draconicevolution:energy_pylon,0,Energy pylon,4
+er15-draconic-energy-core,machine,minecraft:glass,0,Glass on the pylon,4
+er15-draconic-energy-core,machine,draconicevolution:energy_storage_core,0,Energy core,1
+er15-draconic-energy-core,machine,computercraft:computer,13,Room computer (advanced),1
+er16-draconic-reactor,room,draconicevolution:infused_obsidian,0,Draconium infused obsidian,472
+er16-draconic-reactor,room,quark:basalt,1,Polished basalt,437
+er16-draconic-reactor,room,minecraft:obsidian,0,Obsidian,415
+er16-draconic-reactor,room,quark:marble,1,Polished marble,331
+er16-draconic-reactor,room,enderio:block_enlightened_fused_glass,14,Red enlightened glass,74
+er16-draconic-reactor,room,minecraft:stained_glass,14,Red glass,64
+er16-draconic-reactor,room,draconicevolution:draconic_block,0,Awakened draconium block,56
+er16-draconic-reactor,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,36
+er16-draconic-reactor,room,quark:marble_wall,0,Marble wall post,31
+er16-draconic-reactor,room,quark:stone_marble_stairs,2,Marble stairs,21
+er16-draconic-reactor,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),12
+er16-draconic-reactor,room,enderio:block_alloy,6,Dark steel block,12
+er16-draconic-reactor,room,minecraft:stone,6,Polished andesite,9
+er16-draconic-reactor,room,minecraft:bone_block,0,Bone block,4
+er16-draconic-reactor,room,dungeontactics:brazier,0,Brazier,4
+er16-draconic-reactor,machine,draconicevolution:reactor_component,0,Reactor stabilizer,4
+er16-draconic-reactor,machine,draconicevolution:reactor_core,0,Reactor core,1
+er16-draconic-reactor,machine,draconicevolution:reactor_component,1,Reactor energy injector,1
+er16-draconic-reactor,machine,computercraft:computer,10,Room computer (advanced),1
+er17-draconic-fusion,room,quark:basalt,1,Polished basalt,301
+er17-draconic-fusion,room,quark:marble,1,Polished marble,241
+er17-draconic-fusion,room,draconicevolution:infused_obsidian,0,Draconium infused obsidian,139
+er17-draconic-fusion,room,draconicevolution:draconium_block,0,Draconium block,128
+er17-draconic-fusion,room,minecraft:stained_glass,10,Purple glass,74
+er17-draconic-fusion,room,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,65
+er17-draconic-fusion,room,minecraft:dirt,2,Podzol,48
+er17-draconic-fusion,room,enderio:block_enlightened_fused_glass,2,Magenta enlightened glass,22
+er17-draconic-fusion,room,minecraft:tallgrass,2,Fern,15
+er17-draconic-fusion,room,quark:stone_basalt_slab,0,Basalt slab,12
+er17-draconic-fusion,room,botania:shinyflower,10,Glimmering purple flower,12
+er17-draconic-fusion,room,botania:flower,10,Purple mystical flower,12
+er17-draconic-fusion,room,minecraft:stone,6,Polished andesite,9
+er17-draconic-fusion,room,tconstruct:slime_leaves,5,Purple slime leaves,9
+er17-draconic-fusion,room,minecraft:obsidian,0,Obsidian,5
+er17-draconic-fusion,room,dungeontactics:brazier,0,Brazier,4
+er17-draconic-fusion,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),3
+er17-draconic-fusion,room,cfm:park_bench_dark_oak,2,Park bench,2
+er17-draconic-fusion,machine,draconicevolution:crafting_injector,0,Fusion crafting injector,20
+er17-draconic-fusion,machine,draconicevolution:fusion_crafting_core,0,Fusion crafting core,1
+er17-draconic-fusion,machine,computercraft:computer,10,Room computer (advanced),1
+er18-fission-fusion,room,quark:marble,1,Polished marble,448
+er18-fission-fusion,room,quark:basalt,1,Polished basalt,316
+er18-fission-fusion,room,minecraft:stained_glass,3,Light blue glass,35
+er18-fission-fusion,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),33
+er18-fission-fusion,room,minecraft:stained_glass,5,Lime glass,26
+er18-fission-fusion,room,minecraft:stained_glass,1,Orange glass,26
+er18-fission-fusion,room,minecraft:stained_glass,0,White glass,23
+er18-fission-fusion,room,minecraft:grass,0,Grass,20
+er18-fission-fusion,room,minecraft:concrete,4,Yellow concrete,17
+er18-fission-fusion,room,minecraft:concrete,8,Light gray concrete,16
+er18-fission-fusion,room,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,16
+er18-fission-fusion,room,quark:stone_marble_slab,0,Marble slab,16
+er18-fission-fusion,room,minecraft:stained_glass_pane,5,Lime glass pane,15
+er18-fission-fusion,room,minecraft:stained_glass_pane,1,Orange glass pane,15
+er18-fission-fusion,room,minecraft:concrete,14,Red concrete,14
+er18-fission-fusion,room,minecraft:concrete,6,Pink concrete,14
+er18-fission-fusion,room,minecraft:concrete,10,Purple concrete,13
+er18-fission-fusion,room,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,13
+er18-fission-fusion,room,minecraft:gold_block,0,Block of gold,9
+er18-fission-fusion,room,minecraft:stone,6,Polished andesite,9
+er18-fission-fusion,room,minecraft:concrete,13,Green concrete,8
+er18-fission-fusion,room,minecraft:concrete,0,White concrete,8
+er18-fission-fusion,room,minecraft:concrete,9,Cyan concrete,7
+er18-fission-fusion,room,cfm:hedge_dark_oak,0,Hedge,7
+er18-fission-fusion,room,minecraft:concrete,1,Orange concrete,6
+er18-fission-fusion,room,minecraft:concrete,2,Magenta concrete,5
+er18-fission-fusion,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,4
+er18-fission-fusion,room,botania:flower,9,Cyan mystical flower,4
+er18-fission-fusion,room,botania:flower,0,White mystical flower,3
+er18-fission-fusion,room,minecraft:tallgrass,2,Fern,3
+er18-fission-fusion,room,minecraft:tallgrass,1,Tall grass,3
+er18-fission-fusion,room,thermalfoundation:storage,0,Block of copper,2
+er18-fission-fusion,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,1
+er18-fission-fusion,room,alchemistry:helium_light,0,Helium light,1
+er18-fission-fusion,room,minecraft:coal_block,0,Block of coal,1
+er18-fission-fusion,room,minecraft:concrete,11,Blue concrete,1
+er18-fission-fusion,room,minecraft:concrete,3,Light blue concrete,1
+er18-fission-fusion,room,alchemistry:neon_light,0,Neon light,1
+er18-fission-fusion,room,thermalfoundation:storage,4,Block of aluminum,1
+er18-fission-fusion,room,galacticraftcore:basic_block_core,13,Silicon block,1
+er18-fission-fusion,room,minecraft:concrete,5,Lime concrete,1
+er18-fission-fusion,room,alchemistry:argon_light,0,Argon light,1
+er18-fission-fusion,room,minecraft:iron_block,0,Block of iron,1
+er18-fission-fusion,room,tconstruct:metal,0,Block of cobalt,1
+er18-fission-fusion,room,thermalfoundation:storage,5,Block of nickel,1
+er18-fission-fusion,room,alchemistry:krypton_light,0,Krypton light,1
+er18-fission-fusion,room,thermalfoundation:storage,2,Block of silver,1
+er18-fission-fusion,room,thermalfoundation:storage,1,Block of tin,1
+er18-fission-fusion,room,alchemistry:xenon_light,0,Xenon light,1
+er18-fission-fusion,room,thermalfoundation:storage,7,Block of iridium,1
+er18-fission-fusion,room,thermalfoundation:storage,6,Block of platinum,1
+er18-fission-fusion,room,thermalfoundation:storage,3,Block of lead,1
+er18-fission-fusion,room,nyx:chiseled_star_block,0,Chiseled star block,1
+er18-fission-fusion,room,bigreactors:blockyellorium,0,Yellorium block,1
+er18-fission-fusion,machine,alchemistry:fission_casing,0,Fission chamber casing,98
+er18-fission-fusion,machine,alchemistry:fusion_casing,0,Fusion chamber casing,98
+er18-fission-fusion,machine,alchemistry:fission_core,0,Fission core,3
+er18-fission-fusion,machine,alchemistry:fusion_core,0,Fusion core,3
+er18-fission-fusion,machine,alchemistry:fission_controller,0,Fission controller,1
+er18-fission-fusion,machine,alchemistry:fusion_controller,0,Fusion controller,1
+er18-fission-fusion,machine,computercraft:computer,10,Room computer (advanced),1
+er19-combination-crafting,room,minecraft:stone,6,Polished andesite,335
+er19-combination-crafting,room,quark:marble,1,Polished marble,311
+er19-combination-crafting,room,quark:basalt,1,Polished basalt,309
+er19-combination-crafting,room,minecraft:stone,4,Polished diorite,152
+er19-combination-crafting,room,botania:altgrass,2,Vivid grass,100
+er19-combination-crafting,room,thermalfoundation:storage_alloy,3,Block of bronze,95
+er19-combination-crafting,room,minecraft:stained_glass,11,Blue glass,88
+er19-combination-crafting,room,thermalfoundation:storage,0,Block of copper,49
+er19-combination-crafting,room,botania:mushroom,11,Blue shimmering mushroom,25
+er19-combination-crafting,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),21
+er19-combination-crafting,room,minecraft:tallgrass,2,Fern,21
+er19-combination-crafting,room,botania:shinyflower,3,Glimmering light blue flower,20
+er19-combination-crafting,room,botania:flower,4,Yellow mystical flower,18
+er19-combination-crafting,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,17
+er19-combination-crafting,room,enderio:block_alloy,6,Dark steel block,16
+er19-combination-crafting,room,minecraft:tallgrass,1,Tall grass,16
+er19-combination-crafting,room,nyx:star_block,0,Fallen star block,10
+er19-combination-crafting,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,7
+er19-combination-crafting,room,minecraft:glowstone,0,Glowstone,4
+er19-combination-crafting,room,minecraft:gold_block,0,Block of gold,3
+er19-combination-crafting,room,cfm:park_bench_dark_oak,3,Park bench,2
+er19-combination-crafting,room,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,1
+er19-combination-crafting,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,1
+er19-combination-crafting,room,minecraft:concrete,1,Orange concrete,1
+er19-combination-crafting,room,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,1
+er19-combination-crafting,room,minecraft:concrete,8,Light gray concrete,1
+er19-combination-crafting,room,minecraft:concrete,14,Red concrete,1
+er19-combination-crafting,room,cfm:park_bench_dark_oak,1,Park bench,1
+er19-combination-crafting,machine,extendedcrafting:pedestal,0,Pedestal,19
+er19-combination-crafting,machine,extendedcrafting:crafting_core,0,Crafting core,1
+er19-combination-crafting,machine,extendedcrafting:table_ultimate,0,Ultimate table,1
+er19-combination-crafting,machine,computercraft:computer,13,Room computer (advanced),1
+er20-quantum-quarry,room,quark:basalt,1,Polished basalt,381
+er20-quantum-quarry,room,quark:marble,1,Polished marble,307
+er20-quantum-quarry,room,thermalfoundation:storage_alloy,1,Block of electrum,168
+er20-quantum-quarry,room,minecraft:gold_block,0,Block of gold,128
+er20-quantum-quarry,room,botania:altgrass,2,Vivid grass,72
+er20-quantum-quarry,room,minecraft:stained_glass,15,Black glass,66
+er20-quantum-quarry,room,minecraft:stained_glass,2,Magenta glass,56
+er20-quantum-quarry,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),30
+er20-quantum-quarry,room,quark:stone_marble_slab,0,Marble slab,29
+er20-quantum-quarry,room,minecraft:end_rod,1,End rod,24
+er20-quantum-quarry,room,nyx:star_block,0,Fallen star block,20
+er20-quantum-quarry,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,20
+er20-quantum-quarry,room,thermalfoundation:storage,0,Block of copper,20
+er20-quantum-quarry,room,botania:shinyflower,10,Glimmering purple flower,17
+er20-quantum-quarry,room,botania:flower,6,Pink mystical flower,15
+er20-quantum-quarry,room,minecraft:tallgrass,1,Tall grass,15
+er20-quantum-quarry,room,minecraft:tallgrass,2,Fern,14
+er20-quantum-quarry,room,minecraft:iron_bars,0,Iron bars,12
+er20-quantum-quarry,room,botania:flower,4,Yellow mystical flower,11
+er20-quantum-quarry,room,minecraft:stone,6,Polished andesite,9
+er20-quantum-quarry,room,quark:stone_marble_stairs,3,Marble stairs,3
+er20-quantum-quarry,room,cfm:park_bench_dark_oak,2,Park bench,2
+er20-quantum-quarry,room,thermalfoundation:ore,0,Copper ore,1
+er20-quantum-quarry,room,minecraft:gold_ore,0,Gold ore,1
+er20-quantum-quarry,room,minecraft:lapis_ore,0,Lapis ore,1
+er20-quantum-quarry,room,minecraft:iron_ore,0,Iron ore,1
+er20-quantum-quarry,room,minecraft:emerald_block,0,Block of emerald,1
+er20-quantum-quarry,room,thermalfoundation:ore,6,Platinum ore,1
+er20-quantum-quarry,room,minecraft:redstone_block,0,Redstone block,1
+er20-quantum-quarry,machine,extrautils2:quarryproxy,0,Quantum Quarry actuator,6
+er20-quantum-quarry,machine,extrautils2:quarry,0,Quantum Quarry,1
+er20-quantum-quarry,machine,computercraft:computer,10,Room computer (advanced),1
+er21-laser-drill,room,quark:marble,1,Polished marble,202
+er21-laser-drill,room,quark:basalt,1,Polished basalt,36
+er21-laser-drill,room,enderio:block_alloy,6,Dark steel block,28
+er21-laser-drill,room,thermalfoundation:storage_alloy,3,Block of bronze,20
+er21-laser-drill,room,minecraft:gold_block,0,Block of gold,16
+er21-laser-drill,room,botania:altgrass,2,Vivid grass,12
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,9
+er21-laser-drill,room,minecraft:concrete,7,Gray concrete,9
+er21-laser-drill,room,minecraft:concrete,12,Brown concrete,9
+er21-laser-drill,room,minecraft:stone,6,Polished andesite,9
+er21-laser-drill,room,minecraft:obsidian,0,Obsidian,8
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,1,Orange enlightened glass,6
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,5,Lime enlightened glass,6
+er21-laser-drill,room,minecraft:concrete,15,Black concrete,6
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,9,Cyan enlightened glass,6
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,2,Magenta enlightened glass,5
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,5
+er21-laser-drill,room,minecraft:stained_glass,0,White glass,5
+er21-laser-drill,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),5
+er21-laser-drill,room,botania:flower,0,White mystical flower,5
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,14,Red enlightened glass,4
+er21-laser-drill,room,minecraft:concrete,8,Light gray concrete,4
+er21-laser-drill,room,minecraft:concrete,0,White concrete,4
+er21-laser-drill,room,minecraft:concrete,1,Orange concrete,4
+er21-laser-drill,room,minecraft:concrete,4,Yellow concrete,4
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,8,Light gray enlightened glass,4
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,4,Yellow enlightened glass,4
+er21-laser-drill,room,minecraft:concrete,5,Lime concrete,4
+er21-laser-drill,room,minecraft:concrete,13,Green concrete,4
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,13,Green enlightened glass,4
+er21-laser-drill,room,minecraft:concrete,9,Cyan concrete,4
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,6,Pink enlightened glass,4
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,4
+er21-laser-drill,room,minecraft:concrete,6,Pink concrete,4
+er21-laser-drill,room,minecraft:concrete,3,Light blue concrete,4
+er21-laser-drill,room,minecraft:tallgrass,2,Fern,4
+er21-laser-drill,room,minecraft:concrete,14,Red concrete,3
+er21-laser-drill,room,minecraft:concrete,2,Magenta concrete,3
+er21-laser-drill,room,minecraft:concrete,11,Blue concrete,3
+er21-laser-drill,room,appliedenergistics2:quartz_vibrant_glass,0,Vibrant quartz glass,3
+er21-laser-drill,room,botania:shinyflower,0,Glimmering white flower,3
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,1
+er21-laser-drill,room,minecraft:concrete,10,Purple concrete,1
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,12,Brown enlightened glass,1
+er21-laser-drill,room,enderio:block_enlightened_fused_glass,7,Gray enlightened glass,1
+er21-laser-drill,machine,industrialforegoing:laser_drill,0,Laser drill,4
+er21-laser-drill,machine,industrialforegoing:laser_base,0,Laser base,1
+er21-laser-drill,machine,computercraft:computer,13,Room computer (advanced),1
+er22-quantum-bridge,room,draconicevolution:infused_obsidian,0,Draconium infused obsidian,133
+er22-quantum-bridge,room,quark:basalt,1,Polished basalt,132
+er22-quantum-bridge,room,quark:marble,1,Polished marble,91
+er22-quantum-bridge,room,minecraft:concrete,15,Black concrete,31
+er22-quantum-bridge,room,enderio:block_enlightened_fused_glass,11,Blue enlightened glass,30
+er22-quantum-bridge,room,botania:altgrass,2,Vivid grass,24
+er22-quantum-bridge,room,enderio:block_enlightened_fused_glass,10,Purple enlightened glass,19
+er22-quantum-bridge,room,enderio:block_enlightened_fused_glass,3,Light blue enlightened glass,18
+er22-quantum-bridge,room,minecraft:stained_glass,3,Light blue glass,14
+er22-quantum-bridge,room,minecraft:stone,6,Polished andesite,9
+er22-quantum-bridge,room,enderio:block_enlightened_fused_glass,0,White enlightened glass,8
+er22-quantum-bridge,room,minecraft:stained_glass,10,Purple glass,8
+er22-quantum-bridge,room,minecraft:stained_glass,11,Blue glass,8
+er22-quantum-bridge,room,botania:flower,10,Purple mystical flower,7
+er22-quantum-bridge,room,minecraft:tallgrass,2,Fern,6
+er22-quantum-bridge,room,botania:mushroom,11,Blue shimmering mushroom,6
+er22-quantum-bridge,room,minecraft:sea_lantern,0,Sea lantern (painted glowstone),5
+er22-quantum-bridge,room,botania:shinyflower,10,Glimmering purple flower,5
+er22-quantum-bridge,room,nyx:star_block,0,Fallen star block,3
+er22-quantum-bridge,machine,appliedenergistics2:quantum_ring,0,Quantum ring,8
+er22-quantum-bridge,machine,appliedenergistics2:quantum_link,0,Quantum link chamber,1
+er22-quantum-bridge,machine,computercraft:computer,10,Room computer (advanced),1

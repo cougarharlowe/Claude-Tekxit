@@ -1,0 +1,26 @@
+{
+  "_comment": "Block rules shared by the turtles (Lua) and the room planner (Python). Patterns are Lua patterns matched against 'modid:block'. A turtle only digs blocks that match 'natural' and do not match 'protected'. Edit and re-sync to change what turtles may break.",
+  "natural": [
+    "^minecraft:stone$", "^minecraft:cobblestone$", "^minecraft:mossy_cobblestone$",
+    "^minecraft:dirt$", "^minecraft:grass$", "^minecraft:gravel$", "^minecraft:sand$",
+    "^minecraft:sandstone$", "^minecraft:red_sandstone$", "^minecraft:clay$",
+    "^minecraft:hardened_clay$", "^minecraft:stained_hardened_clay$", "^minecraft:snow_layer$",
+    "^minecraft:netherrack$", "^minecraft:end_stone$", "^minecraft:monster_egg$",
+    "^minecraft:mycelium$", "^minecraft:obsidian$", "^minecraft:soul_sand$",
+    "^minecraft:%w+_ore$", "^minecraft:lit_redstone_ore$",
+    ":ore", "_ore", "ore_", ":resource$",
+    "^chisel:marble", "^chisel:basalt", "^chisel:limestone",
+    "^quark:marble$", "^quark:limestone$", "^quark:jasper$", "^quark:slate$", "^quark:basalt$",
+    "^quark:biome_cobblestone$", "^tconstruct:ore$", "^traverse:", "^wildcaves4:"
+  ],
+  "protected": [
+    "chest", "barrel", "spawner", "bedrock", "portal",
+    "^computercraft:", "^appliedenergistics2:", "^enderstorage:", "^ae2stuff:",
+    "^draconicevolution:", "^bigreactors:", "^buildcraft", "^railcraft:", "^enderio:", "^thermalexpansion:", "^thermaldynamics:",
+    "^industrialforegoing:", "^extrautils2:", "^ic2:te", "^energycontrol:",
+    "^minecolonies:", "^structurize:", "^projectred", "^plethora:"
+  ],
+  "liquids": [
+    "^minecraft:water$", "^minecraft:flowing_water$", "^minecraft:lava$", "^minecraft:flowing_lava$"
+  ]
+}

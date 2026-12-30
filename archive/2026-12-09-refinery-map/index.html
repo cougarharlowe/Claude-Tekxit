@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refinery map</title>
+<meta name="claude:search" content="A zoomable top-down map and a flow chart of a BuildCraft oil refinery in a Minecraft world. Every pipe block, heat exchanger, distiller, engine and tank is drawn to block scale in its fluid's colour; hovering shows each connection's stats and each bottleneck's explanation. Works like a piping plan you can pan, zoom and filter by height.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineer's site sheet: plain, exact, the finding first.
+   IDEA: the piping plan pinned up in the refinery room, seen from the ceiling, one square per block.
+   PICTURE: the room's floor plan with every pipe in its fluid's colour, machines as labelled boxes, faults circled in red.
+   COLOUR and TYPE: white (graphite at night), black ink, BuildCraft fluid colours, one red for faults; Barlow Condensed labels, Barlow text.
+   LAYOUT: finding and four figures, two views (map, flow chart), the map large with a side panel of cards and lists. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131415);--ink:light-dark(#17150f,#ecebe6);--soft:light-dark(#5d5a52,#a9a69e);--card:light-dark(#ffffff,#1c1d1f);--rule:light-dark(#dedbd4,#34363b);--grid:light-dark(#efede8,#202225);--empty:light-dark(#b9b5ac,#5a5d63);
+--red:#d62828;--grow:#7b4fd6;--lava:#f2661b;--oil:light-dark(#3b2f2a,#a89282);--dist:#c08a3e;--res:light-dark(#5c4033,#b08670);--mixh:#9b4fb0;--light:#e2b800;--dense:light-dark(#7a6a10,#b6a23a);--gas:#2d63d1;--water:#24b0c4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.4vw,48px) max(4vw,16px);max-width:1560px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);max-width:22ch}
+h2{font-size:26px;margin:0 0 10px}h3{font-size:19px;margin:0 0 4px}
+.lede{font-size:17px;max-width:72ch;margin:12px 0 0;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.stat{padding:10px 16px 2px 0}.stat b{display:block;font:700 clamp(26px,6vw,34px)/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.stat b.bad{color:var(--red)}.stat span{font-size:14px;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tabs a{font:600 17px "Barlow Condensed",sans-serif;text-decoration:none;color:var(--ink);padding:10px 18px;border:1.5px solid var(--ink);border-radius:3px;min-height:44px;display:inline-flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.tabs a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--grow);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media(max-width:980px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;height:min(84vh,980px);min-height:420px;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;touch-action:none;background:var(--bg)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;user-select:none}
+.stage svg.drag{cursor:grabbing}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+button{font:600 16px Barlow,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:3px;min-width:44px;min-height:44px;cursor:pointer}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 12px;font-size:15px}
+select{font:16px Barlow,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:3px;min-height:44px;padding:0 10px}
+label.ck{display:inline-flex;gap:7px;align-items:center;min-height:44px;cursor:pointer}
+label.ck input{width:20px;height:20px;accent-color:var(--ink)}
+.tip{position:absolute;z-index:3;max-width:330px;background:var(--card);border:1.5px solid var(--ink);border-radius:3px;padding:10px 12px;font-size:14px;line-height:1.45;pointer-events:none;box-shadow:0 6px 18px rgb(0 0 0/.18);display:none}
+.card{border:1.5px solid var(--ink);border-radius:3px;padding:12px 14px;font-size:14.5px;line-height:1.5;background:var(--card)}
+.card .k{color:var(--soft)}.card p{margin:6px 0 0}.card ul{margin:6px 0 0;padding-left:18px}.card hr{border:0;border-top:1px solid var(--rule);margin:10px 0}
+.card .bad{color:var(--red);font-weight:600}
+.side{display:grid;gap:16px}
+.list{display:grid;gap:6px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;text-align:left;font:15px/1.4 Barlow,sans-serif;padding:8px 10px;width:100%}
+.item small{grid-column:2;color:var(--soft);font-size:13.5px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:2px;margin-top:3px}
+.bn{display:inline-grid;place-items:center;min-width:30px;height:26px;padding:0 4px;border-radius:13px;background:var(--red);color:#fff;font:700 14px "Barlow Condensed",sans-serif}
+.gr{background:var(--grow)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.scroll{overflow-x:auto}
+.note{font-size:14px;color:var(--soft);max-width:90ch}
+details summary{cursor:pointer;font:600 17px "Barlow Condensed",sans-serif;min-height:44px;display:flex;align-items:center}
+/* map drawing */
+.seg{fill:none;stroke:var(--c);stroke-width:.3;stroke-linecap:round}
+.seg.td{stroke-width:.2}
+.dot{fill:var(--c)}.ring{fill:none;stroke:var(--c);stroke-width:.1}
+.halo{fill:none;stroke-width:.52;stroke-linecap:round;opacity:.55}.halo.h1{stroke:#ff9f1c}.halo.h2{stroke:#e03131}
+.cobx{display:none;fill:none;stroke:var(--red);stroke-width:.07;stroke-dasharray:.18 .12}
+svg.slow .cobx{display:inline}
+.hx{fill:var(--card);stroke:var(--ink);stroke-width:.08}
+.hxl{font:600 .42px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
+.ds{fill:var(--card);stroke:var(--ink);stroke-width:.16}
+.dsl{font:700 .62px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
+.eng{fill:light-dark(#8d99a6,#7d8894);stroke:var(--ink);stroke-width:.05}
+.weng{fill:light-dark(#c19a5b,#a8834a);stroke:var(--ink);stroke-width:.04}
+.tri{fill:var(--ink)}
+.rc{fill:var(--c);fill-opacity:.14;stroke:var(--c);stroke-width:.1}
+.rcl{font:600 .5px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
+.bct{fill:var(--res);stroke:var(--ink);stroke-width:.06}
+.end{fill:#8a5cc8;stroke:var(--ink);stroke-width:.05}
+.wp{fill:#9a6b2f}.dw{fill:#22b8cf}
+.growc{fill:var(--grow);fill-opacity:.12;stroke:var(--grow);stroke-width:.08;stroke-dasharray:.2 .12}
+.growt{font:700 .6px Barlow,sans-serif;fill:var(--grow);text-anchor:middle}
+.bnm{fill:var(--red)}.bnt{font:700 .44px "Barlow Condensed",sans-serif;fill:#fff;text-anchor:middle}
+.ax{font:500 .5px "Barlow Condensed",sans-serif;fill:var(--soft);text-anchor:middle}
+.sel{fill:none;stroke:var(--grow);stroke-width:.1}
+svg.focus .el{opacity:.14}svg.focus .el.on{opacity:1}
+/* flow chart */
+svg.flow{display:block;width:100%;height:auto}
+.fn{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.fn.bad{stroke:var(--red);stroke-width:2.5}.fn.idle{stroke:var(--soft);stroke-dasharray:5 4}
+.f1{font:600 17px "Barlow Condensed",sans-serif;fill:var(--ink)}.f2{font:500 14px "Barlow Condensed",sans-serif;fill:var(--soft)}.f3{font:600 14px "Barlow Condensed",sans-serif;fill:var(--ink)}.f3.bad{fill:var(--red)}
+.fl{fill:none;stroke:var(--c);stroke-width:3.5}.fl.idle{stroke-dasharray:6 6;opacity:.6}
+.fhit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
+.fp{fill:var(--card);stroke:var(--c);stroke-width:1.5}.fpt{font:700 12px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
+.fg{cursor:pointer}
+svg.flow.focus .fe,svg.flow.focus .fg{opacity:.18}svg.flow.focus .on{opacity:1}
+/* totals */
+.totw{margin-top:22px;border-top:2px solid var(--ink);padding-top:12px}
+.toth{font-size:24px;margin:0 0 8px}.toth span{font:400 15px Barlow,sans-serif;color:var(--soft);margin-left:8px}
+.tblw{overflow-x:auto}
+table.tot{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.tot th,.tot td{text-align:left;padding:5px 14px 5px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tot thead th{font:600 15px "Barlow Condensed",sans-serif;color:var(--soft);border-bottom:1.5px solid var(--ink)}
+.tot tbody th{font-weight:600;min-width:150px}
+.tot td.num{text-align:right;white-space:nowrap;font-weight:600}
+.tot thead th:nth-child(2),.tot thead th:nth-child(3){text-align:right}
+.tot tr.sec th{font:700 17px "Barlow Condensed",sans-serif;padding-top:12px;border-bottom:1.5px solid var(--ink)}
+.tot td:nth-child(4){color:var(--soft);font-size:14px}
+.tot .bad{color:var(--red);font-weight:600}
+.tot tr.warn th{color:var(--red)}
+.tot .was{font-size:14px;color:var(--soft)}.up{color:light-dark(#1d7a44,#5cc98a)}.dn{color:var(--red)}
+.pver{font-size:15.5px;margin:10px 0 0;max-width:110ch}.pver .bad{color:var(--red)}
+/* tools */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.tgrp{display:inline-flex;gap:0}.tgrp>*{border-radius:0}.tgrp>:first-child{border-radius:3px 0 0 3px}.tgrp>:last-child{border-radius:0 3px 3px 0}.tgrp>*+*{margin-left:-1.5px}
+.tool{padding:0 14px;font:600 16px "Barlow Condensed",sans-serif;touch-action:none}
+.tool[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools select{font-size:15px}
+.tools button:not(.tool){padding:0 12px;font:600 16px "Barlow Condensed",sans-serif}
+.hint{font-size:14px;color:var(--soft);margin:0 0 8px;min-height:1.5em}
+.dghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-140%);background:var(--card);border:1.5px dashed var(--grow);border-radius:3px;padding:5px 10px;font:600 15px "Barlow Condensed",sans-serif;box-shadow:0 8px 20px rgb(0 0 0/.2)}
+body.dragging{cursor:grabbing;user-select:none}
+.stage.over{outline:3px solid var(--grow);outline-offset:-3px}
+.stage[data-tool=hx] svg,.stage[data-tool=dist] svg,.stage[data-tool=tank] svg{cursor:copy}
+.stage[data-tool=pipe] svg{cursor:crosshair}.stage[data-tool=erase] svg{cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button.sm{min-height:38px;font-size:15px;padding:0 12px}
+.card select{min-height:38px;font-size:15px;max-width:100%}
+.card label{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+/* plan drawing */
+.plan{fill:var(--grow);fill-opacity:.16;stroke:var(--grow);stroke-width:.1;stroke-dasharray:.22 .12}
+.plan.loose{fill-opacity:.06}
+.ghostr{fill-opacity:.25;stroke-dasharray:none}
+.planl{font:700 .4px "Barlow Condensed",sans-serif;fill:var(--grow);text-anchor:middle}.planl.big{font-size:.58px}
+.pcn{fill:none;stroke:var(--c);stroke-width:.3;stroke-linecap:round;stroke-linejoin:round}
+.pcn2{fill:none;stroke:var(--grow);stroke-width:.08;stroke-dasharray:.22 .14;stroke-linecap:round;stroke-linejoin:round}
+.pcn2.void{stroke:var(--red)}
+.strk{fill:none;stroke:var(--grow);stroke-width:.3;stroke-linecap:round;stroke-linejoin:round;opacity:.8}.strk.void{stroke:var(--red)}
+.strkd{fill:var(--card);stroke:var(--grow);stroke-width:.06}
+.upg{fill:none;stroke:var(--grow);stroke-width:.12;stroke-dasharray:.2 .14;stroke-linecap:round}
+.upgc{fill:none;stroke:var(--grow);stroke-width:.08}
+.flw{font:700 .36px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:.14px;stroke-linejoin:round;pointer-events:none}
+.flw.bad{fill:var(--red)}
+svg.flow{min-width:1800px}
+@media(max-width:600px){.tot{font-size:14px}.tot td:nth-child(4){min-width:180px}.stage{height:72vh}.tip{max-width:260px}}
+@media(prefers-reduced-motion:no-preference){.stage svg{transition:none}}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>Distiller B sets the pace of your whole refinery</h1>
+  <p class="lede">Lava heats your crude twice on the 271 line (heat 0 to 1, then 1 to 2) so distiller A can split it. The distilled oil is cooled, split again in C and D, and their mixed heavy fuel is reheated for distiller B. B can only handle 1.9 mB/t of the 2.5 that C and D make, so the line is backing up towards A. The residue tanks are already full.</p>
+  <div class="totw">
+    <h2 class="toth">Refinery totals <span id="tot-sub"></span></h2>
+    <div class="tblw"><table class="tot" id="tot"></table></div>
+    <p class="pver" id="pver"></p>
+  </div>
+  <nav class="tabs" aria-label="Views"><a href="#map" id="t-map">Top-down map</a><a href="#flow" id="t-flow">Flow chart, in order</a></nav>
+</section>
+
+<section class="band view" id="v-map" style="padding-top:0">
+  <div class="tools" role="toolbar" aria-label="Plan changes on the map">
+    <button class="tool" data-tool="move" aria-pressed="true">Move</button>
+    <span class="tgrp"><button class="tool" data-tool="hx" data-drag="hx">Heat exchanger</button><select id="t-len" aria-label="Heat exchanger length"><option value="3">3 blocks · 5 mB/t</option><option value="4">4 blocks · 10 mB/t</option><option value="5">5 blocks · 20 mB/t</option></select></span>
+    <button class="tool" data-tool="dist" data-drag="dist">Distiller</button>
+    <button class="tool" data-tool="tank" data-drag="tank">Tank</button>
+    <span class="tgrp"><button class="tool" data-tool="pipe">Draw pipe</button><select id="t-pipe" aria-label="Pipe type"></select></span>
+    <button class="tool" data-tool="erase">Erase</button>
+    <span class="tgrp"><button id="t-rot" title="R">Turn</button><button id="t-undo" title="Ctrl+Z">Undo</button><button id="t-reset">Reset plan</button></span>
+  </div>
+  <p class="hint" id="t-hint"></p>
+  <div class="ctrl">
+    <label>Height <select id="lvl"></select></label>
+    <label class="ck"><input type="checkbox" id="ck-lbl" checked>Show mB/t</label>
+    <label class="ck"><input type="checkbox" id="ck-slow">Outline slow cobblestone pipes</label>
+    <label class="ck"><input type="checkbox" id="ck-water" checked>Show water</label>
+    <label class="ck"><input type="checkbox" id="ck-grow" checked>Show room to grow</label>
+  </div>
+  <div class="mapwrap">
+    <div>
+      <div class="stage" id="stage">
+        <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit the whole room">Fit</button></div>
+        <svg id="map" viewBox="256 292 36 52" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Top-down plan of the refinery room, one square per block, north at the top. Pipes are drawn in their fluid's colour, machines as labelled boxes, Railcraft tanks as large tinted squares, bottlenecks as red circles."></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <p class="note">North is up, east is right; one square is one block. Drag to move, scroll or pinch to zoom, hover anything for its stats, click to pin it in the panel. Where pipes cross at different heights, the highest is drawn on top; the panel lists every block in the column. An orange or red glow means the fluid is heated (heat 1 or 2). From a copy of the test server's save at 9:06 PM, with 9:30 PM numbers where the cards say so.</p>
+    </div>
+    <aside class="side">
+      <div class="card" id="pin"><h3>Hover or click anything</h3><p class="k">Pipes show their whole run, machines their tanks and recipe, red circles the full story of each bottleneck.</p></div>
+      <div><h2>Your plan</h2><div id="pside"></div></div>
+      <div><h2>Bottlenecks as built</h2><div class="list" id="bnl"></div></div>
+      <div><h2>Room to grow</h2><div class="list" id="grl"></div></div>
+      <details><summary>All 25 pipe runs</summary><div class="list" id="edl"></div></details>
+    </aside>
+  </div>
+</section>
+
+<section class="band view" id="v-flow" style="padding-top:0">
+  <div class="scroll"><svg class="flow" id="flow" viewBox="0 0 2340 520" role="img" aria-label="Corrected flow chart: lava heats crude oil in two exchangers for distiller A; A's distilled oil is cooled in two exchangers and split by distillers C and D into gaseous fuel and mixed heavy oil; mixed heavy is reheated for distiller B, which makes light and dense fuel that is cooled into tanks. Residue from A goes to 8 full tanks."></svg></div>
+  <p class="note">Left to right in the order the oil moves: heat twice, distil, cool twice, distil into fuel, heat again, distil into products, cool, store. Numbers are mB/t in your plan (flow / cap) and follow your edits on the map. Hover a box or a line for its stats; red marks what sets the pace. Scroll sideways on a small screen.</p>
+  <div class="tip" id="ftip" style="position:fixed"></div>
+</section>
+
+<script type="text/plain" id="pipes">
+264 58 325 pipe cobble/10 dense 0 120 UE E3
+265 58 325 pipe cobble/10 dense 0 5 WE E3
+266 58 325 pipe cobble/10 - - 0 WE E3
+267 58 325 pipe cobble/10 - - 0 WE E3
+268 58 325 pipe cobble/10 - - 0 WE E3
+269 58 325 pipe cobble/10 - - 0 WE E3
+270 58 325 pipe cobble/10 - - 0 WE E3
+271 58 325 pipe cobble/10 - - 0 WE E3
+272 58 325 pipe cobble/10 - - 0 WE E3
+273 58 325 pipe cobble/10 dense 0 145 WE E3
+274 58 325 pipe cobble/10 dense 0 60 WE E3
+275 58 325 pipe cobble/10 - - 0 WE E3
+276 58 325 pipe cobble/10 - - 0 SW E3
+276 58 326 pipe cobble/10 - - 0 NS E3
+276 58 327 pipe cobble/10 - - 0 NE E3
+277 58 327 pipe cobble/10 - - 0 WE E3
+278 58 327 pipe cobble/10 - - 0 WE E3
+279 58 327 pipe cobble/10 - - 0 WE E3
+280 58 327 pipe cobble/10 dense 0 12 SW E3
+280 58 328 pipe cobble/10 dense 0 145 NS E3
+280 58 329 pipe cobble/10 dense 0 5 UN E3
+271 59 320 pipe stone/20 lava - 2985 US E5
+271 59 321 pipe stone/20 lava - 2985 NS E5
+271 59 322 pipe stone/20 lava - 2985 UN E5
+264 59 325 pipe cobble/10 dense 0 76 DU E3
+265 59 325 pipe stone/20 gas 0 137 UE E1
+266 59 325 pipe stone/20 gas 0 171 WE E1
+267 59 325 pipe stone/20 gas 0 206 WE E1
+268 59 325 pipe stone/20 gas 0 142 WE E1
+269 59 325 pipe stone/20 gas 0 140 WE E1
+270 59 325 pipe stone/20 gas 0 164 WE E1
+271 59 325 pipe stone/20 gas 0 144 WE E1
+272 59 325 pipe stone/20 gas 0 203 WE E1
+273 59 325 pipe stone/20 gas 0 200 SW E1
+273 59 326 pipe stone/20 gas 0 141 NS E1
+273 59 327 pipe stone/20 gas 0 190 NS E1
+273 59 328 pipe stone/20 gas 0 152 UN E1
+280 59 329 pipe cobble/10 - - 0 DU E3
+269 60 309 pipe TDft gas 0 2999 UE E1
+270 60 309 pipe TDft gas 0 2999 WE E1
+271 60 309 pipe TDft gas 0 2999 WE E1
+272 60 309 pipe TDft gas 0 2999 WE E1
+273 60 309 pipe TDft gas 0 2999 WE E1
+274 60 309 pipe TDft gas 0 2999 UW E1
+271 60 320 pipe stone/20 lava - 2985 DU E5
+271 60 322 pipe stone/20 lava - 2985 DU E5
+264 60 325 pipe cobble/10 - - 0 DU E3
+265 60 325 pipe stone/20 gas 0 133 DU E1
+266 60 325 pipe cobble/10 - - 0 UE E4
+267 60 325 pipe cobble/10 - - 0 WE E4
+268 60 325 pipe cobble/10 - - 0 WE E4
+269 60 325 pipe cobble/10 light 0 82 WE E4
+270 60 325 pipe cobble/10 light 0 145 WE E4
+271 60 325 pipe cobble/10 light 0 145 WE E4
+272 60 325 pipe cobble/10 light 0 115 WE E4
+273 60 325 pipe cobble/10 light 0 5 WE E4
+274 60 325 pipe cobble/10 - - 0 WE E4
+275 60 325 pipe cobble/10 - - 0 WE E4
+276 60 325 pipe cobble/10 - - 0 UW E4
+277 60 327 pipe TDft light 0 3000 US E13
+273 60 328 pipe stone/20 gas 0 209 DU E1
+277 60 328 pipe TDft light 0 3000 NS E13
+277 60 329 pipe TDft light 0 3000 NS E13
+280 60 329 pipe cobble/10 - - 0 DU E3
+274 60 330 pipe TDft gas 0 3000 UE E15
+275 60 330 pipe TDft gas 0 3000 W E15
+277 60 330 pipe TDft light 0 3000 N E13
+265 61 304 pipe stone/20 lava - 2990 US E5
+265 61 305 pipe stone/20 lava - 2990 NS E5
+271 61 305 pipe stone/20 dist 2 84 US E11
+265 61 306 pipe stone/20 lava - 2990 NS E5
+271 61 306 pipe stone/20 dist 2 144 NS E11
+265 61 307 pipe stone/20 lava - 2990 NS E5
+271 61 307 pipe stone/20 dist 2 102 UN E11
+265 61 308 pipe stone/20 lava - 2990 NS E5
+267 61 308 pipe TDft gas 0 2999 US E1
+265 61 309 pipe stone/20 lava - 2990 NS E5
+267 61 309 pipe TDft gas 0 2999 NE E1
+268 61 309 pipe TDft gas 0 2999 WE E1
+269 61 309 pipe TDft gas 0 2999 DW E1
+274 61 309 pipe TDft gas 0 2999 DU E1
+265 61 310 pipe stone/20 lava - 2990 NS E5
+265 61 311 pipe stone/20 lava - 2990 NE E5
+266 61 311 pipe stone/20 lava - 2990 WE E5
+267 61 311 pipe stone/20 lava - 2990 WE E5
+268 61 311 pipe stone/20 lava - 2990 WE E5
+269 61 311 pipe stone/20 lava - 2990 WE E5
+270 61 311 pipe stone/20 lava - 2990 WE E5
+271 61 311 pipe stone/20 lava - 3980 USW E5
+271 61 312 pipe stone/20 lava - 2990 NS E5
+284 61 312 pipe cobble/10 lava - 2000 S E2
+271 61 313 pipe stone/20 lava - 2990 NS E5
+284 61 313 pipe iron/40 lava - 3000 NS E2
+271 61 314 pipe stone/20 lava - 2990 NS E5
+279 61 314 pipe cobble/10 lava - 3000 UE E2
+280 61 314 pipe cobble/10 lava - 3000 WE E2
+281 61 314 pipe cobble/10 lava - 2999 WE E2
+282 61 314 pipe cobble/10 lava - 2999 WE E2
+283 61 314 pipe cobble/10 lava - 2999 WE E2
+284 61 314 pipe cobble/10 lava - 4310 NSWE E2
+285 61 314 pipe cobble/10 lava - 3000 WE E2
+286 61 314 pipe cobble/10 lava - 3000 WE E2
+287 61 314 pipe cobble/10 lava - 2995 WE E2
+288 61 314 pipe cobble/10 lava - 2995 WE E2
+289 61 314 pipe cobble/10 lava - 2995 UW E2
+271 61 315 pipe stone/20 lava - 2990 NS E5
+284 61 315 pipe iron/40 lava - 2999 NS E2
+271 61 316 pipe stone/20 lava - 2990 NS E5
+284 61 316 pipe cobble/10 lava - 2999 NS E2
+271 61 317 pipe iron/40 lava - 1777 NS E5
+284 61 317 pipe cobble/10 lava - 2999 NS E2
+271 61 318 pipe stone/20 lava - 3080 UNS E5
+284 61 318 pipe cobble/10 lava - 3000 NS E2
+271 61 319 pipe stone/20 lava - 2985 NS E5
+284 61 319 pipe cobble/10 lava - 2999 NS E2
+271 61 320 pipe stone/20 lava - 2985 DN E5
+284 61 320 pipe cobble/10 lava - 2999 NS E2
+271 61 321 pipe cobble/10 oil 0 2995 UE E12
+272 61 321 pipe cobble/10 oil 0 2995 WE E12
+273 61 321 pipe cobble/10 oil 0 2995 WE E12
+274 61 321 pipe cobble/10 oil 0 2995 WE E12
+275 61 321 pipe cobble/10 oil 0 2995 WE E12
+276 61 321 pipe cobble/10 oil 0 2995 WE E12
+277 61 321 pipe cobble/10 oil 0 2995 WE E12
+278 61 321 pipe wood/10 oil 0 2995 UW E12 pulls:U
+284 61 321 pipe cobble/10 lava - 2999 NS E2
+271 61 322 pipe stone/20 lava - 2985 DS E5
+284 61 322 pipe cobble/10 lava - 3000 NS E2
+271 61 323 pipe stone/20 lava - 2985 NS E5
+284 61 323 pipe cobble/10 lava - 3000 NS E2
+271 61 324 pipe stone/20 lava - 2985 NS E5
+284 61 324 pipe cobble/10 lava - 3000 NS E2
+264 61 325 pipe cobble/10 - - 0 DU E3
+265 61 325 pipe stone/20 gas 0 140 DU E1
+266 61 325 pipe cobble/10 - - 0 DU E4
+271 61 325 pipe stone/20 lava - 2985 NS E5
+276 61 325 pipe cobble/10 - - 0 DU E4
+284 61 325 pipe cobble/10 lava - 3000 NS E2
+271 61 326 pipe stone/20 lava - 2985 NS E5
+276 61 326 pipe TDft light 0 3000 UE E13
+277 61 326 pipe TDft light 0 3000 USW E13
+284 61 326 pipe cobble/10 lava - 3000 NS E2
+269 61 327 pipe stone/20 lava - 2985 SE E5
+270 61 327 pipe stone/20 lava - 2985 WE E5
+271 61 327 pipe stone/20 lava - 2985 NW E5
+277 61 327 pipe TDft light 0 3000 DUN E13
+284 61 327 pipe cobble/10 lava - 3000 NS E2
+269 61 328 pipe stone/20 lava - 2985 NS E5
+273 61 328 pipe stone/20 gas 0 196 DU E1
+274 61 328 pipe TDft gas 0 3000 US E15
+284 61 328 pipe cobble/10 lava - 3000 NS E2
+269 61 329 pipe stone/20 lava - 2985 NS E5
+274 61 329 pipe TDft gas 0 3000 UNS E15
+280 61 329 pipe cobble/10 - - 0 DU E3
+284 61 329 pipe cobble/10 lava - 3000 NS E2
+269 61 330 pipe stone/20 lava - 2985 UN E5
+274 61 330 pipe TDft gas 0 3000 DUN E15
+278 61 330 pipe TDft dense 0 3000 U E26
+284 61 330 pipe cobble/10 lava - 3000 NS E2
+262 61 331 pipe cobble/10 lava - 3000 US E2
+284 61 331 pipe cobble/10 lava - 2999 NS E2
+262 61 332 pipe cobble/10 lava - 3000 NS E2
+284 61 332 pipe cobble/10 lava - 2999 NS E2
+262 61 333 pipe cobble/10 lava - 3000 NS E2
+269 61 333 pipe stone/20 lava - 580 US E2
+284 61 333 pipe cobble/10 lava - 3000 NS E2
+262 61 334 pipe cobble/10 lava - 3000 NS E2
+269 61 334 pipe stone/20 lava - 2540 NS E2
+284 61 334 pipe cobble/10 lava - 3000 NS E2
+262 61 335 pipe cobble/10 lava - 3000 NS E2
+269 61 335 pipe iron/40 - - 0 NS E2
+284 61 335 pipe cobble/10 lava - 3000 NS E2
+260 61 336 pipe cobble/10 lava - 2000 E E2
+261 61 336 pipe iron/40 lava - 3000 WE E2
+262 61 336 pipe cobble/10 lava - 4974 NSWE E2
+263 61 336 pipe iron/40 - - 0 WE E2
+264 61 336 pipe cobble/10 - - 0 WE E2
+265 61 336 pipe cobble/10 - - 0 WE E2
+266 61 336 pipe cobble/10 - - 0 WE E2
+267 61 336 pipe cobble/10 - - 0 WE E2
+268 61 336 pipe cobble/10 - - 0 WE E2
+269 61 336 pipe cobble/10 - - 0 NWE E2
+270 61 336 pipe cobble/10 - - 0 WE E2
+271 61 336 pipe cobble/10 - - 0 WE E2
+272 61 336 pipe cobble/10 - - 0 WE E2
+273 61 336 pipe cobble/10 - - 0 WE E2
+274 61 336 pipe cobble/10 - - 0 WE E2
+275 61 336 pipe cobble/10 - - 0 WE E2
+276 61 336 pipe cobble/10 lava - 750 WE E2
+277 61 336 pipe cobble/10 lava - 3000 WE E2
+278 61 336 pipe cobble/10 lava - 2999 WE E2
+279 61 336 pipe cobble/10 lava - 2999 WE E2
+280 61 336 pipe cobble/10 lava - 2999 WE E2
+281 61 336 pipe cobble/10 lava - 2999 WE E2
+282 61 336 pipe cobble/10 lava - 2999 WE E2
+283 61 336 pipe cobble/10 lava - 2999 WE E2
+284 61 336 pipe gold/80 lava - 3999 UNW E2
+262 61 337 pipe cobble/10 lava - 2316 NS E2
+262 61 338 pipe cobble/10 lava - 2996 NS E2
+262 61 339 pipe cobble/10 lava - 2996 NS E2
+262 61 340 pipe cobble/10 lava - 2996 NS E2
+262 61 341 pipe cobble/10 lava - 2996 UN E2
+259 62 298 pipe TDft water - 2986 US E8
+271 62 298 pipe TDft water - 2976 US E7
+259 62 299 pipe TDft water - 2986 NS E8
+271 62 299 pipe TDft water - 2976 NS E7
+259 62 300 pipe TDft water - 2986 UN E8
+271 62 300 pipe TDft water - 2976 UN E7
+265 62 304 pipe stone/20 lava - 2990 DU E5
+271 62 305 pipe stone/20 dist 2 74 DU E11
+271 62 307 pipe stone/20 dist 2 104 DU E11
+267 62 308 pipe TDft gas 0 2999 DU E1
+274 62 309 pipe TDft gas 0 2999 DU E1
+271 62 311 pipe stone/20 lava - 2980 DU E5
+279 62 314 pipe cobble/10 lava - 2999 DU E2
+289 62 314 pipe cobble/10 lava - 2995 DU E2
+271 62 318 pipe stone/20 lava - 2995 DU E5
+271 62 321 pipe cobble/10 oil 0 2995 DU E12
+264 62 325 pipe cobble/10 - - 0 DU E3
+265 62 325 pipe stone/20 gas 0 212 DU E1
+266 62 325 pipe cobble/10 - - 0 DU E4
+276 62 325 pipe cobble/10 - - 0 DU E4
+276 62 326 pipe TDft light 0 3000 DUE E13
+273 62 328 pipe stone/20 gas 0 153 DU E1
+274 62 328 pipe TDft gas 0 3000 DUS E15
+280 62 329 pipe cobble/10 - - 0 DU E3
+262 62 331 pipe cobble/10 lava - 3000 DU E2
+269 62 333 pipe stone/20 lava - 580 DU E2
+284 62 336 pipe diamond_wood/80 lava - 2996 DU E2 pulls:U
+262 62 341 pipe cobble/10 lava - 2996 DU E2
+259 63 296 pipe TDft water - 2986 US E8
+271 63 296 pipe TDft water - 2976 US E7
+259 63 297 pipe TDft water - 2986 UNS E8
+271 63 297 pipe TDft water - 2976 UNS E7
+259 63 298 pipe TDft water - 2986 DUN E8
+271 63 298 pipe TDft water - 2976 DUN E7
+264 63 299 pipe wood/10 mixh 0 2963 UE E20 pulls:U
+265 63 299 pipe stone/20 mixh 0 3995 SWE E20
+266 63 299 pipe wood/10 mixh 0 2965 UW E20 pulls:U
+259 63 300 pipe TDft water - 2986 DSE E8
+260 63 300 pipe TDft water - 2986 WE E8
+261 63 300 pipe TDft water - 2986 WE E8
+262 63 300 pipe TDft water - 2986 WE E8
+263 63 300 pipe TDft water - 2986 USW E8
+265 63 300 pipe stone/20 mixh 0 2995 NS E20
+267 63 300 pipe TDft water - 2976 US E7
+271 63 300 pipe TDft water - 2976 DS E7
+259 63 301 pipe TDft water - 2986 UN E8
+263 63 301 pipe TDft water - 2986 NS E8
+265 63 301 pipe stone/20 mixh 0 2995 UN E20
+267 63 301 pipe TDft water - 2976 NSE E7
+268 63 301 pipe TDft water - 2976 WE E7
+269 63 301 pipe TDft water - 2976 WE E7
+270 63 301 pipe TDft water - 2976 WE E7
+271 63 301 pipe TDft water - 2976 UNWE E7
+272 63 301 pipe TDft water - 2998 SW E7
+263 63 302 pipe TDft water - 2986 NS E8
+267 63 302 pipe TDft water - 2976 NS E7
+272 63 302 pipe cobble/10 water - 2990 NS E7
+263 63 303 pipe TDft water - 2986 NS E8
+267 63 303 pipe TDft water - 2976 NS E7
+272 63 303 pipe cobble/10 water - 2990 NS E7
+263 63 304 pipe TDft water - 2986 NS E8
+265 63 304 pipe stone/20 lava - 2990 DU E5
+267 63 304 pipe TDft water - 2976 NS E7
+272 63 304 pipe cobble/10 water - 3000 NS E7
+263 63 305 pipe TDft water - 2986 NS E8
+267 63 305 pipe TDft water - 2976 NS E7
+271 63 305 pipe stone/20 dist 2 102 DU E11
+272 63 305 pipe cobble/10 water - 2990 NS E7
+263 63 306 pipe TDft water - 2986 NS E8
+266 63 306 pipe TDft water - 2976 SE E7
+267 63 306 pipe TDft water - 2976 NW E7
+272 63 306 pipe cobble/10 water - 3000 NS E7
+263 63 307 pipe TDft water - 2986 NE E8
+264 63 307 pipe TDft water - 2986 UWE E8
+266 63 307 pipe TDft water - 2976 UNW E7
+271 63 307 pipe stone/20 dist 2 142 DU E11
+272 63 307 pipe cobble/10 water - 3000 NS E7
+265 63 308 pipe wood/10 dense 1 28 US E16 pulls:U
+267 63 308 pipe TDft gas 0 2999 DU E1
+272 63 308 pipe cobble/10 water - 3000 UN E7
+264 63 309 pipe cobble/10 dense 1 28 SE E16
+265 63 309 pipe cobble/10 dense 1 26 NW E16
+269 63 309 pipe stone/20 res 2 18 SE E10
+270 63 309 pipe stone/20 res 2 9 WE E10
+271 63 309 pipe wood/10 res 2 9 UW E10 pulls:U
+274 63 309 pipe TDft gas 0 2999 DU E1
+264 63 310 pipe cobble/10 dense 1 28 UN E16
+269 63 310 pipe stone/20 res 2 18 NS E10
+269 63 311 pipe stone/20 res 2 18 NS E10
+271 63 311 pipe stone/20 lava - 2980 DU E5
+269 63 312 pipe stone/20 res 2 18 NS E10
+279 63 312 pipe cobble/10 lava - 5 US E2
+289 63 312 pipe cobble/10 lava - 3000 US E2
+265 63 313 pipe TDft water - 3000 S E23
+269 63 313 pipe stone/20 res 2 18 NS E10
+279 63 313 pipe cobble/10 lava - 1260 UNS E2
+289 63 313 pipe cobble/10 lava - 3115 UNS E2
+264 63 314 pipe TDft water - 3000 UE E23
+265 63 314 pipe TDft water - 3000 NWE E23
+266 63 314 pipe TDft water - 3000 UW E23
+269 63 314 pipe stone/20 res 2 9 NS E10
+271 63 314 pipe cobble/10 oil 1 2995 US E14
+279 63 314 pipe cobble/10 lava - 4347 DUNS E2
+289 63 314 pipe cobble/10 lava - 5000 DUNS E2
+269 63 315 pipe stone/20 res 2 9 NS E10
+271 63 315 pipe cobble/10 oil 1 2995 NS E14
+279 63 315 pipe cobble/10 lava - 1894 UNS E2
+289 63 315 pipe cobble/10 lava - 3965 UNS E2
+269 63 316 pipe stone/20 res 2 18 NS E10
+271 63 316 pipe cobble/10 oil 1 2995 NS E14
+279 63 316 pipe cobble/10 lava - 149 UN E2
+289 63 316 pipe cobble/10 lava - 2990 UN E2
+269 63 317 pipe stone/20 res 2 9 NS E10
+271 63 317 pipe cobble/10 oil 1 2995 UN E14
+269 63 318 pipe stone/20 res 2 9 NS E10
+271 63 318 pipe stone/20 lava - 2995 DU E5
+269 63 319 pipe stone/20 res 2 18 NS E10
+269 63 320 pipe stone/20 res 2 9 NS E10
+269 63 321 pipe stone/20 res 2 9 NS E10
+271 63 321 pipe cobble/10 oil 0 2995 DU E12
+269 63 322 pipe stone/20 res 2 18 NS E10
+269 63 323 pipe stone/20 res 2 18 UNS E10
+269 63 324 pipe stone/20 res 2 2636 NS E10
+264 63 325 pipe cobble/10 - - 0 DU E3
+265 63 325 pipe stone/20 gas 0 156 DU E1
+266 63 325 pipe cobble/10 - - 0 DU E4
+276 63 325 pipe cobble/10 - - 0 DU E4
+276 63 326 pipe TDft light 0 3000 DE E13
+273 63 328 pipe stone/20 gas 0 155 DU E1
+274 63 328 pipe TDft gas 0 3000 DS E15
+280 63 329 pipe cobble/10 - - 0 DU E3
+260 63 331 pipe cobble/10 lava - 2999 UE E2
+261 63 331 pipe cobble/10 lava - 3978 UWE E2
+262 63 331 pipe cobble/10 lava - 4265 DUWE E2
+263 63 331 pipe cobble/10 lava - 3387 UWE E2
+264 63 331 pipe cobble/10 lava - 2691 UW E2
+269 63 333 pipe stone/20 lava - 580 DN E2
+260 63 341 pipe cobble/10 lava - 3000 UE E2
+261 63 341 pipe cobble/10 lava - 3847 UWE E2
+262 63 341 pipe cobble/10 lava - 4762 DUWE E2
+263 63 341 pipe cobble/10 lava - 3120 UWE E2
+264 63 341 pipe cobble/10 lava - 2999 UW E2
+259 64 295 pipe stone/20 - - 0 SE E9
+260 64 295 pipe stone/20 - - 0 WE E9
+261 64 295 pipe stone/20 - - 0 WE E9
+262 64 295 pipe stone/20 - - 0 WE E9
+263 64 295 pipe stone/20 - - 0 WE E9
+264 64 295 pipe stone/20 - - 0 WE E9
+265 64 295 pipe iron/40 dist 0 150 SWE E9
+266 64 295 pipe stone/20 dist 0 145 WE E9
+267 64 295 pipe stone/20 dist 0 145 WE E9
+268 64 295 pipe stone/20 dist 0 145 WE E9
+269 64 295 pipe stone/20 dist 0 145 WE E9
+270 64 295 pipe stone/20 dist 0 145 WE E9
+271 64 295 pipe stone/20 dist 0 94 SW E9
+265 64 296 pipe stone/20 dist 0 145 NS E9
+264 64 297 pipe stone/20 dist 0 73 SE E9
+265 64 297 pipe stone/20 dist 0 146 NWE E9
+266 64 297 pipe stone/20 dist 0 72 SW E9
+264 64 298 pipe stone/20 dist 0 73 NS E9
+266 64 298 pipe stone/20 dist 0 72 NS E9
+259 64 299 pipe stone/20 - - 0 UN E24
+271 64 299 pipe stone/20 - - 0 UN E25
+263 64 300 pipe TDft water - 2986 DN E8
+267 64 300 pipe TDft water - 2976 DN E7
+259 64 301 pipe TDft water - 2986 DU E8
+271 64 301 pipe TDft water - 2976 DU E7
+265 64 304 pipe stone/20 lava - 340 DN E5
+265 64 305 pipe cobble/10 mixh 1 2995 US E17
+271 64 305 pipe stone/20 dist 2 92 DU E11
+265 64 306 pipe cobble/10 mixh 1 2995 NS E17
+264 64 307 pipe TDft water - 2988 DS E8
+265 64 307 pipe cobble/10 mixh 1 3000 NS E17
+266 64 307 pipe TDft water - 2976 DS E7
+271 64 307 pipe stone/20 dist 2 84 DU E11
+263 64 308 pipe TDft gas 0 3002 UE E1
+267 64 308 pipe TDft gas 0 2999 DUW E1
+272 64 308 pipe cobble/10 water - 2990 DS E7
+273 64 309 pipe TDft gas 0 3019 WE E1
+274 64 309 pipe TDft gas 0 2999 DW E1
+264 64 310 pipe cobble/10 dense 1 26 DS E16
+266 64 310 pipe cobble/10 light 1 52 US E18
+271 64 310 pipe cobble/10 oil 2 3000 NE E19
+272 64 310 pipe cobble/10 oil 2 3348 NSW E19
+264 64 311 pipe cobble/10 dense 1 14 NS E16
+266 64 311 pipe cobble/10 light 1 28 NS E18
+271 64 311 pipe stone/20 lava - 2887 DS E5
+272 64 311 pipe cobble/10 oil 2 2996 NS E19
+272 64 312 pipe cobble/10 oil 2 2996 UN E19
+278 64 312 pipe TDht lava - 2000 S E6
+278 64 313 pipe TDht lava - 2000 NS E6
+278 64 314 pipe TDht lava - 2000 UNS E6
+264 64 315 pipe cobble/10 - - 0 NS E3
+266 64 315 pipe cobble/10 - - 0 NS E4
+278 64 315 pipe TDht lava - 2000 NS E6
+264 64 316 pipe cobble/10 - - 0 NS E3
+266 64 316 pipe cobble/10 - - 0 NS E4
+278 64 316 pipe TDht lava - 2000 N E6
+264 64 317 pipe cobble/10 - - 0 NS E3
+266 64 317 pipe cobble/10 - - 0 NS E4
+271 64 317 pipe cobble/10 oil 1 2995 DU E14
+264 64 318 pipe cobble/10 - - 0 NS E3
+266 64 318 pipe cobble/10 - - 0 NS E4
+271 64 318 pipe stone/20 lava - 2995 DS E5
+264 64 319 pipe cobble/10 - - 0 NS E3
+266 64 319 pipe cobble/10 - - 0 NS E4
+264 64 320 pipe cobble/10 - - 0 NS E3
+266 64 320 pipe cobble/10 - - 0 NS E4
+264 64 321 pipe cobble/10 dense 0 145 NS E3
+266 64 321 pipe cobble/10 light 0 141 NS E4
+264 64 322 pipe cobble/10 dense 0 70 NS E3
+266 64 322 pipe cobble/10 light 0 145 NS E4
+264 64 323 pipe cobble/10 - - 0 NS E3
+266 64 323 pipe cobble/10 light 0 145 NS E4
+264 64 324 pipe cobble/10 - - 0 NS E3
+266 64 324 pipe cobble/10 light 0 55 NS E4
+264 64 325 pipe cobble/10 - - 0 DN E3
+265 64 325 pipe stone/20 gas 0 164 DU E1
+266 64 325 pipe cobble/10 - - 0 DN E4
+276 64 325 pipe cobble/10 light 0 284 DU E4
+273 64 328 pipe stone/20 gas 0 139 DU E1
+280 64 329 pipe cobble/10 - - 0 DU E3
+259 65 299 pipe stone/20 - - 0 DS E24
+263 65 299 pipe TDft - - 0 DUE E1
+264 65 299 pipe wood/10 gas 0 144 DUW E1 pulls:D
+266 65 299 pipe wood/10 gas 0 144 DUE E1 pulls:D
+267 65 299 pipe TDft - - 0 DUW E1
+271 65 299 pipe stone/20 - - 0 DS E25
+259 65 300 pipe stone/20 - - 0 NS E24
+271 65 300 pipe stone/20 - - 0 NS E25
+265 65 303 pipe cobble/10 mixh 1 3000 DS E17
+265 65 304 pipe cobble/10 mixh 1 2995 NS E17
+271 65 304 pipe stone/20 dist 2 144 NS E11
+265 65 305 pipe cobble/10 mixh 1 2995 DN E17
+271 65 305 pipe stone/20 dist 2 102 DN E11
+271 65 307 pipe stone/20 dist 2 144 DS E11
+263 65 308 pipe TDft gas 0 2999 DU E1
+265 65 308 pipe wood/10 light 1 56 DS E18 pulls:D
+267 65 308 pipe TDft gas 0 2999 DU E1
+271 65 308 pipe stone/20 dist 2 82 NS E11
+265 65 309 pipe cobble/10 light 1 52 NE E18
+266 65 309 pipe cobble/10 light 1 28 SW E18
+271 65 309 pipe wood/10 dist 2 144 DN E11 pulls:D
+266 65 310 pipe cobble/10 light 1 28 DN E18
+271 65 312 pipe cobble/10 oil 2 2996 DE E19
+272 65 312 pipe cobble/10 oil 2 3000 DW E19
+289 65 312 pipe TDht lava - 2000 S E6
+289 65 313 pipe TDht lava - 2000 NS E6
+278 65 314 pipe TDht lava - 2000 DU E6
+289 65 314 pipe TDht lava - 2000 UNS E6
+289 65 315 pipe TDht lava - 2000 NS E6
+289 65 316 pipe TDht lava - 2000 N E6
+271 65 317 pipe cobble/10 oil 1 2995 DS E14
+271 65 318 pipe cobble/10 oil 1 2995 NS E14
+271 65 319 pipe cobble/10 oil 1 527 DN E14
+265 65 325 pipe stone/20 gas 0 183 DU E1
+276 65 325 pipe cobble/10 light 0 290 DU E4
+273 65 328 pipe stone/20 gas 0 151 DU E1
+280 65 329 pipe cobble/10 - - 0 DU E3
+263 66 299 pipe TDft - - 0 DE E1
+264 66 299 pipe cobble/10 gas 0 124 DWE E1
+265 66 299 pipe iron/40 gas 0 196 SWE E1
+266 66 299 pipe cobble/10 gas 0 125 DWE E1
+267 66 299 pipe TDft - - 0 DW E1
+265 66 300..307 pipe stone/20 gas 0 200 NS E1
+263 66 308 pipe TDft gas 0 2999 DE E1
+264 66 308 pipe TDft gas 0 2999 WE E1
+265 66 308 pipe stone/20 gas 0 2171 NSWE E1
+266 66 308 pipe TDft gas 0 2999 WE E1
+267 66 308 pipe TDft gas 0 2999 DW E1
+265 66 309..324 pipe stone/20 gas 0 170 NS E1
+265 66 325 pipe stone/20 gas 0 198 DN E1
+278 66 314 pipe TDht lava - 2000 DU E6
+289 66 314 pipe TDht lava - 2000 DU E6
+276 66 325 pipe cobble/10 light 0 87 DU E4
+273 66 328 pipe stone/20 gas 0 178 DU E1
+280 66 329 pipe cobble/10 dense 0 71 DU E3
+279 67 312 pipe TDht lava - 2000 SE E6
+280 67 312 pipe TDht lava - 2000 UW E6
+279 67 313 pipe TDht lava - 2000 NS E6
+278 67 314 pipe TDht lava - 2000 DE E6
+279 67 314 pipe TDht lava - 2000 NW E6
+289 67 314 pipe TDht lava - 2000 DU E6
+278 67 321 pipe wood/10 oil 0 1960 DU E27 pulls:D
+276 67 325 pipe cobble/10 - - 0 DUE E4
+277 67 325 pipe cobble/10 - - 0 WE E4
+278 67 325 pipe cobble/10 - - 0 SW E4
+278 67 326 pipe cobble/10 light 0 79 DN E4
+273 67 328 pipe stone/20 gas 0 174 DUS E1
+273 67 329 pipe stone/20 gas 0 70 NS E1
+278 67 329 pipe cobble/10 - - 0 SE E3
+279 67 329 pipe cobble/10 - - 0 WE E3
+280 67 329 pipe cobble/10 dense 0 204 DUW E3
+273 67 330 pipe stone/20 gas 0 89 NE E1
+274 67 330 pipe stone/20 gas 0 76 DUW E1
+278 67 330 pipe cobble/10 - - 0 DN E3
+280 68..69 312 pipe TDht lava - 2000 DU E6
+289 68 312 pipe TDht lava - 2000 US E6
+289 68 313 pipe TDht lava - 2000 NS E6
+289 68 314 pipe TDht lava - 2000 DN E6
+289 69 312 pipe TDht lava - 2000 DU E6
+276 68..69 325 pipe cobble/10 - - 0 DU E4
+273 68..76 328 pipe stone/20 gas 0 90 DU E1
+280 68..75 329 pipe cobble/10 - - 0 DU E3
+280 70 312 pipe TDht lava - 2000 DE E6
+281..283 70 312 pipe TDht lava - 2000 WE E6
+284 70 312 pipe TDht lava - 2000 UWE E6
+285..288 70 312 pipe TDht lava - 2000 WE E6
+289 70 312 pipe TDht lava - 2000 DW E6
+276 70..77 325 pipe cobble/10 light 0 145 DU E4
+280 76..77 329 pipe cobble/10 dense 0 63 DU E3
+273 77 328 pipe stone/20 gas 0 2805 DS E1
+273 77 329 pipe stone/20 gas 0 3000 NS E1
+273 77 330 pipe stone/20 gas 0 3000 NE E1
+274 77 330 pipe stone/20 gas 0 3000 DW E1
+276 78 325 pipe cobble/10 light 0 145 DE E4
+277 78 325 pipe cobble/10 light 0 145 WE E4
+278 78 325 pipe cobble/10 light 0 547 SW E4
+278 78 326 pipe cobble/10 light 0 3000 DN E4
+278 78 329 pipe cobble/10 - - 0 SE E3
+279 78 329 pipe cobble/10 - - 0 WE E3
+280 78 329 pipe cobble/10 - - 0 DW E3
+278 78 330 pipe cobble/10 - - 0 DN E3
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const FL={lava:'Lava',oil:'Crude oil',dist:'Distilled oil',res:'Residue',mixh:'Mixed heavy fuel',light:'Light fuel',dense:'Dense fuel',gas:'Gaseous fuel',water:'Water'};
+const KIND={cobble:'Cobblestone pipe, 10 mB/t',stone:'Stone pipe, 20 mB/t',iron:'Iron pipe, 40 mB/t (one way)',gold:'Gold pipe, 80 mB/t',wood:'Wooden pipe (pulls fluid), 10 mB/t',diamond_wood:'Diamond-wood pipe (pulls fluid), 80 mB/t',TDft:'Thermal fragile fluiduct',TDht:'Thermal hardened fluiduct'};
+const FACE={N:'north',S:'south',E:'east',W:'west',U:'up',D:'down'};
+const n=v=>Number(v).toLocaleString('en-US');
+const fmt=s=>s.replace(/(\d{4,})/g,m=>n(m));
+
+/* ---- pipes ---- */
+const P=[];
+for(const ln of $('pipes').textContent.trim().split('\n')){
+  const a=ln.trim().split(/\s+/);if(a[3]!=='pipe')continue;
+  const r=v=>{const m=v.split('..');const lo=+m[0],hi=+(m[1]||m[0]);const o=[];for(let i=lo;i<=hi;i++)o.push(i);return o};
+  const pulls=(a[10]||'').startsWith('pulls:')?a[10].slice(6):'';
+  for(const x of r(a[0]))for(const y of r(a[1]))for(const z of r(a[2]))
+    P.push({x,y,z,kind:a[4].split('/')[0],fluid:a[5]==='-'?'':a[5],heat:a[6]==='-'?'':a[6],amt:+a[7]||0,faces:a[8],e:a[9],pulls});
+}
+
+/* ---- machines ---- */
+const hxc=(x,y,z0,z1)=>{const o=[];for(let z=Math.min(z0,z1);z<=Math.max(z0,z1);z++)o.push([x,y,z]);return o};
+const M={
+ distA:{t:'dist',l:'A',name:'Distiller A',c:[[271,64,309]],lines:['Input: crude oil, heat 2: <b>3,992 / 4,000 mB</b>','Gas out (top): distilled oil, heat 2: 8 mB','Liquid out (bottom): residue, heat 2: 1 mB','Battery 1,018 / 1,024 MJ. Iron engine 272,64,309 faces west, gaseous fuel, heat 100.','Recipe: 8 crude (heat 2) → 8 distilled + 1 residue for 12 MJ, so 1.5 MJ per mB and a top speed of <b>4 mB/t</b>.','Faces: input south (E19); gas up through wooden pipe 271,65,309 (E11); liquid down through wooden pipe 271,63,309 (E10).'],state:'Running flat out: the heaters supply 5 and it uses 4. It stops once its residue can’t leave.',bn:['B2','B3'],e:['E19','E11','E10']},
+ distB:{t:'dist',l:'B',name:'Distiller B',c:[[265,64,308]],lines:['Input: mixed heavy fuel, heat 1: <b>4,000 / 4,000 mB</b>','Gas out (top): light fuel, heat 1: 12 mB (9:30)','Liquid out (bottom): dense fuel, heat 1: 6 mB (9:30)','Battery 1,024 / 1,024 MJ. Iron engines 264,64,308 (faces east) and 266,64,308 (faces west) both face B; only one strokes at a time.','Recipe: 5 mixed heavy (heat 1) → 4 light + 2 dense for 16 MJ, so 3.2 MJ per mB and a top speed of <b>1.9 mB/t</b>.','Faces: input north (E17); gas up through wooden pipe 265,65,308 (E18); liquid down through wooden pipe 265,63,308 (E16).'],state:'Running flat out. This is the slowest stage in the plant.',bn:['B1'],e:['E17','E18','E16']},
+ distC:{t:'dist',l:'C',name:'Distiller C',c:[[264,64,299]],lines:['Input: distilled oil, heat 0: <b>4,000 / 4,000 mB</b> (9:30)','Gas out (top): gaseous fuel 32 mB','Liquid out (bottom): mixed heavy, heat 0: <b>3,880 / 4,000 mB</b> (9:30, was 545 at 9:06)','Battery 1,018 / 1,024 MJ. Iron engine 263,64,299 faces east.','Recipe: 8 distilled (heat 0) → 16 gaseous + 5 mixed heavy for 24 MJ, so 3 MJ per mB and a top speed of <b>2 mB/t</b>.','Faces: input north (E9); gas up through wooden pipe 264,65,299 (E1); liquid down through wooden pipe 264,63,299 (E20).'],state:'About to stop: it needs room for 5 mB in its liquid output, which is filling because E20 is backed up behind distiller B.',bn:['B1'],e:['E9','E1','E20']},
+ distD:{t:'dist',l:'D',name:'Distiller D',c:[[266,64,299]],lines:['Input: distilled oil, heat 0: 3,792 / 4,000 mB (9:30)','Gas out (top): gaseous fuel 32 mB','Liquid out (bottom): mixed heavy, heat 0: <b>3,876 / 4,000 mB</b> (9:30, was 546)','Battery 1,024 / 1,024 MJ. Iron engine 267,64,299 faces west.','Recipe: same as C, top speed <b>2 mB/t</b>.','Faces: input north (E9); gas up through wooden pipe 266,65,299 (E1); liquid down through wooden pipe 266,63,299 (E20).'],state:'About to stop, for the same reason as C.',bn:['B1'],e:['E9','E1','E20']},
+ HX8:{t:'hx',l:'HX8',name:'HX8: crude heater, step 1',c:hxc(271,64,319,321),lines:['Start 271,64,321 · middle 320 · end 319. 3 blocks = 5 mB/t.','Crude oil heat 0 → 1, heated by lava (lava cools 4 → 2 and is used up).','In: crude at the start’s bottom (E12); lava at the end’s north face (E5).','Out: hot oil from the end’s top (E14).','End tanks: lava 1,995 · out 2,000 (9:30).'],state:'Running at 4 of 5 mB/t, held back by distiller A.',bn:['B3'],e:['E12','E5','E14'],grow:'Free at 271,64,322–323: move the start to 323 and the feed pipe from 271,63,321 to 271,63,323 for up to 20 mB/t.'},
+ HX7:{t:'hx',l:'HX7',name:'HX7: crude heater, step 2',c:hxc(271,64,312,314),lines:['Start 271,64,314 · middle 313 · end 312. 3 blocks = 5 mB/t.','Oil heat 1 → 2, heated by lava.','In: oil (heat 1) at the start’s bottom (E14); lava at the end’s north face (E5).','Out: oil (heat 2) from the end’s top (E19), to distiller A.','End tanks: lava 1,995 · out 1,473.'],state:'Running at 4 of 5 mB/t, held back by distiller A.',bn:['B3'],e:['E14','E5','E19'],grow:'Free at 271,64,315–316: put middles at 314–315, move the start to 316 and the feed pipe from 271,63,314 to 271,63,316 for up to 20 mB/t.'},
+ HX4:{t:'hx',l:'HX4',name:'HX4: mixed heavy heater',c:hxc(265,64,301,303),lines:['Start 265,64,301 · middle 302 · end 303.','Mixed heavy heat 0 → 1, heated by lava.','In: mixed heavy at the start’s bottom (E20); lava at the end’s south face (E5).','Out: from the end’s top (E17), to distiller B.','End tanks: lava 1,675 · out 1,875.'],state:'Running at 1.9 of 5 mB/t, held back by distiller B. It can feed a second B as well.',bn:['B1'],e:['E20','E5','E17'],grow:'Free at 265,64,299–300: move the start to 299 and the feed pipe from 265,63,301 to 265,63,299 for up to 20 mB/t.'},
+ HX9:{t:'hx',l:'HX9',name:'HX9: distilled oil cooler, step 1',c:hxc(271,65,301,303),lines:['Start 271,65,301 · middle 302 · end 303 (one level up).','Distilled oil heat 2 → 1, cooled by water (water heats 0 → 1 and is used up).','In: hot oil at the end’s south face (E11); water at the start’s bottom (E7).','Out: from the start’s north face (E25).','End tank: distilled oil, heat 2: 924 mB.'],state:'Running at 4 of 5 mB/t.',e:['E11','E7','E25']},
+ HX6:{t:'hx',l:'HX6',name:'HX6: distilled oil cooler, step 2',c:hxc(271,64,296,298),lines:['Start 271,64,296 · middle 297 · end 298.','Distilled oil heat 1 → 0, cooled by water.','In: the end’s south face (E25); water at the bottom (E7).','Out: the start’s north face (E9), to distillers C and D.','End tank: 205 mB, heat 1 (9:30).'],state:'Running at 4 of 5 mB/t.',e:['E25','E7','E9']},
+ HX5:{t:'hx',l:'HX5',name:'HX5: light fuel cooler',c:hxc(266,64,312,314),lines:['Start 266,64,314 · middle 313 · end 312.','Light fuel heat 1 → 0, cooled by water.','In: the end’s north face (E18); water at the bottom (E23).','Out: the start’s south face (E4), to the light tanks.','End tank: 268 mB.'],state:'Running at 1.5 of 5 mB/t.',e:['E18','E23','E4']},
+ HX3:{t:'hx',l:'HX3',name:'HX3: dense fuel cooler',c:hxc(264,64,312,314),lines:['Start 264,64,314 · middle 313 · end 312.','Dense fuel heat 1 → 0, cooled by water.','In: the end’s north face (E16); water at the bottom (E23).','Out: the start’s south face (E3), to the dense tanks.','End tank: 134 mB.'],state:'Running at 0.75 of 5 mB/t.',e:['E16','E23','E3']},
+ HX2:{t:'hx',l:'HX2',name:'HX2: spare cooler, heat 2 → 1',c:hxc(259,65,301,303),lines:['Start 259,65,301 · middle 302 · end 303 (one level up).','Nothing is connected to its hot input. Its output goes north through E24 to HX1.'],state:'Idle. It’s ready for a second distiller A.',idle:1,e:['E24','E8'],grow:'Pipe a second distiller A’s distilled oil into the end’s outer face at 259,65,304; it then flows through HX1 into E9.'},
+ HX1:{t:'hx',l:'HX1',name:'HX1: spare cooler, heat 1 → 0',c:hxc(259,64,296,298),lines:['Start 259,64,296 · middle 297 · end 298.','In: the end’s south face (E24); water at the bottom (E8).','Out: the start’s north face, into E9.'],state:'Idle, waiting on HX2.',idle:1,e:['E24','E8','E9']},
+ bct:{t:'bct',l:'×8',name:'8 residue tanks (BuildCraft)',c:[[269,63,325]],ys:[63,70],lines:['269, 63–70, 325, stacked.','Residue, heat 2: <b>16,000 / 16,000 mB each</b>, at 9:06 and 9:30.','Filled by E10 from distiller A’s bottom.'],state:'Full. The last pipe before them holds 2,636 mB and is backing up.',bn:['B2'],e:['E10']},
+ ender1:{t:'ender',l:'1',name:'Ender tank 1-1-1 (lava source)',c:[[284,63,336]],lines:['284, 63, 336, frequency 1-1-1.','Diamond-wood pipe 284,62,336 under it pulls lava out, driven by wood engines 284,62,335 and 283,62,336.','Feeds the lava tank through E2.'],state:'Supplies the whole plant’s lava.',bn:['B4'],e:['E2']},
+ ender4:{t:'ender',l:'4',name:'Ender tank 4-4-4',c:[[284,71,312]],lines:['284, 71, 312, frequency 4-4-4.','Takes lava in through E6 (hardened fluiducts).'],state:'A separate lava system; it doesn’t feed this refinery.',e:['E6']},
+ engA:{t:'eng',f:'W',name:'Iron engine for distiller A',c:[[272,64,309]],lines:['Faces west into distiller A. Gaseous fuel 10,000 mB, water 9,970 mB, heat 100, on.'],e:['E1','E7']},
+ engB1:{t:'eng',f:'E',name:'Iron engine for distiller B (west side)',c:[[264,64,308]],lines:['Faces east into distiller B. Gaseous fuel 10,000 mB, water 10,000 mB, heat 100, on.'],e:['E1','E8']},
+ engB2:{t:'eng',f:'W',name:'Iron engine for distiller B (east side)',c:[[266,64,308]],lines:['Faces west into distiller B. Was off at 9:06 (no redstone); on since 9:30 with 7,852 MJ stored. Only one of B’s two engines strokes at a time, because B’s battery stays full.'],e:['E1','E7']},
+ engC:{t:'eng',f:'E',name:'Iron engine for distiller C',c:[[263,64,299]],lines:['Faces east into distiller C. Gaseous fuel 9,999 mB, water 10,000 mB, heat 100, on.'],e:['E1','E8']},
+ engD:{t:'eng',f:'W',name:'Iron engine for distiller D',c:[[267,64,299]],lines:['Faces west into distiller D. Gaseous fuel 9,998 mB, water 10,000 mB, heat 100, on.'],e:['E1','E7']}
+};
+const IRON='An iron engine makes 8 MJ/t on gaseous fuel, more than the 6 MJ/t a distiller can use. It only strokes when its target’s battery has room; otherwise it waits, keeps its power and burns nothing. Best at heat 100, overheats at 250.';
+for(const k of ['engA','engB1','engB2','engC','engD'])M[k].state=IRON;
+const WE=[[271,62,309,'U','271,63,309','E10'],[284,62,335,'S','284,62,336','E2'],[283,62,336,'E','284,62,336','E2'],[264,63,298,'S','264,63,299','E20'],[266,63,298,'S','266,63,299','E20'],[265,63,307,'S','265,63,308','E16'],[264,65,298,'S','264,65,299','E1'],[266,65,298,'S','266,65,299','E1'],[265,65,307,'S','265,65,308','E18'],[270,65,309,'E','271,65,309','E11'],[278,67,320,'S','278,67,321','E27'],[277,67,321,'E','278,67,321','E27'],[279,67,321,'W','278,67,321','E27'],[278,67,322,'N','278,67,321','E27']];
+WE.forEach(([x,y,z,f,p,e],i)=>{M['we'+i]={t:'weng',f,name:'Wood engine',c:[[x,y,z]],lines:[`${x}, ${y}, ${z}, facing ${FACE[f]}.`,`Drives the wooden pipe at ${p} (${e}). Redstone-powered, on.`],e:[e]}});
+const RC={
+ lava:{name:'Railcraft lava tank',box:[267,62,328,271,66,332],f:'lava',lab:'Lava 3.3M',lines:['Box 267,62,328 – 271,66,332, valve 269,62,330.','Lava: 3.61M mB at 9:06, <b>3.30M at 9:30</b> (falling about 300k).','In: E2 from ender tank 1-1-1. Out: E5 from the bottom valve to HX8, HX7 and HX4.'],bn:['B4'],e:['E2','E5']},
+ oil:{name:'Railcraft crude oil tank',box:[276,62,319,280,66,323],f:'oil',lab:'Crude 1.2M',lines:['Box 276,62,319 – 280,66,323, valve 278,62,321.','Crude oil: 1.02M mB at 9:06, 1.21M at 9:30, so something else is filling it.','Out: E12 to HX8. E27 is a dead-end wooden pipe on top, run by 4 wood engines.'],e:['E12','E27']},
+ gas:{name:'Railcraft gaseous fuel tanks (2 stacked)',box:[273,62,329,275,76,331],f:'gas',lab:'Gas 3.4M',lines:['Lower 273,62,329 – 275,66,331: 1.42M mB, fluiduct outlet E15.','Upper 273,70,329 – 275,76,331: 2.02M mB.','Filled by E1.'],e:['E1','E15']},
+ light:{name:'Railcraft light fuel tanks (2 stacked)',box:[277,62,325,279,77,327],f:'light',lab:'Light 2.3M',lines:['Lower 277,62,325 – 279,66,327: 16,823 mB, fluiduct outlet E13.','Upper 277,70,325 – 279,77,327: 2.30M mB.','Filled by E4.'],e:['E4','E13']},
+ dense:{name:'Railcraft dense fuel tanks (2 stacked)',box:[277,62,329,279,77,331],f:'dense',lab:'Dense 2.1M',lines:['Lower 277,62,329 – 279,66,331: 1.44M mB, fluiduct outlet E26.','Upper 277,70,329 – 279,77,331: 0.70M mB.','Filled by E3.'],e:['E3','E26']}
+};
+
+/* ---- pipe runs ---- */
+const E={
+ E1:['Distillers C + D (top) → 5 iron engines and the gas tanks','Thermal fragile ducts 29, stone 68, iron 1, cobblestone 2, wooden 2','10 (two cobblestone pieces)','gas','0',99663,'Wooden pipes 266,65,299 and 264,65,299','8','source','C and D make 4 each, split between 5 iron engines and the gas tanks. The 2 cobblestone pieces cap it at 10, close to the limit.'],
+ E2:['Ender tank 1-1-1 → Railcraft lava tank','cobblestone 88, iron 5, gold 1, diamond-wood 1, stone 4','10','lava','',247340,'Diamond-wood pipe 284,62,336','up to 10','sink','The pipes are full (about 3,000 each): the lava tank only takes what the heaters use.'],
+ E3:['HX3 (dense cooler) → dense tanks','cobblestone 63','10','dense','0',1189,'none','0.75','source','Distiller B’s dense output after cooling.'],
+ E4:['HX5 (light cooler) → light tanks','cobblestone 49','10','light','0',6654,'none','1.5','source','Distiller B’s light output after cooling.'],
+ E5:['Lava tank → HX8, HX7 and HX4','stone 47, iron 1','20','lava','',140539,'none','about 9.9','sink','HX7 takes 4, HX8 4, HX4 1.9; each heater could take 5.'],
+ E6:['? → ender tank 4-4-4','Thermal hardened ducts 35','duct','lava','',70000,'none','unknown','other','Lava into ender tank 4-4-4: a separate system.'],
+ E7:['Water → HX6, HX9 and engine coolant','Thermal fragile ducts 24, cobblestone 8','10','water','',95406,'none','about 5','sink','Water for HX9 and HX6, plus coolant for engines at 272,64,309, 267,64,299, 266,64,308 and the wood engine at 265,63,307. The water source is outside the scanned area.'],
+ E8:['Water → HX1, HX2 and engine coolant','Thermal fragile ducts 23','duct','water','',68680,'none','about 0.1','sink','Water for the spare coolers HX1 and HX2 (idle) and engine coolant.'],
+ E9:['HX6 (+ HX1) → distillers C and D','stone 18, iron 1','20','dist','0',1550,'none','4','source','Set by distiller A’s pace through HX9 and HX6; 2 to C, 2 to D.'],
+ E10:['Distiller A (bottom) → 8 residue tanks','stone 17, wooden 1','10','res','2',2870,'Wooden pipe 271,63,309','0.5, falling to 0','sink','The residue tanks are full and the line is backing up.'],
+ E11:['Distiller A (top) → HX9','stone 13, wooden 1','10','dist','2',1544,'Wooden pipe 271,65,309','4','source','Distiller A’s gas output: distilled oil, heat 2.'],
+ E12:['Crude oil tank → HX8','cobblestone 9, wooden 1','10','oil','0',29950,'Wooden pipe 278,61,321','4','sink','Pipes full; held back by distiller A.'],
+ E13:['Lower light tank → outlet','Thermal fragile ducts 9','duct','light','0',27000,'none','unknown','other','Fluiduct outlet under the lower light tank.'],
+ E14:['HX8 (top) → HX7','cobblestone 8','10','oil','1',21492,'none','4','sink','Pipes full; held back by distiller A.'],
+ E15:['Lower gas tank → outlet','Thermal fragile ducts 7','duct','gas','0',21000,'none','unknown','other','Fluiduct outlet under the lower gas tank.'],
+ E16:['Distiller B (bottom) → HX3','cobblestone 5, wooden 1','10','dense','1',150,'Wooden pipe 265,63,308','0.75','source','Distiller B’s dense output.'],
+ E17:['HX4 (top) → distiller B','cobblestone 6','10','mixh','1',17980,'none','1.9','sink','Pipes full: distiller B can only take 1.9.'],
+ E18:['Distiller B (top) → HX5','wooden 1, cobblestone 5','10','light','1',244,'Wooden pipe 265,65,308','1.5','source','Distiller B’s light output.'],
+ E19:['HX7 (top) → distiller A','cobblestone 6','10','oil','2',18336,'none','4','sink','Pipes full: distiller A tops out at 4. It also touches the iron engine at 272,64,309, which takes no oil because its tank is full of gaseous fuel.'],
+ E20:['Distillers C + D (bottom) → HX4','wooden 2, stone 3','10','mixh','0',15913,'Wooden pipes 264,63,299 and 266,63,299','1.9 of the 2.5 made','sink','Pipes full (about 3,300 each): distiller B is the limit, and C and D’s liquid outputs are filling.'],
+ E23:['Water → HX3 and HX5','Thermal fragile ducts 4','duct','water','',12000,'none','about 2.3','sink','Water for the light and dense coolers.'],
+ E24:['HX2 → HX1 (spare pair)','stone 3','20','','',0,'none','0','idle','Link between the spare coolers; nothing feeds HX2.'],
+ E25:['HX9 → HX6','stone 3','20','dist','1',0,'none','4','source','Distilled oil, heat 1, passing straight through; empty in the snapshot.'],
+ E26:['Lower dense tank → outlet','Thermal fragile duct 1','duct','dense','0',3000,'none','unknown','other','Fluiduct outlet under the lower dense tank.'],
+ E27:['Top of the crude oil tank → nothing','wooden 1','10','oil','0',1960,'Wooden pipe 278,67,321 with 4 wood engines','0','dead end','A wooden pipe on top of the oil tank, driven by 4 wood engines, connected to nothing. Harmless.']
+};
+const LIM={source:'its source',sink:'where it goes',idle:'nothing (idle)',other:'unknown','dead end':'a dead end'};
+
+/* ---- bottlenecks ---- */
+const BN={
+ B1:{t:'Distiller B is the slowest stage',at:[265.0,308.0],m:['distB','HX4','distC','distD','engB1','engB2'],e:['E17','E20'],
+  mech:'B’s recipe costs 16 MJ per 5 mB of mixed heavy, and a distiller spends at most 6 MJ a tick, so B processes 1.9 mB/t. Distillers C and D make 2.5 mB/t of mixed heavy. Power isn’t the limit: B’s battery is full, and a second engine adds nothing.',
+  ev:'B’s input is 4,000 / 4,000. E17 and E20 are full (about 3,000–4,000 mB per pipe). C and D’s mixed heavy outputs went from 545 and 546 to 3,880 and 3,876 of 4,000 between 9:06 and 9:30, and C’s input is full.',
+  eff:'Within minutes C and D stop. Then E9 backs up, distiller A stops, gaseous fuel production stops and the engines run on stored fuel. The plant settles at B’s pace, about 75%.',
+  fix:'Add a second mixed-heavy distiller beside B, fed from E17, with one iron engine on gaseous fuel (move B’s spare engine), and wooden pipes from its top into E18 and from its bottom into E16. Mixed heavy then flows at 2.5 mB/t (+0.6), C and D keep running at 4 mB/t, and light and dense rise from 1.5 and 0.75 to 2 and 1 mB/t. HX4 at 5 mB/t can feed both.'},
+ B2:{t:'Residue storage is full',at:[270.0,325.0],m:['bct','distA'],e:['E10'],
+  mech:'Distiller A makes 1 mB of residue per 8 mB of crude, about 0.5 mB/t. A batch only runs if its 4,000 mB liquid output has room for it.',
+  ev:'All 8 tanks hold 16,000 mB. The last pipe, 269,63,324, holds 2,636 mB and is backing up.',
+  eff:'When E10 and A’s residue slot fill, A stops, and everything after it starves: the coolers, C and D, B, and the gaseous fuel for your engines.',
+  fix:'Put a void pipe or trash can on E10, or add more tanks. That keeps 4 mB/t of crude flowing instead of 0.'},
+ B3:{t:'Distiller A is the next limit',at:[272.0,310.0],m:['distA','HX7','HX8'],e:['E19','E14','E12'],
+  mech:'A’s recipe costs 12 MJ per 8 mB; at 6 MJ a tick that’s 4 mB/t, while the two heaters can give 5.',
+  ev:'A’s input is 3,992 / 4,000, and E12, E14 and E19 are full.',
+  eff:'The heaters idle about 20% of the time. That’s harmless today, but it caps the plant at 4 mB/t of crude.',
+  fix:'To grow: add a second distiller A on E19, send its distilled oil through the spare pair (HX2 → HX1) into E9, add two more C/D-type distillers and another B, and lengthen HX8 and HX7 to 5 blocks (20 mB/t). That allows up to 8 mB/t of crude.'},
+ B4:{t:'The lava line is near its cap',at:[280.5,336.5],m:['ender1'],rc:['lava'],e:['E2','E5'],
+  mech:'E2 is mostly cobblestone pipe (10 mB/t). The heaters use about 9.9 now, up to 15 if all three run at 5, and more if lengthened.',
+  ev:'E2 is full and the lava tank holds 3.3–3.6M, so there’s no shortage today, but the tank fell about 300k between 9:06 and 9:30.',
+  eff:'After any expansion, the 3.3M buffer drains and the heaters slow down.',
+  fix:'Rebuild E2 in stone (20) or gold (80) pipe.'}
+};
+const GROW=[[271,64,315,'HX7'],[271,64,316,'HX7'],[271,64,322,'HX8'],[271,64,323,'HX8'],[265,64,300,'HX4'],[265,64,299,'HX4'],[259,65,304,'HX2']];
+
+/* ---- names in process order ---- */
+const SN={HX8:['Heater A','crude oil, heat 0 → 1','Heat A'],HX7:['Heater B','crude oil, heat 1 → 2','Heat B'],HX4:['Heater C','mixed heavy, heat 0 → 1','Heat C'],HX9:['Cooler 1','distilled oil, heat 2 → 1','Cool 1'],HX6:['Cooler 2','distilled oil, heat 1 → 0','Cool 2'],HX5:['Light cooler','light fuel, heat 1 → 0','Cool L'],HX3:['Dense cooler','dense fuel, heat 1 → 0','Cool D'],HX2:['Spare cooler 1','heat 2 → 1, not connected','Spare 1'],HX1:['Spare cooler 2','heat 1 → 0, not connected','Spare 2']};
+for(const [k,[a,b,l]] of Object.entries(SN)){M[k].name=`${a} (${k}): ${b}`;M[k].l=l}
+const rn=s=>typeof s==='string'?s.replace(/\bHX(\d)\b(?: \((?:dense|light) cooler\))?/g,(m,d)=>SN['HX'+d][0]):s;
+for(const e of Object.values(E)){e[0]=rn(e[0]);e[9]=rn(e[9])}
+for(const m of Object.values(M)){m.lines=m.lines.map(rn);m.state=rn(m.state);m.grow=rn(m.grow)}
+for(const b of Object.values(BN))for(const k of ['mech','ev','eff','fix'])b[k]=rn(b[k]);
+
+/* ---- plan model ---- */
+const MULT={3:5,4:10,5:20};
+const PIPES={cobble:['Cobblestone',10],stone:['Stone',20],sandstone:['Sandstone',20],clay:['Clay',40],iron:['Iron',40],quartz:['Quartz',40],gold:['Gold',80],diamond:['Diamond',80]};
+const DRAWP={...PIPES,void:['Void (deletes fluid)',80]};
+const PULLS={wood:['Wooden',10],dwood:['Diamond-wood',80]};
+const STEPS=[
+ {id:'HA',n:1,name:'Heating A',what:'crude oil, heat 0 → 1',t:'hx',fl:'oil',k:1,how:'Crude into the start’s bottom from E12, lava from E5 into the end’s outer face, hot oil out of the end’s top into E14.'},
+ {id:'HB',n:2,name:'Heating B',what:'crude oil, heat 1 → 2',t:'hx',fl:'oil',k:1,how:'Oil into the start’s bottom from E14, lava from E5 into the end’s outer face, searing oil out of the end’s top into E19.'},
+ {id:'DA',n:3,name:'Distilling crude',what:'8 searing crude → 8 distilled + 1 residue',t:'dist',rate:4,fl:'oil',k:1,how:'Feed it from E19 on a side face. A wooden pipe on top into E11, one underneath into E10, and an iron engine on gaseous fuel.'},
+ {id:'C1',n:4,name:'Cooling 1',what:'distilled oil, heat 2 → 1',t:'hx',fl:'dist',k:1,how:'Hot oil from E11 into the end’s outer face, water into the start’s bottom, out of the start’s outer face into E25.'},
+ {id:'C2',n:5,name:'Cooling 2',what:'distilled oil, heat 1 → 0',t:'hx',fl:'dist',k:1,how:'Oil from E25 into the end’s outer face, water underneath, out into E9.'},
+ {id:'DCD',n:6,name:'Distilling fuel',what:'8 distilled → 16 gaseous + 5 mixed heavy',t:'dist',rate:2,fl:'dist',k:1,how:'Feed it from E9. A wooden pipe on top into E1, one underneath into E20, and an iron engine.'},
+ {id:'HC',n:7,name:'Heating C',what:'mixed heavy, heat 0 → 1',t:'hx',fl:'mixh',k:5/8,how:'Mixed heavy into the start’s bottom from E20, lava from E5, hot fuel out of the end’s top into E17.'},
+ {id:'DB',n:8,name:'Distilling products',what:'5 hot mixed heavy → 4 light + 2 dense',t:'dist',rate:1.875,fl:'mixh',k:5/8,how:'Feed it from E17. A wooden pipe on top into E18, one underneath into E16, and an iron engine.'},
+ {id:'CL',n:9,name:'Cooling light fuel',what:'light fuel, heat 1 → 0',t:'hx',fl:'light',k:1/2,how:'Light fuel from E18 into the end’s outer face, water underneath, out into E4.'},
+ {id:'CD',n:9,name:'Cooling dense fuel',what:'dense fuel, heat 1 → 0',t:'hx',fl:'dense',k:1/4,how:'Dense fuel from E16 into the end’s outer face, water underneath, out into E3.'}
+];
+const SI=Object.fromEntries(STEPS.map(s=>[s.id,s]));
+const PE={
+ E12:{k:1,pull:1,fl:'oil',from:'crude oil tank',to:'Heater A'},
+ E14:{k:1,fl:'oil',from:'Heater A',to:'Heater B'},
+ E19:{k:1,fl:'oil',from:'Heater B',to:'distiller A'},
+ E11:{k:1,pd:'DA',fl:'dist',from:'distiller A (top)',to:'Cooler 1'},
+ E10:{k:1/8,pd:'DA',fl:'res',from:'distiller A (bottom)',to:'residue tanks'},
+ E25:{k:1,fl:'dist',from:'Cooler 1',to:'Cooler 2'},
+ E9:{k:1,fl:'dist',from:'Cooler 2',to:'distillers C and D'},
+ E1:{k:2,pd:'DCD',fl:'gas',from:'distillers C and D (top)',to:'engines and gas tanks'},
+ E20:{k:5/8,pd:'DCD',fl:'mixh',from:'distillers C and D (bottom)',to:'Heater C'},
+ E17:{k:5/8,fl:'mixh',from:'Heater C',to:'distiller B'},
+ E18:{k:1/2,pd:'DB',fl:'light',from:'distiller B (top)',to:'light cooler'},
+ E16:{k:1/4,pd:'DB',fl:'dense',from:'distiller B (bottom)',to:'dense cooler'},
+ E4:{k:1/2,fl:'light',from:'light cooler',to:'light tanks'},
+ E3:{k:1/4,fl:'dense',from:'dense cooler',to:'dense tanks'},
+ E5:{k:21/8,fl:'lava',from:'lava tank',to:'Heaters A, B and C'},
+ E2:{k:0,pull:1,fl:'lava',from:'ender tank 1-1-1',to:'lava tank'}
+};
+const RIN={E12:'HA',E14:'HB',E19:'DA',E11:'C1',E25:'C2',E9:'DCD',E20:'HC',E17:'DB',E18:'CL',E16:'CD'};
+const ROUT={E14:'HA',E19:'HB',E11:'DA',E10:'DA',E25:'C1',E9:'C2',E1:'DCD',E20:'DCD',E17:'HC',E18:'DB',E16:'DB',E4:'CL',E3:'CD'};
+const MSTEP={HX8:'HA',HX7:'HB',distA:'DA',HX9:'C1',HX2:'C1',HX6:'C2',HX1:'C2',distC:'DCD',distD:'DCD',HX4:'HC',distB:'DB',HX5:'CL',HX3:'CD'};
+const BUILT={units:Object.entries(MSTEP).map(([ref,step])=>({id:ref,ref,step,t:M[ref].t,len:3,on:!(ref==='HX2'||ref==='HX1')})),
+ pipe:{E12:'cobble',E14:'cobble',E19:'cobble',E11:'stone',E10:'stone',E25:'stone',E9:'stone',E1:'cobble',E20:'stone',E17:'cobble',E18:'cobble',E16:'cobble',E4:'cobble',E3:'cobble',E5:'stone',E2:'cobble'},
+ pull:{E12:'wood',E11:'wood',E10:'wood',E1:'wood',E20:'wood',E18:'wood',E16:'wood',E2:'dwood'},
+ res:'full',conns:[],next:1};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const PKEY='refinery-plan-v2';
+function loadPlan(){try{const s=JSON.parse(localStorage.getItem(PKEY));if(s&&Array.isArray(s.units)&&Array.isArray(s.conns)&&s.pipe)return s}catch(_){}return null}
+let PL=loadPlan()||clone(BUILT);
+const U=id=>PL.units.find(u=>u.id===id);
+const fx=v=>!isFinite(v)?'∞':String(+(+v).toFixed(Math.abs(v)<10?2:1));
+const perH=v=>n(Math.round(v*72));
+
+/* built cells, for finding what a drawn pipe touches */
+const BIDX={};
+const bput=(x,z,it)=>{(BIDX[x+','+z]??=[]).push(it)};
+for(const p of P)bput(p.x,p.z,{k:'e',id:p.e,y:p.y});
+for(const [id,m] of Object.entries(M))if(['hx','dist','bct','ender'].includes(m.t))for(const c of m.c)bput(c[0],c[2],{k:'m',id,y:c[1]});
+for(const [id,r] of Object.entries(RC)){const b=r.box;for(let x=b[0];x<=b[3];x++)for(let z=b[2];z<=b[5];z++)bput(x,z,{k:'r',id,y:b[1]})}
+function cellsOf(u){if(u.x==null)return [];if(u.t!=='hx')return [[u.x,u.z]];const o=[];for(let i=0;i<u.len;i++)o.push(u.rot?[u.x+i,u.z]:[u.x,u.z+i]);return o}
+function whatAt(pl,x,z,skipConn){
+ for(const u of pl.units)if(!u.ref&&cellsOf(u).some(c=>c[0]===x&&c[1]===z))return {k:'u',id:u.id};
+ for(const c of pl.conns)if(c.id!==skipConn&&c.cells.some(q=>q[0]===x&&q[1]===z))return {k:'c',id:c.id};
+ const b=BIDX[x+','+z];if(!b)return null;
+ const m=b.find(i=>i.k==='m');if(m)return m;const r=b.find(i=>i.k==='r');if(r)return r;
+ const es=b.filter(i=>i.k==='e').sort((a,c)=>(PE[c.id]?1:0)-(PE[a.id]?1:0)||Math.abs(a.y-64)-Math.abs(c.y-64));const all=[...new Set(es.map(i=>i.id))];return {k:'e',id:all[0],all}}
+function endAt(pl,c,i){const [x,z]=c.cells[i];const own=whatAt(pl,x,z,c.id);if(own)return own;
+ for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const nb=[x+dx,z+dz];if(c.cells.some(q=>q[0]===nb[0]&&q[1]===nb[1]))continue;const w=whatAt(pl,nb[0],nb[1],c.id);if(w)return w}return null}
+function ends(pl,c){return [endAt(pl,c,0),endAt(pl,c,c.cells.length-1)].filter(Boolean)}
+const runsOf=w=>w.k==='e'?(w.all||[w.id]):w.k==='m'?(M[w.id].e||[]):w.k==='r'?(RC[w.id].e||[]):[];
+function unitConns(pl,u){return pl.conns.filter(c=>ends(pl,c).some(w=>w.k==='u'&&w.id===u.id))}
+function flat(pl,w,seen){if(w.k!=='c')return [w];if(seen.has(w.id))return [];seen.add(w.id);const c=pl.conns.find(q=>q.id===w.id);return c?ends(pl,c).flatMap(v=>flat(pl,v,seen)):[]}
+function infer(pl){
+ for(const u of pl.units){if(u.ref||u.t==='tank'||u.manual)continue;u.step=null;u.via=null;
+  for(const c of unitConns(pl,u))for(const w of ends(pl,c).flatMap(v=>flat(pl,v,new Set([c.id])))){if(w.k==='u')continue;for(const r of runsOf(w)){for(const s of [RIN[r],ROUT[r]])if(s&&SI[s].t===u.t&&!u.step){u.step=s;u.via=r}}}}
+ let res=pl.res;const touch=c=>ends(pl,c).some(w=>(w.k==='e'&&w.id==='E10')||(w.k==='m'&&w.id==='bct'));
+ if(pl.conns.some(c=>c.type==='void'&&touch(c)))res='void';
+ else if(pl.units.some(u=>u.t==='tank'&&unitConns(pl,u).some(touch)))res='tanks';
+ pl.resNow=res}
+const live=(pl,u)=>u.on&&u.step&&u.t!=='tank';
+function unitCap(pl,u){const s=SI[u.step];let c=u.t==='hx'?MULT[u.len]:s.rate;if(!u.ref)for(const k of unitConns(pl,u))c=Math.min(c,DRAWP[k.type][1]);return c}
+function capStep(pl,s){let c=0;for(const u of pl.units)if(u.step===s.id&&live(pl,u))c+=unitCap(pl,u);return c}
+function ecap(pl,e){const d=PE[e];let c=PIPES[pl.pipe[e]][1];if(d.pull)c=Math.min(c,PULLS[pl.pull[e]][1]);
+ if(d.pd)c=Math.min(c,PULLS[pl.pull[e]][1]*Math.max(1,pl.units.filter(u=>u.step===d.pd&&u.t==='dist'&&live(pl,u)).length));return c}
+function solve(pl){infer(pl);const L=[];
+ for(const s of STEPS){const c=capStep(pl,s);L.push({id:s.id,cap:c,k:s.k,max:c/s.k})}
+ for(const [e,d] of Object.entries(PE))if(d.k){const c=ecap(pl,e);L.push({id:e,cap:c,k:d.k,max:c/d.k})}
+ L.sort((a,b)=>a.max-b.max);const x=L[0].max;return {x,L,bind:L.filter(l=>l.max<=x+1e-9).map(l=>l.id),res:pl.resNow}}
+const limName=l=>SI[l.id]?`step ${SI[l.id].n}, ${SI[l.id].name}`:`pipe ${l.id} (${PE[l.id].from} → ${PE[l.id].to})`;
+const TANK0={oil:1.21e6,lava:3.30e6,gas:3.44e6,light:2.32e6,dense:2.14e6};
+function totals(pl,S){const x=S.x,burn=6.5*x/15,lavaUse=21/8*x,refill=ecap(pl,'E2');
+ return {x,lava:lavaUse,water:2.75*x,mj:6.5*x,burn,gas:2*x,gasNet:2*x-burn,light:x/2,dense:x/4,res:x/8,refill,lavaNet:refill-lavaUse}}
+const SOLVE0=solve(clone(BUILT)),TOT0=totals(BUILT,SOLVE0);
+function unitFlow(pl,S,u){if(!live(pl,u))return 0;const s=SI[u.step],c=capStep(pl,s);return c?S.x*s.k*unitCap(pl,u)/c:0}
+
+let pinState=null;
+
+/* ---- cards ---- */
+const sw=f=>f?`<span class="sw" style="background:var(--${f})"></span>`:'<span class="sw" style="background:var(--empty)"></span>';
+const heatW=h=>h===''?'':h==='0'?', cool (heat 0)':h==='1'?', hot (heat 1)':', searing (heat 2)';
+function edgeCard(id,short){const e=E[id];if(!e)return '';const lim=LIM[e[8]]||e[8];
+ return `<h3>${id}: ${e[0]}</h3><p>${sw(e[3])} ${FL[e[3]]||'Empty'}${heatW(e[4])}</p><p><span class="k">Flow</span> <b>${e[7]} mB/t</b>, limited by ${lim}. <span class="k">Cap</span> ${e[2]} mB/t.</p>`+
+ (short?'':`<p><span class="k">Pipes</span> ${e[1]}</p><p><span class="k">In the pipes now</span> ${n(e[5])} mB</p><p><span class="k">Pulled by</span> ${e[6]}</p><p>${e[9]}</p>`)+(short?'':planEdgeCtl(id))}
+function pipeCard(p,short){return `<h3>${KIND[p.kind]||p.kind}</h3><p class="k">${p.x}, ${p.y}, ${p.z}</p><p>${sw(p.fluid)} ${p.fluid?FL[p.fluid]+heatW(p.heat)+': '+n(p.amt)+' mB':'Empty'}</p><p><span class="k">Connects</span> ${[...p.faces].map(f=>FACE[f]).join(', ')}${p.pulls?`. Pulls from ${FACE[p.pulls]}.`:''}</p><hr>`+edgeCard(p.e,short)}
+function bnTags(list){return (list||[]).map(b=>`<p class="bad">Part of ${b}: ${BN[b].t}</p>`).join('')}
+function machCard(id,short){const m=M[id];return `<h3>${m.name}</h3>`+m.lines.slice(0,short?3:99).map(l=>`<p>${l}</p>`).join('')+(m.state?`<p><b>${m.state}</b></p>`:'')+(!short&&m.grow?`<p style="color:var(--grow)"><b>Room to grow:</b> ${m.grow}</p>`:'')+bnTags(m.bn)+(!short&&m.e?`<hr><p class="k">Pipe runs: ${m.e.map(e=>`${e} (${E[e]?E[e][7]+' mB/t':''})`).join(' · ')}</p>`:'')+(short?'':planMachCtl(id))}
+function rcCard(id){const r=RC[id];return `<h3>${r.name}</h3>`+r.lines.map(l=>`<p>${l}</p>`).join('')+bnTags(r.bn)}
+function bnCard(id){const b=BN[id];return `<h3><span class="bn">${id}</span> ${b.t}</h3><p><b>What limits it.</b> ${b.mech}</p><p><b>Evidence.</b> ${b.ev}</p><p><b>Effect.</b> ${b.eff}</p><p><b>Fix.</b> ${b.fix}</p>`}
+function growCard(g){const m=M[g[3]];return `<h3 style="color:var(--grow)">Room to grow: ${SN[g[3]][0]}</h3><p class="k">${g[0]}, ${g[1]}, ${g[2]}</p><p>${m.grow}</p>`}
+
+/* ---- map ---- */
+const svg=$('map'),tip=$('tip'),pin=$('pin');
+const LV=[['all','All heights'],['floor','Machine floor (y 64–65)'],['below','Below the floor (y 58–63)'],['above','Above the floor (y 66–78)']];
+for(let y=58;y<=78;y++)LV.push([String(y),'y '+y]);
+$('lvl').innerHTML=LV.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+const inLv=(y,y2)=>{const v=$('lvl').value;y2=y2??y;const r=v==='all'?[0,999]:v==='floor'?[64,65]:v==='below'?[58,63]:v==='above'?[66,78]:[+v,+v];return y2>=r[0]&&y<=r[1]};
+let COL={};
+const add=(x,z,it)=>{(COL[x+','+z]??=[]).push(it)};
+const tri=(x,z,f,c)=>{const cx=x+.5,cz=z+.5,d=.28;const pts={N:[[cx,cz-d],[cx-d,cz+d*.6],[cx+d,cz+d*.6]],S:[[cx,cz+d],[cx-d,cz-d*.6],[cx+d,cz-d*.6]],E:[[cx+d,cz],[cx-d*.6,cz-d],[cx-d*.6,cz+d]],W:[[cx-d,cz],[cx+d*.6,cz-d],[cx+d*.6,cz+d]]}[f];
+ return pts?`<polygon class="${c}" points="${pts.map(p=>p.join(',')).join(' ')}"/>`:`<circle class="${c}" cx="${cx}" cy="${cz}" r=".14"/>`};
+function draw(){
+ COL={};const water=$('ck-water').checked,grow=$('ck-grow').checked;let o='';const S=solve(PL),lbl=$('ck-lbl').checked;
+ o+=`<defs><pattern id="g" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="var(--grid)" stroke-width=".05"/></pattern></defs>`;
+ o+=`<rect x="257" y="293" width="34" height="50" fill="url(#g)"/>`;
+ for(let x=260;x<=290;x+=5)o+=`<text class="ax" x="${x+.5}" y="292.6">${x}</text>`;
+ for(let z=295;z<=340;z+=5)o+=`<text class="ax" x="256.4" y="${z+.68}">${z}</text>`;
+ o+=`<text class="ax" x="291.2" y="292.6">N ↑</text>`;
+ const items=[];
+ for(const [id,r] of Object.entries(RC)){const b=r.box;if(!inLv(b[1],b[4]))continue;items.push([b[1]-.5,`<g class="el" data-r="${id}" ${(r.e||[]).map(e=>`data-${e}="1"`).join(' ')} style="--c:var(--${r.f})"><rect class="rc" x="${b[0]+.06}" y="${b[2]+.06}" width="${b[3]-b[0]+.88}" height="${b[5]-b[2]+.88}"/><text class="rcl" x="${(b[0]+b[3])/2+.5}" y="${(b[2]+b[5])/2+.68}">${r.lab}</text></g>`]);
+  for(let x=b[0];x<=b[3];x++)for(let z=b[2];z<=b[5];z++)add(x,z,{t:'rc',id,y:b[1]})}
+ for(const p of P){if(!inLv(p.y))continue;if(!water&&p.fluid==='water')continue;
+  const cx=p.x+.5,cz=p.z+.5,f=p.fluid||'empty',td=p.kind.startsWith('TD');let s='';
+  const ends={N:[cx,p.z],S:[cx,p.z+1],E:[p.x+1,cz],W:[p.x,cz]};
+  const segs=[...p.faces].filter(c=>ends[c]).map(c=>`M${cx} ${cz}L${ends[c][0]} ${ends[c][1]}`).join('');
+  if(segs&&p.heat&&p.heat!=='0')s+=`<path class="halo h${p.heat}" d="${segs}"/>`;
+  if(segs)s+=`<path class="seg${td?' td':''}" d="${segs}"/>`;
+  s+=`<circle class="dot" cx="${cx}" cy="${cz}" r="${td?.12:.16}"/>`;
+  if(p.faces.includes('U')||p.faces.includes('D'))s+=`<circle class="ring" cx="${cx}" cy="${cz}" r=".27"/>`;
+  if(p.kind==='wood')s+=`<rect class="wp" x="${cx-.16}" y="${cz-.16}" width=".32" height=".32"/>`;
+  if(p.kind==='diamond_wood')s+=`<rect class="dw" x="${cx-.16}" y="${cz-.16}" width=".32" height=".32" transform="rotate(45 ${cx} ${cz})"/>`;
+  if(p.kind==='cobble')s+=`<rect class="cobx" x="${p.x+.08}" y="${p.z+.08}" width=".84" height=".84"/>`;
+  if(segs&&PE[p.e]&&PL.pipe[p.e]!==BUILT.pipe[p.e]&&!td&&p.kind!=='wood'&&p.kind!=='diamond_wood')s+=`<path class="upg" d="${segs}"/>`;
+  if(p.kind==='wood'&&PE[p.e]&&PL.pull[p.e]!==BUILT.pull[p.e])s+=`<circle class="upgc" cx="${cx}" cy="${cz}" r=".3"/>`;
+  items.push([p.y,`<g class="el" data-${p.e}="1" style="--c:var(--${f==='empty'?'empty':f})">${s}</g>`]);add(p.x,p.z,{t:'pipe',p,y:p.y})}
+ for(const [id,m] of Object.entries(M)){const ys=m.ys||[m.c[0][1],m.c[0][1]];if(!inLv(ys[0],ys[1]))continue;
+  const xs=m.c.map(c=>c[0]),zs=m.c.map(c=>c[2]);const x0=Math.min(...xs),x1=Math.max(...xs)+1,z0=Math.min(...zs),z1=Math.max(...zs)+1;
+  const da=`class="el" data-m="${id}" ${(m.e||[]).map(e=>`data-${e}="1"`).join(' ')}`;let s='';
+  if(m.t==='hx'){s=`<rect class="hx" x="${x0+.1}" y="${z0+.1}" width="${x1-x0-.2}" height="${z1-z0-.2}" rx=".12" ${m.idle?'stroke-dasharray=".2 .14"':''}/><text class="hxl" x="${x0+.5}" y="${(z0+z1)/2+.15}" transform="rotate(-90 ${x0+.5} ${(z0+z1)/2})">${m.l}${lbl&&U(id)&&live(PL,U(id))?' · '+fx(unitFlow(PL,S,U(id))):''}</text>`}
+  else if(m.t==='dist')s=`<rect class="ds" x="${x0+.06}" y="${z0+.06}" width=".88" height=".88" rx=".1"/><text class="dsl" x="${x0+.5}" y="${z0+.72}">${m.l}</text>`+(lbl&&U(id)?`<text class="flw" x="${x0+.5}" y="${z0-.12}">${fx(unitFlow(PL,S,U(id)))}</text>`:'');
+  else if(m.t==='eng')s=`<rect class="eng" x="${x0+.12}" y="${z0+.12}" width=".76" height=".76" rx=".08"/>`+tri(x0,z0,m.f,'tri');
+  else if(m.t==='weng')s=`<rect class="weng" x="${x0+.2}" y="${z0+.2}" width=".6" height=".6" rx=".08"/>`+tri(x0,z0,m.f==='U'?'':m.f,'tri');
+  else if(m.t==='bct')s=`<rect class="bct" x="${x0+.08}" y="${z0+.08}" width=".84" height=".84" rx=".14"/><text class="hxl" x="${x0+.5}" y="${z0+.66}" style="fill:#fff">×8</text>`;
+  else if(m.t==='ender')s=`<rect class="end" x="${x0+.1}" y="${z0+.1}" width=".8" height=".8" rx=".1"/><text class="hxl" x="${x0+.5}" y="${z0+.66}" style="fill:#fff">E</text>`;
+  items.push([ys[1]+.2,`<g ${da}>${s}</g>`]);for(const c of m.c)add(c[0],c[2],{t:'m',id,y:ys[1]})}
+ if(inLv(64))planItems(items,S,lbl);
+ items.sort((a,b)=>a[0]-b[0]);o+=items.map(i=>i[1]).join('');if(lbl)o+=runLabels(S);
+ if(grow)for(const g of GROW){if(!inLv(g[1]))continue;o+=`<g class="el" data-m="${g[3]}"><rect class="growc" x="${g[0]+.08}" y="${g[2]+.08}" width=".84" height=".84"/><text class="growt" x="${g[0]+.5}" y="${g[2]+.72}">+</text></g>`;add(g[0],g[2],{t:'grow',g,y:200})}
+ for(const [id,b] of Object.entries(BN)){o+=`<g class="el" data-b="${id}"><circle class="bnm" cx="${b.at[0]}" cy="${b.at[1]}" r=".52"/><text class="bnt" x="${b.at[0]}" y="${b.at[1]+.16}">${id}</text></g>`}
+ o+=`<rect id="selr" class="sel" x="0" y="0" width="0" height="0"/>`;
+ svg.innerHTML=o;svg.classList.toggle('slow',$('ck-slow').checked)}
+['lvl','ck-water','ck-grow'].forEach(i=>$(i).addEventListener('change',draw));
+$('ck-slow').addEventListener('change',()=>svg.classList.toggle('slow',$('ck-slow').checked));
+
+/* highlight */
+function focus(es,ms,rs){svg.querySelectorAll('.el.on').forEach(e=>e.classList.remove('on'));
+ if(!es&&!ms&&!rs){svg.classList.remove('focus');return}
+ svg.classList.add('focus');
+ for(const e of es||[])svg.querySelectorAll(`[data-${e}]`).forEach(x=>x.classList.add('on'));
+ for(const m of ms||[])svg.querySelectorAll(`[data-m="${m}"]`).forEach(x=>x.classList.add('on'));
+ for(const r of rs||[])svg.querySelectorAll(`[data-r="${r}"]`).forEach(x=>x.classList.add('on'));
+ svg.querySelectorAll('[data-b]').forEach(x=>x.classList.add('on'))}
+function bnAt(w){for(const [id,b] of Object.entries(BN))if(Math.hypot(w.x-b.at[0],w.y-b.at[1])<.6)return id;return null}
+function colItems(x,z){return (COL[x+','+z]||[]).slice().sort((a,b)=>b.y-a.y)}
+function describe(w,short){
+ const bid=bnAt(w);if(bid){const b=BN[bid];return {h:bnCard(bid),f:[b.e,b.m,b.rc]}}
+ const x=Math.floor(w.x),z=Math.floor(w.y),its=colItems(x,z);if(!its.length)return null;
+ const top=its[0];let h='',f,pk=null;
+ if(top.t==='grow'){h=growCard(top.g);f=[[],[top.g[3]]]}
+ else if(top.t==='pipe'){h=pipeCard(top.p,short);f=[[top.p.e]];pk={t:'p',p:top.p}}
+ else if(top.t==='u'){h=unitCard(top.id,short);f=[[],['pu-'+top.id]];pk={t:'u',id:top.id}}
+ else if(top.t==='c'){h=connCard(top.id,short);f=[[],['pc-'+top.id]];pk={t:'c',id:top.id}}
+ else if(top.t==='m'){h=machCard(top.id,short);f=[M[top.id].e,[top.id]];pk={t:'m',id:top.id}}
+ else {h=rcCard(top.id);f=[RC[top.id].e,[],[top.id]]}
+ if(its.length>1)h+=short?`<p class="k">+ ${its.length-1} more block${its.length>2?'s':''} in this column. Click to see them.</p>`:`<hr><p class="k">Also in this column (top to bottom):</p><ul>${its.slice(1).map(i=>`<li>${i.t==='pipe'?`y ${i.p.y}: ${KIND[i.p.kind]||i.p.kind}, ${i.p.fluid?FL[i.p.fluid]+' '+n(i.p.amt)+' mB':'empty'} (${i.p.e})`:i.t==='m'?`${M[i.id].name}`:i.t==='rc'?RC[i.id].name:i.t==='u'?'Your planned '+KINDN[U(i.id).t]:i.t==='c'?'Your planned pipe':'Room to grow'}</li>`).join('')}</ul>`;
+ return {h,f,x,z,pk}}
+
+/* pan + zoom */
+let V={x:256,y:292,w:36,h:52};const V0={...V};
+const setV=()=>svg.setAttribute('viewBox',`${V.x} ${V.y} ${V.w} ${V.h}`);
+const toW=(cx,cy)=>{const p=svg.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(svg.getScreenCTM().inverse())};
+function zoomAt(p,f){const nw=Math.min(80,Math.max(5,V.w*f)),k=nw/V.w;V.x=p.x-(p.x-V.x)*k;V.y=p.y-(p.y-V.y)*k;V.w=nw;V.h*=k;setV()}
+svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(toW(e.clientX,e.clientY),Math.exp(e.deltaY*.0015))},{passive:false});
+const ptr=new Map();let moved=0,last=null,pdist=0,pinned=false,mv=null,stroke=null;
+const cellOf=e=>{const w=toW(e.clientX,e.clientY);return [Math.floor(w.x),Math.floor(w.y),w]};
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;last={x:e.clientX,y:e.clientY};
+ if(ptr.size===2){const [a,b]=[...ptr.values()];pdist=Math.hypot(a.x-b.x,a.y-b.y);stroke=null;mv=null;ghostG().innerHTML='';return}
+ const [cx,cz]=cellOf(e);
+ if(tool==='pipe'){stroke={cells:[[cx,cz]]};drawStroke(stroke);return}
+ if(tool==='move'){const it=whatAt(PL,cx,cz);if(it&&it.k==='u'){const u=U(it.id);mv={u,ox:cx-u.x,oz:cz-u.z,start:clone(PL)}}}});
+svg.addEventListener('pointermove',e=>{
+ if(ptr.has(e.pointerId)){ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptr.size===2){const [a,b]=[...ptr.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pdist){zoomAt(toW((a.x+b.x)/2,(a.y+b.y)/2),pdist/d)}pdist=d;moved=99;return}
+  const dx=e.clientX-last.x,dy=e.clientY-last.y;moved+=Math.abs(dx)+Math.abs(dy);last={x:e.clientX,y:e.clientY};
+  const [cx,cz]=cellOf(e);
+  if(stroke){extend(stroke,cx,cz);drawStroke(stroke);return}
+  if(mv){if(moved>5){const nx=cx-mv.ox,nz=cz-mv.oz;if(nx!==mv.u.x||nz!==mv.u.z){mv.u.x=nx;mv.u.z=nz;mv.moved=1;tip.style.display='none';schedDraw()}}return}
+  if(moved>5){svg.classList.add('drag');const m=svg.getScreenCTM();V.x-=dx/m.a;V.y-=dy/m.d;setV();tip.style.display='none'}return}
+ if(e.pointerType!=='mouse')return;
+ const [cx,cz,w]=cellOf(e);
+ if(tool==='hx'||tool==='dist'||tool==='tank'){showGhost(tool,cx,cz);return}
+ if(pinned||tool!=='move'&&tool!=='erase')return;
+ const d=describe(w,true);
+ if(!d){tip.style.display='none';focus();return}
+ tip.innerHTML=d.h;tip.style.display='block';const r=$('stage').getBoundingClientRect();
+ let lx=e.clientX-r.left+16,ly=e.clientY-r.top+16;if(lx+tip.offsetWidth>r.width)lx=e.clientX-r.left-tip.offsetWidth-16;if(ly+tip.offsetHeight>r.height)ly=Math.max(4,r.height-tip.offsetHeight-4);
+ tip.style.left=lx+'px';tip.style.top=ly+'px';focus(...d.f)});
+function clickAt(w){const d=describe(w,false);
+ if(d){pin.innerHTML=d.h;pinned=true;pinState=d.pk||null;tip.style.display='none';focus(...d.f);const s=$('selr');if(d.x!==undefined){s.setAttribute('x',d.x);s.setAttribute('y',d.z);s.setAttribute('width',1);s.setAttribute('height',1)}if(matchMedia('(max-width:980px)').matches)pin.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ else{pinned=false;pinState=null;focus();const s=$('selr');s.setAttribute('width',0)}}
+svg.addEventListener('pointerup',e=>{ptr.delete(e.pointerId);if(ptr.size<2)pdist=0;svg.classList.remove('drag');
+ const [cx,cz,w]=cellOf(e);
+ if(stroke){const s=stroke;stroke=null;ghostG().innerHTML='';if(s.cells.length>1||moved>5)addConn(s.cells);return}
+ if(mv){const m=mv;mv=null;if(m.moved){hist.push(m.start);commit({pin:{t:'u',id:m.u.id}})}else if(moved<=5)clickAt(w);return}
+ if(moved>5)return;
+ if(tool==='hx'||tool==='dist'||tool==='tank'){placeUnit(tool,cx,cz);return}
+ if(tool==='erase'){eraseAt(cx,cz);return}
+ clickAt(w)});
+svg.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);stroke=null;mv=null;ghostG().innerHTML=''});
+svg.addEventListener('pointerleave',()=>{tip.style.display='none';if(!stroke)ghostG().innerHTML='';if(!pinned)focus()});
+$('zin').onclick=()=>zoomAt({x:V.x+V.w/2,y:V.y+V.h/2},.7);$('zout').onclick=()=>zoomAt({x:V.x+V.w/2,y:V.y+V.h/2},1/.7);$('zfit').onclick=()=>{V={...V0};setV()};
+
+/* side lists */
+const btn=(cls,inner,sub,attrs)=>`<button class="item ${cls}" ${attrs}>${inner}<small>${sub}</small></button>`;
+$('bnl').innerHTML=Object.entries(BN).map(([id,b])=>btn('',`<span class="bn">${id}</span><span>${b.t}</span>`,b.fix.split('. ')[0].replace(/\.$/,'')+'.',`data-bn="${id}"`)).join('');
+$('grl').innerHTML=['HX8','HX7','HX4','HX2'].map(id=>btn('',`<span class="bn gr">+</span><span>${M[id].name}</span>`,M[id].grow,`data-gr="${id}"`)).join('');
+$('edl').innerHTML=Object.entries(E).map(([id,e])=>btn('',`${sw(e[3])}<span><b>${id}</b> ${e[0]}</span>`,`${e[7]} mB/t · cap ${e[2]} · limited by ${LIM[e[8]]||e[8]}`,`data-ed="${id}"`)).join('');
+function hook(sel,fn){document.querySelectorAll(sel).forEach(b=>{b.addEventListener('mouseenter',()=>{if(!pinned)fn(b,false)});b.addEventListener('click',()=>{pinned=true;fn(b,true)});b.addEventListener('focus',()=>fn(b,false))})}
+hook('[data-bn]',(b,p)=>{const id=b.dataset.bn,x=BN[id];focus(x.e,x.m,x.rc);if(p){pinState=null;pin.innerHTML=bnCard(id)}});
+hook('[data-gr]',(b,p)=>{const id=b.dataset.gr;focus(M[id].e,[id]);if(p){pinState={t:'m',id};pin.innerHTML=machCard(id,false)}});
+hook('[data-ed]',(b,p)=>{const id=b.dataset.ed;focus([id]);if(p){pinState={t:'e',id};pin.innerHTML=edgeCard(id,false)}});
+document.querySelector('.side').addEventListener('mouseleave',()=>{if(!pinned)focus()});
+
+$('legend').innerHTML=Object.entries(FL).map(([k,v])=>`<span>${sw(k)}${v}</span>`).join('')+
+ `<span><span class="sw" style="background:var(--empty)"></span>Empty</span><span><span class="sw" style="background:#9a6b2f"></span>Wooden pipe (pulls)</span><span><span class="sw" style="background:#8d99a6"></span>Iron engine (arrow = facing)</span><span><span class="sw" style="background:#c19a5b"></span>Wood engine</span><span><span class="sw" style="background:#8a5cc8"></span>Ender tank</span><span><span class="sw" style="border:1.5px dashed var(--grow);background:transparent"></span>Room to grow</span><span>◯ goes up or down</span>`;
+
+
+/* ---- flow chart, in process order ---- */
+const fsvg=$('flow'),ftip=$('ftip');
+const NW=150,NH=76,GAP=66,FX=i=>20+(NW+GAP)*i,FR={L:30,C:230,D:420};
+const FN=[
+ ['ender1','Ender tank 1-1-1','284, 63, 336',0,'L','m:ender1'],
+ ['lavaT','Lava tank','267–271, 328–332',1,'L','r:lava'],
+ ['bctN','8 residue tanks','269, 63–70, 325',3,'L','m:bct'],
+ ['gasN','Gas tanks + engines','273–275, 329–331',6,'L','r:gas'],
+ ['oilT','Crude oil tank','276–280, 319–323',0,'C','r:oil'],
+ ['HX8n','1 · Heater A','271, 64, 319–321',1,'C','m:HX8','HA'],
+ ['HX7n','2 · Heater B','271, 64, 312–314',2,'C','m:HX7','HB'],
+ ['Afn','3 · Distiller A','271, 64, 309',3,'C','m:distA','DA'],
+ ['HX9n','4 · Cooler 1','271, 65, 301–303',4,'C','m:HX9','C1'],
+ ['HX6n','5 · Cooler 2','271, 64, 296–298',5,'C','m:HX6','C2'],
+ ['CDn','6 · Distillers C + D','264 and 266, 64, 299',6,'C','m:distC','DCD'],
+ ['HX4n','7 · Heater C','265, 64, 301–303',7,'C','m:HX4','HC'],
+ ['Bfn','8 · Distiller B','265, 64, 308',8,'C','m:distB','DB'],
+ ['HX5n','9 · Light cooler','266, 64, 312–314',9,'C','m:HX5','CL'],
+ ['lightN','Light fuel tanks','277–279, 325–327',10,'C','r:light'],
+ ['HX3n','9 · Dense cooler','264, 64, 312–314',9,'D','m:HX3','CD'],
+ ['denseN','Dense fuel tanks','277–279, 329–331',10,'D','r:dense'],
+ ['HX2n','Spare coolers 1 + 2','259, 64–65, 296–303',4,'D','m:HX2','spare']
+];
+const fpos={};FN.forEach(f=>fpos[f[0]]={x:FX(f[3]),y:FR[f[4]]});
+const fm=(id,side)=>{const p=fpos[id];return side==='r'?[p.x+NW,p.y+NH/2]:side==='l'?[p.x,p.y+NH/2]:side==='t'?[p.x+NW/2,p.y]:[p.x+NW/2,p.y+NH]};
+const cxN=i=>FX(i)+NW/2,LY=FR.C-44;
+const FE=[
+ ['E2','lava',`M${fm('ender1','r')} H${FX(1)-3}`,[FX(0)+NW+GAP/2,FR.L+NH/2]],
+ ['E5','lava',`M${cxN(1)} ${FR.L+NH} V${FR.C-3}`,[cxN(4),LY]],
+ ['E5','lava',`M${cxN(1)} ${LY} H${cxN(7)} V${FR.C-3}`,null],
+ ['E5','lava',`M${cxN(2)} ${LY} V${FR.C-3}`,null],
+ ['E12','oil',`M${fm('oilT','r')} H${FX(1)-3}`,[FX(0)+NW+GAP/2,FR.C+NH/2]],
+ ['E14','oil',`M${fm('HX8n','r')} H${FX(2)-3}`,[FX(1)+NW+GAP/2,FR.C+NH/2]],
+ ['E19','oil',`M${fm('HX7n','r')} H${FX(3)-3}`,[FX(2)+NW+GAP/2,FR.C+NH/2]],
+ ['E10','res',`M${cxN(3)} ${FR.C} V${FR.L+NH+3}`,[cxN(3)+30,FR.L+NH+44]],
+ ['E11','dist',`M${fm('Afn','r')} H${FX(4)-3}`,[FX(3)+NW+GAP/2,FR.C+NH/2]],
+ ['E25','dist',`M${fm('HX9n','r')} H${FX(5)-3}`,[FX(4)+NW+GAP/2,FR.C+NH/2]],
+ ['E9','dist',`M${fm('HX6n','r')} H${FX(6)-3}`,[FX(5)+NW+GAP/2,FR.C+NH/2]],
+ ['E1','gas',`M${cxN(6)} ${FR.C} V${FR.L+NH+3}`,[cxN(6)+30,FR.L+NH+44]],
+ ['E20','mixh',`M${fm('CDn','r')} H${FX(7)-3}`,[FX(6)+NW+GAP/2,FR.C+NH/2]],
+ ['E17','mixh',`M${fm('HX4n','r')} H${FX(8)-3}`,[FX(7)+NW+GAP/2,FR.C+NH/2]],
+ ['E18','light',`M${fm('Bfn','r')} H${FX(9)-3}`,[FX(8)+NW+GAP/2,FR.C+NH/2]],
+ ['E4','light',`M${fm('HX5n','r')} H${FX(10)-3}`,[FX(9)+NW+GAP/2,FR.C+NH/2]],
+ ['E16','dense',`M${cxN(8)} ${FR.C+NH} V${FR.D+NH/2} H${FX(9)-3}`,[cxN(8),FR.D-30]],
+ ['E3','dense',`M${fm('HX3n','r')} H${FX(10)-3}`,[FX(9)+NW+GAP/2,FR.D+NH/2]],
+ ['E24','',`M${fm('HX2n','r')} H${FX(6)-26} V${FR.C+NH/2+12} H${FX(6)-3}`,null,'idle']
+];
+const FB=[['B1','Bfn'],['B2','bctN'],['B3','Afn'],['B4','ender1']];
+function drawFlow(){const S=solve(PL),T=totals(PL,S);
+ const sub={ender1:`refills up to ${fx(T.refill)} mB/t`,lavaT:`heaters use ${fx(T.lava)} mB/t`,bctN:S.res==='full'?'full: A stops':S.res==='void'?'voided':`+${fx(T.res)} mB/t`,gasN:`+${fx(T.gasNet)} mB/t after engines`,oilT:`${fx(T.x)} mB/t out`,lightN:`+${fx(T.light)} mB/t`,denseN:`+${fx(T.dense)} mB/t`};
+ let o=`<defs>${['lava','oil','res','dist','gas','mixh','light','dense','empty','red'].map(f=>`<marker id="fa-${f}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--${f})"/></marker>`).join('')}</defs>`;
+ o+=FE.map(([id,f,d,lp,idle])=>{const c=f||'empty',pe=PE[id],b=S.bind.includes(id),lab=pe?(id==='E2'?`≤${fx(ecap(PL,id))}`:`${fx(S.x*pe.k)} / ${fx(ecap(PL,id))}`):'';
+  return `<g class="fe" data-fe="${id}" style="--c:var(--${b?'red':c})"><path class="fl${idle?' idle':''}" d="${d}" marker-end="url(#fa-${b?'red':c})"/><path class="fhit" d="${d}"/>${lp&&lab?`<rect class="fp" x="${lp[0]-29}" y="${lp[1]-11}" width="58" height="22" rx="11"/><text class="fpt" x="${lp[0]}" y="${lp[1]+4.5}">${lab}</text>`:''}</g>`}).join('');
+ o+=FN.map(([id,a,b,ci,ri,ref,st])=>{const p=fpos[id];let l3=sub[id]||'',bad=false,idle=false;
+  if(st==='spare'){const u=U('HX2');idle=!u.on;l3=u.on?'connected in your plan':'idle: ready for a 2nd A'}
+  else if(st){const s=SI[st],c=capStep(PL,s);l3=`${fx(S.x*s.k)} of ${fx(c)} mB/t`;bad=S.bind.includes(st);const nn=PL.units.filter(u=>u.step===st&&!u.ref&&live(PL,u)).length;if(nn)l3+=` (+${nn})`}
+  if(id==='bctN'&&S.res==='full')bad=true;
+  return `<g class="fg" data-fn="${id}" data-ref="${ref}"><rect class="fn ${bad?'bad':''} ${idle?'idle':''}" x="${p.x}" y="${p.y}" width="${NW}" height="${NH}" rx="3"/><text class="f1" x="${p.x+10}" y="${p.y+23}">${a}</text><text class="f2" x="${p.x+10}" y="${p.y+43}">${b}</text><text class="f3 ${bad?'bad':''}" x="${p.x+10}" y="${p.y+63}">${l3}</text></g>`}).join('');
+ o+=FB.map(([b,nid])=>{const p=fpos[nid];return `<g class="fg" data-fb="${b}"><circle cx="${p.x+NW}" cy="${p.y}" r="14" fill="var(--red)"/><text class="bnt" style="font-size:13px" x="${p.x+NW}" y="${p.y+4.5}">${b}</text></g>`}).join('');
+ o+=`<text class="f2" x="${FX(0)}" y="${FR.D+NH/2-6}">Numbers are mB/t in your plan (flow / cap).</text><text class="f2" x="${FX(0)}" y="${FR.D+NH/2+14}">Water ducts E7, E8 and E23 feed every cooler.</text>`;
+ fsvg.innerHTML=o;
+ fsvg.querySelectorAll('[data-fe]').forEach(g=>{const id=g.dataset.fe;const h=()=>edgeCard(id,true)+(PE[id]?planEdgeLine(id):'');g.addEventListener('pointermove',e=>fshow(e,h(),[...fsvg.querySelectorAll(`[data-fe="${id}"]`)]));g.addEventListener('pointerleave',fhide)});
+ fsvg.querySelectorAll('[data-fn]').forEach(g=>{const ref=g.dataset.ref;const [t,id]=ref.split(':');const h=()=>t==='m'?(id==='distC'?machCard('distC',false)+'<hr>'+machCard('distD',true):id==='HX2'?machCard('HX2',false)+'<hr>'+machCard('HX1',true):machCard(id,false)):rcCard(id);
+  g.addEventListener('pointermove',e=>fshow(e,h(),[g]));g.addEventListener('pointerleave',fhide)});
+ fsvg.querySelectorAll('[data-fb]').forEach(g=>{const id=g.dataset.fb;g.addEventListener('pointermove',e=>fshow(e,bnCard(id),[g]));g.addEventListener('pointerleave',fhide)})}
+function planEdgeLine(id){const S=solve(PL);return `<hr><p>In your plan: <b>${id==='E2'?`refills up to ${fx(ecap(PL,id))}`:`${fx(S.x*PE[id].k)} of ${fx(ecap(PL,id))}`} mB/t</b>. Change its pipe on the top-down map.</p>`}
+function fshow(e,h,on){ftip.innerHTML=h;ftip.style.display='block';const w=ftip.offsetWidth,hh=ftip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+hh>innerHeight-8)y=Math.max(8,innerHeight-hh-8);ftip.style.left=x+'px';ftip.style.top=y+'px';
+ fsvg.classList.add('focus');fsvg.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));on.forEach(x=>x&&x.classList.add('on'))}
+function fhide(){ftip.style.display='none';fsvg.classList.remove('focus')}
+
+/* ---- plan cards ---- */
+const KINDN={hx:'heat exchanger',dist:'distiller',tank:'tank'};
+function cellsTxt(u){const c=cellsOf(u);if(!c.length)return 'Not on the map';const xs=c.map(q=>q[0]),zs=c.map(q=>q[1]);const r=a=>Math.min(...a)===Math.max(...a)?a[0]:Math.min(...a)+'–'+Math.max(...a);return `At ${r(xs)}, 64, ${r(zs)}`}
+function endName(w){if(!w)return 'nothing yet';if(w.k==='u'){const u=U(w.id);return u?'your planned '+KINDN[u.t]:'nothing'}if(w.k==='m')return M[w.id].name.split(':')[0];if(w.k==='r')return RC[w.id].name;if(w.k==='c')return 'another planned pipe';return `pipe run ${w.id}`}
+const opt=(v,l,sel)=>`<option value="${v}"${sel?' selected':''}>${l}</option>`;
+const lenSel=(attr,id,len)=>`<label>Length <select ${attr}="${id}">${[3,4,5].map(l=>opt(l,`${l} blocks · ${MULT[l]} mB/t`,len===l)).join('')}</select></label>`;
+function unitCard(id,short){const u=U(id);if(!u)return '';const S=solve(PL),s=u.step&&SI[u.step];
+ let h=`<h3 style="color:var(--grow)">Planned ${KINDN[u.t]}${u.t==='hx'?`, ${u.len} blocks`:''}</h3><p class="k">${cellsTxt(u)}</p>`;
+ if(u.t==='tank'){const cs=unitConns(PL,u),r=cs.flatMap(c=>ends(PL,c)).flatMap(runsOf).find(e=>PE[e]);const f=r?S.x*PE[r].k:0;
+  h+=`<p>Holds 16,000 mB.${r?` Joined to ${r} (${FL[PE[r].fl]}), ${fx(f)} mB/t: full in about ${f?fx(16000/f/1200):'∞'} minutes.`:' Draw a pipe from it to the line it should store.'}</p>`}
+ else if(s)h+=`<p>Joins step ${s.n}, ${s.name}${u.via&&!u.manual?`, through its pipe to ${u.via}`:''}.</p><p><b>${fx(unitFlow(PL,S,u))} of ${fx(unitCap(PL,u))} mB/t</b>${unitCap(PL,u)<(u.t==='hx'?MULT[u.len]:s.rate)?' (held back by its own pipe)':''}.</p>`;
+ else h+=`<p class="bad">Not connected yet. Draw a pipe from it to the line it should join${u.t==='dist'?' (E19, E9 or E17)':u.t==='hx'?' (for example E20 or E14)':''}, or pick its step below.</p>`;
+ if(short)return h+'<p class="k">Click to edit it. In Move, drag it to move it.</p>';
+ if(u.t!=='tank')h+=`<p><label>Step <select data-ustep="${id}">${opt('','From its pipes',!u.manual)}${STEPS.filter(x=>x.t===u.t).map(x=>opt(x.id,`${x.n}. ${x.name}`,u.manual&&u.step===x.id)).join('')}</select></label></p>`;
+ if(u.t==='hx')h+=`<p>${lenSel('data-ulen',id,u.len)}</p>`;
+ h+=`<p class="btns">${u.t==='hx'?`<button class="sm" data-urot="${id}">Turn it</button>`:''}<button class="sm" data-udel="${id}">Remove</button></p>`;
+ if(s)h+=`<p><b>How to pipe it.</b> ${s.how}</p>`;
+ return h}
+function connFlow(c,S){for(const w of ends(PL,c))if(w.k==='u'){const u=U(w.id);if(u&&live(PL,u))return unitFlow(PL,S,u)}return null}
+function connFluid(c){for(const w of ends(PL,c)){if(w.k==='e'&&E[w.id])return E[w.id][3]||'empty';if(w.k==='u'){const u=U(w.id);if(u&&u.step)return SI[u.step].fl}}return 'empty'}
+function connCard(id,short){const c=PL.conns.find(q=>q.id===id);if(!c)return '';const S=solve(PL),[a,b]=[endAt(PL,c,0),endAt(PL,c,c.cells.length-1)],f=connFlow(c,S);
+ let h=`<h3 style="color:var(--grow)">Planned pipe, ${c.cells.length} block${c.cells.length>1?'s':''}</h3><p>${DRAWP[c.type][0]}${c.type==='void'?'':' pipe'}, up to ${DRAWP[c.type][1]} mB/t.</p><p>From ${endName(a)} to ${endName(b)}.</p>`+(f!=null?`<p><b>${fx(f)} mB/t</b> in your plan.</p>`:'');
+ if(short)return h+'<p class="k">Click to change its pipe type.</p>';
+ return h+`<p><label>Pipe <select data-ctype="${id}">${Object.entries(DRAWP).map(([k,[nm,r]])=>opt(k,`${nm} · ${r}`,c.type===k)).join('')}</select></label></p><p class="btns"><button class="sm" data-cdel="${id}">Remove</button></p>`}
+function planEdgeCtl(id){const d=PE[id];if(!d)return '';const S=solve(PL),c=ecap(PL,id),b=S.bind.includes(id);
+ let h=`<hr><p><b style="color:var(--grow)">Plan a change</b></p><p><label>Rebuild as <select data-epipe="${id}">${Object.entries(PIPES).map(([k,[nm,r]])=>opt(k,`${nm} · ${r} mB/t`,PL.pipe[id]===k)).join('')}</select></label></p>`;
+ if(d.pull||d.pd)h+=`<p><label>Pulled by <select data-epull="${id}">${Object.entries(PULLS).map(([k,[nm,r]])=>opt(k,`${nm} pipe · ${r}${d.pd?' each':''}`,PL.pull[id]===k)).join('')}</select></label></p>`;
+ if(id==='E10')h+=`<p><label>Residue goes to <select data-res="1">${opt('full','the 8 full tanks (distiller A stops)',PL.res==='full')}${opt('void','a void pipe (deletes it)',PL.res==='void')}${opt('tanks','new tanks',PL.res==='tanks')}</select></label></p>`;
+ return h+`<p>In your plan: <b${b?' class="bad"':''}>${id==='E2'?`refills up to ${fx(c)}`:`${fx(S.x*d.k)} of ${fx(c)}`} mB/t</b>${b?' · this sets the pace':''}.</p>`}
+function planMachCtl(id){const u=U(id);if(!u)return '';const S=solve(PL);let h=`<hr><p><b style="color:var(--grow)">Plan a change</b></p>`;
+ if(u.t==='hx')h+=`<p>${lenSel('data-blen',id,u.len)}</p>`;
+ if(id==='HX2'||id==='HX1')h+=`<p><button class="sm" data-spare="${u.on?0:1}">${u.on?'Disconnect':'Connect'} the spare pair</button></p>`;
+ if(u.on&&u.step)h+=`<p>In your plan: <b>${fx(unitFlow(PL,S,u))} of ${fx(unitCap(PL,u))} mB/t</b>.</p>`;
+ return h}
+
+/* ---- totals ---- */
+function changed(){return JSON.stringify({u:PL.units.map(u=>[u.id,u.step,u.len,u.on,u.manual||0]),p:PL.pipe,q:PL.pull,r:PL.res,c:PL.conns.length})!==JSON.stringify({u:BUILT.units.map(u=>[u.id,u.step,u.len,u.on,0]),p:BUILT.pipe,q:BUILT.pull,r:BUILT.res,c:0})}
+function renderTotals(){const S=solve(PL),T=totals(PL,S),T0=TOT0,ch=changed(),hrs=(amt,r)=>r>1e-9?fx(amt/(r*72000)):'∞';
+ const row=(lab,k,note,cls)=>{const v=T[k],v0=T0[k];return `<tr${cls?` class="${cls}"`:''}><th scope="row">${lab}</th><td class="num">${fx(v)}</td><td class="num">${perH(v)} B</td><td>${note}</td>${ch?`<td class="num was">${Math.abs(v-v0)>1e-9?`<b class="${v>v0?'up':'dn'}">${v>v0?'+':'−'}${fx(Math.abs(v-v0))}</b>`:'same'}</td>`:''}</tr>`};
+ const head=t=>`<tr class="sec"><th scope="rowgroup" colspan="${ch?5:4}">${t}</th></tr>`;
+ const lav=T.lavaNet>=0?`lava tank +${perH(T.lavaNet)} B/h (E2 refills up to ${fx(T.refill)} mB/t)`:`<span class="bad">lava tank −${perH(-T.lavaNet)} B/h: empty in about ${hrs(TANK0.lava,-T.lavaNet)} h</span>`;
+ const res=S.res==='full'?`<span class="bad">tanks full: distiller A stops once its own slot fills</span>`:S.res==='void'?'deleted by the void pipe':`new tanks +${perH(T.res)} B/h, 16,000 mB each lasts ${T.res?fx(16000/T.res/1200):'∞'} min`;
+ $('tot').innerHTML=`<thead><tr><th></th><th scope="col">mB/t</th><th scope="col">per hour</th><th scope="col">tank change per hour</th>${ch?'<th scope="col">vs. built</th>':''}</tr></thead><tbody>`+
+  head('Inputs')+row('Crude oil','x',`oil tank −${perH(T.x)} B/h (about ${hrs(TANK0.oil,T.x)} h if nothing refills it)`)+row('Lava','lava',lav)+row('Water','water','endless source')+
+  row('Gaseous fuel burned by distiller engines','burn',`estimate: ${fx(T.mj)} MJ/t of distiller power`)+
+  head('Outputs')+row('Gaseous fuel made','gas','distillers C and D')+row('Gaseous fuel left for your tanks','gasNet',`gas tanks +${perH(T.gasNet)} B/h`)+row('Light fuel','light',`light tanks +${perH(T.light)} B/h`)+row('Dense fuel','dense',`dense tanks +${perH(T.dense)} B/h`)+row('Residue','res',res,S.res==='full'?'warn':'')+'</tbody>';
+ $('tot-sub').textContent=ch?'your plan, compared with what’s built':'what’s built now; edit the map to plan changes';
+ const nx=S.L.find(l=>l.max>S.x+1e-9);
+ const many=S.bind.length>1;$('pver').innerHTML=`Slowest part${many?'s':''}: <b class="bad">${S.bind.map(b=>limName(S.L.find(l=>l.id===b))).join(' and ')}</b>, which hold${many?'':'s'} the line to ${fx(S.x)} mB/t of crude.`+(nx?` Fix ${many?'them':'it'} and ${limName(nx)} is next, at ${fx(nx.max)} mB/t of crude.`:'')}
+
+/* ---- your plan (side) ---- */
+function renderSide(){const S=solve(PL),items=[];
+ for(const u of PL.units){const b=BUILT.units.find(v=>v.id===u.id);
+  if(!b)items.push(`<button class="item" data-pu="${u.id}"><span class="bn gr">+</span><span>Planned ${KINDN[u.t]}${u.t==='hx'?`, ${u.len} blocks`:''}</span><small>${u.t==='tank'?cellsTxt(u):u.step?`Step ${SI[u.step].n}, ${SI[u.step].name} · ${fx(unitFlow(PL,S,u))} mB/t`:'Not connected yet'}</small></button>`);
+  else{if(b.len!==u.len)items.push(`<button class="item" data-pm="${u.id}"><span class="bn gr">↔</span><span>${SN[u.id][0]} lengthened</span><small>${u.len} blocks, ${MULT[u.len]} mB/t</small></button>`);
+   if(u.id==='HX2'&&b.on!==u.on)items.push(`<button class="item" data-pm="HX2"><span class="bn gr">✓</span><span>Spare cooler pair connected</span><small>Adds 5 mB/t to Cooling 1 and 2</small></button>`)}}
+ for(const c of PL.conns)items.push(`<button class="item" data-pc="${c.id}"><span class="bn gr">┅</span><span>Planned ${DRAWP[c.type][0].toLowerCase()} pipe</span><small>${c.cells.length} blocks · ${endName(endAt(PL,c,0))} to ${endName(endAt(PL,c,c.cells.length-1))}</small></button>`);
+ for(const e of Object.keys(PE)){if(PL.pipe[e]!==BUILT.pipe[e]||(PL.pull[e]||'')!==(BUILT.pull[e]||''))items.push(`<button class="item" data-ed2="${e}"><span class="bn gr">${e}</span><span>Rebuilt as ${PIPES[PL.pipe[e]][0].toLowerCase()}${PL.pull[e]&&PL.pull[e]!==BUILT.pull[e]?`, pulled by ${PULLS[PL.pull[e]][0].toLowerCase()}`:''}</span><small>${PE[e].from} → ${PE[e].to}</small></button>`)}
+ if(PL.res!==BUILT.res)items.push(`<button class="item" data-ed2="E10"><span class="bn gr">E10</span><span>Residue: ${PL.res==='void'?'void pipe':'new tanks'}</span><small>Distiller A keeps running</small></button>`);
+ $('pside').innerHTML=`<p class="k">${items.length?'Click one to edit it.':'Nothing planned yet. Use the tools above the map: place machines, draw pipes, or click a pipe or heater to upgrade it.'}</p>`+(items.length?`<div class="list">${items.join('')}</div>`:'')+`<p class="btns"><button class="sm" data-undo>Undo</button><button class="sm" data-reset>Reset plan</button></p>`}
+
+/* ---- commit, history, pins ---- */
+let hist=[];
+const pushHist=(snap)=>{hist.push(snap||clone(PL));if(hist.length>80)hist.shift()};
+let drawQ=0;const schedDraw=()=>{if(!drawQ)drawQ=requestAnimationFrame(()=>{drawQ=0;draw()})};
+function commit(o={}){try{localStorage.setItem(PKEY,JSON.stringify(PL))}catch(_){}
+ if(o.pin){pinState=o.pin;pinned=true}draw();renderTotals();renderSide();drawFlow();refreshPin()}
+function cardFor(s,short){if(!s)return '';return s.t==='u'?unitCard(s.id,short):s.t==='c'?connCard(s.id,short):s.t==='e'?edgeCard(s.id,short):s.t==='p'?pipeCard(s.p,short):s.t==='m'?machCard(s.id,short):''}
+function refreshPin(){if(!pinState)return;const s=pinState;if((s.t==='u'&&!U(s.id))||(s.t==='c'&&!PL.conns.some(c=>c.id===s.id))){pinState=null;pinned=false;pin.innerHTML=PIN0;focus();return}
+ pin.innerHTML=cardFor(s,false);
+ if(s.t==='u')focus([],['pu-'+s.id]);else if(s.t==='c')focus([],['pc-'+s.id]);else if(s.t==='e')focus([s.id]);else if(s.t==='p')focus([s.p.e]);else if(s.t==='m')focus(M[s.id].e,[s.id])}
+const PIN0=pin.innerHTML;
+
+/* ---- tools ---- */
+let tool='move',rot=0;
+const HINT={move:'Drag to move around, scroll or pinch to zoom, click anything for its stats. Drag a planned machine to move it.',hx:'Click a block to place a heat exchanger. Press R or Turn to rotate it. Esc goes back to Move.',dist:'Click a block to place a distiller. Esc goes back to Move.',tank:'Click a block to place a tank (16,000 mB). Esc goes back to Move.',pipe:'Press on a machine or pipe and drag to draw a pipe. Let go on the machine or pipe it should join. Esc goes back to Move.',erase:'Click something you planned to remove it. Built blocks can’t be erased.'};
+function setTool(t){tool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t?'true':'false'));$('t-hint').textContent=HINT[t];
+ $('stage').dataset.tool=t;const g=svg.querySelector('#ghost');if(g)g.innerHTML='';if(t!=='move'){tip.style.display='none'}}
+function footAt(t,cx,cz,len){if(t!=='hx')return {x:cx,z:cz};const o=Math.floor((len-1)/2);return rot?{x:cx-o,z:cz}:{x:cx,z:cz-o}}
+function placeUnit(t,cx,cz){const len=t==='hx'?+$('t-len').value:3,p=footAt(t,cx,cz,len);pushHist();const u={id:'n'+PL.next++,ref:null,step:null,t,len,on:true,x:p.x,z:p.z,rot:t==='hx'?rot:0};PL.units.push(u);commit({pin:{t:'u',id:u.id}})}
+function eraseAt(cx,cz){const w=whatAt(PL,cx,cz);if(!w||(w.k!=='u'&&w.k!=='c')){$('t-hint').textContent='That’s part of your build. Only planned things can be erased.';return}
+ pushHist();if(w.k==='u')PL.units=PL.units.filter(u=>u.id!==w.id);else PL.conns=PL.conns.filter(c=>c.id!==w.id);commit()}
+function ghostG(){let g=svg.querySelector('#ghost');if(!g){svg.insertAdjacentHTML('beforeend','<g id="ghost" pointer-events="none"></g>');g=svg.querySelector('#ghost')}return g}
+function showGhost(t,cx,cz){const len=t==='hx'?+$('t-len').value:1,p=footAt(t,cx,cz,len),w=t==='hx'&&rot?len:1,h=t==='hx'&&!rot?len:1;
+ ghostG().innerHTML=`<rect class="plan ghostr" x="${p.x+.06}" y="${p.z+.06}" width="${w-.12}" height="${h-.12}" rx=".12"/>`}
+function extend(s,cx,cz){let [lx,lz]=s.cells[s.cells.length-1],g=0;
+ while((lx!==cx||lz!==cz)&&g++<300){if(Math.abs(cx-lx)>=Math.abs(cz-lz))lx+=Math.sign(cx-lx);else lz+=Math.sign(cz-lz);
+  const pv=s.cells[s.cells.length-2];if(pv&&pv[0]===lx&&pv[1]===lz)s.cells.pop();else if(!s.cells.some(q=>q[0]===lx&&q[1]===lz))s.cells.push([lx,lz])}}
+const cpath=cells=>cells.map((c,i)=>`${i?'L':'M'}${c[0]+.5} ${c[1]+.5}`).join('');
+function drawStroke(s){const ty=$('t-pipe').value;ghostG().innerHTML=`<path class="strk${ty==='void'?' void':''}" d="${cpath(s.cells)}"/>`+s.cells.map(c=>`<circle class="strkd" cx="${c[0]+.5}" cy="${c[1]+.5}" r=".14"/>`).join('')}
+function addConn(cells){pushHist();const c={id:'c'+PL.next++,type:$('t-pipe').value,cells};PL.conns.push(c);commit({pin:{t:'c',id:c.id}})}
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',e=>{if(b.dataset.dragged){delete b.dataset.dragged;return}setTool(tool===b.dataset.tool&&b.dataset.tool!=='move'?'move':b.dataset.tool)}));
+$('t-pipe').innerHTML=Object.entries(DRAWP).map(([k,[nm,r]])=>opt(k,`${nm} · ${r} mB/t`,k==='stone')).join('');
+$('t-pipe').addEventListener('change',()=>setTool('pipe'));$('t-len').addEventListener('change',()=>setTool('hx'));
+$('t-rot').onclick=()=>rotate();
+function rotate(){rot=rot?0:1;if(pinState&&pinState.t==='u'){const u=U(pinState.id);if(u&&u.t==='hx'){pushHist();u.rot=u.rot?0:1;commit();return}}$('t-hint').textContent=`New heat exchangers now run ${rot?'east–west':'north–south'}.`}
+function undo(){if(!hist.length)return;PL=hist.pop();commit()}
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('select,input,textarea'))return;if(e.key==='Escape')setTool('move');else if(e.key==='r'||e.key==='R')rotate();else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}});
+/* drag a machine from the toolbar onto the map */
+let tdrag=null;
+document.querySelectorAll('[data-drag]').forEach(b=>b.addEventListener('pointerdown',e=>{if(e.button>0)return;tdrag={t:b.dataset.drag,b,x0:e.clientX,y0:e.clientY,el:null};
+ const mvf=ev=>{if(!tdrag)return;if(!tdrag.el){if(Math.hypot(ev.clientX-tdrag.x0,ev.clientY-tdrag.y0)<6)return;tdrag.el=document.createElement('div');tdrag.el.className='dghost';tdrag.el.textContent=KINDN[tdrag.t];document.body.append(tdrag.el);document.body.classList.add('dragging')}
+  tdrag.el.style.left=ev.clientX+'px';tdrag.el.style.top=ev.clientY+'px';const over=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('#map');$('stage').classList.toggle('over',!!over);
+  if(over){const w=toW(ev.clientX,ev.clientY);showGhost(tdrag.t,Math.floor(w.x),Math.floor(w.y))}else ghostG().innerHTML=''};
+ const up=ev=>{removeEventListener('pointermove',mvf);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);const d=tdrag;tdrag=null;if(!d||!d.el)return;
+  d.el.remove();document.body.classList.remove('dragging');$('stage').classList.remove('over');ghostG().innerHTML='';d.b.dataset.dragged='1';setTimeout(()=>delete d.b.dataset.dragged,400);
+  if(ev.type==='pointerup'&&document.elementFromPoint(ev.clientX,ev.clientY)?.closest('#map')){const w=toW(ev.clientX,ev.clientY);placeUnit(d.t,Math.floor(w.x),Math.floor(w.y))}};
+ addEventListener('pointermove',mvf);addEventListener('pointerup',up);addEventListener('pointercancel',up)}));
+
+/* ---- control changes inside cards and the side panel ---- */
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(!d)return;const snap=clone(PL);let ok=1;
+ if(d.epipe)PL.pipe[d.epipe]=t.value;else if(d.epull)PL.pull[d.epull]=t.value;else if(d.res)PL.res=t.value;
+ else if(d.blen)U(d.blen).len=+t.value;else if(d.ulen)U(d.ulen).len=+t.value;
+ else if(d.ustep){const u=U(d.ustep);u.manual=!!t.value;u.step=t.value||null}
+ else if(d.ctype)PL.conns.find(c=>c.id===d.ctype).type=t.value;else ok=0;
+ if(ok){pushHist(snap);commit()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.spare!==undefined){pushHist();for(const u of PL.units)if(u.id==='HX1'||u.id==='HX2')u.on=d.spare==='1';commit()}
+ else if(d.urot){pushHist();const u=U(d.urot);u.rot=u.rot?0:1;commit()}
+ else if(d.udel){pushHist();PL.units=PL.units.filter(u=>u.id!==d.udel);commit()}
+ else if(d.cdel){pushHist();PL.conns=PL.conns.filter(c=>c.id!==d.cdel);commit()}
+ else if(d.undo!==undefined||b.id==='t-undo')undo();
+ else if(d.reset!==undefined||b.id==='t-reset'){if(!changed()&&!PL.conns.length)return;pushHist();PL=clone(BUILT);commit()}
+ else if(d.pu){pinState={t:'u',id:d.pu};pinned=true;refreshPin()}
+ else if(d.pc){pinState={t:'c',id:d.pc};pinned=true;refreshPin()}
+ else if(d.pm){pinState={t:'m',id:d.pm};pinned=true;refreshPin()}
+ else if(d.ed2){pinState={t:'e',id:d.ed2};pinned=true;refreshPin()}
+ else return;
+ if(matchMedia('(max-width:980px)').matches&&(d.pu||d.pc||d.pm||d.ed2))pin.scrollIntoView({block:'nearest',behavior:'smooth'})});
+
+/* ---- plan on the map ---- */
+const RUNPOS={};
+for(const e of Object.keys(PE)){const ps=P.filter(p=>p.e===e);const fl=ps.filter(p=>p.y>=63&&p.y<=65&&/[NS].*[NS]|[EW].*[EW]/.test(p.faces));const pool=fl.length?fl:ps;if(pool.length)RUNPOS[e]=pool[Math.floor(pool.length/2)]}
+const PLAB={HA:'Heat A',HB:'Heat B',HC:'Heat C',C1:'Cool 1',C2:'Cool 2',CL:'Cool L',CD:'Cool D',DA:'A',DCD:'C/D',DB:'B'};
+function planItems(items,S,lbl){
+ for(const c of PL.conns){const f=connFluid(c),fl=connFlow(c,S),m=c.cells[Math.floor((c.cells.length-1)/2)];
+  items.push([299,`<g class="el" data-m="pc-${c.id}" style="--c:var(--${f})"><path class="pcn" d="${cpath(c.cells)}"/><path class="pcn2${c.type==='void'?' void':''}" d="${cpath(c.cells)}"/>${c.cells.map(q=>`<circle class="dot" cx="${q[0]+.5}" cy="${q[1]+.5}" r=".13"/>`).join('')}${lbl&&fl!=null?`<text class="flw" x="${m[0]+.5}" y="${m[1]+.2}">${fx(fl)}</text>`:''}</g>`]);
+  for(const q of c.cells)add(q[0],q[1],{t:'c',id:c.id,y:299})}
+ for(const u of PL.units){if(u.ref||u.x==null)continue;const cs=cellsOf(u),xs=cs.map(q=>q[0]),zs=cs.map(q=>q[1]);const x0=Math.min(...xs),x1=Math.max(...xs)+1,z0=Math.min(...zs),z1=Math.max(...zs)+1;
+  const lab=u.t==='tank'?'T':u.step?PLAB[u.step]:'?',f=live(PL,u)?unitFlow(PL,S,u):null,cxm=(x0+x1)/2,czm=(z0+z1)/2;let t='';
+  if(u.t==='hx')t=u.rot?`<text class="planl" x="${cxm}" y="${czm+.15}">+ ${lab}${lbl&&f!=null?' · '+fx(f):''}</text>`:`<text class="planl" x="${cxm}" y="${czm+.15}" transform="rotate(-90 ${cxm} ${czm})">+ ${lab}${lbl&&f!=null?' · '+fx(f):''}</text>`;
+  else t=`<text class="planl big" x="${cxm}" y="${z0+.7}">${lab}</text>`+(lbl&&f!=null?`<text class="flw" x="${cxm}" y="${z0-.12}">${fx(f)}</text>`:'');
+  items.push([300,`<g class="el" data-m="pu-${u.id}"><rect class="plan${u.step||u.t==='tank'?'':' loose'}" x="${x0+.06}" y="${z0+.06}" width="${x1-x0-.12}" height="${z1-z0-.12}" rx="${u.t==='dist'?.1:.12}"/>${t}</g>`]);
+  for(const q of cs)add(q[0],q[1],{t:'u',id:u.id,y:300})}}
+function runLabels(S){let o='';for(const [e,p] of Object.entries(RUNPOS)){if(!inLv(p.y))continue;const d=PE[e],c=ecap(PL,e),b=S.bind.includes(e);
+ o+=`<g class="el" data-${e}="1"><text class="flw run${b?' bad':''}" x="${p.x+.5}" y="${p.z+.2}">${e==='E2'?'≤'+fx(c):`${fx(S.x*d.k)}/${fx(c)}`}</text></g>`}return o}
+$('legend').insertAdjacentHTML('beforeend',`<span><span class="sw" style="background:transparent;border:1.5px dashed var(--grow)"></span>Your plan</span><span><span class="sw" style="background:transparent;border-top:2px dashed var(--grow);border-radius:0;height:0;margin-top:0"></span>Pipe you plan to rebuild</span><span><b style="font:700 13px 'Barlow Condensed'">3/10</b>&nbsp;mB/t now / pipe cap</span>`);
+
+setTool('move');draw();renderTotals();renderSide();drawFlow();$('ck-lbl').addEventListener('change',draw);
+/* ---- views ---- */
+function route(){const v=location.hash==='#flow'?'flow':'map';$('v-map').classList.toggle('on',v==='map');$('v-flow').classList.toggle('on',v==='flow');
+ $('t-map').toggleAttribute('aria-current',v==='map');$('t-flow').toggleAttribute('aria-current',v==='flow');if(v==='map')$('t-map').setAttribute('aria-current','page');else $('t-flow').setAttribute('aria-current','page')}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<body>
+<div class="band"><div class="in">
+<h1>Your second layer isn't the first bottleneck</h1>
+<p class="lead">You have sand for about 3,900 ores, five sieves can't get rid of their dust, and the ore filters leave most columns idle. Fix those and all 16 columns run. Then build your ring: with the patch on your server, every ore can share it without jamming, and four spare stations fit on it.</p>
+<div class="tool">
+<div>
+<ul class="stops" id="stops"></ul>
+</div>
+<div class="map">
+<svg id="map" viewBox="0 38 740 602" role="img" aria-label="The ore line from above at its real coordinates. Washers in the middle, fermentation stations around them and sieves on the outside, with ore meat moving between them."></svg>
+<p class="legend"><span><i class="k-w"></i>Washer</span><span><i class="k-f"></i>Fermentation Station</span><span><i class="k-s"></i>Sieve</span><span id="kC"><i class="k-c"></i>Lines in the ring: ores on their way</span><span id="kN"><i class="k-n"></i>New at this stop</span></p>
+<div class="read" aria-live="off"><div><strong id="rDust">0</strong><span id="rOf">dust made</span></div><div><strong id="rTime">0:00</strong><span>game time</span></div><div><strong id="rWork">0</strong><span id="rN">of 16 stations working</span></div><div><strong id="rStuck">0</strong><span>sieves stopped</span></div></div>
+<p class="say" id="say"></p>
+<div class="bar"><button class="main" id="play" type="button">Pause</button><button id="again" type="button">Start again</button><label for="speed">Speed <select id="speed"><option value="1">real time</option><option value="10">10 times</option><option value="30" selected>30 times</option><option value="90">90 times</option></select></label></div>
+</div>
+</div>
+<div class="order" id="order"></div>
+<p class="src" style="margin-top:8px"><span id="need"></span> Change the order and every result above is worked out again. Tin counts both kinds.</p>
+</div></div>
+
+<div class="band key"><div class="in">
+<h2>Sand runs out long before the stations do</h2>
+<div class="duo">
+<div><h3>What each part can keep up with</h3><p class="src">Ores an hour, with the four add-ons each machine has now.</p><div class="rows" id="layers"></div></div>
+<div><h3>What each ore can use today</h3><p class="src">Ores an hour, out of 15,360 with every washer open to every ore.</p><div class="rows" id="ores"></div></div>
+</div>
+<p class="src" style="margin-top:20px">Meat isn't short. The feed tank holds enough for 6,358 ores, and the tank in the crystal chest at 234, 63, 326 for 168,500 more. Place it again before a long run.</p>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>Fix it in this order</h2>
+<ol class="do" id="todo"></ol>
+</div></div>
+
+<div class="band key"><div class="in">
+<h2>Build one ring for every ore</h2>
+<p>Your server now has a patch that makes Ender Fluid Conduit hand over ore meat in whole steps only. I tried it on the test copy with 4 washers and 6 stations: 96 ores of 8 kinds, 37 random stoppages, and all 288 dust came out. No channels and no filters are needed.</p>
+<p>The ring takes 82 conduits, and the spare stations 32 more. You have 192 in the chest at 221, 63, 296.</p>
+<div class="duo wide">
+<ol class="do" id="ringdo"></ol>
+<div><h3>Where the ring goes</h3><table id="ringat"></table></div>
+</div></div></div>
+
+<div class="band"><div class="in">
+<h2>Add overflow as a station and a sieve</h2>
+<p>You don't need more washers. Your 16 can wash 21,700 ores an hour, and with one ring any of them can feed any station. Four spare pairs take a long mixed run from about 14,900 to 18,300 ores an hour.</p>
+<div class="duo wide">
+<figure><svg id="side" viewBox="0 22 470 622" role="img" aria-label="Spare station A from the side. The ring at y69 reaches over to a station at 205, 67, 300. A pipe at x204 leads down to a sieve at 206, 64, 300, and one duct under it joins the dust line."></svg>
+<figcaption>Spare station A from the side, looking north. Blue is new, grey is there already, and the dotted red line is power.</figcaption></figure>
+<div>
+<h3>Where everything goes</h3>
+<table class="kit"><tbody id="kit"></tbody></table>
+<p class="src" style="margin-top:8px">Coordinates are x, z. Every spot is free in your save.</p>
+<ul class="plain">
+<li>Use Ender Fluid Conduit for the link and for the pipe to the sieve. They don't touch each other, so they stay two separate networks.</li>
+<li>On top of the station: Insert. At its outer side: Extract, Always active. At the sieve: Insert.</li>
+<li>Power the station with Redstone Energy Fluxduct, the kind your feed line uses.</li>
+<li>The sieve gets sand and power from the sand ring.</li>
+</ul>
+<h3>What you still have to craft</h3>
+<p>4 stations and 3 sieves. One sieve is in your ME, and all 32 add-ons are in the chest at 220, 64, 329. Only gears are short: make 3 iron gears (15 iron) and 6 gold gears (24 gold and 6 iron).</p>
+<h3>Room for more</h3>
+<p>Two more pairs would bring it to about 19,800 ores an hour. After that the washers are the limit. Your feed duct carries 9,000 RF/t, and 20 stations with their sieves and 16 washers stay under 6,300.</p>
+</div>
+</div></div></div>
+
+<div class="band key"><div class="in">
+<h2>A part bucket can't freeze a station, but it can freeze a sieve</h2>
+<div class="duo">
+<figure><svg id="close" viewBox="0 0 560 300" role="img" aria-label="A sieve holding 60 of the 100 millibuckets of iron it needs. Copper fills the pipe behind it, and the missing iron waits behind the copper."></svg>
+<figcaption>How a shared ring jams without the patch. It stays like this until you break the sieve and place it again.</figcaption></figure>
+<div>
+<h3>Second layer: happens by itself</h3><p>A Fermentation Station works on any amount from 1 mB up, 20 mB at a time. It never waits for a full bucket.</p>
+<h3>Third layer: needs exactly 100 mB per dust</h3><p>Every ore's meat is its own fluid. A sieve left with 60 mB of iron refuses copper, and the copper blocks the iron that would finish it.</p>
+<h3>What the patch does</h3><p>One ore is 150 mB of raw meat, and a station doubles it to 300. So the ring hands a station 50, 100, 150 or 200 mB, never 60. If a whole step doesn't fit, the meat waits in the washer. The conduit itself stores nothing.</p>
+</div></div></div></div>
+
+<div class="band"><div class="in"><p class="src">Positions come from the world save of Dec 27, 00:47, and filters, tanks and stock from Dec 26, 17:11. Rates and pipe behaviour come from the code of Industrial Foregoing 1.12.13, Ender IO 5.3.72 and Thermal Dynamics 2.5.6.1, and your server's config. Sand makers' rates are worked out from their code, not measured. The model runs those rules tick by tick with sand, meat and power always there. The ring was tried on the test copy with 4 washers and 6 stations, not at full size, so add the spare stations one at a time and watch the first one.</p></div></div>
+<script>
+{

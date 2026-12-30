@@ -1,0 +1,3 @@
+# floor 2 plots-later y=44 cells=24
+quark:basalt:1 23: 206/242-251 207/243-250 158/246-249 157/249
+quark:marble:1 1: 158/250
