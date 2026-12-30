@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" L ", "ICI", " R "],
+  "key": {
+    "L": { "item": "turtlelens:lens" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "C": { "item": "minecraft:chest" },
+    "R": { "item": "minecraft:comparator" }
+  },
+  "result": { "item": "turtlelens:lens_link" }
+}

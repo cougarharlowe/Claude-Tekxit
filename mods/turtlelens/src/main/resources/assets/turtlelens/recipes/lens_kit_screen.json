@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:paper" },
+    { "item": "minecraft:redstone" },
+    { "item": "minecraft:glass_pane" },
+    { "item": "minecraft:comparator" }
+  ],
+  "result": { "item": "energycontrol:item_kit", "data": 70 },
+  "conditions": [ { "type": "forge:mod_loaded", "modid": "energycontrol" } ]
+}
