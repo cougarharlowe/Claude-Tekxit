@@ -1,0 +1,27 @@
+plan,title,floor,kind,x,y,z,sx,sy,sz,blocks,must_be_open
+cav7-arboretum-0-dig,Arboretum: rock to dig out first,7,arboretum,248,43,268,39,33,26,0,1000
+cav7-arboretum-2-upper,"Arboretum: garden, trees and canopy walk",7,arboretum,248,60,261,43,13,31,813,0
+cav7-arboretum-3-under,"Arboretum: balcony at floor 1 height, lit ceiling, stairs up",7,arboretum,252,50,256,35,9,38,1776,0
+cav7-arboretum-4-details,"Arboretum: orchids, lanterns and seats",7,arboretum,248,63,263,42,11,28,27,0
+cav7-arboretum-5-glass-floor,Arboretum: glass floor of the bottom room,7,arboretum,254,44,256,32,1,39,1093,0
+cav7-arboretum-7-bottom-room,"Arboretum: stairs, planters and lamps of the bottom room",7,arboretum,255,45,261,30,8,33,197,0
+cav7-floor-2-1-plots,Floor 2: machine plots,2,plots,154,44,203,136,1,137,4873,0
+cav7-floor-2-2-paths,Floor 2: paths,2,paths,155,44,205,122,1,133,3064,0
+cav7-floor-1-1-plots,Floor 1: machine plots,1,plots,184,53,235,75,1,73,1836,0
+cav7-floor-1-2-paths,Floor 1: paths,1,paths,186,53,236,73,1,71,1027,0
+cav7-floor-2-3-gardens,Floor 2: gardens,2,gardens,153,43,208,136,2,131,1561,0
+cav7-floor-2-5-rim,Floor 2: rim walls and balconies,2,rim,153,44,203,140,3,142,733,0
+cav7-kept-v4-bio-spiral,"Round court on floor 3, below the crop tower",7,kept,249,35,232,19,1,19,156,0
+cav7-floor-2-6-trees-and-flowers,Floor 2: trees and flowers,2,planting,152,40,205,139,14,136,3627,0
+cav7-floor-2-7-garden-rooms,"Floor 2: garden rooms, seats and lamps",2,decor,155,45,211,118,4,127,160,0
+cav7-crop-tower-0-dig,Crop tower: rock to dig out first,7,arboretum,256,61,237,27,16,21,0,207
+cav7-crop-tower-2-floors,"Crop tower: paths, trays and lights",7,arboretum,256,44,237,27,30,21,2167,0
+cav7-crop-tower-3-soil,Crop tower: soil and farmland,7,arboretum,258,44,239,23,28,17,2722,0
+cav7-crop-tower-4-tree,Crop tower: the giant tree and its stair,7,arboretum,258,45,239,22,30,15,1290,0
+cav7-crop-tower-5-machines,"Crop tower: matrons, harvesters, lab and lines",7,arboretum,258,44,239,23,29,16,694,0
+cav7-crop-tower-6-crops,Crop tower: what grows where,7,arboretum,258,45,239,23,28,17,788,0
+cav7-grassoline-1-racks,"Grassoline plant: racks, plinths and lights",7,arboretum,258,45,268,23,7,26,265,0
+cav7-grassoline-2-machines,"Grassoline plant: machines, dynamos, tanks and ducts",7,arboretum,264,44,268,17,8,26,290,0
+cav7-outer-1-steel-frame,Outside: cobble painted as steel tank wall,7,arboretum,247,45,237,45,32,58,1860,0
+cav7-outer-2-glass-and-lamps,"Outside: glass, glowstone and the dark ring",7,arboretum,247,45,237,45,32,58,5982,0
+cav7-outer-3-leaves,Outside: hanging leaves,7,arboretum,255,49,236,29,13,22,91,0

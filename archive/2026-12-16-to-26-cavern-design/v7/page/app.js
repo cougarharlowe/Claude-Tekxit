@@ -3,7 +3,7 @@
   const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const n in a) n === 'text' ? e.textContent = a[n] : n.startsWith('on') ? e.addEventListener(n.slice(2), a[n]) : e.setAttribute(n, a[n]); e.append(...k.filter(x => x != null)); return e; };
   const F = [
     { f: 4, n: 'Floor 4', c: '#8cce3c', y: 26, r: 134 }, { f: 1, n: 'Floor 1', c: '#2ca0b0', y: 53, r: 50 }, { f: 2, n: 'Floor 2', c: '#f08028', y: 44, r: 72 }, { f: 3, n: 'Floor 3', c: '#f4c83c', y: 35, r: 104 },
-    { f: 5, n: 'Floor 5', c: '#5caae8', y: 17, r: 190 }, { f: 6, n: 'Sky walk', c: '#f4c83c', y: 35, r: 185 }, { f: 7, n: 'Arboretum', c: '#8cce3c', y: 55, r: 42, C: [264, 270] }].sort((a, b) => (b.f === 7) - (a.f === 7) || a.f - b.f);
+    { f: 5, n: 'Floor 5', c: '#5caae8', y: 17, r: 190 }, { f: 6, n: 'Sky walk', c: '#f4c83c', y: 35, r: 185 }, { f: 7, n: 'Crop tower', c: '#8cce3c', y: 57, r: 44, C: [268, 264] }].sort((a, b) => (b.f === 7) - (a.f === 7) || a.f - b.f);
   const C = [221, 271], small = matchMedia('(max-width:760px)').matches, num = n => Math.round(n).toLocaleString('en-US');
 
   // ------------------------------------------------------------ text
@@ -36,29 +36,32 @@
   const asks = [
     ['Complete floor 1\'s circle', 'Done. 3,761 blocks of floor all round the hole, 14 plots, four stairs down. About 430 blocks of leftover rock on top of it get cleared.'],
     ['An arboretum that works like a biosphere, with room to build underneath', 'One glass dome round the rubber farm, and a tall glass room below it that stands on floor 2.'],
-    ['No collisions between the arboretum and the floor plans, and a real room at the bottom', 'The low bowl under the farm is gone. The new room goes all the way down to floor 2, 13 high in the middle, outside floor 1\'s circle. 227 blocks of floor 1 used to run through the old bowl. Now no plan shares a block with it.'],
+    ['Your crop tower and the grassoline plant, with your own outside kept', 'In the plan since Dec 30. Your exterior on both buildings, block for block, and my rework inside: four levels round the giant tree with 650 crops, and the grassoline plant on the glass floor under the rubber farm.'],
+    ['Steel tank wall as the bracing accent, in painted cobble', '1,860 blocks of cobble painted as steel tank wall. Paint those in their own batch, because painted basalt uses the same block.'],
+    ['No rock inside the borders of the crop tower plan', 'The turtles have a list of 6,681 blocks. Only the curved cavern wall and the reactor pool with its rock stay.'],
+    ['No collisions between the arboretum and the floor plans, and a real room at the bottom', 'The room goes all the way down to floor 2, 13 high in the middle, outside floor 1\'s circle. No plan shares a block with it.'],
     ['Glass floor in the bottom room, to see through to the next floor', '357 blocks of shale glass between basalt beams. You look down onto the garden and into the Prism Lab on floor 3.'],
     ['Placed polished basalt is only a placeholder', 'The turtles have a list of about 7,200 blocks that already sit where this plan wants polished basalt. The other 8,300 or so on these floors can come up.'],
-    ['Go into depth on each floor, with unique trees, plants and mod items as decoration', 'New in this version. Five themes, 666 trees, about 12,500 small plants, 469 lanterns and firefly jars, and benches or bird baths every ten steps or so along the paths.'],
+    ['Go into depth on each floor, with unique trees, plants and mod items as decoration', 'New in this version. Five themes, 661 trees, about 12,500 small plants, 469 lanterns and firefly jars, and benches or bird baths every ten steps or so along the paths.'],
     ['Use the decor items effectively', 'Each item has one job. Lanterns mark the path edge, glowstone hides under leaf carpet to light the beds, boulders come in threes, and rusty plate and braziers appear only on the factory floor.'],
     ['Mix wandering paths and rigid plots, with room for gardens and unique builds', 'Straight 30-block squares near the hole, wandering loops outside them. Gardens cover about 18% of the five floors, with ponds, pavilions, an amphitheatre and ten moon gates.'],
     ['Use a lot of the new buildings', '27 of 36 are placed. Every one has a path running round it. The nine spares are marked below.'],
     ['Keep the Fuller sphere', 'Same shell, now the end point of the east path on floor 4. I added doorways, a garden floor and a stair.'],
     ['Paths 3 wide, glass centre, marble sides', 'Every path. The glass colour changes per floor so you always know where you are.'],
-    ['Marble dent along the paths, marble panel for the rest of the white', '32,201 marble dent for the edges of the paths, the sides of the stairs and the outer row of the sky walk. 80,440 marble panel for all other white. The platforms alone take about 24,700 dent and 16,000 panel.'],
-    ['Painted cobble for the basalt you don\'t have yet', '126,542 of the 143,727 polished basalt blocks are now cobble painted as polished basalt in the Ender IO painting machine. Real basalt goes on floors 1 to 3 and the arboretum, painted cobble on floors 4 and 5, the sky walk and the library buildings.'],
-    ['Real marble, and glowstone for the lights', 'All the marble is real, chiseled from the raw marble in your black hole controller. The 8,126 lights are glowstone painted as sea lantern, which still glows.'],
+    ['Marble dent along the paths, marble panel for the rest of the white', '32,008 marble dent for the edges of the paths, the sides of the stairs and the outer row of the sky walk. 76,209 marble panel for all other white. The platforms alone take about 24,700 dent and 16,000 panel.'],
+    ['Painted cobble for the basalt you don\'t have yet', '126,840 of the 143,454 polished basalt blocks are now cobble painted as polished basalt in the Ender IO painting machine. Real basalt goes on floors 1 to 3 and the arboretum, painted cobble on floors 4 and 5, the sky walk and the library buildings.'],
+    ['Real marble, and glowstone for the lights', 'All the marble is real, chiseled from the raw marble in your black hole controller. The 8,215 lights are glowstone painted as sea lantern, which still glows.'],
     ['Basalt pads, marble walls and accents', 'Pads are polished basalt, as you switched to on Dec 20. Walls, borders and edges are marble panel.'],
     ['Top floor uniform, lower floors more unique', 'Floor 1 is one even grid of squares, now a full circle. Each floor below gets looser and larger.'],
     ['Line up with the centre hole, then flow into something abstract', 'The squares are centred on the hole, the main paths cross there, and landmarks stand where they end.'],
     ['Big squares as the base, big and small plots, unique shapes only sprinkled in', '229 plots. About four in ten squares stay whole. The rest split into quarters, ninths, diagonals like your brain room, or a round-cornered pod.'],
     ['Curves around single buildings', 'The path round each building follows its outline.'],
-    ['Stairs throughout', '27 stairs between the floors, six inside the arboretum, and the round stair from the bio domes to floor 3.'],
-    ['Biospheres by the tree farm', 'The arboretum now stands over the farm. Bio domes A and B, their circles and the round stair moved 10 blocks north so they join onto it. The stepped greenhouse stays where it was.'],
+    ['Stairs throughout', '27 stairs between the floors, the stair round the tree in the crop tower and the stairs in the arboretum.'],
+    ['Biospheres by the tree farm', 'The arboretum stands over the farm. On Dec 30 the crop tower took the place of the two bio domes north of it. The stepped greenhouse stays where it was.'],
     ['No spires, random courtyards', 'No obelisks or posts. Courtyards became gardens in random places. The Signal Crown from your library still has three short masts.'],
     ['Factories based on real ones', 'Zollverein, the Vienna Gasometers, CopenHill, Bombay Sapphire, Van Nelle and others, listed further down.'],
     ['Build up into the open space, float things off the platforms', 'Six buildings hover at floor 3 height, joined by a walkway. There are also 18 balconies and two hanging pods.'],
-    ['Separate plans per layer', '86 files. Ground, trees and garden rooms are separate now, so you can plant a floor later without touching the rest.']];
+    ['Separate plans per layer', '92 files. Ground, trees and garden rooms are separate now, so you can plant a floor later without touching the rest.']];
   $('#asks').append(...asks.flatMap(([a, b]) => [el('dt', { text: a }), el('dd', { text: b })]));
   const li = (h, t) => el('li', {}, el('b', { text: h + ' ' }), t);
   $('#rev1').append(
@@ -86,7 +89,7 @@
     ['Sky gardens.', 'Plant the roofs of the long library halls and bridge between them.'],
     ['Waterfall terrace.', 'A stepped viewing garden at the north edge of floor 3, facing your waterfall.']].map(([a, b]) => li(a, b)));
   $('#qs').append(
-    li('What goes into the glass-floor room?', 'I would make it your wood and rubber works, with the machines along the walls. If you have something else in mind, tell me and I will plan the machines and pipes for it.'),
+    li('Which way do the machines face?', 'A plan can\'t set which seed goes in, or which way machines and dynamos face. Tell me if you want a step by step list for setting up the crop tower and the grassoline plant.'),
     li('Do the masts on the Signal Crown stay?', 'You asked for no spires, and that library building has three short masts. I can cut them off in my copy.'));
   const ft = (id, h, rows) => $(id).append(el('tr', {}, ...h.map(x => el('th', { text: x }))), ...rows.map(([n, c, w, u]) => el('tr', {}, el('td', {}, el('i', { class: 'chip', style: `--c:${c}` }), n), el('td', { text: w }), el('td', { text: u }))));
   ft('#near', ['What', 'Where, as x, y, z', 'Where I used it'], D.found.near); ft('#far', ['What', 'Comes from', 'Where I used it'], D.found.far);
@@ -100,7 +103,7 @@
     ['Drifts instead of rows', document.createTextNode('Meadow planting, as Piet Oudolf does it'), 'A base of fern and grass, long drifts of one flower through it, and single glowing flowers scattered on top.']
   ].flatMap(([a, s, t]) => [el('dt', {}, a, el('br'), el('span', { style: 'font-weight:400;font-size:15px' }, s)), el('dd', { text: t })]));
   const T = D.rows.reduce((a, r) => a + r.blocks, 0);
-  $('#files').textContent = `${D.rows.length} layers, about ${num(T / 1000)}k blocks if you built everything. They use the same .pbs format as your library, and I read each one back to check it. A floor is up to seven files: plots, paths, garden ground, plot buildings, rim, trees and flowers, and garden rooms. Build them in that order. The arboretum is eight. Each library building and landmark is its own file.`;
+  $('#files').textContent = `${D.rows.length} layers, about ${num(T / 1000)}k blocks if you built everything. They use the same .pbs format as your library, and I read each one back to check it. A floor is up to seven files: plots, paths, garden ground, plot buildings, rim, trees and flowers, and garden rooms. Build them in that order. The crop tower and arboretum together are 17. Each library building and landmark is its own file.`;
   const tr = (c, h) => el('tr', {}, ...c.map((x, i) => el(h ? 'th' : 'td', typeof x === 'number' || h && i > 1 ? { class: 'n' } : {}, typeof x === 'number' ? num(x) : x)));
   $('#rows').append(tr(['Plan', 'What it is', 'Corner x, y, z', 'Blocks'], 1), ...D.rows.map(r => tr([r.plan, r.title, `${r.x}, ${r.y}, ${r.z}`, r.blocks])));
   $('#blocks').append(tr(['Block', 'Meta', 'Count', 'Stacks'], 1), ...D.totals.map(([a, b, c]) => tr([a, String(b), c, Math.ceil(c / 64)])));
@@ -138,7 +141,7 @@
     const list = f === 0 ? [5, 4, 3, 2, 1, 7, 6] : f === 6 ? [3, 6] : f === 7 ? before ? [71, 77] : [1, 7] : [f];
     try {
       if (small || f !== 0) for (const g in G) if (!list.includes(+g) && (small || Object.keys(G).length > 3)) drop(+g);
-      for (const g of list) { if (my !== want) return; if (!G[g] || G[g].lite && f !== 0) msg.textContent = f === 0 ? `Drawing ${({ 6: 'the sky walk', 7: 'the arboretum' })[g] || 'floor ' + g}…` : 'Drawing…'; await tick(); await load(g, small && f === 0); }
+      for (const g of list) { if (my !== want) return; if (!G[g] || G[g].lite && f !== 0) msg.textContent = f === 0 ? `Drawing ${({ 6: 'the sky walk', 7: 'the crop tower' })[g] || 'floor ' + g}…` : 'Drawing…'; await tick(); await load(g, small && f === 0); }
     } catch (e) { dead('This floor did not load. Reload the page to try again.'); return; }
     if (my !== want) return;
     mode = f; msg.textContent = f === 0 && small ? 'Gardens are left out of this view on small screens.' : ''; stage.classList.add('live');

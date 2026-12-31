@@ -7,6 +7,7 @@ Plan only, nothing built. Full plan: https://claude.ai/artifact/KgzFPfam3MXP7xLM
 - source/: the scripts that traced the lines and drew the model.
 
 - hatches.csv: 18 stops in the existing base (B1 to B18) and 55 in the cavern. For the cavern, x y z is the deck block to leave out, one block in front of the middle of the service wall (free-standing walls: about 2.5 blocks inside the doorway).
+- Dec 30: stop 2 is the crop tower and grassoline plant (same hatch 260,44,276, same lane). `crop-tower-lines/` has the lines inside both buildings and what must change in the version 7 plan. Its cabinet stands free now and needs 24 marble panel.
 - Dec 26: stop 2 is now the arboretum room on floor 2 (hatch 260,44,276). lanes.csv is REVISION 4: its lane runs under floor 2 and the floor 1 spur is gone; 249,52,276 no longer has to be left out. The map picture is older.
 - lanes.csv, revision 3 (Dec 25): 34 lane blocks that sat in a power, ME, fluid or control line were moved (lanes-rev2.csv is the old one; the map picture still shows it). Three new glass blocks to leave out: 161,33,230; 190,24,315; 200,24,314. Every lane block, main run (2 wide) or spur (1 wide). For main runs only the first lane is listed; the second sits beside it (a free side cell exists for every one).
 - turtle-lanes-map.png, control-cabinet.png: the two pictures in the plan.

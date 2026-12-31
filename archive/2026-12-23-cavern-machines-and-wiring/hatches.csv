@@ -18,7 +18,7 @@ B16,IC2 room,existing base,Mass fabricator,247,64,313,59,1,13,"full, shared by t
 B17,Ore line,existing base,Ore sieves (floor hatch beside them),207,63,298,60,2,55,"full, shared by the section"
 B18,Dock,existing base,Link to the turtle dock pocket,234,60,316,59,0,9,none (link)
 1,Meridian,1,deck block in front of the control cabinet,202,53,263,52,0,107,small
-2,Arboretum room,2,deck block in front of the control cabinet,260,44,276,43,0,81,full
+2,Crop tower and plant,2,deck block in front of the control cabinet,260,44,276,43,0,81,full
 3,Heat Harrier,2,deck block in front of the control cabinet,170,44,245,43,0,162,full
 4,Diamond hall (own),2,deck block in front of the control cabinet,252,44,314,43,0,33,full
 5,Stack Array,3,deck block in front of the control cabinet,155,35,299,34,0,133,small

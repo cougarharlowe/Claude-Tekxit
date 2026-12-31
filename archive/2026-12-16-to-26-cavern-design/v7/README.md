@@ -48,3 +48,20 @@ Cougar, 05:59 UTC: "make sure the arboreteum schematic and the floors plans dont
 - Six IC2 ore blocks (262,47-48,286 and 255,49-50,287-288) count as natural rock, as the turtle thread found on Dec 25.
 - `source/arboretum-room/`: `hall.py` (reads the version 7 design, writes the new one), then `check.py`, `marble.py`, `plans.py`, `lists_h.py`, `msplit.py`, `stills_h.py`.
 - `plans/basalt-keep.csv` still has 61 cells inside the room that are glass or path now.
+
+## Crop tower and grassoline plant (2026-12-30)
+
+Cougar, 06:10 UTC: "This is good. show this schematic on my screen" (the design from `../crop-tower/`), so it is part of version 7 now. 06:15: no rock inside its borders except the reactor pool and the main curved cavern wall. 06:22: "Place the skeleton of the buildings first, leave out the glass and just do the tree and other design blocks. I will put in all of the machine."
+
+- 92 plan files. New: `cav7-outer-1..3`, `cav7-crop-tower-0..6`, `cav7-grassoline-1..2`. Removed: `cav7-kept-v4-bio-1-eden`, `-bio-2-spheres`, `-bio-circles`, `cav7-arboretum-1-shell`, `cav7-arboretum-6-walls`. Changed: arboretum 0, 2-5, 7, floor 1 plots and paths, floor 2 plots, paths, gardens, rim, trees and garden rooms, `cav7-kept-v4-bio-spiral` (only the ring on floor 3 is left; its opening in floor 2 is closed with plot basalt).
+- Before: `plans-before-crop-tower-20261230.zip`, `page-before-crop-tower-20261230.zip`. `layers.csv`, `blocks.csv`, `basalt-split.csv`, `marble-split.csv` are new counts. `basalt-keep.csv` still has old cells inside the tower.
+- In these plans painted stone in `cav7-outer-1-steel-frame` = steel tank wall; all other painted stone = polished basalt.
+- Design source: `../crop-tower/source/` (order: mk2.py, crop.py, fixhole.py, lines8.py, plans.py), page: `source/pageupd30.py`.
+- Turtle lists: `../crop-tower/for-turtles/` (deck cells, rock, keep list, build lists). They win over every older list on the same cells.
+- Checked: every path cell on floors 1 and 2 reachable, no new cell on a placed block except deck blocks and farm tree leaves (listed), all 92 files read back.
+
+## Lines joined in the crop tower and the plant (2026-12-30, 06:40 UTC)
+
+The machines thread found that the ducts in both racks stopped at the posts and that the tower's lines had no feed (`../../cavern-machines/crop-tower-lines/`). 161 cells changed: ducts and cables through posts and floor, 8 post lights one block higher, copper cable instead of the LV transformer, 24 marble panel round the service cabinet (x258-259, y45-47, z274-278). Seven plan files changed: arboretum 5, crop tower 2, 3, 5, 6, grassoline 1, 2. The old ones are in `plans-before-lines-20261230.zip`. Two bundled cables (264,44,271 and 280,44,271) and the one at 272,44,240 are open cells, since a plan file can't hold them. Checked: the other 85 files are the same, all standing room in the tower and the plant can be reached, 650 crops as before.
+Two glass blocks in `cav7-outer-2-glass-and-lamps` stay out in the build for the turtle lane: 267,59,294 and 268,59,294. The plan still draws them.
+The `crop-tower` hologram in the game is the version before this change. The new one is in `../crop-tower/shown-in-game/`.

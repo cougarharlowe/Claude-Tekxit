@@ -1,23 +1,21 @@
 plan,title,floor,kind,x,y,z,sx,sy,sz,blocks,must_be_open
 cav7-floor-1-0-dig,Floor 1: rock left standing on the circle,1,plots,206,54,276,41,3,28,0,434
-cav7-arboretum-0-dig,Arboretum: rock to dig out first,7,arboretum,248,43,250,40,33,44,0,1091
-cav7-arboretum-1-shell,Arboretum: glass dome over the farm,7,arboretum,247,58,246,45,19,49,3076,0
-cav7-arboretum-2-upper,"Arboretum: garden, trees and canopy walk",7,arboretum,248,60,247,43,13,45,2346,0
-cav7-arboretum-3-under,"Arboretum: balcony at floor 1 height, lit ceiling, stairs up",7,arboretum,248,50,247,42,13,47,2807,0
-cav7-arboretum-4-details,"Arboretum: orchids, lanterns and seats",7,arboretum,248,63,247,42,11,44,55,0
-cav7-arboretum-5-glass-floor,Arboretum: glass floor of the bottom room,7,arboretum,254,44,256,32,1,39,1100,0
-cav7-arboretum-6-walls,Arboretum: walls from floor 2 up to the dome,7,arboretum,254,45,251,35,13,44,1644,0
-cav7-arboretum-7-bottom-room,"Arboretum: stairs, planters and lamps of the bottom room",7,arboretum,255,45,257,30,9,37,370,0
+cav7-arboretum-0-dig,Arboretum: rock to dig out first,7,arboretum,248,43,268,39,33,26,0,1000
+cav7-arboretum-2-upper,"Arboretum: garden, trees and canopy walk",7,arboretum,248,60,261,43,13,31,813,0
+cav7-arboretum-3-under,"Arboretum: balcony at floor 1 height, lit ceiling, stairs up",7,arboretum,252,50,256,35,9,38,1776,0
+cav7-arboretum-4-details,"Arboretum: orchids, lanterns and seats",7,arboretum,248,63,263,42,11,28,27,0
+cav7-arboretum-5-glass-floor,Arboretum: glass floor of the bottom room,7,arboretum,254,44,256,32,1,39,1093,0
+cav7-arboretum-7-bottom-room,"Arboretum: stairs, planters and lamps of the bottom room",7,arboretum,255,45,261,30,8,33,197,0
 cav7-floor-5-1-plots,Floor 5: machine plots,5,plots,36,17,86,371,1,371,28060,0
 cav7-floor-5-2-paths,Floor 5: paths,5,paths,37,17,86,369,1,370,28684,0
 cav7-floor-4-1-plots,Floor 4: machine plots,4,plots,92,26,142,259,1,259,17743,0
 cav7-floor-4-2-paths,Floor 4: paths,4,paths,93,26,143,257,1,259,13422,0
 cav7-floor-3-1-plots,Floor 3: machine plots,3,plots,126,35,173,195,1,197,6009,0
 cav7-floor-3-2-paths,Floor 3: paths,3,paths,127,35,176,191,1,193,9249,0
-cav7-floor-2-1-plots,Floor 2: machine plots,2,plots,154,44,203,136,1,137,5008,0
-cav7-floor-2-2-paths,Floor 2: paths,2,paths,155,44,205,128,1,133,3278,0
-cav7-floor-1-1-plots,Floor 1: machine plots,1,plots,184,53,235,75,1,73,1841,0
-cav7-floor-1-2-paths,Floor 1: paths,1,paths,186,53,236,73,1,71,1030,0
+cav7-floor-2-1-plots,Floor 2: machine plots,2,plots,154,44,203,136,1,137,4873,0
+cav7-floor-2-2-paths,Floor 2: paths,2,paths,155,44,205,122,1,133,3064,0
+cav7-floor-1-1-plots,Floor 1: machine plots,1,plots,184,53,235,75,1,73,1836,0
+cav7-floor-1-2-paths,Floor 1: paths,1,paths,186,53,236,73,1,71,1027,0
 cav7-stairs-5-to-4,Stairs between floor 5 and floor 4,5,stairs,84,18,141,275,9,265,2160,10
 cav7-stairs-4-to-3,Stairs between floor 4 and floor 3,4,stairs,115,27,172,213,9,200,1512,6
 cav7-stairs-3-to-2,Stairs between floor 3 and floor 2,3,stairs,146,36,202,151,9,144,1291,6
@@ -27,15 +25,12 @@ cav7-floor-4-3-gardens,Floor 4: gardens,4,gardens,92,25,141,256,10,260,7999,0
 cav7-floor-4-5-rim,Floor 4: rim walls and balconies,4,rim,91,21,142,279,14,262,2423,0
 cav7-floor-3-3-gardens,Floor 3: gardens,3,gardens,122,34,173,198,10,198,8933,0
 cav7-floor-3-5-rim,Floor 3: rim walls and balconies,3,rim,122,35,173,202,3,198,855,0
-cav7-floor-2-3-gardens,Floor 2: gardens,2,gardens,153,43,208,136,2,131,1595,0
-cav7-floor-2-5-rim,Floor 2: rim walls and balconies,2,rim,153,44,203,140,3,142,746,0
+cav7-floor-2-3-gardens,Floor 2: gardens,2,gardens,153,43,208,136,2,131,1561,0
+cav7-floor-2-5-rim,Floor 2: rim walls and balconies,2,rim,153,44,203,140,3,142,733,0
 cav7-floor-1-3-gardens,Floor 1: gardens,1,gardens,185,53,234,68,1,74,347,0
 cav7-floor-1-5-rim,Floor 1: rim walls and balconies,1,rim,184,53,234,69,3,74,296,0
-cav7-kept-v4-bio-1-eden,"Eden bubbles, Bio dome A",7,kept,248,62,231,20,12,18,689,190
-cav7-kept-v4-bio-2-spheres,"Triple spheres, Bio dome B",7,kept,268,62,225,21,12,23,679,309
 cav7-kept-v4-bio-6-greenhouse,Stepped greenhouse,7,kept,288,62,253,21,16,11,961,1192
-cav7-kept-v4-bio-circles,Bio circles A and B under the domes,7,kept,251,50,230,32,14,20,992,32
-cav7-kept-v4-bio-spiral,Round stair from Bio dome A down to floor 3,7,kept,249,35,232,19,28,19,969,75
+cav7-kept-v4-bio-spiral,"Round court on floor 3, below the crop tower",7,kept,249,35,232,19,1,19,156,0
 cav7-floor-5-4-plot-buildings,Floor 5: buildings on the plots,5,plots,49,17,114,346,31,333,23937,17
 cav7-floor-5-6-trees-and-flowers,Floor 5: trees and flowers,5,planting,35,18,84,373,28,373,40330,0
 cav7-floor-5-7-garden-rooms,"Floor 5: garden rooms, seats and lamps",5,decor,40,18,87,366,19,366,4532,0
@@ -46,8 +41,8 @@ cav7-floor-3-4-plot-buildings,Floor 3: buildings on the plots,3,plots,138,36,235
 cav7-floor-3-6-trees-and-flowers,Floor 3: trees and flowers,3,planting,121,31,174,203,15,198,13001,0
 cav7-floor-3-7-garden-rooms,"Floor 3: garden rooms, seats and lamps",3,decor,127,36,181,190,5,185,1552,0
 cav7-floor-2-4-plot-buildings,Floor 2: buildings on the plots,2,plots,241,45,307,15,7,15,245,0
-cav7-floor-2-6-trees-and-flowers,Floor 2: trees and flowers,2,planting,152,40,205,139,14,136,3631,0
-cav7-floor-2-7-garden-rooms,"Floor 2: garden rooms, seats and lamps",2,decor,155,45,211,123,4,127,178,0
+cav7-floor-2-6-trees-and-flowers,Floor 2: trees and flowers,2,planting,152,40,205,139,14,136,3627,0
+cav7-floor-2-7-garden-rooms,"Floor 2: garden rooms, seats and lamps",2,decor,155,45,211,118,4,127,160,0
 cav7-floor-1-6-trees-and-flowers,Floor 1: trees and flowers,1,planting,184,49,233,70,11,77,865,0
 cav7-floor-1-7-garden-rooms,"Floor 1: garden rooms, seats and lamps",1,decor,186,54,236,41,3,71,17,0
 cav7-landmark-cooling,Cooling tower garden,5,own,364,17,244,28,31,29,2997,0
@@ -63,6 +58,17 @@ cav7-building-20-signal-crown,Signal Crown,35,library,311,35,307,67,25,60,6317,0
 cav7-building-24-night-ferry,Night Ferry,35,library,188,35,392,77,23,31,7389,0
 cav7-building-32-aurora,Aurora,35,library,39,26,170,89,24,82,17473,1864
 cav7-floating-hanging-gardens,Sky walk: hanging gardens and lamps,35,decor,54,29,92,327,6,350,2761,0
+cav7-crop-tower-0-dig,Crop tower: rock to dig out first,7,arboretum,256,61,237,27,16,21,0,207
+cav7-crop-tower-2-floors,"Crop tower: paths, trays and lights",7,arboretum,256,44,237,27,30,21,2167,0
+cav7-crop-tower-3-soil,Crop tower: soil and farmland,7,arboretum,258,44,239,23,28,17,2722,0
+cav7-crop-tower-4-tree,Crop tower: the giant tree and its stair,7,arboretum,258,45,239,22,30,15,1290,0
+cav7-crop-tower-5-machines,"Crop tower: matrons, harvesters, lab and lines",7,arboretum,258,44,239,23,29,16,694,0
+cav7-crop-tower-6-crops,Crop tower: what grows where,7,arboretum,258,45,239,23,28,17,788,0
+cav7-grassoline-1-racks,"Grassoline plant: racks, plinths and lights",7,arboretum,258,45,268,23,7,26,265,0
+cav7-grassoline-2-machines,"Grassoline plant: machines, dynamos, tanks and ducts",7,arboretum,264,44,268,17,8,26,290,0
+cav7-outer-1-steel-frame,Outside: cobble painted as steel tank wall,7,arboretum,247,45,237,45,32,58,1860,0
+cav7-outer-2-glass-and-lamps,"Outside: glass, glowstone and the dark ring",7,arboretum,247,45,237,45,32,58,5982,0
+cav7-outer-3-leaves,Outside: hanging leaves,7,arboretum,255,49,236,29,13,22,91,0
 cav7-building-02-peregrine,Peregrine,5,library,268,17,268,89,8,51,8865,0
 cav7-building-04-longbow,Longbow,5,library,232,17,315,43,8,71,6842,0
 cav7-building-06-sunken-orchard,Sunken Orchard,5,library,296,15,134,69,14,53,12365,724

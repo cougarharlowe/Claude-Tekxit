@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1280,height:1500}});pg.on('pageerror',e=>console.log(e.message));await pg.goto('file:///tmp/idx-test.html');await pg.waitForTimeout(600);
+console.log(await pg.evaluate(()=>{const M=__t.geo(),c={};for(const x of M.values())c[x.k]=(c[x.k]||0)+1;const own=[...M.values()].filter(x=>!'ti'.includes(x.k));return {c,n:own.length,placed:own.filter(__t.have).length,a:[...new Set(__t.L.ifs.map(x=>x.f+':'+x.a))].join(' ')}}));
+await pg.click('#tab-bp');await pg.waitForTimeout(200);await pg.screenshot({path:'/tmp/v14-bp.png',fullPage:true});console.log(await pg.innerText('#bpS'),'|',await pg.innerText('#bpA'),'|',await pg.innerText('#bpO'),'|',await pg.innerText('#bpC'));
+await pg.click('#bp_own');await pg.waitForTimeout(200);console.log(await pg.innerText('#bpS'));
+await pg.click('#tab-towers');await pg.screenshot({path:'/tmp/v14-t.png'});await pg.click('#tab-setup');console.log((await pg.innerText('#status')),(await pg.innerText('#kp')));await b.close()})()

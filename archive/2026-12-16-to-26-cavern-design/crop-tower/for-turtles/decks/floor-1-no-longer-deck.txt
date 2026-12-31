@@ -1,0 +1,2 @@
+# floor 1 deck y=53: older deck cells that belong to the tower or a garden now. Turtles lay nothing here (8 cells)
+open 8: 255/256-258 256/258 254/261-262 253/279 253/288

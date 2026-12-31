@@ -21,13 +21,15 @@ wire1-floor-1-me-build,Floor 1: ME network,floor-1,me,real blocks,198,51,252,45,
 wire1-floor-1-controls,Floor 1: computers and control cable,floor-1,controls,colours to look at,202,54,262,1,1,1,1,0,0
 wire1-floor-1-turtle-lanes,Floor 1: turtle lanes,floor-1,turtle-lanes,colours to look at,202,51,263,39,2,55,98,0,0
 wire1-floor-1-turtle-lanes-build,Floor 1: turtle lanes,floor-1,turtle-lanes,real blocks,202,51,263,39,2,55,98,0,0
-wire1-floor-2-power,Floor 2: power,floor-2,power,colours to look at,167,42,237,94,5,85,353,8,18
-wire1-floor-2-power-build,Floor 2: power,floor-2,power,real blocks,167,42,237,94,5,85,353,8,18
-wire1-floor-2-me,Floor 2: ME network,floor-2,me,colours to look at,169,42,234,93,4,86,334,8,15
-wire1-floor-2-me-build,Floor 2: ME network,floor-2,me,real blocks,169,42,234,93,4,86,334,8,15
-wire1-floor-2-fluid,Floor 2: fluids,floor-2,fluid,colours to look at,168,42,245,93,4,26,55,3,3
-wire1-floor-2-fluid-build,Floor 2: fluids,floor-2,fluid,real blocks,168,42,245,93,4,26,55,3,3
-wire1-floor-2-controls,Floor 2: computers and control cable,floor-2,controls,colours to look at,166,42,245,96,5,70,146,5,12
+wire1-floor-2-power,Floor 2: power,floor-2,power,colours to look at,167,42,237,118,31,85,734,35,264
+wire1-floor-2-power-build,Floor 2: power,floor-2,power,real blocks,167,42,237,118,31,85,734,35,264
+wire1-floor-2-me,Floor 2: ME network,floor-2,me,colours to look at,169,42,234,108,29,86,601,13,205
+wire1-floor-2-me-build,Floor 2: ME network,floor-2,me,real blocks,169,42,234,108,29,86,601,13,205
+wire1-floor-2-fluid,Floor 2: fluids,floor-2,fluid,colours to look at,168,42,240,113,28,45,354,2,291
+wire1-floor-2-fluid-build,Floor 2: fluids,floor-2,fluid,real blocks,168,42,240,113,28,45,354,2,291
+wire1-floor-2-items,Floor 2: item pipes,floor-2,items,colours to look at,265,46,269,1,3,10,20,0,20
+wire1-floor-2-items-build,Floor 2: item pipes,floor-2,items,real blocks,265,46,269,1,3,10,20,0,20
+wire1-floor-2-controls,Floor 2: computers and control cable,floor-2,controls,colours to look at,166,42,240,115,5,75,207,6,14
 wire1-floor-2-controls-build,Floor 2: computers and control cable,floor-2,controls,real blocks,170,45,245,91,2,70,6,0,0
 wire1-floor-2-turtle-lanes,Floor 2: turtle lanes,floor-2,turtle-lanes,colours to look at,170,42,245,92,2,75,214,14,0
 wire1-floor-2-turtle-lanes-build,Floor 2: turtle lanes,floor-2,turtle-lanes,real blocks,170,42,245,92,2,75,214,14,0
