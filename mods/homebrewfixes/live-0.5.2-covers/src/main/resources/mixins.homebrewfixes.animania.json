@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "homebrewfixes.mixin.animania",
+  "compatibilityLevel": "JAVA_8",
+  "plugin": "homebrewfixes.HBMixinPlugin",
+  "mixins": ["AddonHandlerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

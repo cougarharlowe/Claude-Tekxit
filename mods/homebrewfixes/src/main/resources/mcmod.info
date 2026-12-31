@@ -1,0 +1,8 @@
+[{
+  "modid": "homebrewfixes",
+  "name": "Tekxit Homebrew Fixes",
+  "description": "Server-side fixes for lag and memory leaks in Animania, BuildCraft, Ruins, NetherEx, Hyxcate and Simply Jetpacks, Fluidlogged API; RCON commands run on the server thread; client: Weaponmaster disconnect crash, reload the sound system when the audio device changes (key + auto); Thermal Dynamics covers: no seam between glass covers, glowing covers give light (Tekxit 3.14 Pi homebrew).",
+  "version": "0.5.8",
+  "mcversion": "1.12.2",
+  "authorList": ["Cougar (homebrew)"]
+}]

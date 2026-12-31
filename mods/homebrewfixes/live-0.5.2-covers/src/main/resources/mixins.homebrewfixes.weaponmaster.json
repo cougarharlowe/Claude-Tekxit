@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "homebrewfixes.mixin.weaponmaster",
+  "compatibilityLevel": "JAVA_8",
+  "plugin": "homebrewfixes.HBMixinPlugin",
+  "client": ["ClientPacketWorldGuardMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

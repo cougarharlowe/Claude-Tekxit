@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "homebrewfixes.mixin.enderio",
+  "compatibilityLevel": "JAVA_8",
+  "plugin": "homebrewfixes.HBMixinPlugin",
+  "mixins": ["EnderLiquidConduitNetworkStepMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "homebrewfixes.mixin.xu2",
+  "compatibilityLevel": "JAVA_8",
+  "plugin": "homebrewfixes.HBMixinPlugin",
+  "mixins": ["TeleporterBaseReturnMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

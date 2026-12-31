@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "hbfpsfixes.mixin.valkyrie",
+  "compatibilityLevel": "JAVA_8",
+  "plugin": "hbfpsfixes.FpsMixinPlugin",
+  "client": ["ValkyrieMipmapMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

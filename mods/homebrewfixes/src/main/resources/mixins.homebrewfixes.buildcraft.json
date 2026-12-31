@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "homebrewfixes.mixin.buildcraft",
+  "compatibilityLevel": "JAVA_8",
+  "plugin": "homebrewfixes.HBMixinPlugin",
+  "mixins": ["ChunkLoaderManagerMixin", "TileQuarryIdleMixin", "TileQuarryUnloadMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

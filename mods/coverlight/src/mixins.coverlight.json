@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "tekxit.coverlight.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": ["TileGridMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

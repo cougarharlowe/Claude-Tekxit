@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "homebrewfixes.mixin.forge",
+  "compatibilityLevel": "JAVA_8",
+  "plugin": "homebrewfixes.HBMixinPlugin",
+  "mixins": ["NetworkDispatcherLoginOrderMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,8 @@
+[{
+  "modid": "hbfpsfixes",
+  "name": "Tekxit Homebrew FPS Fixes",
+  "description": "Client-only render fixes: Railcraft iron/steel tanks no longer re-check the whole tank for every block every frame; Valkyrie no longer forces mipmaps to 4 (Tekxit 3.14 Pi homebrew).",
+  "version": "0.2.1",
+  "mcversion": "1.12.2",
+  "authorList": ["Cougar (homebrew)"]
+}]

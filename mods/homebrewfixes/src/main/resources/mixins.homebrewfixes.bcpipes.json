@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "homebrewfixes.mixin.bcpipes",
+  "compatibilityLevel": "JAVA_8",
+  "plugin": "homebrewfixes.HBMixinPlugin",
+  "mixins": ["PipeFlowFluidsSectionAccessor", "PipeFlowFluidsFlowMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

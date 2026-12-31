@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "hbfpsfixes.mixin.railcraft",
+  "compatibilityLevel": "JAVA_8",
+  "plugin": "hbfpsfixes.FpsMixinPlugin",
+  "client": ["TileTankRenderCheckMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

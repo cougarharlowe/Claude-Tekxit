@@ -1,0 +1,10 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "homebrewfixes.mixin.thermaldynamics",
+  "compatibilityLevel": "JAVA_8",
+  "plugin": "homebrewfixes.HBMixinPlugin",
+  "mixins": ["TileGridCoverLightMixin"],
+  "client": ["CoverEdgeCullMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
