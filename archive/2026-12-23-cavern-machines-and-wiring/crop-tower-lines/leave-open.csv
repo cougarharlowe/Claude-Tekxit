@@ -1,0 +1,89 @@
+x,y,z,in_plan_now,plan,block,meta,what,line
+268,44,239,minecraft:grass 0,cav7-crop-tower-3-soil,energyconverters:energy_producer_eu,0,"EU producer, low voltage",tower power
+258,44,240,enderio:block_painted_stone 0,cav7-crop-tower-2-floors,appliedenergistics2:cable_bus,0,ME smart cable,comes up through the floor: Seed chests north
+270,44,240,minecraft:grass 0,cav7-crop-tower-3-soil,thermaldynamics:duct_16,2,hardened fluiduct,tower water
+271,44,240,minecraft:grass 0,cav7-crop-tower-3-soil,thermaldynamics:duct_16,2,hardened fluiduct,tower water
+272,44,240,minecraft:grass 0,cav7-crop-tower-3-soil,projectred:bundled,,bundled cable,comes up through the floor: Tree foot
+269,44,241,minecraft:grass 0,cav7-crop-tower-3-soil,appliedenergistics2:cable_bus,0,ME smart cable,comes up through the floor: Tree foot
+258,44,244,enderio:block_painted_stone 0,cav7-crop-tower-2-floors,appliedenergistics2:cable_bus,0,ME smart cable,comes up through the floor: Seed chests middle
+258,44,248,enderio:block_painted_stone 0,cav7-crop-tower-2-floors,appliedenergistics2:cable_bus,0,ME smart cable,comes up through the floor: Seed chests south
+264,44,268,quark:basalt 1,cav7-arboretum-5-glass-floor,thermaldynamics:duct_0,4,resonant fluxduct,plant power west
+265,44,268,quark:basalt 1,cav7-arboretum-5-glass-floor,appliedenergistics2:cable_bus,0,ME smart cable,plant ME
+280,44,268,quark:basalt 1,cav7-arboretum-5-glass-floor,thermaldynamics:duct_0,4,resonant fluxduct,plant power east
+264,44,271,quark:basalt 1,cav7-arboretum-5-glass-floor,projectred:bundled,,bundled cable,comes up through the floor: West rack
+280,44,271,quark:basalt 1,cav7-arboretum-5-glass-floor,projectred:bundled,,bundled cable,comes up through the floor: Dynamo rack
+267,44,293,quark:basalt 1,cav7-arboretum-5-glass-floor,appliedenergistics2:cable_bus,0,ME smart cable,comes up through the floor: Control desk
+275,44,293,quark:basalt 1,cav7-arboretum-5-glass-floor,thermaldynamics:duct_0,4,resonant fluxduct,plant power bank
+264,45,268,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power west
+265,45,268,chisel:marble1 2,cav7-grassoline-1-racks,appliedenergistics2:cable_bus,0,ME smart cable,plant ME
+279,45,268,chisel:marble1 2,cav7-grassoline-1-racks,enderstorage:ender_storage,1,ender tank (water),plant water
+280,45,268,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power east
+279,45,269,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+280,45,272,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+280,45,276,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+264,45,277,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,45,278,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,45,279,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,45,280,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+280,45,280,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+264,45,281,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,45,282,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,45,283,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,45,284,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+265,45,284,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+275,45,293,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power bank
+276,45,293,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power bank
+277,45,293,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power bank
+278,45,293,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power bank
+279,45,293,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power bank
+264,46,268,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power west
+265,46,268,chisel:marble1 2,cav7-grassoline-1-racks,appliedenergistics2:cable_bus,0,ME smart cable,plant ME
+279,46,268,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+280,46,268,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power east
+265,46,272,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_32,0,itemduct,plant items
+265,46,276,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_32,0,itemduct,plant items
+279,46,276,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,grassoline
+265,46,280,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,grassoline
+279,46,280,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,grassoline
+264,47,268,enderio:block_painted_glowstone_solid 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power west
+265,47,268,chisel:marble1 2,cav7-grassoline-1-racks,appliedenergistics2:cable_bus,0,ME smart cable,plant ME
+279,47,268,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+280,47,268,enderio:block_painted_glowstone_solid 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power east
+264,47,272,enderio:block_painted_glowstone_solid 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power west
+265,47,272,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_32,0,itemduct,plant items
+280,47,272,enderio:block_painted_glowstone_solid 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power east
+264,47,276,enderio:block_painted_glowstone_solid 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power west
+279,47,276,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,grassoline
+280,47,276,enderio:block_painted_glowstone_solid 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power east
+264,47,280,enderio:block_painted_glowstone_solid 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power west
+265,47,280,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,grassoline
+280,47,280,enderio:block_painted_glowstone_solid 0,cav7-grassoline-1-racks,thermaldynamics:duct_0,4,resonant fluxduct,plant power east
+265,48,268,chisel:marble1 2,cav7-grassoline-1-racks,appliedenergistics2:cable_bus,0,ME smart cable,plant ME
+279,48,268,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+265,48,272,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_32,0,itemduct,plant items
+265,48,276,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_32,0,itemduct,plant items
+279,48,276,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,grassoline
+265,48,280,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,grassoline
+279,48,280,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,grassoline
+264,49,268,chisel:marble1 2,cav7-grassoline-1-racks,appliedenergistics2:cable_bus,0,ME smart cable,plant ME
+265,49,268,chisel:marble1 2,cav7-grassoline-1-racks,appliedenergistics2:cable_bus,0,ME smart cable,plant ME
+279,49,268,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+280,49,268,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+264,49,269,enderio:block_painted_stone 0,cav7-grassoline-1-racks,appliedenergistics2:cable_bus,0,ME smart cable,plant ME
+264,49,270,enderio:block_painted_stone 0,cav7-grassoline-1-racks,appliedenergistics2:cable_bus,0,ME smart cable,plant ME
+264,49,271,enderio:block_painted_stone 0,cav7-grassoline-1-racks,appliedenergistics2:cable_bus,0,ME smart cable,plant ME
+280,49,272,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+280,49,276,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+264,49,277,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,49,278,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,49,279,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,49,280,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+280,49,280,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,plant water
+264,49,281,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,49,282,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,49,283,enderio:block_painted_stone 0,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+264,49,284,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+265,49,284,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,biocrude
+265,50,276,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,grassoline
+278,50,276,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,grassoline
+265,50,277,chisel:marble1 2,cav7-grassoline-1-racks,thermaldynamics:duct_16,2,hardened fluiduct,grassoline

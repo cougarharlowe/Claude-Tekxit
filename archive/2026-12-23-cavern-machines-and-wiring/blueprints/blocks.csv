@@ -1,12 +1,17 @@
 block,meta,what,count,stacks
-appliedenergistics2:cable_bus,0,ME cable,7030,110
-thermaldynamics:duct_0,4,Resonant fluxduct,6479,102
-thermaldynamics:duct_16,2,Hardened fluiduct,875,14
+appliedenergistics2:cable_bus,0,ME cable,7297,115
+thermaldynamics:duct_0,4,Resonant fluxduct,6653,104
+thermaldynamics:duct_16,2,Hardened fluiduct,1173,19
+ic2:blockcable,0,"Copper cable, low voltage",204,4
 thermaldynamics:duct_0,5,Cryo-stabilized fluxduct (spine),75,2
 thermalexpansion:cell,0,Energy cell as breaker,64,1
 computercraft:computer (advanced),0,,38,1
 computercraft:advanced_modem,0,,32,1
-enderstorage:ender_storage,1,Ender tank,19,1
+enderstorage:ender_storage,1,Ender tank,20,1
+thermaldynamics:duct_32,0,Itemduct,20,1
 thermalexpansion:device,0,Aqueous Accumulator,6,1
-projectred bundled cable,,Bundled cable (not in a plan file),2504,40
+energyconverters:energy_consumer_rf,0,Energy Converters: RF consumer,1,1
+energyconverters:energy_bridge,0,Energy Converters: bridge,1,1
+energyconverters:energy_producer_eu,0,Energy Converters: EU producer (low voltage),1,1
+projectred bundled cable,,Bundled cable (not in a plan file),2563,41
 wrcbe receiver,,Wireless Redstone receiver (not in a plan file),55,1

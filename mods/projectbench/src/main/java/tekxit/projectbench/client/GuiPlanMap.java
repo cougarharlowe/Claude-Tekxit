@@ -25,19 +25,28 @@ import tekxit.projectbench.sim.Catalog.Mode;
 import tekxit.projectbench.sim.Catalog.PipeType;
 import tekxit.projectbench.sim.Catalog.Resource;
 import tekxit.projectbench.sim.FlowLayout;
+import tekxit.projectbench.sim.PartsList;
+import tekxit.projectbench.sim.PipeRouter;
 import tekxit.projectbench.sim.Plan;
+import tekxit.projectbench.sim.PlanEdit;
 import tekxit.projectbench.sim.Solver;
 import tekxit.projectbench.sim.Templates;
+import tekxit.projectbench.sim.WhatIf;
 
 import javax.annotation.Nullable;
 import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Deque;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -47,8 +56,9 @@ import java.util.Set;
  * A side panel shows what you hover or click, the bottlenecks and your plan.
  *
  * Editable on a Planning Bench or with the Planning Document in hand: drag machines in from the list
- * on the left, drag them around, draw pipes block by block from one machine to another (or onto a
- * pipe, which puts in a junction), erase, turn, undo. Read-only in the Simulation Station.
+ * on the left, copy them, drag them around with their pipes, draw pipes from one machine to another
+ * (or onto a pipe, which puts in a junction), erase, turn, undo, redo. Edits save themselves.
+ * Read-only in the Simulation Station.
  */
 public class GuiPlanMap extends GuiScreen {
 
@@ -126,11 +136,29 @@ public class GuiPlanMap extends GuiScreen {
     private final BlockPos holder;
     private Plan plan;
     private Solver solved;
+    /** Worked out when the chart is first needed after a change; see flow(). */
+    @Nullable
     private FlowLayout flow;
     private boolean dirty = true;
     private int holderVersion = -1;
     private final Deque<NBTTagCompound> undo = new ArrayDeque<>();
+    private final Deque<NBTTagCompound> redo = new ArrayDeque<>();
+    /** What could be redone before the last snapshot, for when that edit doesn't work out. */
+    private final Deque<NBTTagCompound> redoBefore = new ArrayDeque<>();
+    /** Edits save themselves a moment after the last one, so a crash or a full server doesn't lose them. */
+    private static final long SAVE_AFTER = 1500;
+    private boolean unsaved;
+    /** When to save next; 0 = not until something changes. */
+    private long saveAt;
+    private long savedUntil;
+    /** What was sent to the bench lately, to know our own edits when they come back from the server. */
+    private final Deque<NBTTagCompound> sent = new ArrayDeque<>();
     private List<Bn> bottlenecks = new ArrayList<>();
+    /** The last answer to "what would a second one give", and what it was asked for. */
+    private Solver gainOf;
+    private int gainNode = -1;
+    private int gainLink = -1;
+    private String gain = "";
 
     private boolean flowTab;
     private boolean showTotals;
@@ -138,9 +166,10 @@ public class GuiPlanMap extends GuiScreen {
     private boolean showPalette;
     private boolean showNames = true;
     private boolean showLegend;
+    private boolean showKeys;
     /** The map turned a quarter at a time (0-3), so it can match the way you face in the world. */
     private int viewRot;
-    /** The open drop-down: view, plan, more, tier, bn, totals; null when none. */
+    /** The open drop-down: view, plan, more, tier, bn, totals, parts; null when none. */
     @Nullable
     private String openMenu;
     private float menuAnchorX;
@@ -156,6 +185,9 @@ public class GuiPlanMap extends GuiScreen {
 
     @Nullable
     private String placing;
+    /** The machine whose settings the one being placed gets (a copy); null for a new one. */
+    @Nullable
+    private Plan.Node placeLike;
     private int placeRot;
     @Nullable
     private String paletteDrag;
@@ -181,6 +213,14 @@ public class GuiPlanMap extends GuiScreen {
     private int dragDX;
     private int dragDY;
     private boolean dragSnapshot;
+    /** Whether the details panel was open when the machine was picked up. */
+    private boolean dragPanel;
+    private int dragX;
+    private int dragY;
+    /** Pipes as they lay before the move, so they follow from there and not from every step of it. */
+    @Nullable
+    private PlanEdit.Pipes dragPipes;
+    private int dragStuck;
     private boolean panning;
     private int lastMX;
     private int lastMY;
@@ -199,12 +239,15 @@ public class GuiPlanMap extends GuiScreen {
     private int sideScroll;
     private int sideMax;
     private String flash = "";
+    private int flashColour = ORANGE;
     private long flashUntil;
     private boolean confirmClear;
     private boolean renaming;
 
     private GuiTextField titleField;
     private GuiTextField labelField;
+    /** Finds a machine in the list, by its name or by what it can do ("lava"). */
+    private GuiTextField searchField;
     private final List<Chip> chips = new ArrayList<>();
 
     private int mapLeft;
@@ -249,9 +292,15 @@ public class GuiPlanMap extends GuiScreen {
         titleField.setText(title);
         titleField.setTextColor(INK & 0xFFFFFF);
         labelField = new GuiTextField(1, fontRenderer, 0, 0, 100, 10);
-        labelField.setMaxStringLength(24);
+        labelField.setMaxStringLength(Plan.MAX_LABEL);
         labelField.setText(label);
         labelField.setTextColor(INK & 0xFFFFFF);
+        String search = searchField == null ? "" : searchField.getText();
+        searchField = new GuiTextField(2, fontRenderer, 5, BAR_H + (height >= 300 ? 18 : 13) + TOOL_H + 3, Math.max(96, Math.min(140, width / 4)) - 12, 9);
+        searchField.setMaxStringLength(24);
+        searchField.setEnableBackgroundDrawing(false);
+        searchField.setText(search);
+        searchField.setTextColor(INK & 0xFFFFFF);
         hintUntil = System.currentTimeMillis() + 9000;
         layout();
     }
@@ -278,7 +327,7 @@ public class GuiPlanMap extends GuiScreen {
         labelX = x;
         labelY = y;
         labelW = w;
-        labelField = copyField(labelField, new GuiTextField(1, fontRenderer, x, y, w, 10), 24);
+        labelField = copyField(labelField, new GuiTextField(1, fontRenderer, x, y, w, 10), Plan.MAX_LABEL);
     }
 
     private static GuiTextField copyField(GuiTextField from, GuiTextField to, int max) {
@@ -305,23 +354,69 @@ public class GuiPlanMap extends GuiScreen {
         mapBottom = height;
     }
 
+    /** The details panel shows for what's picked, but stays out of the way while a machine is being moved. */
     private boolean sideOpen() {
-        return selNode >= 0 || selLink >= 0;
+        return (selNode >= 0 || selLink >= 0) && !(dragNode >= 0 && (dragSnapshot || !dragPanel));
+    }
+
+    /** Where the map ends for the eye: the details panel lies over the rest. */
+    private int seenRight() {
+        return mapRight - (sideOpen() ? sideW : 0);
+    }
+
+    private float midX() {
+        return (mapLeft + seenRight()) / 2.0F;
+    }
+
+    private float midY() {
+        return (mapTop + mapBottom) / 2.0F;
+    }
+
+    /** Moves the map (or chart) over when the details panel has just covered what was picked. */
+    private void reveal() {
+        if (!sideOpen()) {
+            return;
+        }
+        float right = -1;
+        if (flowTab) {
+            FlowLayout.Box b = flow().boxes.get(selNode);
+            if (b != null) {
+                right = mapLeft + fpanX + (b.x + b.w) * fzoom;
+            }
+        } else if (plan.node(selNode) != null) {
+            right = scrRect(Plan.rect(plan.node(selNode)))[2];
+        }
+        float over = right - seenRight() + 10;
+        if (right >= 0 && over > 0) {
+            if (flowTab) {
+                fpanX -= over;
+            } else {
+                panX -= over;
+            }
+        }
     }
 
     @Override
     public void onGuiClosed() {
         Keyboard.enableRepeatEvents(false);
-        if (!editable) {
-            return;
+        if (!editable || mc.player == null) {
+            return; // read-only, or the connection to the server is gone
         }
         commitLabel();
-        plan.title = titleField.getText().trim();
+        commitTitle();
+        if (unsaved && !save()) {
+            mc.player.sendStatusMessage(new TextComponentString(TextFormatting.RED + "Your last changes weren't saved: the plan is too big. Remove some machines or pipes."), false);
+        }
+    }
+
+    /** Puts the plan into its document, here and on the server. False when it is too big to send. */
+    private boolean save() {
         NBTTagCompound tag = plan.write();
         if (PacketPlanUpdate.pack(tag) == null) {
-            mc.player.sendStatusMessage(new TextComponentString(TextFormatting.RED + "This plan is too big to save. Remove some machines or pipes."), false);
-            return;
+            return false;
         }
+        unsaved = false;
+        savedUntil = System.currentTimeMillis() + 2500;
         if (hand != null) {
             ItemStack stack = mc.player.getHeldItem(hand);
             if (stack.getItem() instanceof ItemPlanningDocument) {
@@ -329,7 +424,21 @@ public class GuiPlanMap extends GuiScreen {
             }
             ProjectBench.NETWORK.sendToServer(PacketPlanUpdate.forHand(hand, tag));
         } else if (holder != null) {
+            sent.addLast(tag);
+            while (sent.size() > 12) {
+                sent.removeFirst();
+            }
             ProjectBench.NETWORK.sendToServer(PacketPlanUpdate.forBench(holder, tag));
+        }
+        return true;
+    }
+
+    private void commitTitle() {
+        String title = titleField.getText().trim();
+        if (!title.equals(plan.title)) {
+            snapshot();
+            plan.title = title;
+            changed();
         }
     }
 
@@ -352,7 +461,6 @@ public class GuiPlanMap extends GuiScreen {
             if (h.getVersion() != holderVersion) {
                 boolean first = holderVersion < 0;
                 holderVersion = h.getVersion();
-                // The bench's own edits come back from the server too; only take the plan when we opened.
                 if (first || !editable) {
                     plan = h.getPlan();
                     titleField.setText(plan.title);
@@ -360,6 +468,18 @@ public class GuiPlanMap extends GuiScreen {
                     if (first) {
                         fitMap = true;
                         fitFlow = true;
+                    }
+                } else if (!sent.contains(h.getPlan().write())) {
+                    // Not one of our own edits coming back: someone else is at this bench too.
+                    if (unsaved || dragNode >= 0 || stroking || awaitingEnd || renaming || titleField.isFocused()) {
+                        flash("Someone else is changing this plan too: whoever changes it last wins.");
+                    } else {
+                        snapshot();
+                        plan = h.getPlan();
+                        titleField.setText(plan.title);
+                        dirty = true;
+                        aimSet = false;
+                        tell("Someone else changed this plan. Undo brings back how it was.");
                     }
                 }
             }
@@ -369,12 +489,19 @@ public class GuiPlanMap extends GuiScreen {
         }
         titleField.updateCursorCounter();
         labelField.updateCursorCounter();
+        searchField.updateCursorCounter();
+        if (saveAt > 0 && System.currentTimeMillis() >= saveAt && dragNode < 0 && !stroking) {
+            saveAt = 0;
+            if (!save()) {
+                flash("This plan is too big to save now. Remove some machines or pipes, or Undo.");
+            }
+        }
     }
 
     private void resolve() {
         if (dirty) {
             solved = Solver.solve(plan);
-            flow = FlowLayout.of(plan);
+            flow = null;
             bottlenecks = findBottlenecks();
             dirty = false;
             if (selNode >= 0 && plan.node(selNode) == null) {
@@ -386,11 +513,18 @@ public class GuiPlanMap extends GuiScreen {
         }
     }
 
+    private FlowLayout flow() {
+        if (flow == null) {
+            flow = FlowLayout.of(plan);
+        }
+        return flow;
+    }
+
     private List<Bn> findBottlenecks() {
         List<Object[]> all = new ArrayList<>();
         for (Solver.NodeResult n : solved.nodes.values()) {
             if (n.bottleneck) {
-                all.add(new Object[]{n.held, n.node.id, -1, Solver.label(n) + " is running flat out"});
+                all.add(new Object[]{n.held, n.node.id, -1, Solver.label(n) + (n.source() ? " gives all it has" : " is running flat out")});
             }
         }
         for (Solver.LinkResult l : solved.links.values()) {
@@ -418,29 +552,83 @@ public class GuiPlanMap extends GuiScreen {
         while (undo.size() > 60) {
             undo.removeLast();
         }
+        redoBefore.clear();
+        redoBefore.addAll(redo);
+        redo.clear();
         confirmClear = false;
     }
 
+    /** Takes the last snapshot back, for an edit that didn't work out. */
+    private NBTTagCompound dropSnapshot() {
+        redo.clear();
+        redo.addAll(redoBefore);
+        return undo.pop();
+    }
+
     private void undo() {
-        if (undo.isEmpty()) {
-            flash("Nothing to undo.");
+        commitTitle();
+        step(undo, redo, "Nothing to undo.");
+    }
+
+    private void redo() {
+        step(redo, undo, "Nothing to redo.");
+    }
+
+    private void step(Deque<NBTTagCompound> from, Deque<NBTTagCompound> to, String none) {
+        if (from.isEmpty()) {
+            flash(none);
             return;
         }
-        plan = Plan.read(undo.pop());
-        titleField.setText(plan.title);
-        selNode = -1;
-        selLink = -1;
+        cancelStroke();
+        dragNode = -1;
         renaming = false;
-        dirty = true;
+        to.push(plan.write());
+        plan = Plan.read(from.pop());
+        titleField.setText(plan.title);
+        changed();
+        fitMap |= outOfSight();
+        fitFlow = true;
+    }
+
+    /** True when no machine shows on the map any more (a whole other plan came back). */
+    private boolean outOfSight() {
+        for (Plan.Node n : plan.nodes) {
+            float[] r = scrRect(Plan.rect(n));
+            if (r[2] > mapLeft && r[0] < seenRight() && r[3] > mapTop && r[1] < mapBottom) {
+                return false;
+            }
+        }
+        return !plan.nodes.isEmpty();
     }
 
     private void changed() {
         dirty = true;
+        aimSet = false;
+        unsaved = true;
+        saveAt = System.currentTimeMillis() + SAVE_AFTER;
+        // The machine or pipe that a new pipe is being drawn from may have moved or gone.
+        Plan.Node from = plan.node(strokeFrom);
+        if (strokeFrom >= 0 && from == null || strokeFromLink >= 0 && plan.link(strokeFromLink) == null) {
+            cancelStroke();
+        } else if (from != null && !stroke.isEmpty()) {
+            int[] s = stroke.get(0);
+            if (!PipeRouter.touching(Plan.rect(from), new int[]{s[0], s[1], s[0] + 1, s[1] + 1})) {
+                stroke.clear();
+            }
+        }
     }
 
+    /** Something didn't work. */
     private void flash(String s) {
         flash = s;
+        flashColour = ORANGE;
         flashUntil = System.currentTimeMillis() + 4000;
+    }
+
+    /** Something did. */
+    private void tell(String s) {
+        flash(s);
+        flashColour = INK;
     }
 
     // ------------------------------------------------------------------ map coordinates
@@ -542,7 +730,7 @@ public class GuiPlanMap extends GuiScreen {
         float vy0 = Math.min(a[1], b[1]);
         float w = Math.abs(b[0] - a[0]);
         float h = Math.abs(b[1] - a[1]);
-        float availW = mapRight - mapLeft;
+        float availW = seenRight() - mapLeft;
         // Keep the first fit clear of the tip that shows along the bottom for a few seconds.
         float availH = mapBottom - mapTop - (System.currentTimeMillis() < hintUntil ? 26 : 0);
         zoom = clamp(Math.min(availW / (w * BASE_CELL), availH / (h * BASE_CELL)), 0.25F, 4.0F);
@@ -558,26 +746,50 @@ public class GuiPlanMap extends GuiScreen {
     private float fitPanX;
     private float fitPanY;
 
-    /** Fit the chart's height (never smaller than readable); a long chart then scrolls left to right. */
+    /** Fits the chart's height at a size that reads well, from the start; a long chart then scrolls left to right. */
     private void fitFlowView() {
-        float availW = mapRight - mapLeft - 16;
+        float availW = seenRight() - mapLeft - 16;
         float availH = mapBottom - mapTop - 16;
-        fzoom = clamp(availH / Math.max(1, flow.height), FLOW_MIN_ZOOM, 1.2F);
-        if (flow.width * fzoom <= availW) {
-            fzoom = clamp(Math.min(availW / Math.max(1, flow.width), availH / Math.max(1, flow.height)), FLOW_MIN_ZOOM, 1.2F);
-            fpanX = (mapRight - mapLeft - flow.width * fzoom) / 2;
+        fzoom = clamp(availH / Math.max(1, flow().height), FLOW_READ_ZOOM, 1.2F);
+        if (flow().width * fzoom <= availW) {
+            fpanX = (seenRight() - mapLeft - flow().width * fzoom) / 2;
         } else {
             fpanX = 8;
         }
-        fpanY = Math.max(8, (mapBottom - mapTop - flow.height * fzoom) / 2);
+        fpanY = Math.max(8, (mapBottom - mapTop - flow().height * fzoom) / 2);
     }
 
-    private static final float FLOW_MIN_ZOOM = 0.6F;
+    /** The whole chart at once, however small that makes it. */
+    private void fitWholeFlow() {
+        float availW = seenRight() - mapLeft - 16;
+        float availH = mapBottom - mapTop - 16;
+        fzoom = clamp(Math.min(availW / Math.max(1, flow().width), availH / Math.max(1, flow().height)), FLOW_MIN_ZOOM, 1.2F);
+        fpanX = Math.max(8, (seenRight() - mapLeft - flow().width * fzoom) / 2);
+        fpanY = Math.max(8, (mapBottom - mapTop - flow().height * fzoom) / 2);
+    }
+
+    /** Fit: the whole plan. On the chart a second press goes back to a size that reads well. */
+    private void fit() {
+        if (!flowTab) {
+            fitMapView();
+            return;
+        }
+        float was = fzoom;
+        float at = fpanX;
+        fitWholeFlow();
+        if (Math.abs(was - fzoom) < 0.001F && Math.abs(at - fpanX) < 1) {
+            fitFlowView();
+        }
+    }
+
+    /** Text in the chart reads well from here up; smaller is for seeing the whole of it. */
+    private static final float FLOW_READ_ZOOM = 0.6F;
+    private static final float FLOW_MIN_ZOOM = 0.2F;
 
     private void clampFlowPan() {
-        float spare = mapRight - mapLeft - flow.width * fzoom - 8;
+        float spare = seenRight() - mapLeft - flow().width * fzoom - 8;
         fpanX = clamp(fpanX, Math.min(8, spare), Math.max(8, spare));
-        float spareY = mapBottom - mapTop - flow.height * fzoom - 8;
+        float spareY = mapBottom - mapTop - flow().height * fzoom - 8;
         fpanY = clamp(fpanY, Math.min(8, spareY), Math.max(8, spareY));
     }
 
@@ -589,7 +801,7 @@ public class GuiPlanMap extends GuiScreen {
         if (flowTab) {
             float gx = (atX - mapLeft - fpanX) / fzoom;
             float gy = (atY - mapTop - fpanY) / fzoom;
-            fzoom = clamp(fzoom * f, 0.4F, 2.0F);
+            fzoom = clamp(fzoom * f, FLOW_MIN_ZOOM, 2.0F);
             fpanX = atX - mapLeft - gx * fzoom;
             fpanY = atY - mapTop - gy * fzoom;
         } else {
@@ -671,7 +883,7 @@ public class GuiPlanMap extends GuiScreen {
     }
 
     private float[] flowRoute(Plan.Link l) {
-        float[] r = flow.routes.get(l.id);
+        float[] r = flow().routes.get(l.id);
         if (r == null) {
             return new float[0];
         }
@@ -741,7 +953,7 @@ public class GuiPlanMap extends GuiScreen {
             fitMapView();
             fitMap = false;
         }
-        if (fitFlow && width > 0) {
+        if (fitFlow && flowTab && width > 0) {
             fitFlowView();
             fitFlow = false;
         }
@@ -759,6 +971,9 @@ public class GuiPlanMap extends GuiScreen {
                 drawLegend();
             }
         }
+        if (showKeys) {
+            drawKeys();
+        }
         drawHint();
         GL11.glDisable(GL11.GL_SCISSOR_TEST);
 
@@ -770,7 +985,9 @@ public class GuiPlanMap extends GuiScreen {
         }
         drawSide(mouseX, mouseY);
         drawPaletteGhost(mouseX, mouseY);
-        if (openMenu == null && inMap(mouseX, mouseY) && (hoverNode >= 0 || hoverLink >= 0) && !stroking && dragNode < 0 && !paletteDragging) {
+        boolean known = sideOpen() && (hoverNode >= 0 ? hoverNode == selNode : hoverLink == selLink);
+        if (openMenu == null && inMap(mouseX, mouseY) && (hoverNode >= 0 || hoverLink >= 0) && !known && !stroking && !awaitingEnd
+                && dragNode < 0 && !paletteDragging) {
             drawHoverCard(mouseX, mouseY);
         }
         if (openMenu == null && mapLeft > 0 && !paletteDragging) {
@@ -797,7 +1014,7 @@ public class GuiPlanMap extends GuiScreen {
             return;
         }
         if (flowTab) {
-            for (FlowLayout.Box b : flow.boxes.values()) {
+            for (FlowLayout.Box b : flow().boxes.values()) {
                 float x0 = mapLeft + fpanX + b.x * fzoom;
                 float y0 = mapTop + fpanY + b.y * fzoom;
                 if (mx >= x0 - 2 && mx <= x0 + b.w * fzoom + 2 && my >= y0 - 2 && my <= y0 + b.h * fzoom + 2) {
@@ -926,12 +1143,12 @@ public class GuiPlanMap extends GuiScreen {
         drawMapGhosts(mouseX, mouseY);
         drawCompass();
         if (plan.nodes.isEmpty()) {
-            float mx = (mapLeft + mapRight) / 2.0F;
-            float my = (mapTop + mapBottom) / 2.0F;
+            float mx = midX();
+            float my = midY();
             if (editable) {
-                Draw.centred(fontRenderer, "Drag machines in from the list on the left,", mx, my - 16, SOFT, 1);
-                Draw.centred(fontRenderer, "then Draw pipe from one to another.", mx, my - 6, SOFT, 1);
-                Draw.centred(fontRenderer, "Or load a ready-made plan from the panel on the right.", mx, my + 8, SOFT, 1);
+                Draw.centred(fontRenderer, "Add ▾ opens the list of machines: drag one onto the map.", mx, my - 16, SOFT, 1);
+                Draw.centred(fontRenderer, "Pipe joins one machine to another.", mx, my - 6, SOFT, 1);
+                Draw.centred(fontRenderer, "Plan ▾ loads a ready-made plan.", mx, my + 8, SOFT, 1);
             } else {
                 Draw.centred(fontRenderer, "This plan is empty.", mx, my, SOFT, 1);
             }
@@ -1126,22 +1343,16 @@ public class GuiPlanMap extends GuiScreen {
         }
     }
 
+    /** Names of machines too small to hold them: they go beside the machine, wherever there is room. */
     private final List<Object[]> outsideLabels = new ArrayList<>();
-
-    /** Names of machines too small to hold them: beside the machine, wherever there is room. */
     /** Screen boxes already covered by a machine, a name, a marker or a number (this frame). */
     private final List<float[]> mapTaken = new ArrayList<>();
 
     private boolean free(float[] box) {
-        if (box[0] < mapLeft || box[2] > mapRight || box[1] < mapTop || box[3] > mapBottom) {
+        if (box[0] < mapLeft || box[2] > seenRight() || box[1] < mapTop || box[3] > mapBottom) {
             return false;
         }
-        for (float[] t : mapTaken) {
-            if (box[0] < t[2] && t[0] < box[2] && box[1] < t[3] && t[1] < box[3]) {
-                return false;
-            }
-        }
-        return true;
+        return clear(box, mapTaken);
     }
 
     private void drawOutsideLabels() {
@@ -1296,7 +1507,7 @@ public class GuiPlanMap extends GuiScreen {
                 return null;
             }
             if (chart) {
-                FlowLayout.Box box = flow.boxes.get(n.id);
+                FlowLayout.Box box = flow().boxes.get(n.id);
                 return box == null ? null : new float[]{mapLeft + fpanX + (box.x + box.w) * fzoom, mapTop + fpanY + box.y * fzoom};
             }
             float[] sr = scrRect(Plan.rect(n));
@@ -1349,28 +1560,51 @@ public class GuiPlanMap extends GuiScreen {
             List<Float> pts = new ArrayList<>();
             Plan.Node from = plan.node(strokeFrom);
             float[] start = from != null ? centre(from) : new float[]{strokeStart[0] + 0.5F, strokeStart[1] + 0.5F};
-            if (from != null && !stroke.isEmpty()) {
-                start = anchor(from, stroke.get(0)[0] + 0.5F, stroke.get(0)[1] + 0.5F);
+            List<int[]> cells = new ArrayList<>(stroke);
+            boolean blocked = false;
+            if (awaitingEnd && inMap(mouseX, mouseY)) {
+                int[] way = aimAt(cellX(mouseX, mouseY), cellY(mouseX, mouseY));
+                blocked = way == null;
+                for (int k = 0; way != null && k + 1 < way.length; k += 2) {
+                    cells.add(new int[]{way[k], way[k + 1]});
+                }
+            }
+            if (from != null && !cells.isEmpty()) {
+                start = anchor(from, cells.get(0)[0] + 0.5F, cells.get(0)[1] + 0.5F);
             }
             pts.add(start[0]);
             pts.add(start[1]);
-            for (int[] s : stroke) {
+            for (int[] s : cells) {
                 pts.add(s[0] + 0.5F);
                 pts.add(s[1] + 0.5F);
             }
-            if (awaitingEnd) {
-                float[] at = planAt(mouseX, mouseY);
-                pts.add(at[0]);
-                pts.add(at[1]);
+            Plan.Node to = plan.nodeAt(cellX(mouseX, mouseY), cellY(mouseX, mouseY));
+            if (to != null && to != from && !blocked && !cells.isEmpty()) {
+                int[] last = cells.get(cells.size() - 1);
+                float[] end = anchor(to, last[0] + 0.5F, last[1] + 0.5F);
+                pts.add(end[0]);
+                pts.add(end[1]);
             }
             float[] arr = new float[pts.size()];
             for (int i = 0; i < arr.length; i++) {
                 arr[i] = pts.get(i);
             }
             Draw.polyline(toScreen(arr), Math.max(2, c * 0.3F), Draw.alpha(GROW, 0xCC));
-            for (int[] s : stroke) {
+            for (int[] s : cells) {
                 float[] sr = scrRect(s[0], s[1], s[0] + 1, s[1] + 1);
                 Draw.frame(sr[0] + 1, sr[1] + 1, sr[2] - 1, sr[3] - 1, 1, Draw.alpha(GROW, 0x80));
+            }
+            if (inMap(mouseX, mouseY) && (blocked || !cells.isEmpty())) {
+                boolean tooLong = cells.size() > Plan.MAX_PATH;
+                String count = blocked ? "no way through" : cells.size() == 1 ? "1 block"
+                        : cells.size() + (tooLong ? " blocks: " + Plan.MAX_PATH + " at most" : " blocks");
+                blocked |= tooLong;
+                float hw = fontRenderer.getStringWidth(count) / 2.0F + 4;
+                float at = clamp(mouseX, mapLeft + hw + 2, Math.max(mapLeft + hw + 2, seenRight() - hw - 2));
+                float above = mouseY - 13 < mapTop + 7 ? mouseY + 16 : mouseY - 13;
+                Draw.rect(at - hw, above - 7, at + hw, above + 6, CARD);
+                Draw.frame(at - hw, above - 7, at + hw, above + 6, 1, blocked ? RED : GROW);
+                Draw.centred(fontRenderer, count, at, above, blocked ? RED_TEXT : INK, 1);
             }
         }
         // Erase tool: show what would go.
@@ -1395,6 +1629,17 @@ public class GuiPlanMap extends GuiScreen {
         Plan.Node g = new Plan.Node();
         g.machine = machine;
         g.mode = m == null ? "" : m.modes.get(0).id;
+        if (m != null && m.modes.get(0).param != null) {
+            g.param = m.modes.get(0).param.def;
+        }
+        if (placeLike != null && placeLike.machine.equals(machine)) {
+            g.mode = placeLike.mode;
+            g.param = placeLike.param;
+            g.w = placeLike.w;
+            g.h = placeLike.h;
+            g.on = placeLike.on;
+            g.label = placeLike.label;
+        }
         g.rot = placeRot;
         int[] s = Plan.size(g);
         g.x = cellX(mouseX, mouseY) - (s[0] - 1) / 2;
@@ -1418,117 +1663,102 @@ public class GuiPlanMap extends GuiScreen {
 
     // ---- flow chart
 
+    /** A flow number on the chart: its text, line and place (in chart units from the middle). */
+    private static final class Pill {
+        final Solver.LinkResult link;
+        final String text;
+        final float x;
+        final float y;
+
+        Pill(Solver.LinkResult link, String text, float x, float y) {
+            this.link = link;
+            this.text = text;
+            this.x = x;
+            this.y = y;
+        }
+    }
+
+    private List<Pill> pills = new ArrayList<>();
+    /** The layout and zoom the pills were placed for. */
+    @Nullable
+    private FlowLayout pillsFor;
+    private float pillsZoom;
+
     private void drawFlowChart(int mouseX, int mouseY) {
         float z = fzoom;
-        float lineW = Math.max(1.5F, 3.5F * z);
-        for (Solver.LinkResult l : solved.links.values()) {
-            float[] p = flowRoute(l.link);
-            if (p.length < 4) {
-                continue;
-            }
-            Resource r = solved.catalog.resource(l.link.resource);
-            boolean power = r != null && !"fluid".equals(r.kind) && !"item".equals(r.kind);
-            int col = linkColour(l);
-            if (l.flow <= 1e-9 || power) {
-                Draw.dashed(p, power ? lineW * 0.6F : lineW, Math.max(3, 6 * z), Draw.alpha(col, power ? 0xB0 : 0x99));
-            } else {
-                Draw.polyline(p, lineW, col);
-            }
-            if (l.link.id == selLink || l.link.id == hoverLink) {
-                Draw.polyline(p, Math.max(1, lineW * 0.35F), l.link.id == selLink ? GROW : SOFT);
-            }
-            arrowHead(p, col, Math.max(2.5F, 4 * z));
-        }
-        // Pills with flow / cap, each where it has room: never on a box or another pill.
-        float ps = clamp(z, 0.6F, 1.0F);
-        List<float[]> taken = new ArrayList<>();
-        for (FlowLayout.Box b : flow.boxes.values()) {
-            if (!b.junction) {
-                float bx0 = mapLeft + fpanX + b.x * z;
-                float by0 = mapTop + fpanY + b.y * z;
-                taken.add(new float[]{bx0 - 2, by0 - 2, bx0 + b.w * z + 2, by0 + b.h * z + 2});
-            }
-        }
-        List<Solver.LinkResult> byFlow = new ArrayList<>(solved.links.values());
-        byFlow.sort((a, b) -> Boolean.compare(b.bottleneck, a.bottleneck));
-        for (Solver.LinkResult l : showLabels ? byFlow : Collections.<Solver.LinkResult>emptyList()) {
-            float[] p = flowRoute(l.link);
-            if (p.length < 4 || (l.flow <= 1e-9 && !l.bottleneck)) {
-                continue;
-            }
-            Resource r = solved.catalog.resource(l.link.resource);
-            String s = Solver.fmt(r == null ? l.flow : r.display(l.flow)) + (l.limited() ? " / " + Solver.fmt(r == null ? l.cap : r.display(l.cap)) : "");
-            float tw = fontRenderer.getStringWidth(s) * ps;
-            float th = 9 * ps;
-            // Try the middle of each piece of the line, longest first.
-            List<float[]> spots = new ArrayList<>();
-            for (int i = 0; i + 3 < p.length; i += 2) {
-                float len = Math.abs(p[i + 2] - p[i]) + Math.abs(p[i + 3] - p[i + 1]);
-                spots.add(new float[]{len, (p[i] + p[i + 2]) / 2, (p[i + 1] + p[i + 3]) / 2});
-            }
-            spots.sort((a, b) -> Float.compare(b[0], a[0]));
-            for (float[] spot : spots) {
-                float[] rect = {spot[1] - tw / 2 - 3, spot[2] - th / 2 - 2, spot[1] + tw / 2 + 3, spot[2] + th / 2 + 1};
-                boolean free = true;
-                for (float[] t : taken) {
-                    if (rect[0] < t[2] && t[0] < rect[2] && rect[1] < t[3] && t[1] < rect[3]) {
-                        free = false;
-                        break;
-                    }
+        float lineW = Math.max(1, 3.5F * z);
+        // Pointing at a machine (or picking it) lights up its own lines and dims the rest.
+        Set<Integer> lit = litLinks(hoverNode >= 0 ? hoverNode : hoverLink >= 0 ? -1 : selNode);
+        // Lines that are joined go together: first a dark edge, so where two cross you see which goes over.
+        Map<Integer, List<Solver.LinkResult>> nets = new LinkedHashMap<>();
+        for (int turn = 0; turn < 2; turn++) {
+            for (Solver.LinkResult l : solved.links.values()) {
+                Integer net = flow().nets.get(l.link.id);
+                boolean first = l.flow <= 1e-9 || lit != null && !lit.contains(l.link.id);
+                if (net != null && first == (turn == 0)) {
+                    nets.computeIfAbsent(first ? -1 - net : net, k -> new ArrayList<>()).add(l);
                 }
-                if (!free) {
+            }
+        }
+        for (List<Solver.LinkResult> net : nets.values()) {
+            for (Solver.LinkResult l : net) {
+                Draw.polyline(flowRoute(l.link), lineW + Math.max(2, 4 * z), BG);
+            }
+            for (Solver.LinkResult l : net) {
+                float[] p = flowRoute(l.link);
+                Resource r = solved.catalog.resource(l.link.resource);
+                boolean power = r != null && !"fluid".equals(r.kind) && !"item".equals(r.kind);
+                int col = linkColour(l);
+                if (lit != null && !lit.contains(l.link.id)) {
+                    col = Draw.alpha(col, 0x40);
+                }
+                if (l.flow <= 1e-9 || power) {
+                    Draw.dashed(p, power ? lineW * 0.6F : lineW, Math.max(3, 6 * z), col);
+                } else {
+                    Draw.polyline(p, lineW, col);
+                }
+                if (l.link.id == selLink || l.link.id == hoverLink) {
+                    Draw.polyline(p, Math.max(1, lineW * 0.35F), l.link.id == selLink ? GROW : INK);
+                }
+                FlowLayout.Box to = flow().boxes.get(l.link.to);
+                if (to != null && !to.junction) {
+                    arrowHead(p, col, Math.max(2.5F, 4 * z));
+                }
+            }
+        }
+        for (float[] d : flow().dots) {
+            Solver.LinkResult l = solved.links.get((int) d[2]);
+            if (l != null) {
+                int col = linkColour(l);
+                Draw.circle(mapLeft + fpanX + d[0] * z, mapTop + fpanY + d[1] * z, Math.max(1.5F, FlowLayout.JW * z / 2),
+                        lit != null && !lit.contains(l.link.id) ? Draw.alpha(col, 0x40) : col);
+            }
+        }
+        for (FlowLayout.Box b : flow().boxes.values()) {
+            Solver.NodeResult n = solved.nodes.get(b.node.id);
+            if (n != null) {
+                drawFlowBox(b, n, lit);
+            }
+        }
+        if (showLabels) {
+            if (pillsFor != flow() || pillsZoom != z) {
+                pills = placePills();
+                pillsFor = flow();
+                pillsZoom = z;
+            }
+            float ps = pillScale();
+            for (Pill q : pills) {
+                if (lit != null && !lit.contains(q.link.link.id)) {
                     continue;
                 }
-                taken.add(rect);
-                Draw.rect(rect[0], rect[1], rect[2], rect[3], CARD);
-                Draw.frame(rect[0], rect[1], rect[2], rect[3], 1, l.bottleneck ? RED : linkColour(l));
-                Draw.centred(fontRenderer, s, spot[1], spot[2], l.bottleneck ? RED_TEXT : INK, ps);
-                break;
+                float cx = mapLeft + fpanX + q.x * z;
+                float cy = mapTop + fpanY + q.y * z;
+                float hw = fontRenderer.getStringWidth(q.text) * ps / 2 + 3;
+                float hh = 4.5F * ps + 1.5F;
+                Draw.rect(cx - hw, cy - hh, cx + hw, cy + hh, CARD);
+                Draw.frame(cx - hw, cy - hh, cx + hw, cy + hh, 1, q.link.bottleneck ? RED : linkColour(q.link));
+                Draw.centred(fontRenderer, q.text, cx, cy, q.link.bottleneck ? RED_TEXT : INK, ps);
             }
-        }
-        float ts = clamp(z, 0.6F, 1.2F);
-        for (FlowLayout.Box b : flow.boxes.values()) {
-            Solver.NodeResult n = solved.nodes.get(b.node.id);
-            if (n == null) {
-                continue;
-            }
-            float x0 = mapLeft + fpanX + b.x * z;
-            float y0 = mapTop + fpanY + b.y * z;
-            float x1 = x0 + b.w * z;
-            float y1 = y0 + b.h * z;
-            if (x1 < mapLeft || x0 > mapRight || y1 < mapTop || y0 > mapBottom) {
-                continue;
-            }
-            if (b.junction) {
-                int col = EMPTY;
-                for (Solver.LinkResult l : solved.linksInto(n.node.id)) {
-                    col = linkColour(l);
-                    break;
-                }
-                Draw.circle((x0 + x1) / 2, (y0 + y1) / 2, Math.max(2, b.w * z / 2), col);
-                continue;
-            }
-            boolean idle = n.cycles <= 1e-9 && !n.sink && !n.passthrough;
-            Draw.rect(x0, y0, x1, y1, CARD);
-            if (!n.node.on || idle) {
-                Draw.dashedFrame(x0, y0, x1, y1, 1, Math.max(2, 5 * z), SOFT);
-            } else {
-                Draw.frame(x0, y0, x1, y1, n.bottleneck ? Math.max(1.5F, 2.5F * z) : Math.max(1, 1.5F * z), n.bottleneck ? RED : INK);
-            }
-            if (n.node.id == selNode) {
-                Draw.frame(x0 - 2, y0 - 2, x1 + 2, y1 + 2, 1.5F, GROW);
-            } else if (n.node.id == hoverNode) {
-                Draw.frame(x0 - 1.5F, y0 - 1.5F, x1 + 1.5F, y1 + 1.5F, 1, SOFT);
-            }
-            int maxW = (int) ((x1 - x0 - 6) / ts);
-            String l1 = trim(Solver.label(n), maxW);
-            String l2 = trim(n.node.label.isEmpty() ? (n.mode == null ? "" : n.mode.name) : (n.machine == null ? "" : n.machine.name), maxW);
-            String thr = solved.throughput(n);
-            String l3 = !n.node.on ? "off" : !n.problem.isEmpty() ? n.problem : thr == null ? "" : thr;
-            int c3 = !n.problem.isEmpty() ? ORANGE : n.bottleneck ? RED_TEXT : INK;
-            Draw.text(fontRenderer, l1, x0 + 4, y0 + 3 * ts, INK, ts);
-            Draw.text(fontRenderer, l2, x0 + 4, y0 + 14 * ts, SOFT, ts * 0.9F);
-            Draw.text(fontRenderer, trim(l3, maxW), x0 + 4, y0 + 25 * ts, c3, ts);
         }
         float rad = Math.max(5, 7 * z);
         for (Bn b : bottlenecks) {
@@ -1541,8 +1771,163 @@ public class GuiPlanMap extends GuiScreen {
             Draw.centred(fontRenderer, b.tag, p[0], py + 0.5F, 0xFFFFFFFF, Math.min(1, rad / 7));
         }
         if (plan.nodes.isEmpty()) {
-            Draw.centred(fontRenderer, "Nothing to chart yet.", (mapLeft + mapRight) / 2.0F, (mapTop + mapBottom) / 2.0F, SOFT, 1);
+            Draw.centred(fontRenderer, "Nothing to chart yet.", midX(), midY(), SOFT, 1);
         }
+    }
+
+    private void drawFlowBox(FlowLayout.Box b, Solver.NodeResult n, @Nullable Set<Integer> lit) {
+        float z = fzoom;
+        float x0 = mapLeft + fpanX + b.x * z;
+        float y0 = mapTop + fpanY + b.y * z;
+        float x1 = x0 + b.w * z;
+        float y1 = y0 + b.h * z;
+        if (x1 < mapLeft || x0 > mapRight || y1 < mapTop || y0 > mapBottom) {
+            return;
+        }
+        if (b.junction) {
+            Solver.LinkResult of = null;
+            for (Solver.LinkResult l : solved.linksInto(n.node.id)) {
+                of = l;
+                break;
+            }
+            int col = of == null ? EMPTY : linkColour(of);
+            Draw.circle((x0 + x1) / 2, (y0 + y1) / 2, Math.max(1.5F, b.w * z / 2),
+                    of != null && lit != null && !lit.contains(of.link.id) ? Draw.alpha(col, 0x40) : col);
+            return;
+        }
+        boolean idle = n.cycles <= 1e-9 && !n.sink && !n.passthrough;
+        Draw.rect(x0, y0, x1, y1, CARD);
+        if (!n.node.on || idle) {
+            Draw.dashedFrame(x0, y0, x1, y1, 1, Math.max(2, 5 * z), SOFT);
+        } else {
+            Draw.frame(x0, y0, x1, y1, n.bottleneck ? Math.max(1.5F, 2.5F * z) : Math.max(1, 1.5F * z), n.bottleneck ? RED : INK);
+        }
+        if (n.node.id == selNode) {
+            Draw.frame(x0 - 2, y0 - 2, x1 + 2, y1 + 2, 1.5F, GROW);
+        } else if (n.node.id == hoverNode) {
+            Draw.frame(x0 - 1.5F, y0 - 1.5F, x1 + 1.5F, y1 + 1.5F, 1, SOFT);
+        }
+        String thr = solved.throughput(n);
+        String now = !n.node.on ? "off" : !n.problem.isEmpty() ? n.problem : thr == null ? "" : thr;
+        int nowCol = !n.problem.isEmpty() ? ORANGE : n.bottleneck ? RED_TEXT : INK;
+        if (z < 0.5F) {
+            // The whole chart at once: just the name, as big as the box lets it be.
+            String name = Solver.label(n);
+            float ts = clamp((x1 - x0 - 3) / Math.max(1, fontRenderer.getStringWidth(name)), 0.34F, Math.max(0.4F, 1.7F * z));
+            Draw.centred(fontRenderer, trim(name, (int) ((x1 - x0 - 2) / ts)), (x0 + x1) / 2, (y0 + y1) / 2, nowCol, ts);
+            return;
+        }
+        float ts = Math.min(z, 1.2F);
+        int maxW = (int) ((x1 - x0 - 7 * ts) / ts);
+        String kind = n.node.label.isEmpty() ? n.mode == null ? "" : n.mode.name : n.machine == null ? "" : n.machine.name;
+        Draw.text(fontRenderer, trim(Solver.label(n), maxW), x0 + 4 * ts, y0 + 4 * ts, INK, ts);
+        Draw.text(fontRenderer, trim(kind, (int) (maxW / 0.9F)), x0 + 4 * ts, y0 + 15 * ts, SOFT, ts * 0.9F);
+        Draw.text(fontRenderer, trim(now, maxW), x0 + 4 * ts, y0 + 26 * ts, nowCol, ts);
+    }
+
+    /** The lines that bring a machine what it takes and carry off what it makes, through pipe joints; null for all. */
+    @Nullable
+    private Set<Integer> litLinks(int node) {
+        if (node < 0) {
+            return null;
+        }
+        Set<Integer> lit = new HashSet<>();
+        for (int way = 0; way < 2; way++) {
+            Deque<Integer> todo = new ArrayDeque<>();
+            Set<Integer> seen = new HashSet<>();
+            todo.add(node);
+            while (!todo.isEmpty()) {
+                int at = todo.poll();
+                if (!seen.add(at)) {
+                    continue;
+                }
+                for (Solver.LinkResult l : way == 0 ? solved.linksInto(at) : solved.linksOutOf(at)) {
+                    lit.add(l.link.id);
+                    int next = way == 0 ? l.link.from : l.link.to;
+                    FlowLayout.Box b = flow().boxes.get(next);
+                    if (b != null && b.junction) {
+                        todo.add(next);
+                    }
+                }
+            }
+        }
+        return lit;
+    }
+
+    private float pillScale() {
+        return fzoom < 0.6F ? clamp(1.5F * fzoom, 0.45F, 0.6F) : Math.min(1, fzoom);
+    }
+
+    /** Flow / most it carries, where there's room for it: never on a machine, a line of another pipe or another number. */
+    private List<Pill> placePills() {
+        float z = fzoom;
+        float ps = pillScale() / z;
+        List<Pill> out = new ArrayList<>();
+        List<float[]> taken = new ArrayList<>();
+        for (FlowLayout.Box b : flow().boxes.values()) {
+            taken.add(new float[]{b.x - 2, b.y - 2, b.x + b.w + 2, b.y + b.h + 2});
+        }
+        List<Solver.LinkResult> order = new ArrayList<>(solved.links.values());
+        order.sort((a, b) -> Boolean.compare(b.bottleneck, a.bottleneck));
+        for (Solver.LinkResult l : order) {
+            float[] p = flow().routes.get(l.link.id);
+            if (p == null || p.length < 4 || l.flow <= 1e-9 && !l.bottleneck) {
+                continue;
+            }
+            Resource r = solved.catalog.resource(l.link.resource);
+            String s = Solver.fmt(r == null ? l.flow : r.display(l.flow)) + (l.limited() ? " / " + Solver.fmt(r == null ? l.cap : r.display(l.cap)) : "");
+            float hw = fontRenderer.getStringWidth(s) * ps / 2 + 3 / z;
+            float hh = 4.5F * ps + 1.5F / z;
+            // The last piece belongs to this pipe alone, then the first, then the long ones.
+            List<float[]> spots = new ArrayList<>();
+            for (int i = 0; i + 3 < p.length; i += 2) {
+                float len = Math.abs(p[i + 2] - p[i]) + Math.abs(p[i + 3] - p[i + 1]);
+                boolean level = Math.abs(p[i + 3] - p[i + 1]) < 0.01F;
+                float rank = (i + 5 > p.length ? 2000 : i == 0 ? 1000 : 0) * (level && len > hw * 2 + 8 ? 1 : 0) + len;
+                for (float at = 0.5F; at > 0.1F; at -= 0.25F) {
+                    spots.add(new float[]{rank - (0.5F - at), p[i] + (p[i + 2] - p[i]) * at, p[i + 1] + (p[i + 3] - p[i + 1]) * at});
+                    if (at < 0.5F) {
+                        spots.add(new float[]{rank - (0.5F - at) - 0.1F, p[i] + (p[i + 2] - p[i]) * (1 - at), p[i + 1] + (p[i + 3] - p[i + 1]) * (1 - at)});
+                    }
+                }
+            }
+            spots.sort((a, b) -> Float.compare(b[0], a[0]));
+            for (float[] spot : spots) {
+                float[] box = {spot[1] - hw, spot[2] - hh, spot[1] + hw, spot[2] + hh};
+                if (clear(box, taken) && clearOfLines(box, l.link)) {
+                    taken.add(box);
+                    out.add(new Pill(l, s, spot[1], spot[2]));
+                    break;
+                }
+            }
+        }
+        return out;
+    }
+
+    private static boolean clear(float[] box, List<float[]> taken) {
+        for (float[] t : taken) {
+            if (box[0] < t[2] && t[0] < box[2] && box[1] < t[3] && t[1] < box[3]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean clearOfLines(float[] box, Plan.Link own) {
+        Integer net = flow().nets.get(own.id);
+        for (Map.Entry<Integer, float[]> e : flow().routes.entrySet()) {
+            if (e.getKey() == own.id || Objects.equals(flow().nets.get(e.getKey()), net)) {
+                continue;
+            }
+            float[] p = e.getValue();
+            for (int i = 0; i + 3 < p.length; i += 2) {
+                if (Math.min(p[i], p[i + 2]) < box[2] && Math.max(p[i], p[i + 2]) > box[0]
+                        && Math.min(p[i + 1], p[i + 3]) < box[3] && Math.max(p[i + 1], p[i + 3]) > box[1]) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     // ---- bar, headline, toolbar
@@ -1554,16 +1939,15 @@ public class GuiPlanMap extends GuiScreen {
         bx = barChip(bx, "Done", false, () -> mc.displayGuiScreen(null));
         bx = menuBarChip(bx, "Totals ▾", "totals");
         bx -= 4;
-        bx = barChip(bx, "Flow chart", flowTab, () -> {
-            flowTab = true;
-            cancelActions();
-            hintUntil = System.currentTimeMillis() + 6000;
-        });
-        bx = barChip(bx, "Map", !flowTab, () -> {
-            flowTab = false;
-            cancelActions();
-        });
+        bx = barChip(bx, "Flow chart", flowTab, () -> showTab(true));
+        bx = barChip(bx, "Map", !flowTab, () -> showTab(false));
         int titleW = Math.max(40, bx - 10);
+        if (editable && titleW > 140) {
+            titleW -= 40;
+            if (unsaved || System.currentTimeMillis() < savedUntil) {
+                fontRenderer.drawString(unsaved ? "Saving" : "Saved", titleW + 12, 4, unsaved ? SOFT : GOOD);
+            }
+        }
         if (editable) {
             sizeTitleField(titleW);
             if (titleField.getText().isEmpty() && !titleField.isFocused()) {
@@ -1677,19 +2061,13 @@ public class GuiPlanMap extends GuiScreen {
             left.add(new Tb("Plan ▾", false, null, null, "plan"));
         }
         if (flowTab) {
-            right.add(new Tb("−", false, () -> zoomBy(0.8F, (mapLeft + mapRight) / 2.0F, (mapTop + mapBottom) / 2.0F), null, null));
-            right.add(new Tb("+", false, () -> zoomBy(1.25F, (mapLeft + mapRight) / 2.0F, (mapTop + mapBottom) / 2.0F), null, null));
+            right.add(new Tb("−", false, () -> zoomBy(0.8F, midX(), midY()), null, null));
+            right.add(new Tb("+", false, () -> zoomBy(1.25F, midX(), midY()), null, null));
         } else {
             right.add(new Tb("Turn map ↻", false, this::turnMap, null, null));
         }
         right.add(new Tb("View ▾", false, null, null, "view"));
-        right.add(new Tb("Fit", false, () -> {
-            if (flowTab) {
-                fitFlowView();
-            } else {
-                fitMapView();
-            }
-        }, null, null));
+        right.add(new Tb("Fit", false, this::fit, null, null));
         // Right group first (it always shows); what doesn't fit on the left folds into More.
         int rightW = 0;
         for (Tb t : right) {
@@ -1747,17 +2125,19 @@ public class GuiPlanMap extends GuiScreen {
     }
 
     private void setTool(Tool t) {
+        commitLabel();
         tool = t;
-        placing = null;
+        stopPlacing();
         cancelStroke();
         confirmClear = false;
         openMenu = null;
     }
 
     private void cancelActions() {
-        placing = null;
+        commitLabel();
+        stopPlacing();
         cancelStroke();
-        dragNode = -1;
+        cancelDrag();
         paletteDragging = false;
         paletteDrag = null;
         renaming = false;
@@ -1770,17 +2150,17 @@ public class GuiPlanMap extends GuiScreen {
             // Still the whole-plan view: fit again, since a turned plan has a different shape.
             viewRot = (viewRot + 1) & 3;
             fitMapView();
-            flash(viewRot == 0 ? "North is up again." : "Map turned: the N arrow shows which way is north.");
+            tell(viewRot == 0 ? "North is up again." : "Map turned: the N arrow shows which way is north.");
             return;
         }
-        float cxs = (mapLeft + mapRight) / 2.0F;
-        float cys = (mapTop + mapBottom) / 2.0F;
+        float cxs = midX();
+        float cys = midY();
         float[] mid = unturnView((cxs - mapLeft - panX) / cell(), (cys - mapTop - panY) / cell());
         viewRot = (viewRot + 1) & 3;
         float[] v = turnView(mid[0], mid[1]);
         panX = cxs - mapLeft - v[0] * cell();
         panY = cys - mapTop - v[1] * cell();
-        flash(viewRot == 0 ? "North is up again." : "Map turned: the N arrow shows which way is north.");
+        tell(viewRot == 0 ? "North is up again." : "Map turned: the N arrow shows which way is north.");
     }
 
     // ---- drop-downs
@@ -1811,6 +2191,11 @@ public class GuiPlanMap extends GuiScreen {
         return new MenuItem(label, on, action, INK, true);
     }
 
+    /** Shows or hides something on the map that the open menu would cover, so the menu closes. */
+    private static MenuItem show(String label, boolean on, Runnable action) {
+        return new MenuItem(label, on, action, INK, false);
+    }
+
     private static MenuItem note(String label) {
         return new MenuItem(label, null, null, SOFT, false);
     }
@@ -1838,19 +2223,26 @@ public class GuiPlanMap extends GuiScreen {
             case "view":
                 if (flowTab) {
                     list.add(check("Flow numbers on the lines", showLabels, () -> showLabels = !showLabels));
-                    list.add(item("Zoom in", () -> zoomBy(1.25F, (mapLeft + mapRight) / 2.0F, (mapTop + mapBottom) / 2.0F)));
-                    list.add(item("Zoom out", () -> zoomBy(0.8F, (mapLeft + mapRight) / 2.0F, (mapTop + mapBottom) / 2.0F)));
-                    list.add(item("Back to the start", () -> fpanX = 8));
-                    list.add(item("Fit the height", this::fitFlowView));
+                    list.add(item("Zoom in", () -> zoomBy(1.25F, midX(), midY())));
+                    list.add(item("Zoom out", () -> zoomBy(0.8F, midX(), midY())));
+                    list.add(item("Whole chart", this::fitWholeFlow));
+                    list.add(item("Readable size, from the start", this::fitFlowView));
                 } else {
                     list.add(check("Machine names", showNames, () -> showNames = !showNames));
                     list.add(check("Flow numbers on pipes", showLabels, () -> showLabels = !showLabels));
-                    list.add(check("What the shapes mean", showLegend, () -> showLegend = !showLegend));
+                    list.add(show("What the shapes mean", showLegend, () -> {
+                        showLegend = !showLegend;
+                        showKeys = false;
+                    }));
                     list.add(item("Turn the map a quarter (V)", this::turnMap));
-                    list.add(item("Zoom in", () -> zoomBy(1.25F, (mapLeft + mapRight) / 2.0F, (mapTop + mapBottom) / 2.0F)));
-                    list.add(item("Zoom out", () -> zoomBy(0.8F, (mapLeft + mapRight) / 2.0F, (mapTop + mapBottom) / 2.0F)));
+                    list.add(item("Zoom in", () -> zoomBy(1.25F, midX(), midY())));
+                    list.add(item("Zoom out", () -> zoomBy(0.8F, midX(), midY())));
                     list.add(item("Fit everything in view", this::fitMapView));
                 }
+                list.add(show("Keys and mouse", showKeys, () -> {
+                    showKeys = !showKeys;
+                    showLegend = false;
+                }));
                 if (gameScale >= 2) {
                     list.add(note("Text and button size"));
                     for (int sc = gameScale; sc >= Math.max(1, gameScale - 2); sc--) {
@@ -1877,6 +2269,7 @@ public class GuiPlanMap extends GuiScreen {
                     }
                 }
                 list.add(note(machines + " machines, " + plan.links.size() + " pipes"));
+                list.add(new MenuItem("Parts to build it", null, () -> openMenu = "parts", INK, true));
                 for (Templates.Entry t : Templates.list()) {
                     final Templates.Entry entry = t;
                     list.add(item("Load: " + t.name, () -> {
@@ -1888,10 +2281,11 @@ public class GuiPlanMap extends GuiScreen {
                         fitMap = true;
                         fitFlow = true;
                         changed();
-                        flash("Loaded. Undo goes back to your own plan.");
+                        tell("Loaded. Undo goes back to your own plan.");
                     }));
                 }
-                list.add(item("Undo (Ctrl+Z)", this::undo));
+                list.add(new MenuItem("Undo (Ctrl+Z)", null, this::undo, undo.isEmpty() ? SOFT : INK, true));
+                list.add(new MenuItem("Redo (Ctrl+Y)", null, this::redo, redo.isEmpty() ? SOFT : INK, true));
                 list.add(new MenuItem(confirmClear ? "Click again to clear everything" : "Clear the plan", null, () -> {
                     if (!confirmClear) {
                         confirmClear = true;
@@ -1926,7 +2320,9 @@ public class GuiPlanMap extends GuiScreen {
                     String name = pt.name + (pt.cap > 0 ? ": " + Solver.fmt(pt.cap) : "");
                     list.add(new MenuItem(name, tier == i, () -> {
                         tier = ti;
-                        setTool(Tool.PIPE);
+                        if (tool != Tool.PIPE) {
+                            setTool(Tool.PIPE);
+                        }
                     }, INK, false));
                 }
                 break;
@@ -1947,7 +2343,11 @@ public class GuiPlanMap extends GuiScreen {
             return;
         }
         if ("totals".equals(openMenu)) {
-            drawTotalsPanel();
+            drawTotalsPanel(mouseX, mouseY);
+            return;
+        }
+        if ("parts".equals(openMenu)) {
+            drawPartsPanel(mouseX, mouseY);
             return;
         }
         List<MenuItem> items = menuItems(openMenu);
@@ -2006,7 +2406,7 @@ public class GuiPlanMap extends GuiScreen {
         return list;
     }
 
-    private void drawTotalsPanel() {
+    private void drawTotalsPanel(int mouseX, int mouseY) {
         List<Solver.Total> list = shownTotals();
         String[] head = {"Plan totals", "Made", "Used", "Net", "Per hour"};
         List<String[]> rows = new ArrayList<>();
@@ -2040,9 +2440,9 @@ public class GuiPlanMap extends GuiScreen {
             total -= cw[1] + cw[2] + 20;
         }
         int w = Math.min(total, width - 8);
-        int maxRows = Math.max(1, (height - BAR_H - 30) / 10);
+        int maxRows = Math.max(1, (height - BAR_H - 44) / 10);
         int shown = Math.min(rows.size(), maxRows);
-        int h = 16 + Math.max(1, shown) * 10 + (rows.size() > shown ? 10 : 0);
+        int h = 30 + Math.max(1, shown) * 10 + (rows.size() > shown ? 10 : 0);
         float x = width - w - 4;
         float y = BAR_H + 1;
         Draw.rect(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF000000);
@@ -2077,6 +2477,67 @@ public class GuiPlanMap extends GuiScreen {
         }
         menuHits.add(new Chip(x, y, w, h, () -> {
         }, null));
+        panelLink("Parts to build it ▸", x, y + h - 13, w, mouseX, mouseY, "parts");
+    }
+
+    /** The last line of a panel, which opens another one in its place. */
+    private void panelLink(String label, float x, float y, float w, int mouseX, int mouseY, String menu) {
+        if (mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + 12) {
+            Draw.rect(x + 1, y, x + w - 1, y + 12, RULE);
+        }
+        fontRenderer.drawString(trim(label, (int) w - 10), (int) x + 6, (int) y + 2, SOFT);
+        menuHits.add(new Chip(x, y, w, 12, () -> openMenu = menu, null));
+    }
+
+    /** What the plan takes to build, in blocks. */
+    private void drawPartsPanel(int mouseX, int mouseY) {
+        List<PartsList.Part> parts = PartsList.of(plan);
+        int cw = fontRenderer.getStringWidth("Blocks");
+        int nw = fontRenderer.getStringWidth("Parts to build this plan");
+        for (PartsList.Part p : parts) {
+            cw = Math.max(cw, fontRenderer.getStringWidth(String.valueOf(p.count)));
+            nw = Math.max(nw, fontRenderer.getStringWidth(p.name + (p.note.isEmpty() ? "" : " (" + p.note + ")")));
+        }
+        String tip = "Pipes that go up or down take a few more.";
+        int w = Math.min(Math.max(nw + cw + 34, fontRenderer.getStringWidth(tip) + 12), width - 8);
+        int shown = Math.min(parts.size(), Math.max(1, (height - BAR_H - 56) / 10));
+        int h = 42 + Math.max(1, shown) * 10 + (parts.size() > shown ? 10 : 0);
+        float x = width - w - 4;
+        float y = BAR_H + 1;
+        Draw.rect(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF000000);
+        Draw.rect(x, y, x + w, y + h, CARD);
+        Draw.frame(x, y, x + w, y + h, 1, SOFT);
+        int right = (int) x + w - 6;
+        fontRenderer.drawString(trim("Parts to build this plan", w - cw - 24), (int) x + 6, (int) y + 4, INK);
+        fontRenderer.drawString("Blocks", right - fontRenderer.getStringWidth("Blocks"), (int) y + 4, SOFT);
+        int ry = (int) y + 16;
+        if (parts.isEmpty()) {
+            fontRenderer.drawString("Nothing in it yet.", (int) x + 6, ry, SOFT);
+        }
+        for (int i = 0; i < shown; i++) {
+            PartsList.Part p = parts.get(i);
+            String count = String.valueOf(p.count);
+            if (p.pipe) {
+                Draw.rect(x + 6, ry + 3, x + 12, ry + 5, SOFT);
+            } else {
+                Draw.frame(x + 6, ry + 1, x + 12, ry + 7, 1, INK);
+            }
+            String name = trim(p.name, w - cw - 34);
+            fontRenderer.drawString(name, (int) x + 16, ry, INK);
+            if (!p.note.isEmpty() && name.equals(p.name)) {
+                int at = (int) x + 16 + fontRenderer.getStringWidth(name + " ");
+                fontRenderer.drawString(trim("(" + p.note + ")", right - cw - 6 - at), at, ry, SOFT);
+            }
+            fontRenderer.drawString(count, right - fontRenderer.getStringWidth(count), ry, INK);
+            ry += 10;
+        }
+        if (parts.size() > shown) {
+            fontRenderer.drawString("+" + (parts.size() - shown) + " more", (int) x + 16, ry, SOFT);
+        }
+        fontRenderer.drawString(trim(tip, w - 10), (int) x + 6, (int) (y + h - 24), SOFT);
+        menuHits.add(new Chip(x, y, w, h, () -> {
+        }, null));
+        panelLink("◂ Totals", x, y + h - 13, w, mouseX, mouseY, "totals");
     }
 
     // ---- hint and legend, on the map
@@ -2087,7 +2548,7 @@ public class GuiPlanMap extends GuiScreen {
         int hc = SOFT;
         if (now < flashUntil) {
             hint = flash;
-            hc = ORANGE;
+            hc = flashColour;
         } else if (flowTab) {
             if (now < hintUntil) {
                 hint = "Left to right in the order things flow. Scroll to move along it, drag to look around, Ctrl+scroll to zoom.";
@@ -2098,22 +2559,23 @@ public class GuiPlanMap extends GuiScreen {
             }
         } else if (placing != null) {
             Machine m = Catalog.get().machine(placing);
-            hint = "Click the map to place " + (m == null ? placing : m.name) + ". R turns it, Shift keeps placing, Esc stops.";
+            hint = "Click the map to place " + (placeLike != null && !placeLike.label.isEmpty() ? "a copy of " + placeLike.label : m == null ? placing : m.name)
+                    + ". R turns it, Shift keeps placing, Esc stops.";
         } else if (awaitingEnd) {
-            hint = "Now click the machine or pipe it should join. Esc cancels.";
+            hint = "Now click the machine or pipe it should join. A click on a free block puts a corner there. Esc cancels.";
         } else if (tool == Tool.PIPE) {
-            hint = "Press on a machine or pipe and drag to the one it should join. Esc goes back to Move.";
+            hint = "Click a machine or pipe, then the one it should join: it finds its way around things. Or drag to draw it block by block.";
         } else if (tool == Tool.ERASE) {
             hint = "Click a machine or a pipe to remove it. Undo brings it back.";
         } else if (now < hintUntil) {
             hint = plan.nodes.isEmpty() ? "Add ▾ opens the machine list. Plan ▾ loads a ready-made plan."
-                    : "Drag a machine to move it, drag the map to look around, scroll to zoom. Click anything for its numbers.";
+                    : "Click a machine for its numbers, drag it to move it. Scroll to zoom. View ▾ lists the keys.";
         }
         if (hint == null) {
             return;
         }
         int x0 = mapLeft + 4;
-        int maxW = mapRight - (sideOpen() ? sideW : 0) - x0 - 12;
+        int maxW = seenRight() - x0 - 12;
         List<String> lines = fontRenderer.listFormattedStringToWidth(hint, Math.max(40, maxW));
         if (lines.size() > 3) {
             lines = lines.subList(0, 3);
@@ -2124,10 +2586,40 @@ public class GuiPlanMap extends GuiScreen {
         }
         int h = lines.size() * 10 + 4;
         int y0 = mapBottom - h - 3;
-        Draw.rect(x0, y0, x0 + w + 8, y0 + h, Draw.alpha(CARD, 0xE6));
+        Draw.rect(x0, y0, x0 + w + 8, y0 + h, CARD);
         Draw.frame(x0, y0, x0 + w + 8, y0 + h, 1, RULE);
         for (int i = 0; i < lines.size(); i++) {
             fontRenderer.drawString(lines.get(i), x0 + 4, y0 + 3 + i * 10, hc);
+        }
+    }
+
+    private void drawKeys() {
+        String[][] edit = {{"Drag a machine", "move it, with its pipes"}, {"Shift + arrows", "move it one block"}, {"R", "turn it"},
+                {"Q or middle click", "copy it, or a pipe's type"}, {"Shift while placing", "place several"}, {"P / X", "pipe / erase tool"},
+                {"Click a free block", "put a corner in a pipe"}, {"A / Ctrl+F", "machine list / search it"}, {"Delete", "remove what's picked"},
+                {"Ctrl+Z / Ctrl+Y", "undo / redo"}};
+        String[][] look = {{"Drag, or arrows", "look around"}, {flowTab ? "Ctrl + wheel, + −" : "Wheel, + −", "zoom"}, {"F", "fit it all in view"},
+                {flowTab ? "Wheel" : "V", flowTab ? "move along the chart" : "turn the map"}, {"Tab", "map or flow chart"}, {"Esc", "one step back"}};
+        List<String[]> rows = new ArrayList<>();
+        if (editable && !flowTab) {
+            rows.addAll(Arrays.asList(edit));
+        }
+        rows.addAll(Arrays.asList(look));
+        int left = 0;
+        int right = 0;
+        for (String[] r : rows) {
+            left = Math.max(left, fontRenderer.getStringWidth(r[0]));
+            right = Math.max(right, fontRenderer.getStringWidth(r[1]));
+        }
+        int w = Math.min(left + right + 20, seenRight() - mapLeft - 8);
+        int h = rows.size() * 11 + 6;
+        int x0 = seenRight() - w - 4;
+        int y0 = mapTop + 4;
+        Draw.rect(x0, y0, x0 + w, y0 + h, Draw.alpha(CARD, 0xF0));
+        Draw.frame(x0, y0, x0 + w, y0 + h, 1, RULE);
+        for (int i = 0; i < rows.size(); i++) {
+            fontRenderer.drawString(rows.get(i)[0], x0 + 6, y0 + 4 + i * 11, INK);
+            fontRenderer.drawString(trim(rows.get(i)[1], w - left - 18), x0 + left + 14, y0 + 4 + i * 11, SOFT);
         }
     }
 
@@ -2142,7 +2634,7 @@ public class GuiPlanMap extends GuiScreen {
         }
         w = Math.min(w + 26, mapRight - mapLeft - 8);
         int h = names.length * 11 + 6;
-        int x0 = mapRight - (sideOpen() ? sideW : 0) - w - 4;
+        int x0 = seenRight() - w - 4;
         int y0 = mapTop + 4;
         Draw.rect(x0, y0, x0 + w, y0 + h, Draw.alpha(CARD, 0xF0));
         Draw.frame(x0, y0, x0 + w, y0 + h, 1, RULE);
@@ -2205,64 +2697,131 @@ public class GuiPlanMap extends GuiScreen {
 
     // ---- machine list (Add ▾), folded by group
 
+    /** Room for the search field on top of the list. */
+    private static final int SEARCH_H = 14;
+
+    /** A line of the list: a group's heading, or a machine (and the mode a search found it by). */
+    private static final class Row {
+        final String group;
+        @Nullable
+        final Machine machine;
+        @Nullable
+        final Mode mode;
+        final int y;
+        final int h;
+
+        Row(String group, @Nullable Machine machine, @Nullable Mode mode, int y, int h) {
+            this.group = group;
+            this.machine = machine;
+            this.mode = mode;
+            this.y = y;
+            this.h = h;
+        }
+
+        /** Found by what it can do: it's placed already set to that. */
+        @Nullable
+        Plan.Node like() {
+            if (machine == null || mode == null) {
+                return null;
+            }
+            Plan.Node n = new Plan.Node();
+            n.machine = machine.id;
+            n.mode = mode.id;
+            return n;
+        }
+    }
+
+    /** The list as it shows now: groups with the open one's machines, or what the search finds. */
+    private List<Row> rows() {
+        List<Row> out = new ArrayList<>();
+        Catalog cat = Catalog.get();
+        int y = mapTop + SEARCH_H + 3 - paletteScroll;
+        String find = searchField.getText().trim().toLowerCase(Locale.ROOT);
+        if (find.isEmpty()) {
+            for (String group : cat.groups) {
+                out.add(new Row(group, null, null, y, 12));
+                y += 13;
+                if (group.equals(paletteGroup)) {
+                    for (Machine m : cat.machines.values()) {
+                        if (m.group.equals(group) && !m.isJunction()) {
+                            out.add(new Row(group, m, null, y - 1, 10));
+                            y += 10;
+                        }
+                    }
+                    y += 3;
+                }
+            }
+            return out;
+        }
+        // Names first, then machines with a setting by that name.
+        for (int pass = 0; pass < 2; pass++) {
+            for (Machine m : cat.machines.values()) {
+                boolean named = m.name.toLowerCase(Locale.ROOT).contains(find);
+                if (m.isJunction() || named != (pass == 0)) {
+                    continue;
+                }
+                Mode by = null;
+                for (Mode md : m.modes) {
+                    if (by == null && md.name.toLowerCase(Locale.ROOT).contains(find)) {
+                        by = md;
+                    }
+                }
+                if (named || by != null) {
+                    out.add(new Row(m.group, m, named ? null : by, y - 1, 10));
+                    y += 10;
+                }
+            }
+        }
+        return out;
+    }
+
     private void drawPalette(int mouseX, int mouseY) {
         int y0 = mapTop;
         Draw.rect(0, y0, paletteW, height, CARD);
         Draw.rect(paletteW - 1, y0, paletteW, height, RULE);
-        scissor(0, y0, paletteW, height - y0);
-        Catalog cat = Catalog.get();
-        int y = y0 + 3 - paletteScroll;
-        for (String group : cat.groups) {
-            boolean open = group.equals(paletteGroup);
-            boolean hover = mouseX < paletteW && mouseY >= y && mouseY < y + 12 && mouseY >= y0;
-            Draw.rect(2, y, paletteW - 3, y + 12, hover ? RULE : open ? 0xFF26282C : CARD);
-            fontRenderer.drawString((open ? "▾ " : "▸ ") + trim(group, paletteW - 22), 5, y + 2, open ? INK : SOFT);
-            y += 13;
-            if (open) {
-                for (Machine m : cat.machines.values()) {
-                    if (!m.group.equals(group) || m.isJunction()) {
-                        continue;
-                    }
-                    boolean sel = m.id.equals(placing) || m.id.equals(paletteDrag) && paletteDragging;
-                    boolean mh = mouseX < paletteW && mouseY >= y - 1 && mouseY < y + 10 && mouseY >= y0;
-                    if (sel || mh) {
-                        Draw.rect(2, y - 1, paletteW - 3, y + 9, sel ? Draw.alpha(GROW, 0xB0) : RULE);
-                    }
-                    Draw.rect(7, y + 2, 11, y + 6, groupColour(m));
-                    fontRenderer.drawString(trim(m.name, paletteW - 20), 14, y, INK);
-                    y += 10;
-                }
-                y += 3;
-            }
+        Draw.rect(2, y0 + 1, paletteW - 3, y0 + SEARCH_H, BG);
+        if (searchField.getText().isEmpty() && !searchField.isFocused()) {
+            fontRenderer.drawString(trim("Search", paletteW - 12), 5, y0 + 4, SOFT);
         }
-        paletteMax = Math.max(0, y + paletteScroll - height + 6);
+        searchField.drawTextBox();
+        int top = y0 + SEARCH_H + 1;
+        scissor(0, top, paletteW, height - top);
+        List<Row> rows = rows();
+        int end = top;
+        for (Row row : rows) {
+            boolean hover = mouseX < paletteW && mouseY >= row.y && mouseY < row.y + row.h && mouseY >= top;
+            if (row.machine == null) {
+                boolean open = row.group.equals(paletteGroup);
+                Draw.rect(2, row.y, paletteW - 3, row.y + 12, hover ? RULE : open ? 0xFF26282C : CARD);
+                fontRenderer.drawString((open ? "▾ " : "▸ ") + trim(row.group, paletteW - 22), 5, row.y + 2, open ? INK : SOFT);
+            } else {
+                Machine m = row.machine;
+                boolean sel = m.id.equals(placing) || m.id.equals(paletteDrag) && paletteDragging;
+                if (sel || hover) {
+                    Draw.rect(2, row.y, paletteW - 3, row.y + 10, sel ? Draw.alpha(GROW, 0xB0) : RULE);
+                }
+                Draw.rect(7, row.y + 3, 11, row.y + 7, groupColour(m));
+                fontRenderer.drawString(trim(row.mode == null ? m.name : m.shortName + ": " + row.mode.name, paletteW - 20), 14, row.y + 1, INK);
+            }
+            end = row.y + row.h;
+        }
+        if (rows.isEmpty()) {
+            fontRenderer.drawString(trim("Nothing found", paletteW - 12), 5, top + 4, SOFT);
+        }
+        paletteMax = Math.max(0, end + paletteScroll - height + 8);
+        paletteScroll = Math.min(paletteScroll, paletteMax);
         GL11.glDisable(GL11.GL_SCISSOR_TEST);
     }
 
-    /** The machine id under the mouse in the list, "group:NAME" for a group heading, or null. */
+    /** The line of the list under the mouse, or null. */
     @Nullable
-    private String paletteAt(int mx, int my) {
-        if (mapLeft == 0 || mx >= paletteW || my < mapTop) {
+    private Row rowAt(int mx, int my) {
+        if (mapLeft == 0 || mx >= paletteW || my <= mapTop + SEARCH_H) {
             return null;
         }
-        Catalog cat = Catalog.get();
-        int y = mapTop + 3 - paletteScroll;
-        for (String group : cat.groups) {
-            if (my >= y && my < y + 12) {
-                return "group:" + group;
-            }
-            y += 13;
-            if (group.equals(paletteGroup)) {
-                for (Machine m : cat.machines.values()) {
-                    if (!m.group.equals(group) || m.isJunction()) {
-                        continue;
-                    }
-                    if (my >= y - 1 && my < y + 9) {
-                        return m.id;
-                    }
-                    y += 10;
-                }
-                y += 3;
+        for (Row row : rows()) {
+            if (my >= row.y && my < row.y + row.h) {
+                return row;
             }
         }
         return null;
@@ -2270,16 +2829,13 @@ public class GuiPlanMap extends GuiScreen {
 
     /** Full name and note of the machine under the mouse in the list. */
     private void drawPaletteTip(int mouseX, int mouseY) {
-        String id = paletteAt(mouseX, mouseY);
-        if (id == null || id.startsWith("group:")) {
+        Row row = rowAt(mouseX, mouseY);
+        if (row == null || row.machine == null) {
             return;
         }
-        Machine m = Catalog.get().machine(id);
-        if (m == null) {
-            return;
-        }
+        Machine m = row.machine;
         int w = Math.min(170, width - paletteW - 12);
-        List<String> lines = new ArrayList<>(fontRenderer.listFormattedStringToWidth(m.name, w));
+        List<String> lines = new ArrayList<>(fontRenderer.listFormattedStringToWidth(m.name + (row.mode == null ? "" : ": " + row.mode.name), w));
         int nameLines = lines.size();
         if (!m.note.isEmpty()) {
             lines.addAll(fontRenderer.listFormattedStringToWidth(m.note, w));
@@ -2383,26 +2939,57 @@ public class GuiPlanMap extends GuiScreen {
         return y + 13;
     }
 
+    /** The map or the flow chart, with what's picked in view there too. */
+    private void showTab(boolean chart) {
+        if (flowTab == chart) {
+            return;
+        }
+        cancelActions();
+        flowTab = chart;
+        if (chart) {
+            hintUntil = Math.max(hintUntil, System.currentTimeMillis() + 6000);
+        }
+        if (selNode < 0 && selLink < 0) {
+            return;
+        }
+        resolve();
+        layout();
+        if (chart && fitFlow) {
+            fitFlowView();
+            fitFlow = false;
+        }
+        Bn picked = new Bn("", selNode, selLink, "");
+        float[] p = bottleneckPoint(picked, chart);
+        if (p != null && (p[0] < mapLeft + 12 || p[0] > seenRight() - 12 || p[1] < mapTop + 4 || p[1] > mapBottom - 24)) {
+            focus(picked);
+        }
+    }
+
     private void focus(Bn b) {
         selNode = b.node;
         selLink = b.link;
-        float[] p = null;
-        if (b.node >= 0) {
-            Plan.Node node = plan.node(b.node);
-            if (node != null) {
-                p = centre(node);
+        sideScroll = 0;
+        if (flowTab) {
+            float[] p = bottleneckPoint(b, true);
+            if (p != null) {
+                fpanX += midX() - p[0];
+                fpanY += midY() - p[1];
+                clampFlowPan();
             }
-        } else {
-            Plan.Link link = plan.link(b.link);
-            if (link != null) {
-                float[] r = route(link);
-                p = FlowLayout.labelPoint(r);
-            }
+            return;
         }
-        if (p != null && !flowTab) {
+        float[] p = null;
+        Plan.Node node = plan.node(b.node);
+        Plan.Link link = plan.link(b.link);
+        if (node != null) {
+            p = centre(node);
+        } else if (link != null) {
+            p = FlowLayout.labelPoint(route(link));
+        }
+        if (p != null) {
             float[] v = turnView(p[0], p[1]);
-            panX = (mapRight - mapLeft - (sideOpen() ? sideW : 0)) / 2.0F - v[0] * cell();
-            panY = (mapBottom - mapTop) / 2.0F - v[1] * cell();
+            panX = midX() - mapLeft - v[0] * cell();
+            panY = midY() - mapTop - v[1] * cell();
         }
     }
 
@@ -2457,16 +3044,10 @@ public class GuiPlanMap extends GuiScreen {
                 changed();
             }, null);
             chip(x + third + 2, y, third, 12, "Turn", false, this::turn, null);
-            chip(x + 2 * third + 4, y, w - 2 * third - 4, 12, "Delete", false, () -> {
-                snapshot();
-                plan.removeNode(n.node.id);
-                selNode = -1;
-                changed();
-            }, null);
+            chip(x + 2 * third + 4, y, w - 2 * third - 4, 12, "Delete", false, () -> removeNode(n.node.id), null);
             y += 14;
             if (!m.isJunction()) {
-                int half = (w - 2) / 2;
-                chip(x, y, half, 12, renaming ? "Save name" : "Name it", renaming, () -> {
+                chip(x, y, third, 12, renaming ? "Save" : "Name", renaming, () -> {
                     if (renaming) {
                         commitLabel();
                     } else {
@@ -2475,12 +3056,10 @@ public class GuiPlanMap extends GuiScreen {
                         labelField.setFocused(true);
                     }
                 }, null);
-                chip(x + half + 2, y, w - half - 2, 12, "Pipe from it", false, () -> {
-                    tool = Tool.PIPE;
-                    placing = null;
-                    stroke.clear();
+                chip(x + third + 2, y, third, 12, "Copy", placeLike == n.node, () -> copy(n.node.id), null);
+                chip(x + 2 * third + 4, y, w - 2 * third - 4, 12, "Pipe", false, () -> {
+                    setTool(Tool.PIPE);
                     strokeFrom = n.node.id;
-                    strokeFromLink = -1;
                     strokeStart = new int[]{n.node.x, n.node.y};
                     awaitingEnd = true;
                 }, null);
@@ -2494,8 +3073,8 @@ public class GuiPlanMap extends GuiScreen {
             y = wrap("Running " + thr + ".", x, y, w, n.bottleneck ? RED_TEXT : INK) + 2;
         }
         if (n.bottleneck) {
-            y = wrap("Flat out while more waits behind it: this sets the pace.", x, y, w, RED_TEXT) + 2;
-            y = wrap("Room to grow: a second one beside it, sharing its pipes, takes what waits.", x, y, w, GROW) + 2;
+            y = wrap(n.source() ? "It gives all it has: this sets the pace." : "Flat out: this sets the pace.", x, y, w, RED_TEXT) + 2;
+            y = wrap(gainOfSecond(n.node.id), x, y, w, GROW) + 2;
             if (edit) {
                 chip(x, y, w, 12, "Add a second one beside it", false, () -> twin(n.node), null);
                 y += 15;
@@ -2559,12 +3138,9 @@ public class GuiPlanMap extends GuiScreen {
             chip(x + w - 14, y, 14, 12, "▶", false, () -> cyclePipe(l.link, pipes, 1), null);
             Draw.centred(fontRenderer, trim(l.pipe.name, w - 32), x + w / 2.0F, y + 6, INK, 1);
             y += 15;
-            chip(x, y, w, 12, "Delete pipe", false, () -> {
-                snapshot();
-                plan.removeLink(l.link.id);
-                selLink = -1;
-                changed();
-            }, null);
+            int half = (w - 2) / 2;
+            chip(x, y, half, 12, "Lay again", false, () -> layAgain(l.link), null);
+            chip(x + half + 2, y, w - half - 2, 12, "Delete", false, () -> removeLink(l.link.id), null);
             y += 16;
         } else {
             y = wrap(rn, x, y, w, INK) + 2;
@@ -2577,7 +3153,7 @@ public class GuiPlanMap extends GuiScreen {
             y = wrap("Full while " + Solver.fmt(r.display(Math.min(l.behind, 1e6) - l.flow)) + " " + r.unit + " more waits behind it.", x, y, w, RED_TEXT) + 2;
             PipeType better = fasterPipe(l);
             if (better != null) {
-                y = wrap("Room to grow: a " + better.name + " pipe carries " + Solver.fmt(r.display(better.cap)) + ".", x, y, w, GROW) + 2;
+                y = wrap(gainOfPipe(l.link.id, better), x, y, w, GROW) + 2;
                 if (edit) {
                     final PipeType use = better;
                     chip(x, y, w, 12, "Use " + better.name, false, () -> {
@@ -2593,6 +3169,29 @@ public class GuiPlanMap extends GuiScreen {
             y = wrap("A void pipe deletes what reaches it.", x, y, w, ORANGE);
         }
         return y;
+    }
+
+    /** What a second machine would really give, worked out once for each change of the plan. */
+    private String gainOfSecond(int node) {
+        if (gainOf != solved || gainNode != node || gainLink >= 0) {
+            WhatIf w = WhatIf.second(solved, node);
+            gain = w == null ? "" : w.text("A second one beside it");
+            gainOf = solved;
+            gainNode = node;
+            gainLink = -1;
+        }
+        return gain;
+    }
+
+    private String gainOfPipe(int link, PipeType better) {
+        if (gainOf != solved || gainLink != link || gainNode >= 0) {
+            WhatIf w = WhatIf.pipe(solved, link, better);
+            gain = w == null ? "" : w.text((better.name.matches("[AEIOU].*") ? "An " : "A ") + better.name + " pipe");
+            gainOf = solved;
+            gainNode = -1;
+            gainLink = link;
+        }
+        return gain;
     }
 
     /** The slowest pipe of the same family that would carry everything waiting. */
@@ -2666,7 +3265,7 @@ public class GuiPlanMap extends GuiScreen {
         int h = lines.size() * 10 + 6;
         int x = mouseX + 12;
         int y = mouseY + 12;
-        if (x + w + 10 > width - (sideOpen() ? sideW : 0) - 2) {
+        if (x + w + 10 > seenRight() - 2) {
             x = mouseX - w - 18;
         }
         if (x < mapLeft + 2) {
@@ -2707,11 +3306,14 @@ public class GuiPlanMap extends GuiScreen {
         node.param = value;
         Machine m = Catalog.get().machine(node.machine);
         // A longer heat exchanger must still fit.
-        if (m != null && m.lengthFromParam && !isFree(Plan.rect(node), node.id)) {
-            node.param = old;
-            flash("No room to make it longer here: move it first.");
-            undo.pop();
-            return;
+        if (m != null && m.lengthFromParam) {
+            if (!isFree(Plan.rect(node), node.id)) {
+                node.param = old;
+                flash("No room to make it longer here: move it first.");
+                dropSnapshot();
+                return;
+            }
+            stuckPipes(PlanEdit.settle(plan, node, TIERS[tier]));
         }
         changed();
     }
@@ -2729,18 +3331,24 @@ public class GuiPlanMap extends GuiScreen {
         snapshot();
         int ow = node.w;
         int oh = node.h;
-        int[] next = SIZES[Math.floorMod(at + dir, SIZES.length)];
-        node.w = next[0];
-        node.h = next[1];
-        node.rot = 0;
-        if (!isFree(Plan.rect(node), node.id)) {
-            node.w = ow;
-            node.h = oh;
-            undo.pop();
-            flash("No room for that size here.");
-            return;
+        int or = node.rot;
+        // The next size that fits: one that doesn't is no reason to stop there.
+        for (int i = 1; i < SIZES.length; i++) {
+            int[] next = SIZES[Math.floorMod(at + dir * i, SIZES.length)];
+            node.w = next[0];
+            node.h = next[1];
+            node.rot = 0;
+            if (isFree(Plan.rect(node), node.id)) {
+                stuckPipes(PlanEdit.settle(plan, node, TIERS[tier]));
+                changed();
+                return;
+            }
         }
-        changed();
+        node.w = ow;
+        node.h = oh;
+        node.rot = or;
+        dropSnapshot();
+        flash("No room for another size here.");
     }
 
     private void turn() {
@@ -2757,22 +3365,109 @@ public class GuiPlanMap extends GuiScreen {
         int[] before = Plan.rect(n);
         float cxb = (before[0] + before[2]) / 2.0F;
         float cyb = (before[1] + before[3]) / 2.0F;
-        n.rot = (n.rot + 1) & 3;
-        int[] s = Plan.size(n);
-        n.x = Math.round(cxb - s[0] / 2.0F);
-        n.y = Math.round(cyb - s[1] / 2.0F);
-        if (!isFree(Plan.rect(n), n.id)) {
-            undo.pop();
-            plan = Plan.read(plan.write());
-            n = plan.node(selNode);
-            if (n != null) {
-                n.rot = (n.rot + 3) & 3;
-                n.x = before[0];
-                n.y = before[1];
+        int was = n.rot;
+        // Around its middle; where that doesn't fit, around one of its corners, or else half a turn.
+        for (int by = 1; by < 3; by++) {
+            n.rot = (was + by) & 3;
+            int[] s = Plan.size(n);
+            int[][] spots = {{Math.round(cxb - s[0] / 2.0F), Math.round(cyb - s[1] / 2.0F)}, {before[0], before[1]},
+                    {before[2] - s[0], before[1]}, {before[0], before[3] - s[1]}, {before[2] - s[0], before[3] - s[1]}};
+            for (int[] spot : spots) {
+                n.x = spot[0];
+                n.y = spot[1];
+                if (isFree(Plan.rect(n), n.id)) {
+                    stuckPipes(PlanEdit.settle(plan, n, TIERS[tier]));
+                    changed();
+                    return;
+                }
             }
-            flash("No room to turn it here.");
         }
-        changed();
+        n.rot = was;
+        n.x = before[0];
+        n.y = before[1];
+        dropSnapshot();
+        flash("No room to turn it here.");
+    }
+
+    /** Moves a machine to a free spot, its pipes along with it. False when the spot is taken. */
+    private boolean moveTo(Plan.Node n, int x, int y) {
+        int[] s = Plan.size(n);
+        if (!isFree(new int[]{x, y, x + s[0], y + s[1]}, n.id)) {
+            return false;
+        }
+        n.x = x;
+        n.y = y;
+        return true;
+    }
+
+    /** Moves the picked machine one block, the way the arrow points on the screen. */
+    private void nudge(int sx, int sy) {
+        Plan.Node n = plan.node(selNode);
+        if (n == null) {
+            return;
+        }
+        float[] d = unturnView(sx, sy);
+        // Several steps in a row are one move: one Undo, and the pipes follow from where they lay before it.
+        long now = System.currentTimeMillis();
+        boolean more = nudged == n && now - nudgedAt < 1000;
+        if (!more) {
+            snapshot();
+            nudgePipes = PlanEdit.pipes(plan);
+        }
+        if (moveTo(n, n.x + Math.round(d[0]), n.y + Math.round(d[1]))) {
+            nudged = n;
+            nudgedAt = now;
+            nudgePipes.putBack(plan);
+            stuckPipes(PlanEdit.settle(plan, n, TIERS[tier]));
+            changed();
+        } else {
+            if (!more) {
+                dropSnapshot();
+            }
+            flash("Something is in the way there.");
+        }
+    }
+
+    @Nullable
+    private Plan.Node nudged;
+    private long nudgedAt;
+    private PlanEdit.Pipes nudgePipes;
+
+    /** Puts the machine being dragged back where it was. */
+    private void cancelDrag() {
+        Plan.Node n = plan.node(dragNode);
+        if (n != null && dragSnapshot) {
+            n.x = dragX;
+            n.y = dragY;
+            if (dragPipes != null) {
+                dragPipes.putBack(plan);
+            }
+            dropSnapshot();
+        }
+        dragNode = -1;
+        dragPipes = null;
+    }
+
+    /** A new way for a pipe from end to end, around everything. */
+    private void layAgain(Plan.Link l) {
+        Plan.Node a = plan.node(l.from);
+        Plan.Node b = plan.node(l.to);
+        if (a == null || b == null) {
+            return;
+        }
+        int[] way = PipeRouter.route(plan, Plan.rect(a), Plan.rect(b), l.id);
+        if (way == null) {
+            flash("There's no way through for this pipe.");
+        } else if (Arrays.equals(way, l.path)) {
+            flash("It already takes the shortest tidy way.");
+        } else {
+            snapshot();
+            l.path = way;
+            if ("direct".equals(l.pipe) && way.length > 0) {
+                l.pipe = pipeFor(l.resource, TIERS[tier], false);
+            }
+            changed();
+        }
     }
 
     private void commitLabel() {
@@ -2796,35 +3491,25 @@ public class GuiPlanMap extends GuiScreen {
             return;
         }
         int[] s = Plan.size(n);
-        int[][] tries = {{s[0] + 1, 0}, {0, s[1] + 1}, {-(s[0] + 1), 0}, {0, -(s[1] + 1)}, {s[0] + 1, s[1] + 1}};
-        for (int[] t : tries) {
-            int[] r = {n.x + t[0], n.y + t[1], n.x + t[0] + s[0], n.y + t[1] + s[1]};
-            if (isFree(r, -1)) {
-                snapshot();
-                Plan.Node c = plan.addNode(n.machine, n.mode, r[0], r[1]);
-                c.rot = n.rot;
-                c.w = n.w;
-                c.h = n.h;
-                c.param = n.param;
-                c.label = n.label.isEmpty() ? "" : n.label.length() > 20 ? n.label : n.label + " 2";
-                List<Plan.Link> copy = new ArrayList<>(plan.links);
-                for (Plan.Link l : copy) {
-                    if (plan.links.size() >= Plan.MAX_LINKS) {
-                        break;
-                    }
-                    if (l.to == n.id) {
-                        plan.addLink(l.from, c.id, l.resource, l.pipe);
-                    } else if (l.from == n.id) {
-                        plan.addLink(c.id, l.to, l.resource, l.pipe);
-                    }
+        int[][] ways = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
+        for (int gap = 1; gap <= 8; gap++) {
+            for (int[] way : ways) {
+                int x = n.x + way[0] * (s[0] + gap);
+                int y = n.y + way[1] * (s[1] + gap);
+                if (!isFree(new int[]{x, y, x + s[0], y + s[1]}, -1)) {
+                    continue;
                 }
+                snapshot();
+                Plan.Node c = PlanEdit.second(plan, n, x, y);
+                int stuck = PlanEdit.settle(plan, c, TIERS[tier]);
                 selNode = c.id;
                 changed();
-                flash("Added beside it with the same pipes. Move it and redraw its pipes where you want them.");
+                tell("Added beside it, with the same pipes laid to it. Drag it where you want it: the pipes follow.");
+                stuckPipes(stuck);
                 return;
             }
         }
-        flash("No free spot right beside it.");
+        flash("No free spot near it: make some room first.");
     }
 
     /** Resources a pipe from a to b could carry: what a puts out that b takes. */
@@ -2850,6 +3535,9 @@ public class GuiPlanMap extends GuiScreen {
         for (String o : outs) {
             boolean takes = rb == null || rb.in.containsKey(o);
             if (rb != null && (rb.passthrough || rb.sink && rb.in.isEmpty())) {
+                if (!holds(rb.machine, o)) {
+                    continue;
+                }
                 // A junction or tank: anything, but keep a junction to the one thing it already carries.
                 takes = true;
                 for (Solver.LinkResult x : solved.linksInto(rb.node.id)) {
@@ -2874,17 +3562,55 @@ public class GuiPlanMap extends GuiScreen {
                 both.add(o);
             }
         }
-        if (both.isEmpty() && ra != null && ra.out.isEmpty() && rb != null) {
-            both.addAll(rb.in.keySet());
+        if (outs.isEmpty() && ra != null && rb != null && (ra.passthrough || ra.sink && ra.in.isEmpty())) {
+            // A tank or chest nothing goes into yet holds whatever the machine needs.
+            for (String o : rb.in.keySet()) {
+                if (holds(ra.machine, o)) {
+                    both.add(o);
+                }
+            }
         }
         return both;
+    }
+
+    /** What a tank, chest or pipe joint can hold at all: no fluids in a chest, no power in either. */
+    private static boolean holds(@Nullable Machine m, String res) {
+        Resource r = Catalog.get().resource(res);
+        if (m == null || r == null) {
+            return true;
+        }
+        boolean fluid = "fluid".equals(r.kind);
+        boolean item = "item".equals(r.kind);
+        switch (m.id) {
+            case "tank":
+            case "storage_tank":
+            case "flood_gate":
+                return fluid;
+            case "chest":
+            case "chute":
+            case "filtered_buffer":
+                return item;
+            case "void":
+                return fluid || item;
+            case "pipe_junction":
+                return !"laser".equals(r.kind);
+            default:
+                return true;
+        }
     }
 
     private void cycleResource(Plan.Link link, List<String> options, int dir) {
         snapshot();
         int i = Math.max(0, options.indexOf(link.resource));
         link.resource = options.get(Math.floorMod(i + dir, options.size()));
-        link.pipe = pipeFor(link.resource, TIERS[tier], link.cells() == 0);
+        // The same kind of pipe, unless this one can't carry it.
+        boolean fits = false;
+        for (PipeType p : Catalog.get().pipesFor(link.resource)) {
+            fits |= p.id.equals(link.pipe);
+        }
+        if (!fits) {
+            link.pipe = pipeFor(link.resource, TIERS[tier], link.cells() == 0);
+        }
         changed();
     }
 
@@ -2928,6 +3654,7 @@ public class GuiPlanMap extends GuiScreen {
         stroke.clear();
         strokeFrom = -1;
         strokeFromLink = -1;
+        aimSet = false;
     }
 
     /** Start a pipe on a machine, or on a pipe (where a junction will go). */
@@ -2962,7 +3689,7 @@ public class GuiPlanMap extends GuiScreen {
         int x = last[0];
         int y = last[1];
         int guard = 0;
-        while ((x != gx || y != gy) && guard++ < 64) {
+        while ((x != gx || y != gy) && guard++ < 2 * Plan.LIMIT) {
             if (x != gx) {
                 x += Integer.signum(gx - x);
             } else {
@@ -2982,16 +3709,10 @@ public class GuiPlanMap extends GuiScreen {
             stroke.clear();
             return;
         }
-        // Back over the previous block: take the last one off.
-        if (stroke.size() >= 2) {
-            int[] prev = stroke.get(stroke.size() - 2);
-            if (prev[0] == x && prev[1] == y) {
-                stroke.remove(stroke.size() - 1);
-                return;
-            }
-        }
-        for (int[] s : stroke) {
-            if (s[0] == x && s[1] == y) {
+        // Back on a block it already runs over: what came after that goes again.
+        for (int i = 0; i < stroke.size(); i++) {
+            if (stroke.get(i)[0] == x && stroke.get(i)[1] == y) {
+                stroke.subList(i + 1, stroke.size()).clear();
                 return;
             }
         }
@@ -3000,117 +3721,234 @@ public class GuiPlanMap extends GuiScreen {
         }
     }
 
-    /** Let go: join the pipe to the machine or pipe under the cursor. */
+    /** Let go, or click the other end: join the pipe to the machine or pipe under the cursor. */
     private void finishStroke(int mx, int my) {
         int gx = cellX(mx, my);
         int gy = cellY(mx, my);
         Plan.Node target = plan.nodeAt(gx, gy);
         Plan.Link targetLink = target == null ? plan.linkAt(gx, gy) : null;
-        if (target != null && target.id == strokeFrom && stroke.isEmpty()) {
-            // A click on the machine: wait for a click on the other end.
+        boolean onStart = target != null ? target.id == strokeFrom : gx == strokeStart[0] && gy == strokeStart[1];
+        if (onStart) {
+            // A click where it starts, not a drag: wait for a click on the other end. A second one calls it off.
+            if (awaitingEnd || !stroke.isEmpty()) {
+                cancelStroke();
+            } else {
+                stroking = false;
+                awaitingEnd = true;
+            }
+            return;
+        }
+        int laid = stroke.size();
+        boolean clicked = awaitingEnd;
+        if (awaitingEnd) {
+            int[] way = aimAt(gx, gy);
+            if (way == null) {
+                flash("There's no way through to there.");
+                return;
+            }
+            if (laid + way.length / 2 > Plan.MAX_PATH) {
+                flash("A pipe can be " + Plan.MAX_PATH + " blocks long at most.");
+                return;
+            }
+            for (int k = 0; k + 1 < way.length; k += 2) {
+                stroke.add(new int[]{way[k], way[k + 1]});
+            }
+            aimSet = false;
+        } else if (laid >= Plan.MAX_PATH) {
+            // Drawn past the longest a pipe can be: it stopped growing on the way here.
+            flash("A pipe can be " + Plan.MAX_PATH + " blocks long at most.");
+            cancelStroke();
+            return;
+        }
+        if (target == null && targetLink == null) {
+            // On a free block: it stays laid up to here, and the next click goes on from there.
             stroking = false;
             awaitingEnd = true;
             return;
         }
-        if (target == null && targetLink == null) {
-            if (stroke.isEmpty()) {
-                cancelStroke();
-                return;
-            }
-            flash("Let go on the machine or pipe it should join.");
-            cancelStroke();
-            return;
-        }
-        if (targetLink != null && targetLink.id == strokeFromLink) {
-            cancelStroke();
-            return;
-        }
-        // Blocks inside either end's footprint are not pipe.
+        // The pipe starts where it leaves the first machine and ends where it reaches the other one.
         List<int[]> cells = new ArrayList<>();
         for (int[] s : stroke) {
             Plan.Node on = plan.nodeAt(s[0], s[1]);
-            if (on == null || (target == null || on.id != target.id) && on.id != strokeFrom) {
-                if (targetLink == null || s[0] != gx || s[1] != gy) {
-                    cells.add(s);
+            if (on != null && on.id == strokeFrom) {
+                cells.clear();
+            } else if (target != null ? Plan.covers(target, s[0], s[1]) : s[0] == gx && s[1] == gy) {
+                break;
+            } else {
+                cells.add(s);
+            }
+        }
+        if (connect(target, targetLink, gx, gy, cells) || !clicked) {
+            cancelStroke();
+            return;
+        }
+        // Not to that one: the pipe waits for a click on something else.
+        stroke.subList(laid, stroke.size()).clear();
+        aimSet = false;
+    }
+
+    /** What a machine takes, gives or has pipes for. */
+    private Set<String> handles(Plan.Node n) {
+        Set<String> all = new HashSet<>();
+        Solver.NodeResult r = solved.nodes.get(n.id);
+        if (r != null) {
+            all.addAll(r.in.keySet());
+            all.addAll(r.out.keySet());
+        }
+        for (Plan.Link l : plan.links) {
+            if (l.from == n.id || l.to == n.id) {
+                all.add(l.resource);
+            }
+        }
+        return all;
+    }
+
+    /** The pipes on a block, the last drawn first. Several can lie over each other: they run at different heights. */
+    private List<Plan.Link> pipesAt(int gx, int gy) {
+        List<Plan.Link> here = new ArrayList<>();
+        for (int i = plan.links.size() - 1; i >= 0; i--) {
+            Plan.Link l = plan.links.get(i);
+            for (int k = 0; k + 1 < l.path.length; k += 2) {
+                if (l.path[k] == gx && l.path[k + 1] == gy) {
+                    here.add(l);
+                    break;
                 }
             }
         }
-        if (awaitingEnd && cells.isEmpty()) {
-            cells = autoRoute(target, targetLink, gx, gy);
-        }
-        connect(target, targetLink, gx, gy, cells);
-        cancelStroke();
+        return here;
     }
 
-    /** An L-shaped run of blocks between the start and the clicked end, for click-click pipes. */
-    private List<int[]> autoRoute(@Nullable Plan.Node target, @Nullable Plan.Link targetLink, int gx, int gy) {
+    /** Of the pipes on a block, one that carries any of these; else the last drawn. */
+    @Nullable
+    private Plan.Link pipeFor(int gx, int gy, Set<String> any) {
+        List<Plan.Link> here = pipesAt(gx, gy);
+        for (Plan.Link l : here) {
+            if (any.contains(l.resource)) {
+                return l;
+            }
+        }
+        return here.isEmpty() ? null : here.get(0);
+    }
+
+    /** What a pipe joint carries, by name; null for a machine or a joint with nothing on it. */
+    @Nullable
+    private String carries(Plan.Node n) {
+        Machine m = Catalog.get().machine(n.machine);
+        if (m != null && m.isJunction()) {
+            for (Plan.Link l : plan.links) {
+                if (l.from == n.id || l.to == n.id) {
+                    return resName(l.resource);
+                }
+            }
+        }
+        return null;
+    }
+
+    private String named(Plan.Node n) {
+        Machine m = Catalog.get().machine(n.machine);
+        return !n.label.isEmpty() ? n.label : m == null ? "That" : m.name;
+    }
+
+    /** The way a pipe would take to the block under the mouse, worked out once per block. */
+    @Nullable
+    private int[] aim;
+    private boolean aimSet;
+    private int aimX;
+    private int aimY;
+
+    /** The blocks from the pipe's end so far to a block or the machine on it; null when there's no way. */
+    @Nullable
+    private int[] aimAt(int gx, int gy) {
+        if (aimSet && aimX == gx && aimY == gy) {
+            return aim;
+        }
+        aimSet = true;
+        aimX = gx;
+        aimY = gy;
         Plan.Node from = plan.node(strokeFrom);
-        float[] a = from != null ? centre(from) : new float[]{strokeStart[0] + 0.5F, strokeStart[1] + 0.5F};
-        float[] b = target != null ? centre(target) : new float[]{gx + 0.5F, gy + 0.5F};
-        if (from != null) {
-            a = anchor(from, b[0], b[1]);
+        int[] last = stroke.isEmpty() ? strokeStart : stroke.get(stroke.size() - 1);
+        int[] a = stroke.isEmpty() && from != null ? Plan.rect(from) : new int[]{last[0], last[1], last[0] + 1, last[1] + 1};
+        Plan.Node target = plan.nodeAt(gx, gy);
+        int[] b = target != null ? Plan.rect(target) : new int[]{gx, gy, gx + 1, gy + 1};
+        if (gx >= a[0] && gx < a[2] && gy >= a[1] && gy < a[3]) {
+            aim = new int[0];
+            return aim;
         }
-        if (target != null) {
-            b = anchor(target, a[0], a[1]);
+        aim = PipeRouter.route(plan, a, b, -1);
+        if (aim != null && target == null && plan.linkAt(gx, gy) == null) {
+            aim = Arrays.copyOf(aim, aim.length + 2);
+            aim[aim.length - 2] = gx;
+            aim[aim.length - 1] = gy;
         }
-        int x = (int) Math.floor(a[0]);
-        int y = (int) Math.floor(a[1]);
-        int ex = (int) Math.floor(b[0]);
-        int ey = (int) Math.floor(b[1]);
-        List<int[]> out = new ArrayList<>();
-        int guard = 0;
-        while ((x != ex || y != ey) && guard++ < Plan.MAX_PATH) {
-            if (x != ex) {
-                x += Integer.signum(ex - x);
-            } else {
-                y += Integer.signum(ey - y);
-            }
-            Plan.Node on = plan.nodeAt(x, y);
-            boolean inEnds = on != null && (on.id == strokeFrom || target != null && on.id == target.id);
-            boolean onTargetPipe = targetLink != null && x == gx && y == gy;
-            if (!inEnds && !onTargetPipe) {
-                out.add(new int[]{x, y});
-            }
-        }
-        return out;
+        return aim;
     }
 
-    private void connect(@Nullable Plan.Node target, @Nullable Plan.Link targetLink, int gx, int gy, List<int[]> cells) {
+    /** Joins the two ends with a pipe over these blocks. False when they have nothing to give each other. */
+    private boolean connect(@Nullable Plan.Node target, @Nullable Plan.Link targetLink, int gx, int gy, List<int[]> cells) {
         if (plan.links.size() >= Plan.MAX_LINKS - 2 || plan.nodes.size() >= Plan.MAX_NODES - 2) {
             flash("This plan is full.");
-            return;
+            return true;
         }
         snapshot();
         Plan.Node from = plan.node(strokeFrom);
+        Set<String> wanted = from != null ? handles(from) : target != null ? handles(target) : new HashSet<>();
+        if (from == null && target == null) {
+            // From one pipe to another: whatever both of them carry.
+            for (Plan.Link l : pipesAt(gx, gy)) {
+                wanted.add(l.resource);
+            }
+        }
         if (from == null && strokeFromLink >= 0) {
-            Plan.Link l = plan.link(strokeFromLink);
+            Plan.Link l = pipeFor(strokeStart[0], strokeStart[1], wanted);
             if (l == null) {
-                undo.pop();
-                return;
+                dropSnapshot();
+                return true;
+            }
+            if (target == null) {
+                wanted.clear();
+                wanted.add(l.resource);
             }
             from = plan.splitLink(l, strokeStart[0], strokeStart[1]);
         }
         if (target == null && targetLink != null) {
-            Plan.Link tl = plan.link(targetLink.id);
-            if (tl == null) {
-                undo.pop();
-                return;
+            // The first half of a pipe that was just split may be the one it goes back to.
+            Plan.Link tl = pipeFor(gx, gy, wanted);
+            if (tl != null) {
+                target = plan.splitLink(tl, gx, gy);
             }
-            target = plan.splitLink(tl, gx, gy);
         }
         if (from == null || target == null || from.id == target.id) {
-            undo.pop();
-            return;
+            plan = Plan.read(dropSnapshot());
+            dirty = true;
+            return true;
         }
         solved = Solver.solve(plan);
         List<String> options = resourceChoices(from, target);
+        boolean turned = false;
         if (options.isEmpty()) {
-            Solver.NodeResult ra = solved.nodes.get(from.id);
-            Solver.NodeResult rb = solved.nodes.get(target.id);
-            flash("Nothing " + (ra == null ? "it" : Solver.label(ra)) + " puts out is used by " + (rb == null ? "that" : Solver.label(rb)) + ".");
-            plan = Plan.read(undo.pop());
-            changed();
-            return;
+            // Drawn from the machine that takes to the one that gives: the flow goes the other way.
+            options = resourceChoices(target, from);
+            if (!options.isEmpty()) {
+                turned = true;
+                Plan.Node t = from;
+                from = target;
+                target = t;
+                Collections.reverse(cells);
+            }
+        }
+        if (options.isEmpty()) {
+            String a = carries(from);
+            String b = carries(target);
+            if (a != null && b != null) {
+                flash("Those pipes don't go together: one carries " + a + ", the other " + b + ".");
+            } else if (a != null || b != null) {
+                flash("That pipe carries " + (a != null ? a : b) + ": " + named(a != null ? target : from) + " doesn't give or take that.");
+            } else {
+                flash("Nothing " + named(from) + " puts out is used by " + named(target) + ", or the other way round.");
+            }
+            plan = Plan.read(dropSnapshot());
+            dirty = true;
+            return false;
         }
         String pick = options.get(0);
         for (String o : options) {
@@ -3131,10 +3969,31 @@ public class GuiPlanMap extends GuiScreen {
             path[i * 2] = cells.get(i)[0];
             path[i * 2 + 1] = cells.get(i)[1];
         }
-        l.path = path;
-        selLink = l.id;
+        l.path = PlanEdit.withoutLoops(path);
+        boolean clear = PlanEdit.goAround(plan, l, null);
+        String said = resName(pick) + ": " + (l.cells() == 0 ? "joined directly" : l.cells() == 1 ? "1 block of pipe" : l.cells() + " blocks of pipe")
+                + (turned ? ", flowing to where you started." : ".");
+        Machine m = Catalog.get().machine(from.machine);
+        if (m != null && m.mode(from.mode).sink && m.mode(from.mode).in.isEmpty()) {
+            // A tank that only fills up gives nothing off: with a pipe out of it, it passes things on.
+            for (Mode md : m.modes) {
+                if (md.passthrough) {
+                    from.mode = md.id;
+                    said = resName(pick) + " now passes through " + (from.label.isEmpty() ? m.name : from.label) + ".";
+                    break;
+                }
+            }
+        }
+        if (clear) {
+            tell(said);
+        } else {
+            flash("It runs under a machine: there's no way around it.");
+        }
+        // With more than one thing it could carry, open its details so you can switch.
+        selLink = options.size() > 1 ? l.id : -1;
         selNode = -1;
         changed();
+        return true;
     }
 
     private void place(String machine, int mx, int my) {
@@ -3152,32 +4011,69 @@ public class GuiPlanMap extends GuiScreen {
             return;
         }
         snapshot();
-        Plan.Node n = plan.addNode(m.id, m.modes.get(0).id, g.x, g.y);
-        n.rot = placeRot;
-        Catalog.Mode md = m.modes.get(0);
-        if (md.param != null) {
-            n.param = md.param.def;
+        Plan.Node n = plan.addNode(m.id, g.mode, g.x, g.y);
+        n.label = PlanEdit.nextLabel(plan, g.label);
+        n.rot = g.rot;
+        n.param = g.param;
+        n.w = g.w;
+        n.h = g.h;
+        n.on = g.on;
+        // Several in a row: the details panel would lie over the map in between.
+        selNode = isShiftKeyDown() ? -1 : n.id;
+        selLink = -1;
+        // A pipe can run where the machine now stands: it goes around.
+        stuckPipes(PlanEdit.settle(plan, n, TIERS[tier]));
+        changed();
+    }
+
+    /** Picks a machine up as a pattern: the next click places another one with the same settings. */
+    private void copy(int id) {
+        Plan.Node n = plan.node(id);
+        Machine m = n == null ? null : Catalog.get().machine(n.machine);
+        if (m == null || m.isJunction()) {
+            return;
         }
-        selNode = n.id;
+        commitLabel();
+        cancelStroke();
+        tool = Tool.MOVE;
+        placing = n.machine;
+        placeLike = n;
+        placeRot = n.rot;
+    }
+
+    private void stopPlacing() {
+        placing = null;
+        placeLike = null;
+    }
+
+    private void stuckPipes(int stuck) {
+        if (stuck > 0) {
+            flash(stuck == 1 ? "One pipe finds no way around: draw it again or move something." : stuck + " pipes find no way around: draw them again or move something.");
+        }
+    }
+
+    private void removeNode(int id) {
+        snapshot();
+        plan.removeNode(id);
+        PlanEdit.healJunctions(plan);
+        selNode = -1;
+        renaming = false;
+        changed();
+    }
+
+    private void removeLink(int id) {
+        snapshot();
+        plan.removeLink(id);
+        PlanEdit.healJunctions(plan);
         selLink = -1;
         changed();
     }
 
     private void erase(int mx, int my) {
         if (hoverNode >= 0) {
-            snapshot();
-            plan.removeNode(hoverNode);
-            if (selNode == hoverNode) {
-                selNode = -1;
-            }
-            changed();
+            removeNode(hoverNode);
         } else if (hoverLink >= 0) {
-            snapshot();
-            plan.removeLink(hoverLink);
-            if (selLink == hoverLink) {
-                selLink = -1;
-            }
-            changed();
+            removeLink(hoverLink);
         }
     }
 
@@ -3203,7 +4099,7 @@ public class GuiPlanMap extends GuiScreen {
             boolean wasFocused = titleField.isFocused();
             titleField.mouseClicked(mouseX, mouseY, button);
             if (wasFocused && !titleField.isFocused()) {
-                plan.title = titleField.getText().trim();
+                commitTitle();
             }
             if (renaming) {
                 labelField.mouseClicked(mouseX, mouseY, button);
@@ -3223,23 +4119,26 @@ public class GuiPlanMap extends GuiScreen {
                 return;
             }
         }
-        String pal = editable ? paletteAt(mouseX, mouseY) : null;
-        if (pal != null && pal.startsWith("group:")) {
-            String g = pal.substring(6);
-            paletteGroup = g.equals(paletteGroup) ? "" : g;
-            return;
+        if (mapLeft > 0) {
+            searchField.mouseClicked(mouseX, mouseY, button);
+            if (button == 1 && searchField.isFocused()) {
+                searchField.setText("");
+            }
         }
-        if (mapLeft > 0 && mouseX < paletteW && mouseY >= mapTop && pal == null) {
+        if (mapLeft > 0 && mouseX < paletteW && mouseY >= mapTop) {
+            Row row = rowAt(mouseX, mouseY);
+            if (row != null && row.machine == null) {
+                paletteGroup = row.group.equals(paletteGroup) ? "" : row.group;
+            } else if (row != null && button == 0) {
+                paletteDrag = row.machine.id;
+                placeLike = row.like();
+                paletteDragging = false;
+                pressX = mouseX;
+                pressY = mouseY;
+            }
             return;
         }
         if (inSide(mouseX, mouseY)) {
-            return;
-        }
-        if (pal != null && button == 0) {
-            paletteDrag = pal;
-            paletteDragging = false;
-            pressX = mouseX;
-            pressY = mouseY;
             return;
         }
         if (!inMap(mouseX, mouseY)) {
@@ -3247,12 +4146,23 @@ public class GuiPlanMap extends GuiScreen {
         }
         lastMX = mouseX;
         lastMY = mouseY;
+        pressX = mouseX;
+        pressY = mouseY;
         if (button == 1) {
+            if (dragNode >= 0) {
+                cancelDrag();
+                return;
+            }
             if (placing != null || stroking || awaitingEnd) {
-                placing = null;
+                stopPlacing();
                 cancelStroke();
                 return;
             }
+            panning = true;
+            return;
+        }
+        if (button == 2) {
+            // Middle button: drag to look around, click to pick a copy.
             panning = true;
             return;
         }
@@ -3280,7 +4190,7 @@ public class GuiPlanMap extends GuiScreen {
         if (placing != null) {
             place(placing, mouseX, mouseY);
             if (!isShiftKeyDown()) {
-                placing = null;
+                stopPlacing();
             }
             return;
         }
@@ -3299,6 +4209,7 @@ public class GuiPlanMap extends GuiScreen {
                 break;
         }
         commitLabel();
+        boolean wasOpen = sideOpen();
         selNode = hoverNode;
         selLink = hoverLink;
         sideScroll = 0;
@@ -3308,7 +4219,12 @@ public class GuiPlanMap extends GuiScreen {
                 dragNode = n.id;
                 dragDX = cellX(mouseX, mouseY) - n.x;
                 dragDY = cellY(mouseX, mouseY) - n.y;
+                dragX = n.x;
+                dragY = n.y;
                 dragSnapshot = false;
+                dragPanel = wasOpen;
+                dragPipes = null;
+                dragStuck = 0;
             }
         } else if (hoverLink < 0) {
             panning = true;
@@ -3334,14 +4250,17 @@ public class GuiPlanMap extends GuiScreen {
                 int nx = cellX(mouseX, mouseY) - dragDX;
                 int ny = cellY(mouseX, mouseY) - dragDY;
                 if (nx != n.x || ny != n.y) {
-                    int[] s = Plan.size(n);
-                    if (isFree(new int[]{nx, ny, nx + s[0], ny + s[1]}, n.id)) {
-                        if (!dragSnapshot) {
-                            snapshot();
-                            dragSnapshot = true;
-                        }
-                        n.x = nx;
-                        n.y = ny;
+                    if (!dragSnapshot) {
+                        snapshot();
+                        dragPipes = PlanEdit.pipes(plan);
+                    }
+                    if (moveTo(n, nx, ny)) {
+                        dragSnapshot = true;
+                        // From how the pipes lay at the start, so they don't pick up every detour on the way.
+                        dragPipes.putBack(plan);
+                        dragStuck = PlanEdit.settle(plan, n, TIERS[tier]);
+                    } else if (!dragSnapshot) {
+                        dropSnapshot();
                     }
                 }
             }
@@ -3365,9 +4284,13 @@ public class GuiPlanMap extends GuiScreen {
                 if (inMap(mouseX, mouseY) && !flowTab) {
                     place(paletteDrag, mouseX, mouseY);
                 }
+                stopPlacing();
+            } else if (paletteDrag.equals(placing)) {
+                stopPlacing();
             } else {
-                placing = paletteDrag.equals(placing) ? null : paletteDrag;
-                cancelStroke();
+                setTool(Tool.MOVE);
+                placing = paletteDrag;
+                placeRot = 0;
             }
             paletteDrag = null;
             paletteDragging = false;
@@ -3376,11 +4299,36 @@ public class GuiPlanMap extends GuiScreen {
         if (stroking) {
             finishStroke(mouseX, mouseY);
         }
-        if (dragNode >= 0 && dragSnapshot) {
+        boolean moved = dragNode >= 0 && dragSnapshot;
+        boolean picked = dragNode >= 0 && !dragPanel;
+        dragNode = -1;
+        dragPipes = null;
+        if (moved) {
+            stuckPipes(dragStuck);
             changed();
         }
-        dragNode = -1;
+        if (picked || flowTab && !panning) {
+            reveal();
+        }
+        if (state == 2 && panning && editable && !flowTab && Math.abs(mouseX - pressX) + Math.abs(mouseY - pressY) < 4) {
+            pick();
+        }
         panning = false;
+    }
+
+    /** Copies what's under the mouse: a machine with its settings, or a pipe's type for the Pipe tool. */
+    private void pick() {
+        Plan.Link l = plan.link(hoverLink);
+        if (hoverNode >= 0) {
+            copy(hoverNode);
+        } else if (l != null) {
+            for (int i = 0; i < TIERS.length; i++) {
+                if (TIERS[i].equals(l.pipe)) {
+                    setTool(Tool.PIPE);
+                    tier = i;
+                }
+            }
+        }
     }
 
     @Override
@@ -3416,14 +4364,36 @@ public class GuiPlanMap extends GuiScreen {
         if (editable && titleField.isFocused()) {
             if (keyCode == Keyboard.KEY_RETURN || keyCode == Keyboard.KEY_ESCAPE) {
                 titleField.setFocused(false);
-                plan.title = titleField.getText().trim();
+                commitTitle();
                 return;
             }
             titleField.textboxKeyTyped(typedChar, keyCode);
             return;
         }
-        if (renaming && labelField.isFocused()) {
-            if (keyCode == Keyboard.KEY_RETURN) {
+        if (searchField.isFocused() && mapLeft > 0) {
+            if (keyCode == Keyboard.KEY_ESCAPE) {
+                searchField.setText("");
+                searchField.setFocused(false);
+            } else if (keyCode == Keyboard.KEY_RETURN || keyCode == Keyboard.KEY_NUMPADENTER) {
+                for (Row row : rows()) {
+                    if (row.machine != null) {
+                        setTool(Tool.MOVE);
+                        placing = row.machine.id;
+                        placeLike = row.like();
+                        placeRot = 0;
+                        break;
+                    }
+                }
+                searchField.setFocused(false);
+            } else {
+                searchField.textboxKeyTyped(typedChar, keyCode);
+                paletteScroll = 0;
+            }
+            return;
+        }
+        if (renaming) {
+            labelField.setFocused(true);
+            if (keyCode == Keyboard.KEY_RETURN || keyCode == Keyboard.KEY_NUMPADENTER) {
                 commitLabel();
                 return;
             }
@@ -3439,45 +4409,110 @@ public class GuiPlanMap extends GuiScreen {
             openMenu = null;
             return;
         }
-        if (keyCode == Keyboard.KEY_V && !flowTab) {
-            turnMap();
-            return;
-        }
         if (keyCode == Keyboard.KEY_ESCAPE) {
-            if (placing != null || stroking || awaitingEnd || tool != Tool.MOVE) {
-                placing = null;
+            // One step back at a time; the last one closes the screen.
+            if (dragNode >= 0) {
+                cancelDrag();
+            } else if (stroking || awaitingEnd) {
                 cancelStroke();
+            } else if (placing != null || tool != Tool.MOVE) {
+                stopPlacing();
                 tool = Tool.MOVE;
-                return;
+            } else if (showKeys) {
+                showKeys = false;
+            } else if (sideOpen()) {
+                selNode = -1;
+                selLink = -1;
+            } else {
+                mc.displayGuiScreen(null);
             }
-            mc.displayGuiScreen(null);
             return;
         }
         if (keyCode == Keyboard.KEY_TAB) {
-            flowTab = !flowTab;
-            cancelActions();
+            showTab(!flowTab);
+            return;
+        }
+        int ax = keyCode == Keyboard.KEY_RIGHT ? 1 : keyCode == Keyboard.KEY_LEFT ? -1 : 0;
+        int ay = keyCode == Keyboard.KEY_DOWN ? 1 : keyCode == Keyboard.KEY_UP ? -1 : 0;
+        if (ax != 0 || ay != 0) {
+            if (editable && !flowTab && isShiftKeyDown() && selNode >= 0) {
+                nudge(ax, ay);
+            } else if (flowTab) {
+                fpanX -= ax * 40;
+                fpanY -= ay * 40;
+                clampFlowPan();
+            } else {
+                panX -= ax * 40;
+                panY -= ay * 40;
+            }
+            return;
+        }
+        switch (keyCode) {
+            case Keyboard.KEY_EQUALS:
+            case Keyboard.KEY_ADD:
+                zoomBy(1.25F, midX(), midY());
+                return;
+            case Keyboard.KEY_MINUS:
+            case Keyboard.KEY_SUBTRACT:
+                zoomBy(0.8F, midX(), midY());
+                return;
+            case Keyboard.KEY_F:
+                if (!isCtrlKeyDown()) {
+                    fit();
+                    return;
+                }
+                break;
+            case Keyboard.KEY_V:
+                if (!flowTab) {
+                    turnMap();
+                    return;
+                }
+                break;
+            default:
+                break;
+        }
+        if (editable && isCtrlKeyDown() && (keyCode == Keyboard.KEY_Z || keyCode == Keyboard.KEY_Y)) {
+            if (keyCode == Keyboard.KEY_Y || isShiftKeyDown()) {
+                redo();
+            } else {
+                undo();
+            }
             return;
         }
         if (editable && !flowTab) {
-            if (keyCode == Keyboard.KEY_Z && isCtrlKeyDown()) {
-                undo();
-                return;
-            }
             if (keyCode == Keyboard.KEY_R) {
                 turn();
                 return;
             }
+            if (keyCode == Keyboard.KEY_Q || keyCode == Keyboard.KEY_D && isCtrlKeyDown()) {
+                if (hoverNode >= 0 || hoverLink >= 0 && keyCode == Keyboard.KEY_Q) {
+                    pick();
+                } else if (selNode >= 0) {
+                    copy(selNode);
+                } else {
+                    flash("Point at a machine to copy it.");
+                }
+                return;
+            }
+            if (keyCode == Keyboard.KEY_P) {
+                setTool(tool == Tool.PIPE ? Tool.MOVE : Tool.PIPE);
+                return;
+            }
+            if (keyCode == Keyboard.KEY_X) {
+                setTool(tool == Tool.ERASE ? Tool.MOVE : Tool.ERASE);
+                return;
+            }
+            if (keyCode == Keyboard.KEY_A || keyCode == Keyboard.KEY_F && isCtrlKeyDown()) {
+                showPalette = keyCode == Keyboard.KEY_F || !showPalette;
+                searchField.setFocused(keyCode == Keyboard.KEY_F);
+                paletteScroll = 0;
+                return;
+            }
             if (keyCode == Keyboard.KEY_DELETE || keyCode == Keyboard.KEY_BACK) {
                 if (selNode >= 0) {
-                    snapshot();
-                    plan.removeNode(selNode);
-                    selNode = -1;
-                    changed();
+                    removeNode(selNode);
                 } else if (selLink >= 0) {
-                    snapshot();
-                    plan.removeLink(selLink);
-                    selLink = -1;
-                    changed();
+                    removeLink(selLink);
                 }
                 return;
             }

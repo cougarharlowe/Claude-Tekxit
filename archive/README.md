@@ -8,8 +8,10 @@ This repository is public, so the archive leaves out: world saves and region fil
 
 | Date | Folder | What it is |
 |---|---|---|
+| 2026-12-30 | [crop tower and grassoline plant](2026-12-16-to-26-cavern-design/crop-tower/) | IC2 crop tower and grassoline plant at the arboretum, merged into the version 7 cavern plan; its lines are in `2026-12-23-cavern-machines-and-wiring/crop-tower-lines/`. |
+| 2026-12-30 | [2026-12-30-glass-cover-fix](2026-12-30-glass-cover-fix/) | First draft of the glass duct cover seam fix. |
 | 2026-12-28 | [Workspace handoff](2026-12-28-workspace/) | Installed and local builds, Project Bench 0.13, turtle recovery, quest and Expert differences, the Star calculator, AE2 pattern checks and ore-line tests. |
-| 2026-12-27 | [2026-12-27-crafting-towers](2026-12-27-crafting-towers/) | The 12-tower AE2 crafting grid: two Project Bench plans (`.pbs`), planner source, exact pattern layouts of towers 1-3 (`source/lay1-3.json`). |
+| 2026-12-27 | [2026-12-27-crafting-towers](2026-12-27-crafting-towers/) | The 12-tower AE2 crafting grid: two Project Bench plans (`.pbs`), planner source, exact pattern layouts of towers 1-3 (`source/lay1-3.json`) and 4-12 (`source/t412/lay412.json`). |
 | 2026-12-27 | [2026-12-27-ore-line](2026-12-27-ore-line/) | Ore washing line ring plan: page source and checks. |
 | 2026-12-25 | [2026-12-25-power-grid](2026-12-25-power-grid/) | RF power grid readings. |
 | 2026-12-24 | [2026-12-24-modular-machinery-fix](2026-12-24-modular-machinery-fix/) | Modular Machinery hatch recipes, quest script fix, multiblock test harness and results. |

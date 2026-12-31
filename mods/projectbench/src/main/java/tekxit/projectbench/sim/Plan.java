@@ -23,6 +23,8 @@ public class Plan {
     public static final int MAX_NODES = 200;
     public static final int MAX_LINKS = 400;
     public static final int MAX_PATH = 256;
+    /** Letters in a machine's name. */
+    public static final int MAX_LABEL = 32;
     /** The map is this many blocks each way from 0, 0. */
     public static final int LIMIT = 512;
 
@@ -104,6 +106,39 @@ public class Plan {
         l.pipe = pipe;
         links.add(l);
         return l;
+    }
+
+    /** The same plan again, to try something out on. */
+    public Plan copy() {
+        Plan p = new Plan();
+        p.title = title;
+        p.nextId = nextId;
+        for (Node n : nodes) {
+            Node c = new Node();
+            c.id = n.id;
+            c.machine = n.machine;
+            c.mode = n.mode;
+            c.x = n.x;
+            c.y = n.y;
+            c.rot = n.rot;
+            c.w = n.w;
+            c.h = n.h;
+            c.on = n.on;
+            c.param = n.param;
+            c.label = n.label;
+            p.nodes.add(c);
+        }
+        for (Link l : links) {
+            Link c = new Link();
+            c.id = l.id;
+            c.from = l.from;
+            c.to = l.to;
+            c.resource = l.resource;
+            c.pipe = l.pipe;
+            c.path = l.path.clone();
+            p.links.add(c);
+        }
+        return p;
     }
 
     public void removeNode(int id) {
@@ -271,8 +306,8 @@ public class Plan {
             n.on = !t.hasKey("On") || t.getBoolean("On");
             n.param = t.hasKey("Param") ? t.getDouble("Param") : Double.NaN;
             n.label = t.getString("Label");
-            if (n.label.length() > 24) {
-                n.label = n.label.substring(0, 24);
+            if (n.label.length() > MAX_LABEL) {
+                n.label = n.label.substring(0, MAX_LABEL);
             }
             p.nodes.add(n);
             p.nextId = Math.max(p.nextId, n.id + 1);

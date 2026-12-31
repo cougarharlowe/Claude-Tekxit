@@ -1,0 +1,6 @@
+# More rock to dig (Cougar, Dec 30 11:17 UTC: "find more targets")
+From the Dec 29 21:10 PST save against the version 7 plans. None of these cells is on crop-tower-clear-2, the keep list, the by-hand list or in x255-282 z236-294 y77-80 (Cougar's other chat digs those). All natural rock, none within 3 blocks of water or lava, none holding a torch. Top layer first. Dig a cell only if it still holds the listed block.
+- 1-stepped-greenhouse.csv (1,838): inside of the stepped greenhouse, x293-308, y63-77, z253-263, one solid block of rock and dirt east of the arboretum. The way in is from its west face at x292. Its floor row y62 (135 cells) stays until the floor gets laid, because the open cavern is right below.
+- 2-above-arboretum-east-edge.csv (476): y77-80, x283-291, the part of the arboretum's borders that x255-282 leaves out. 5 flux ducts run beside some of these cells.
+- 3-floors-and-building-spots.csv (1,412): rock left in floors 3 to 5 and in the lower rows of Violet Ray (floor 4) and Peregrine (floor 5), column plan = what goes there. The deck jobs skipped building spots, so these were never listed.
+Not included: 785 natural blocks at y77-80, x247-254 (they continue the curved wall upward), rock under the base, anything near water.

@@ -1,0 +1,5 @@
+# floor 1 deck y=53: strike these cells from every older list (8 cells)
+quark:basalt:1 4: 255/256-257 256/258 253/288
+minecraft:stained_glass:9 2: 254/261-262
+chisel:marble1:2 1: 253/279
+chisel:marble:11 1: 255/258

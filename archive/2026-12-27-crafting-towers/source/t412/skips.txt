@@ -1,0 +1,4 @@
+T5 54S 6 1693 Module Laser: no recipe
+T5 52N 6 1708 Module Kinetic: no recipe
+T6 56E 5 753 | 56W 6 1026 | 54W 5 786 | 54W 7 1939 | 52N 3 258 | 50S 8 2143 | 50N 2 1060 | 48N 8 2147 | 46S 1 1086 | 46E 8 2154 | 46N 4 556 | 44S 9 2199 | 44N 1 1087 | 42N 6 1781 : all no recipe
+T7 48S 9 1661 (reads Mithril Block) | 46S 2 289 (reads plain self-resetting lever 300)

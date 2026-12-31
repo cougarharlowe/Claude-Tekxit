@@ -1,0 +1,26 @@
+phase,x,y,z,block,meta,paint,plan,why
+3,249,61,280,minecraft:dirt,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,249,61,281,minecraft:dirt,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,250,61,282,minecraft:dirt,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,251,61,282,minecraft:dirt,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,250,61,283,minecraft:dirt,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,251,61,283,minecraft:dirt,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,250,61,284,minecraft:dirt,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,251,61,284,minecraft:dirt,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,251,61,285,minecraft:dirt,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,251,61,287,minecraft:dirt,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,248,62,279,minecraft:mossy_cobblestone,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,248,62,280,botania:altgrass,2,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,249,62,280,botania:altgrass,2,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,249,62,281,botania:altgrass,2,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,249,62,282,minecraft:mossy_cobblestone,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,250,62,282,minecraft:mossy_cobblestone,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,251,62,282,minecraft:grass,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,250,62,283,botania:altgrass,2,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,251,62,283,minecraft:grass,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+3,251,62,284,minecraft:mossy_cobblestone,0,,arboretum-2-upper,reactor pool: rock within 3 of its water
+1,251,58,289,enderio:block_painted_stone,0,steel tank wall,outer-1-steel-frame,reactor pool: rock within 3 of its water
+1,250,59,289,enderio:block_painted_stone,0,steel tank wall,outer-1-steel-frame,reactor pool: rock within 3 of its water
+1,249,60,281,enderio:block_painted_stone,0,steel tank wall,outer-1-steel-frame,reactor pool: rock within 3 of its water
+1,248,61,280,enderio:block_painted_stone,0,steel tank wall,outer-1-steel-frame,reactor pool: rock within 3 of its water
+1,248,61,281,enderio:block_painted_stone,0,steel tank wall,outer-1-steel-frame,reactor pool: rock within 3 of its water

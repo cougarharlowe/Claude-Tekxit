@@ -91,7 +91,7 @@ See [the review and test notes](REVIEW.md) for known limits and validation detai
 | Blank Blueprint | paper x4, blue dye x4, basic circuit | Printed into a Blueprint at the bench (printing also costs 1 basic circuit per 4,096 blocks; free in creative). |
 | Blueprint | printed at the bench | Right-click a block: place its ghost there (right-click again to move). Sneak + right-click: turn. Right-click the air (or Numpad -): control screen. |
 | Planning Document | paper x3, blue dye (shapeless) | A plan of machines and pipes, like the refinery map page. Right-click: open the map screen and edit it. |
-| Planning Bench | paper x2, blue dye, planks x4, basic circuit | Drafting table. Right-click with a Planning Document: lay it on the bench. Right-click: open it on the map screen. Sneak + right-click with an empty hand: take it back. Edits save into the document when the screen closes. |
+| Planning Bench | paper x2, blue dye, planks x4, basic circuit | Drafting table. Right-click with a Planning Document: lay it on the bench. Right-click: open it on the map screen. Sneak + right-click with an empty hand: take it back. Edits save themselves a moment after you make them. |
 | Simulation Station | hardened glass, advanced circuit x2, gold gear, steel x2, redstone | Put a Planning Document in and the plan floats above it in 3D: machines as glowing boxes, pipes in the colour of what they carry with the flow running along them, bottlenecks pulsing red, the headline on top. Look at a machine for its name and numbers. Right-click: the map screen with the numbers (read-only); its View menu turns or spins the 3D view. |
 
 ### Plans in place, switched from a computer (0.7.0)
@@ -215,30 +215,50 @@ Operators can do the same with `/pbplan list | shown | show | hide | layer | pro
 The refinery map page in game, folded into menus so the plan gets the room:
 
 - **Top bar:** plan name, **Map** / **Flow chart** tabs, **Totals ▾** (a drop-down with mB/t and
-  per hour, made, used and net for each fluid, item and power), **Done**.
+  per hour, made, used and net for each fluid, item and power; its last line opens the parts list,
+  every machine and every block of pipe the plan takes to build), **Done**.
 - **Headline:** "Distiller B sets the pace", and a red **N bottlenecks ▾** drop-down that jumps to
   each one.
 - **Toolbar:** **Add ▾** (opens the machine list on the left, folded by group; hover a name for
-  what it is), **Move**, **Pipe** (drag through the blocks, or click a start and an end; joining a
-  pipe makes a junction) with its tier drop-down while it is on (BuildCraft cobblestone to diamond,
-  wooden, void, or another mod's pipe with no limit), **Erase**, **Turn** (R), **Undo** (Ctrl+Z),
-  **Plan ▾** (counts, Load a ready-made plan, Clear). On a narrow screen the last ones fold into
-  **More ▾**. Right side: **Turn map ↻** (V; the N dial in the corner always points north),
-  **View ▾** and **Fit**.
-- **View ▾:** machine names, flow numbers, "What the shapes mean" (a legend), turn, zoom, fit, and
-  **Text and button size** (same as the game, smaller, smallest). On GUI scale 3 or more the screen
-  draws one step smaller than the game so the map and chart have room. At a Simulation Station it
-  also turns or slowly spins the 3D projection over the station.
+  what it is; the search field finds a machine by its name or by what it can do, so "lava" offers
+  a pump and a source already set to lava), **Move**, **Pipe** with its tier drop-down while it is
+  on (BuildCraft cobblestone to diamond, wooden, void, or another mod's pipe with no limit),
+  **Erase**, **Turn** (R), **Undo** (Ctrl+Z), **Plan ▾** (counts, Load a ready-made plan, Undo,
+  Redo, Clear). On a narrow screen the last ones fold into **More ▾**. Right side: **Turn map ↻**
+  (V; the N dial in the corner always points north), **View ▾** and **Fit**.
+- **View ▾:** machine names, flow numbers, "What the shapes mean" (a legend), turn, zoom, fit,
+  "Keys and mouse" (every key of this screen), and **Text and button size** (same as the game,
+  smaller, smallest). On GUI scale 3 or more the screen draws one step smaller than the game so the
+  map and chart have room. At a Simulation Station it also turns or slowly spins the 3D projection
+  over the station.
+- **Moving a machine** (drag it, Shift + arrow keys, Turn, or a new size) takes its pipes along:
+  their ends are laid again around other machines, and other pipes go around the machine. Esc in the
+  middle of a drag puts it back.
+- **Pipes:** click a machine or pipe, then the one it should join. The way and its number of blocks
+  show before you click; it keeps a block away from other pipes where it can, because BuildCraft
+  pipes join what they touch. A click on a free block fixes a corner there; dragging draws block by
+  block. Joining a pipe makes a junction, and where pipes lie over each other it takes the one that
+  fits. "Lay again" in a pipe's details finds a new way for it. When the branch at a junction goes,
+  the two halves become one pipe again.
+- **Copies:** Q, a middle click or Copy in the details picks a machine up with its settings; the next
+  click places it with the next name in the row (Cooler 1, Cooler 2). Hold Shift to place several.
+  On a pipe, Q takes its type for the Pipe tool.
+- **Saving:** edits save themselves a moment after the last one ("Saved" in the top bar), so a crash
+  or a server stop doesn't lose them. If someone else changes the plan on the same bench, you see it.
 - **Which is which:** every machine has its name beside it (or inside when it fits; names never
   cover another machine or name, zoom in to see the crowded ones), heat exchangers are orange with
   arrows in the flow direction, distillers have a thick border, engines are grey, tanks take the
   colour of what they hold, bottlenecks get a red marker off their corner. Pipe numbers sit where
   they don't cover anything.
-- Click a machine or pipe for its details panel on the right (mode, settings, on/off, name, faster
-  pipe, "add a second one beside it" for a bottleneck; × closes it).
-- **Flow chart:** left to right in the order things flow, boxes large enough to read, the chart
-  fits the screen's height and scrolls sideways with the mouse wheel (Ctrl+wheel zooms, drag to
-  look around). Pipe joints sit in the gaps between columns; numbers never sit on a box.
+- Click a machine or pipe for its details panel on the right (mode, settings, on/off, name, copy; ×
+  closes it). For a bottleneck it says what a fix really gives, worked out on a copy of the plan ("A
+  second one beside it lifts this from 1.88 to 2.14 mB/t. After that Water in sets the pace."), with a
+  button that adds the second machine or the faster pipe. A source that gives all it has counts as a
+  bottleneck too, so "Nothing is holding the flow back" means just that.
+- **Flow chart** (Tab): left to right in the order things flow. Every line has its own lane, so none
+  runs through a machine or on top of another; where two cross, one goes over the other. Pointing at
+  a machine lights up its own lines and dims the rest. Fit shows the whole chart, a second press goes
+  back to a size that reads well; the wheel moves along it, Ctrl+wheel zooms.
 
 **Load** puts in a ready-made plan (the refinery from the map page, on its real blocks). Plans hold
 up to 200 machines and 400 pipes.
